@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  读书笔记 · PPT 翻页阅读页（reading-notes-pptpage skill）
+  ------------------------------------------------------------
+  《小英雄雨来》 · 儿童文学 / 红色经典 · 亲子共读导读
+  类型：09 少儿·儿童文学（主），借鉴 02 文学·小说的"写作手法赏析"
+  分页预算（共 15 页）：
+    封面 P1 · 目录 P2
+    01 书籍信息 P3 · 02 一句话总览 P4 · 03 故事地图 P5
+    04 人物（上）P6 · 人物（下）P7 · 05 三个主题 P8
+    06 写作密码（上）P9 ·（下）P10 · 07 金句 P11
+    08 亲子提问 P12 · 家长读法 P13 · 09 读完以后 P14 · 结语 P15
+  交互：滚轮 / 方向键 / 空格翻页；右侧圆点可跳页。
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《小英雄雨来》· PPT 阅读笔记</title>
+<meta name="description" content="把《小英雄雨来》做成翻页式读书笔记：故事地图 / 人物群像 / 主题与聊法 / 课文写作密码 / 金句 / 亲子提问 / 延伸阅读，共 15 页。">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* 09 少儿·儿童文学：暖黄 + 天蓝 + 草绿（明快） */
+  --main:#4a7fb5; --accent:#d98e2b;
+  --burgundy:#8a3a3a; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.9;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{ /* 纸纤维噪点 */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+/* ============ 无 JS 降级：页面退化为普通纵向文档 ============ */
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+.js-only{display:none!important;}
+html.js .js-only{display:block;}
+
+/* ==================== 幻灯容器 ==================== */
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(40px,5.4vh,64px) clamp(22px,5vw,72px) clamp(70px,9vh,96px);
+  overflow:hidden;isolation:isolate;
+  border-bottom:1px solid var(--rule);
+}
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;scrollbar-width:thin;}
+.s-body > *:last-child{margin-bottom:.5rem;}
+
+/* ==================== 页头（kicker + 标题） ==================== */
+.s-head{flex:0 0 auto;margin-bottom:clamp(14px,2.4vh,26px);}
+.kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 .55rem;
+  font-family:var(--serif-en);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:34px;height:1px;background:var(--main);opacity:.6;}
+.kicker b{color:var(--main);font-weight:600;letter-spacing:.12em;text-transform:none;}
+.s-head h2{margin:0;font-size:clamp(1.5rem,3.2vw + 1.1vh,2.4rem);font-weight:600;line-height:1.3;letter-spacing:.03em;color:var(--ink);}
+.s-head h2 em{font-style:normal;color:var(--accent);}
+.s-sub{margin:.5rem 0 0;color:var(--ink-soft);font-size:clamp(.82rem,1vw + .9vh,.95rem);}
+
+/* ==================== 封面页 ==================== */
+.slide.cover{padding:0;border-bottom:none;}
+/* 封面意象：夏夜还乡河——星空、月色、芦花与河水（纯 CSS 绘制，勿改结构） */
+.s-art{position:absolute;inset:0;background-color:#142c40;
+  background-image:
+    /* 夜空 → 河面的整体渐变 */
+    linear-gradient(180deg,#2e4a66 0%,#1e3a52 40%,#12304a 62%,#0d2a3e 100%),
+    /* 疏落的星星（上半区） */
+    radial-gradient(1.4px 1.4px at 12% 14%, rgba(255,255,240,.9), transparent 100%),
+    radial-gradient(1px 1px at 20% 6%, rgba(255,255,240,.65), transparent 100%),
+    radial-gradient(1.6px 1.6px at 29% 18%, rgba(255,255,240,.8), transparent 100%),
+    radial-gradient(1px 1px at 38% 9%, rgba(255,255,240,.55), transparent 100%),
+    radial-gradient(1.3px 1.3px at 46% 21%, rgba(255,255,240,.85), transparent 100%),
+    radial-gradient(1px 1px at 55% 12%, rgba(255,255,240,.6), transparent 100%),
+    radial-gradient(1.5px 1.5px at 63% 7%, rgba(255,255,240,.8), transparent 100%),
+    radial-gradient(1px 1px at 71% 17%, rgba(255,255,240,.6), transparent 100%),
+    radial-gradient(1.4px 1.4px at 82% 10%, rgba(255,255,240,.85), transparent 100%),
+    radial-gradient(1px 1px at 91% 20%, rgba(255,255,240,.6), transparent 100%),
+    radial-gradient(1.2px 1.2px at 6% 24%, rgba(255,255,240,.5), transparent 100%),
+    radial-gradient(1.3px 1.3px at 88% 27%, rgba(255,255,240,.5), transparent 100%),
+    /* 圆月与月晕 */
+    radial-gradient(30px 30px at 76% 30%, rgba(255,247,220,.96), rgba(255,247,220,.6) 46%, rgba(255,247,220,0) 72%),
+    radial-gradient(90px 90px at 76% 30%, rgba(255,240,200,.16), rgba(255,240,200,0) 70%),
+    /* 月光洒在水面的碎光 */
+    radial-gradient(2px 3px at 66% 78%, rgba(255,242,205,.5), transparent 100%),
+    radial-gradient(1.6px 2.4px at 71% 84%, rgba(255,242,205,.42), transparent 100%),
+    radial-gradient(2.2px 3.2px at 78% 74%, rgba(255,242,205,.5), transparent 100%),
+    radial-gradient(1.8px 2.6px at 83% 88%, rgba(255,242,205,.4), transparent 100%),
+    radial-gradient(2.6px 3.6px at 74% 92%, rgba(255,242,205,.45), transparent 100%),
+    radial-gradient(1.5px 2.2px at 60% 88%, rgba(255,242,205,.35), transparent 100%),
+    radial-gradient(2px 3px at 90% 80%, rgba(255,242,205,.4), transparent 100%),
+    /* 岸边芦花的绒球（底部一带，高低错落） */
+    radial-gradient(46px 52px at 8% 82%, rgba(226,236,238,.34), rgba(226,236,238,0) 70%),
+    radial-gradient(38px 46px at 16% 88%, rgba(214,228,232,.26), rgba(214,228,232,0) 70%),
+    radial-gradient(52px 58px at 26% 80%, rgba(232,240,242,.36), rgba(232,240,242,0) 70%),
+    radial-gradient(42px 48px at 38% 90%, rgba(214,228,232,.26), rgba(214,228,232,0) 70%),
+    radial-gradient(50px 56px at 52% 84%, rgba(228,237,240,.34), rgba(228,237,240,0) 70%),
+    radial-gradient(44px 50px at 64% 92%, rgba(214,228,232,.24), rgba(214,228,232,0) 70%),
+    radial-gradient(56px 62px at 86% 83%, rgba(230,239,241,.34), rgba(230,239,241,0) 70%),
+    radial-gradient(48px 54px at 96% 89%, rgba(214,228,232,.26), rgba(214,228,232,0) 70%),
+    radial-gradient(40px 46px at 44% 86%, rgba(226,236,238,.3), rgba(226,236,238,0) 70%),
+    /* 远处的山影 */
+    linear-gradient(180deg, rgba(9,22,34,0) 66%, rgba(8,20,31,.55) 72%, rgba(6,17,27,.9) 82%, rgba(5,15,24,1) 100%);
+  filter:saturate(.9) blur(.4px);transform:scale(1.04);z-index:-3;}
+.cover .beam{position:absolute;inset:0;z-index:-2;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 18% 8%,rgba(255,226,168,.30),transparent 62%),
+             radial-gradient(90% 70% at 82% 96%,rgba(255,206,140,.16),transparent 60%);}
+.cover .scrim{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(9,18,27,.94) 0%,rgba(12,22,32,.84) 30%,rgba(16,27,39,.55) 55%,rgba(22,34,46,.28) 76%,rgba(26,40,52,.42) 100%),
+             linear-gradient(to right,rgba(8,16,24,.7) 0%,rgba(8,16,24,.22) 55%,rgba(8,16,24,.58) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 220px rgba(0,0,0,.72);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;padding:clamp(48px,9vh,110px) clamp(22px,5vw,72px) clamp(46px,8vh,96px);color:#f2ecdf;}
+.cover .kicker{color:rgba(242,236,223,.75);justify-content:flex-start;}
+.cover .kicker::before{background:var(--accent);}
+.cover h1{font-size:clamp(1.9rem,6.2vw + 2.2vh,4.2rem);line-height:1.16;font-weight:600;margin:.6rem 0 0;letter-spacing:.05em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.cover h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.68rem,1.5vw + .6vh,.96rem);letter-spacing:.24em;font-weight:400;text-transform:uppercase;color:rgba(242,236,223,.72);margin-top:1.1rem;text-shadow:none;}
+.cover .byline{font-size:clamp(.92rem,1.8vw + 1vh,1.14rem);color:rgba(242,236,223,.9);margin:1rem 0 0;letter-spacing:.06em;}
+.cover .divider{width:82px;height:2px;margin:1.8rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(217,142,43,.15));}
+.cover .tagline{font-size:clamp(.92rem,1.8vw + 1vh,1.06rem);color:rgba(242,236,223,.86);max-width:46ch;margin:0;line-height:1.95;}
+.cover-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem;}
+.chip{font-size:.76rem;letter-spacing:.1em;padding:.34rem .82rem;border:1px solid rgba(242,236,223,.34);border-radius:999px;color:rgba(242,236,223,.9);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(217,142,43,.9);border-color:rgba(217,142,43,.95);color:#fff8ec;}
+.cover-hint{position:absolute;left:0;right:0;bottom:clamp(12px,2.6vh,22px);z-index:4;display:flex;justify-content:center;gap:.6rem;align-items:center;
+  font-family:var(--serif-en);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(242,236,223,.6);}
+.cover-hint i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ==================== 目录总览页 ==================== */
+.toc-intro{margin:0 0 clamp(12px,2vh,20px);color:var(--ink-soft);font-size:clamp(.84rem,1vw + .9vh,.96rem);}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:clamp(9px,1.5vh,13px);}
+.toc-tile{position:relative;text-align:left;cursor:pointer;font-family:var(--serif);
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);
+  padding:clamp(9px,1.7vh,14px) clamp(12px,1.5vw,16px) clamp(9px,1.7vh,14px) clamp(38px,4vw,50px);
+  box-shadow:var(--shadow-1);color:var(--ink);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
+.toc-tile:hover{border-color:var(--main);transform:translateY(-2px);box-shadow:var(--shadow-2);}
+.toc-tile .num{position:absolute;left:clamp(10px,1.6vw,16px);top:50%;transform:translateY(-50%);
+  font-family:var(--serif-en);font-size:clamp(.78rem,1.5vw,1rem);color:var(--accent);font-weight:600;}
+.toc-tile .t{font-size:clamp(.92rem,1.5vw + .7vh,1.05rem);font-weight:600;margin:0 0 .1rem;letter-spacing:.03em;}
+.toc-tile .d{font-size:clamp(.7rem,.85vw + .65vh,.78rem);color:var(--ink-soft);line-height:1.5;margin:0;}
+.toc-tile .go{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--rule);font-size:1.05rem;transition:color .18s ease,transform .18s ease;}
+.toc-tile:hover .go{color:var(--main);transform:translate(3px,-50%);}
+
+/* ==================== 通用版式 ==================== */
+.lead{font-size:clamp(1.02rem,1.6vw + 1.3vh,1.24rem);color:var(--ink);line-height:1.95;margin:0 0 1rem;max-width:64ch;}
+.lead b,.tick b,.card b,.p b{color:var(--main);font-weight:600;}
+.muted{color:var(--ink-soft);}
+.small{font-size:clamp(.76rem,.95vw + .7vh,.85rem);line-height:1.75;color:var(--ink-soft);}
+p{margin:.35rem 0;}
+a{color:var(--main);}
+
+.grid{display:grid;gap:clamp(10px,1.8vh,16px);align-items:stretch;}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+
+.card{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(12px,2.4vh,20px) clamp(13px,1.8vw,20px);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:.3rem;}
+.card h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);line-height:1.5;letter-spacing:.02em;}
+.card .c-en{font-family:var(--serif-en);font-size:clamp(.62rem,.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 .1rem;}
+.card p{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;margin:.1rem 0;}
+.card .b{font-size:clamp(.7rem,.9vw + .65vh,.8rem);color:var(--ink-soft);border-top:1px dashed var(--rule-soft);padding-top:.5rem;margin-top:.35rem;line-height:1.7;}
+.card strong{color:var(--main);}
+/* 书签色带：卡片右上角燕尾小标 */
+.ribbon{position:absolute;top:0;right:clamp(10px,1.6vw,16px);
+  font-size:.62rem;letter-spacing:.14em;padding:.32rem .72rem .3rem;color:#fdf6ea;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);}
+.ribbon.c-main{background:var(--main);} .ribbon.c-acc{background:var(--accent);}
+.ribbon.c-teal{background:var(--teal);} .ribbon.c-indigo{background:var(--indigo);}
+.ribbon.c-plum{background:var(--plum);} .ribbon.c-moss{background:var(--moss);}
+
+/* 双栏对照 */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(12px,2vh,18px);}
+.dcol{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.6vh,20px);box-shadow:var(--shadow-1);}
+.dcol .dh{display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem;}
+.dcol .dh .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+.dcol h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);}
+.dcol ul{margin:.2rem 0 0;padding:0;list-style:none;}
+.dcol li{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;padding:.24rem 0 .24rem 1.2rem;position:relative;color:var(--ink-soft);}
+.dcol li::before{content:"·";position:absolute;left:.2rem;color:var(--accent);font-weight:700;}
+.dcol li b{color:var(--ink);}
+
+/* 表格 */
+.twrap{position:relative;overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);scrollbar-width:thin;}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:clamp(.76rem,.95vw + .7vh,.86rem);}
+.tbl th{background:color-mix(in srgb,var(--main) 9%,var(--paper-2));color:var(--ink);font-weight:600;text-align:left;
+  padding:clamp(.5rem,.8vh,.68rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule);white-space:nowrap;letter-spacing:.04em;}
+.tbl td{padding:clamp(.48rem,.75vh,.62rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-soft);line-height:1.65;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td b,.tbl td strong{color:var(--ink);}
+.tbl tr:nth-child(even) td{background:rgba(74,127,181,.04);}
+.table-hint{display:none;}
+@media (max-width:600px){.table-hint{display:block;text-align:right;font-size:.68rem;color:var(--ink-faint);letter-spacing:.08em;margin:.3rem 0 0;}}
+
+/* 金句整页 */
+.quote-slide{justify-content:center;text-align:center;padding:clamp(40px,8vh,80px) clamp(24px,8vw,120px);}
+.q-mark{font-family:var(--serif-en);font-size:clamp(2rem,6vw,4rem);color:var(--accent);line-height:.5;margin:0 0 1.2rem;display:block;}
+.quote-slide blockquote{margin:0;font-size:clamp(1.25rem,2.6vw + 2.2vh,2rem);line-height:1.9;letter-spacing:.04em;color:var(--ink);max-width:30ch;margin-inline:auto;text-wrap:balance;}
+.quote-slide blockquote::before{content:"“";}
+.quote-slide blockquote::after{content:"”";}
+.quote-src{margin-top:2rem;color:var(--ink-faint);font-size:clamp(.74rem,1vw + .7vh,.86rem);letter-spacing:.18em;}
+.quote-src::before{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:.9rem auto;}
+
+/* 流程/脉络 */
+.flow{display:grid;gap:clamp(8px,1.4vh,12px);}
+.flow-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+.flow-5{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));}
+.fl-step{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.7vh,14px) clamp(10px,1.4vw,14px);box-shadow:var(--shadow-1);}
+.fl-step .n{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--accent);letter-spacing:.18em;display:block;margin-bottom:.15rem;}
+.fl-step h5{margin:0 0 .2rem;font-size:clamp(.88rem,1.4vw + .7vh,1rem);letter-spacing:.02em;}
+.fl-step p{margin:0;font-size:clamp(.72rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 「作者主张 / 我的理解」区分块 */
+.mine{background:color-mix(in srgb,var(--indigo) 8%,var(--paper-2));border:1px solid color-mix(in srgb,var(--indigo) 32%,var(--rule));border-left:3px solid var(--indigo);}
+.mine .m-h{display:flex;align-items:center;gap:.5rem;font-size:.76rem;letter-spacing:.14em;color:var(--indigo);margin:0 0 .3rem;}
+.mine .m-h::before{content:"◎";}
+.mine p{font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;color:var(--ink-soft);}
+.mine p b{color:var(--indigo);}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:.4rem 0;color:var(--ink-soft);font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;}
+.note b{color:var(--accent);}
+
+/* 行动清单 */
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.ticks li{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px) clamp(10px,1.9vh,15px) clamp(40px,4vw,46px);box-shadow:var(--shadow-1);}
+.ticks .i{position:absolute;left:clamp(9px,1.4vw,13px);top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;font-family:var(--serif-en);}
+.ticks .t{font-size:clamp(.92rem,1.5vw + .8vh,1.05rem);font-weight:600;margin:0 0 .1rem;color:var(--ink);}
+.ticks .t b{color:var(--main);}
+.ticks .d{font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;margin:0;}
+.ticks .d::before{content:"→ 做法：";color:var(--main);}
+
+/* 人群 / 标签分布 */
+.who{display:grid;gap:clamp(8px,1.4vh,12px);grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));}
+.who .w{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px);box-shadow:var(--shadow-1);}
+.who .w .emoji{font-size:1.1rem;margin-right:.4rem;}
+.who .w .nm{font-weight:600;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.who .w p{margin:.15rem 0 0;font-size:clamp(.73rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 结语页 */
+.end{justify-content:center;text-align:center;}
+.end .big{font-size:clamp(1.5rem,3.4vw + 2.4vh,2.6rem);font-weight:600;margin:1rem 0 0;}
+.end p{color:var(--ink-soft);max-width:44ch;margin:1rem auto 0;font-size:clamp(.9rem,1.2vw + 1vh,1.05rem);}
+.end-ribbon{display:inline-block;color:#fff;font-size:.74rem;letter-spacing:.3em;padding:.5rem 1.2rem .46rem;background:var(--main);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);}
+
+/* ==================== 全局悬浮装饰 ==================== */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:80;}
+#brand{position:fixed;top:clamp(12px,2vh,20px);left:clamp(14px,2.4vw,26px);z-index:70;display:flex;align-items:center;gap:.55rem;
+  font-size:.78rem;letter-spacing:.16em;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--rule);
+  padding:.4rem .9rem;border-radius:999px;box-shadow:var(--shadow-1);max-width:min(46vw,420px);}
+#brand i{width:7px;height:7px;border-radius:50%;background:var(--main);flex:0 0 auto;}
+#brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#dots{position:fixed;right:clamp(10px,1.6vw,18px);top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:9px;padding:10px 6px;background:rgba(251,246,236,.82);border:1px solid var(--rule-soft);border-radius:999px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);}
+#dots button{width:8px;height:8px;border-radius:999px;border:1px solid var(--rule);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;position:relative;}
+#dots button:hover{background:var(--rule);}
+#dots button.active{background:var(--main);border-color:var(--main);height:20px;}
+#navbtns{position:fixed;right:clamp(10px,1.6vw,18px);bottom:clamp(12px,2.4vh,22px);z-index:70;display:flex;align-items:center;gap:.4rem;}
+#navbtns button{width:clamp(34px,4.4vh,42px);height:clamp(34px,4.4vh,42px);border-radius:50%;border:1px solid var(--rule);
+  background:var(--paper-2);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow-1);line-height:1;transition:all .18s ease;font-family:var(--serif);}
+#navbtns button:hover{background:var(--main);color:#fdf6ea;border-color:var(--main);}
+#counter{position:fixed;right:clamp(14px,2.6vw,30px);bottom:clamp(58px,8vh,72px);z-index:70;text-align:right;
+  font-family:var(--serif-en);font-size:clamp(.78rem,1.4vw,.95rem);letter-spacing:.18em;color:var(--ink-soft);background:rgba(251,246,236,.85);border:1px solid var(--rule-soft);border-radius:999px;padding:.35rem .95rem;box-shadow:var(--shadow-1);}
+#counter b{color:var(--main);font-weight:600;}
+#hint{position:fixed;left:clamp(14px,2.4vw,26px);bottom:clamp(12px,2.4vh,22px);z-index:70;font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);}
+#hint kbd{font-family:var(--serif-en);border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 .32rem;background:var(--paper-2);font-size:.66rem;}
+@media (max-width:720px){
+  #dots{display:none;}
+  #brand{display:none;}
+  #hint{display:none;}
+}
+
+/* 横屏矮屏：收紧纵向留白，保证内容一屏 */
+@media (max-height:560px){
+  .slide{padding-top:clamp(26px,4vh,44px);padding-bottom:clamp(52px,10vh,72px);}
+  .s-head{margin-bottom:10px;}
+  #counter{bottom:46px;}
+}
+
+/* ==================== 09 少儿类型 · 更大字号 / 更圆圆角覆盖 ====================
+   仅作用于屏幕浏览（正常高度屏），矮屏与打印保持骨架默认，避免溢出 */
+@media screen and (min-height:640px){
+  :root{--radius:11px;}
+  .s-head h2{font-size:clamp(1.62rem,3.3vw + 1.2vh,2.5rem);}
+  .lead{font-size:clamp(1.08rem,1.8vw + 1.3vh,1.32rem);}
+  .card{border-radius:13px;}
+  .card h4{font-size:clamp(1.02rem,1.7vw + .85vh,1.26rem);}
+  .card p{font-size:clamp(.9rem,1vw + .88vh,1.08rem);}
+  .card .b{font-size:clamp(.84rem,.9vw + .7vh,.96rem);}
+  .dcol{border-radius:13px;}
+  .dcol h4{font-size:clamp(1.02rem,1.7vw + .85vh,1.22rem);}
+  .dcol li{font-size:clamp(.9rem,1vw + .84vh,1.04rem);}
+  .toc-tile .t{font-size:clamp(1rem,1.6vw + .8vh,1.16rem);}
+  .toc-tile .d{font-size:clamp(.8rem,.95vw + .72vh,.9rem);}
+  .note{font-size:clamp(.88rem,1vw + .82vh,1rem);}
+  .mine{border-radius:11px;}
+  .mine p{font-size:clamp(.88rem,1vw + .82vh,1rem);}
+  .ticks .t{font-size:clamp(.98rem,1.5vw + .85vh,1.14rem);}
+  .ticks .d{font-size:clamp(.86rem,1vw + .78vh,.98rem);}
+  .fl-step{border-radius:11px;}
+  .fl-step h5{font-size:clamp(.94rem,1.4vw + .75vh,1.08rem);}
+  .fl-step p{font-size:clamp(.82rem,.95vw + .68vh,.94rem);}
+  table.tbl{font-size:clamp(.84rem,1vw + .8vh,.95rem);}
+}
+
+/* 尊重减弱动效 */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;animation:none!important;transition:none!important;}
+}
+
+/* ==================== 打印 / 导出 PDF ==================== */
+@media print{
+  @page{margin:15mm;}
+  body{background:#fff!important;}
+  body::after{display:none!important;}
+  html.js body{height:auto;overflow:visible;}
+  html.js #deck{height:auto;overflow:visible;scroll-snap-type:none;}
+  html.js .slide{height:auto;min-height:0;}
+  .slide{break-after:page;border-bottom:none;padding:0 0 4mm;overflow:visible;}
+  .s-body{overflow:visible;justify-content:flex-start;}
+  .js-only{display:none!important;}
+  .cover{padding:0 0 6mm;}
+  .s-art,.cover .beam,.cover .scrim,.cover .vig,.cover-hint{display:none!important;}
+  .cover-inner{color:var(--ink);padding:0;margin:0;}
+  .cover .kicker,.cover-inner .kicker,.cover h1 small,.cover .byline,.cover .tagline,.cover .chip{color:var(--ink-soft);border-color:var(--rule);}
+  .cover h1{color:var(--ink);font-size:24pt;text-shadow:none;}
+  .cover .chip{background:transparent;}
+  .cover .chip.ink{background:var(--main);color:#fff;}
+  #progress,#dots,#navbtns,#counter,#brand,#hint{display:none!important;}
+  .card,.dcol,.fl-step,.ticks li,.who .w,.toc-tile{box-shadow:none;break-inside:avoid;}
+  .s-head,.h2,h2,h3,h4,h5{break-after:avoid;}
+  table.tbl{min-width:0;font-size:9.5pt;}
+  .tbl th,.tbl td{padding:2mm 2.5mm;}
+  .twrap{overflow:visible;border:none;background:none;box-shadow:none;}
+  .grid,.duo,.flow,.ticks,.who{display:block;}
+  .grid>*,.duo>*,.flow>*,.ticks>li,.who>*,.cols-2>*,.cols-3>*,.cols-4>*{margin:0 0 2.5mm;}
+  .quote-slide{text-align:left;padding:4mm 0;}
+  .quote-slide blockquote{max-width:none;font-size:14pt;}
+  .quote-src{text-align:left;}
+  .quote-src::before{margin:.8rem 0;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#666;word-break:break-all;}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div id="deck">
+
+  <!-- ========== P1 · 封面 ========== -->
+  <section class="slide cover" id="s-cover" aria-label="封面">
+    <div class="s-art"></div><div class="beam"></div><div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker">儿童文学 · 红色经典 · READING NOTES</p>
+      <h1>小英雄雨来
+        <small>原名《雨来没有死》· 还乡河边的小小少年</small>
+      </h1>
+      <p class="byline">管桦 著（1922—2002，河北丰润）· 小学课文同名出处</p>
+      <div class="divider"></div>
+      <p class="tagline">战火里的芦花村，一个水性极好的男孩，在鬼子的枪口和拳头前守住了秘密，也守住了那句——“我们是中国人”。</p>
+      <div class="cover-chips">
+        <span class="chip ink">红色经典 · 儿童文学</span><span class="chip">小学四年级课文</span>
+        <span class="chip">机智 · 勇敢</span><span class="chip">亲子共读</span>
+      </div>
+    </div>
+    <div class="cover-hint"><i></i>滚动继续 · Scroll &nbsp;|&nbsp; 或按 ↓</div>
+  </section>
+
+  <!-- ========== P2 · 目录总览 ========== -->
+  <section class="slide" id="s-toc" aria-labelledby="htoc">
+    <div class="s-head">
+      <p class="kicker"><b>CONTENTS</b>&nbsp;目录总览</p>
+      <h2 id="htoc">这份笔记讲什么 <em>· 一键直达</em></h2>
+    </div>
+    <div class="s-body">
+      <p class="toc-intro">这份笔记共 15 页，适合孩子自己翻，也适合家长陪读。滚轮 / 方向键逐页翻看，点击下方任一项可直接跳转。</p>
+      <div class="toc-grid">
+        <button class="toc-tile" data-go="#s-01"><span class="num">01</span><p class="t">这本书</p><p class="d">作者 · 源流 · 经典地位 · 故事背景</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-02"><span class="num">02</span><p class="t">一句话读懂它</p><p class="d">讲给孩子的一句话总览</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-03"><span class="num">03</span><p class="t">故事地图</p><p class="d">六个关键瞬间，看懂情节骨架</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-04"><span class="num">04</span><p class="t">人物 · 雨来和他的守护者</p><p class="d">雨来 / 妈妈 / 李大叔</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-05"><span class="num">05</span><p class="t">人物 · 对手与伙伴</p><p class="d">小伙伴 / 鬼子军官 · 关系一句话</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-06"><span class="num">06</span><p class="t">三个主题 · 怎么聊</p><p class="d">爱国 / 勇敢 / 机智，配亲子话题</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-07"><span class="num">07</span><p class="t">写作密码 ①</p><p class="d">环境会“说话” · 动作胜过形容词</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-08"><span class="num">08</span><p class="t">写作密码 ②</p><p class="d">悬念留到最后 · 用别人的眼睛写人</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-09"><span class="num">09</span><p class="t">那句话</p><p class="d">全书题眼 · 值得大声读一遍</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-10"><span class="num">10</span><p class="t">亲子共读 · 一起聊</p><p class="d">四个开放式提问</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-11"><span class="num">11</span><p class="t">给家长的读法贴士</p><p class="d">读前 / 读中 / 读后怎么引导</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-12"><span class="num">12</span><p class="t">读完以后 · 延伸</p><p class="d">小活动 + 同类小英雄书单</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-end"><span class="num">—</span><p class="t">结语</p><p class="d">作者的主张 · 我的理解</p><span class="go">›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P3 · 01 书籍信息 ========== -->
+  <section class="slide" id="s-01" aria-labelledby="h01">
+    <div class="s-head">
+      <p class="kicker"><b>01</b>&nbsp;书籍信息</p>
+      <h2 id="h01">先认识这本书</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">作者</span><h4>管桦</h4>
+          <p>原名鲍化普，河北丰润人（1922—2002）。作家、诗人，还写过歌曲《听妈妈讲那过去的事情》。他的家乡就在还乡河边。</p></div>
+        <div class="card"><span class="ribbon c-acc">源流</span><h4>从《雨来没有死》到《小英雄雨来》</h4>
+          <p>本书原名《雨来没有死》，是管桦的处女作：短篇先问世，1955 年扩写为中篇小说，改名《小英雄雨来》。（版本细节以原书为准）</p></div>
+        <div class="card"><span class="ribbon c-teal">经典地位</span><h4>课文 · 手稿 · 一代人的记忆</h4>
+          <p>新中国成立初期便入选语文课本；如今是小学语文教材课文《小英雄雨来（节选）》。小说手稿现藏中国现代文学馆，2023 年被评为国家一级文物。</p></div>
+        <div class="card"><span class="ribbon c-indigo">故事背景</span><h4>战火中的冀东芦花村</h4>
+          <p>抗日战争时期，晋察冀边区冀东——河北丰润还乡河畔的“芦花村”。芦花开时，苇絮像雪一样罩住小村庄。</p></div>
+      </div>
+      <div class="note" style="margin-top:.7rem"><b>这本书因何而写：</b>管桦在抗战中多次由儿童团员带路、送信，忘不了孩子们在暗夜里“眼睛闪闪发亮”的样子。他写雨来，是想让今天的孩子懂得：在那个年代，连孩子都在用生命守护一句话——我们是中国人。</div>
+    </div>
+  </section>
+
+  <!-- ========== P4 · 02 一句话总览 ========== -->
+  <section class="slide quote-slide" id="s-02" aria-label="一句话总览">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>一个水性像鱼一样好的男孩，在鬼子的枪口和拳头下守住了秘密，然后一头扎进还乡河——用勇敢和机智，写下孩子对祖国最重的承诺。</blockquote>
+    <p class="quote-src">一句话总览 · 讲给孩子听</p>
+  </section>
+
+  <!-- ========== P5 · 03 故事地图 ========== -->
+  <section class="slide" id="s-03" aria-labelledby="h03">
+    <div class="s-head">
+      <p class="kicker"><b>03</b>&nbsp;故事地图 · 六个瞬间</p>
+      <h2 id="h03">跟着雨来，走完整个故事</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-teal">①</span><h4>游泳本领高</h4><p>还乡河边长大的孩子，扎猛子、仰泳样样在行。这身好水性，后来成了他的“救命符”。</p></div>
+        <div class="card"><span class="ribbon c-teal">②</span><h4>上夜校读书</h4><p>在豆腐房改成的夜校里，学会了一句话：“我们是中国人，我们爱自己的祖国。”</p></div>
+        <div class="card"><span class="ribbon c-teal">③</span><h4>掩护李大叔</h4><p>八路军交通员被追捕，雨来把他藏进自家地洞，自己转身跑向还乡河边。</p></div>
+        <div class="card"><span class="ribbon c-main">④</span><h4>勇斗鬼子</h4><p>鬼子的糖、金戒指递到眼前，雨来只回答：“我什么也没看见。”</p></div>
+        <div class="card"><span class="ribbon c-main">⑤</span><h4>宁死不屈</h4><p>拳头和皮带落下来，他咬紧牙关，始终没说出李大叔的去向。</p></div>
+        <div class="card"><span class="ribbon c-main">⑥</span><h4>机智逃生</h4><p>枪响前的一瞬间，他扎进还乡河，从下游的芦苇丛里钻了出来——全村人都松了一口气。</p></div>
+      </div>
+      <p class="note" style="margin-top:.6rem"><b>小提示：</b>这六个小标题，也正是课文《小英雄雨来（节选）》的骨架。故事的高潮和结局，留给你亲自翻开书去读。</p>
+    </div>
+  </section>
+
+  <!-- ========== P6 · 04 人物（上） ========== -->
+  <section class="slide" id="s-04" aria-labelledby="h04">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;人物 · 雨来和他的守护者（第 1 页 / 共 2 页）</p>
+      <h2 id="h04">先认识这三个人</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-main">主角</span><h4>雨来</h4>
+          <p>还乡河边长大的男孩，水性极好。玩起来像条小泥鳅，机灵又调皮；可到了鬼子面前，他却硬得像块石头。</p>
+          <p class="b"><strong>一句话判词：</strong>像泥鳅一样滑，像石头一样硬。</p></div>
+        <div class="card"><span class="ribbon c-moss">母亲</span><h4>妈妈</h4>
+          <p>勤劳、慈爱的农村妇女。日子再难，也要送雨来上夜校读书，教他做一个堂堂正正的中国人。</p>
+          <p class="b"><strong>她的作用：</strong>在雨来心里种下“骨气”的第一粒种子。</p></div>
+        <div class="card"><span class="ribbon c-indigo">交通员</span><h4>李大叔</h4>
+          <p>八路军的交通员，被敌人追捕时，躲进雨来家的地洞。他把自己的安危，托付给了一个孩子。</p>
+          <p class="b"><strong>他与雨来：</strong>脱险之后，他最惦记的，还是那个替他守住秘密的孩子。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P7 · 05 人物（下） ========== -->
+  <section class="slide" id="s-05" aria-labelledby="h05">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;人物 · 对手与伙伴（第 2 页 / 共 2 页）</p>
+      <h2 id="h05">谁的糖最甜，谁的拳头最硬？</h2>
+    </div>
+    <div class="s-body">
+      <div class="duo">
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--teal)"></span><h4>小伙伴 · 铁头、三钻儿</h4></div>
+          <ul><li><b>他们是谁：</b>和雨来一起在还乡河玩水、一起上夜校的儿童团员。</li>
+          <li><b>他们的分量：</b>伙伴的情谊，让雨来的童年有笑声，也让他在危险时知道身后有人牵挂。</li>
+          <li><b>结尾时刻：</b>是他们最先顺着河水找到雨来，喊出那句让全村人心头一松的话。</li></ul></div>
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--plum)"></span><h4>鬼子军官 · 对手</h4></div>
+          <ul><li><b>他的办法：</b>先掏出糖，再托起金戒指，最后举起皮带——哄、骗、打，层层加码。</li>
+          <li><b>他的失败：</b>他始终没弄明白：一个孩子，为什么不怕他的糖，也不怕他的拳头。</li>
+          <li><b>读法提示：</b>和孩子聊聊“他哪里输给了雨来”，比记住他的凶更值得。</li></ul></div>
+      </div>
+      <div class="mine" style="margin-top:.7rem"><p class="m-h">我的理解</p><p>雨来身边有三股力量：亲人的爱、伙伴的情、敌人的威胁。而心里那句“我们是中国人”，让他始终站得最稳——<b>这本书想说的，不是“谁力气大”，而是“谁心里有根”。</b></p></div>
+    </div>
+  </section>
+
+  <!-- ========== P8 · 06 三个主题 ========== -->
+  <section class="slide" id="s-06" aria-labelledby="h06">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;三个主题 · 怎么和孩子聊</p>
+      <h2 id="h06">故事背后的三句话</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-main">主题 ①</span><h4>爱国，是具体的</h4>
+          <p>对雨来，“爱国”不是大口号，而是夜校课本上那句话，是敌人面前的那句“没看见”。</p>
+          <p class="b"><strong>和孩子聊：</strong>在今天，“爱祖国”可以是认真唱好国歌，可以是记住不该忘记的历史，也可以是先把身边的小事做好。</p></div>
+        <div class="card"><span class="ribbon c-acc">主题 ②</span><h4>勇敢 ≠ 不害怕</h4>
+          <p>雨来也会疼、也会怕。勇气不是心里没有恐惧，而是害怕的时候，仍然选择做对的事。</p>
+          <p class="b"><strong>和孩子聊：</strong>有没有哪个时刻，你“心里很怕，但还是做了”？那其实就是勇敢。</p></div>
+        <div class="card"><span class="ribbon c-moss">主题 ③</span><h4>机智，是平时练出来的</h4>
+          <p>雨来能脱险，靠的不是运气，而是打小在还乡河里练出的一身好水性。本领藏在日常里，关键时刻会救人。</p>
+          <p class="b"><strong>和孩子聊：</strong>你正在坚持练习的本领（游泳、跑步、读书……），将来能保护谁、帮助谁？</p></div>
+      </div>
+      <div class="mine" style="margin-top:.6rem"><p class="m-h">我的理解</p><p>英雄不是天生的。雨来的“英雄”，一半来自那句话（<b>方向</b>），一半来自好水性（<b>本事</b>）。给孩子讲完故事，不妨点破这一点：伟大，常常藏在“记住该记住的，练好该练的”里。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P9 · 07 写作密码（上） ========== -->
+  <section class="slide" id="s-07" aria-labelledby="h07">
+    <div class="s-head">
+      <p class="kicker"><b>07</b>&nbsp;写作密码 · 课文的笔（第 1 页 / 共 2 页）</p>
+      <h2 id="h07">作者没明说，却让你全看懂</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-teal">密码 ①</span><h4>环境会“说话”</h4>
+          <p>开篇写还乡河：芦花开的时候，远远望去，“黄绿的芦苇上好像盖了一层厚厚的白雪”。景越美，越让人舍不得它被战火烧到——景物里，藏着作者没说出口的感情。（引文据课文节选，个别字词以教材为准）</p>
+          <p class="b"><strong>发现它：</strong>找一找，故事里还有哪处景物，让你读着读着就“心里一软”？</p></div>
+        <div class="card"><span class="ribbon c-main">密码 ②</span><h4>动作胜过形容词</h4>
+          <p>敌人把糖和戒指一样样摆到雨来面前，雨来只是摇头；皮带举起来了，他咬着牙。作者从头到尾没写“雨来真勇敢”，可你读的时候手心全是汗。</p>
+          <p class="b"><strong>发现它：</strong>数数这一段里作者写了几个“摇头”、几个动作，想想为什么不直接夸雨来。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P10 · 08 写作密码（下） ========== -->
+  <section class="slide" id="s-08" aria-labelledby="h08">
+    <div class="s-head">
+      <p class="kicker"><b>08</b>&nbsp;写作密码 · 课文的笔（第 2 页 / 共 2 页）</p>
+      <h2 id="h08">悬念与“别人的眼睛”</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-indigo">密码 ③</span><h4>把悬念留到最后</h4>
+          <p>枪声响过，人们以为雨来牺牲了，一路沿着还乡河找下去……直到他抹着脸上的水珠，从芦苇丛里钻出来。最紧张的一页，也是最好哭又最好笑的一页——悬念，让人一辈子忘不了结局。</p>
+          <p class="b"><strong>发现它：</strong>读到那一页之前，先别往后翻，猜一猜雨来会怎么脱险。</p></div>
+        <div class="card"><span class="ribbon c-plum">密码 ④</span><h4>不夸，用“别人的眼睛”</h4>
+          <p>妈妈整夜等他、李大叔脱险后先问雨来、全村人沿着河找他。作者一句“雨来真好”都没写，可你从大家的牵挂里，读出了他有多可贵。</p>
+          <p class="b"><strong>发现它：</strong>这就是语文课上会学到的“侧面烘托”——先在这本书里遇见它，以后作文也用得上。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P11 · 09 金句 ========== -->
+  <section class="slide quote-slide" id="s-09" aria-label="那句话">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>我们是中国人，我们爱自己的祖国。</blockquote>
+    <p class="quote-src">雨来在夜校读到的句子 · 全书反复出现的题眼。孩子读到它时，不妨停下来，让他也大声读一遍。</p>
+  </section>
+
+  <!-- ========== P12 · 10 亲子共读提问 ========== -->
+  <section class="slide" id="s-10" aria-labelledby="h10">
+    <div class="s-head">
+      <p class="kicker"><b>10</b>&nbsp;亲子共读 · 一起聊</p>
+      <h2 id="h10">读完，和孩子聊聊这些</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-teal">问 ①</span><h4>如果雨来转到你们班</h4>
+          <p>你最想跟他学什么？又最想教他什么？（答案没有对错，孩子怎么说都值得听）</p></div>
+        <div class="card"><span class="ribbon c-main">问 ②</span><h4>雨来挨打也不说</h4>
+          <p>你觉得他是“不害怕”，还是心里装着更重要的东西？那个“更重要的东西”是什么？</p></div>
+        <div class="card"><span class="ribbon c-acc">问 ③</span><h4>最紧张的是哪一段</h4>
+          <p>作者用了什么办法，让你读的时候手心冒汗？（引导孩子注意动作、环境与悬念）</p></div>
+        <div class="card"><span class="ribbon c-indigo">问 ④</span><h4>给雨来挑一句“人物格言”</h4>
+          <p>书里那么多话，你会选哪一句送给雨来？说说为什么。（可以是最打动你的那句）</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P13 · 11 家长读法贴士 ========== -->
+  <section class="slide" id="s-11" aria-labelledby="h11">
+    <div class="s-head">
+      <p class="kicker"><b>11</b>&nbsp;给家长的读法贴士</p>
+      <h2 id="h11">四个字：陪他读完</h2>
+    </div>
+    <div class="s-body">
+      <ul class="ticks">
+        <li><span class="i">读前</span><p class="t">先听孩子说</p><p class="d">问问：“你从课文里认识的雨来，是个什么样的孩子？”带着他的印象再翻开书，书里书外就接上了。</p></li>
+        <li><span class="i">读中</span><p class="t">把悬念留给孩子</p><p class="d">读到藏李大叔、鬼子审问那几页，放慢语速、停一停，问一句“接下来会怎样”，让孩子先猜再翻。</p></li>
+        <li><span class="i">读后</span><p class="t">回到那句话</p><p class="d">合上书，和孩子聊聊：今天的“爱祖国”可以是什么样子？孩子说出的小事（认真升旗、记住历史），同样值得肯定，不必拔高。</p></li>
+        <li><span class="i">安心</span><p class="t">给敏感的孩子一颗“定心丸”</p><p class="d">书里有敌人打骂孩子的段落。胆小敏感的孩子读之前，可以先告诉他：雨来最后平安无事——带着安心去读，故事的力量才进得去。</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== P14 · 12 读完以后 ========== -->
+  <section class="slide" id="s-12" aria-labelledby="h12">
+    <div class="s-head">
+      <p class="kicker"><b>12</b>&nbsp;读完以后 · 延伸</p>
+      <h2 id="h12">让故事在心里多待一会儿</h2>
+    </div>
+    <div class="s-body">
+      <div class="duo">
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--accent)"></span><h4>做一做 · 四个小活动</h4></div>
+          <ul>
+            <li><b>写一封信：</b>给雨来写几句话，告诉他哪个瞬间最让你佩服，也可以问他一两个问题。</li>
+            <li><b>画一张图：</b>画出你心里的“芦花村地图”，标上还乡河、夜校、雨来家的草屋。</li>
+            <li><b>演一段戏：</b>和家人分角色朗读最紧张的那一段——雨来、妈妈、鬼子军官，谁来都行。</li>
+            <li><b>做一枚书签：</b>把“我们是中国人，我们爱自己的祖国”抄下来，夹进你正在读的书里。</li>
+          </ul></div>
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--teal)"></span><h4>读一读 · 同款小英雄书单</h4></div>
+          <ul>
+            <li><b>《小兵张嘎》</b>（徐光耀）——爱捣蛋也够机灵的小侦察员。</li>
+            <li><b>《鸡毛信》</b>（华山）——替八路军送信的海娃，一路惊险。</li>
+            <li><b>《闪闪的红星》</b>（李心田）——跟着潘冬子，看一颗红星怎么照亮成长路。</li>
+          </ul></div>
+      </div>
+      <p class="note" style="margin-top:.6rem"><b>读两三本你就会发现：</b>这些孩子都有一个“看家本领”，也都有股“不肯低头”的骨气——本领加骨气，就是小英雄的共同配方。</p>
+    </div>
+  </section>
+
+  <!-- ========== P15 · 结语 ========== -->
+  <section class="slide end" id="s-end" aria-label="结语">
+    <span class="end-ribbon">FIN · 读完了</span>
+    <p class="big">英雄不问年纪，骨气不分大小</p>
+    <p>雨来不是一个人——他是战火里千千万万中国孩子的缩影。</p>
+    <div class="mine" style="max-width:52ch;margin:1.2rem auto 0;text-align:left">
+      <p class="m-h" style="justify-content:center">作者的主张 · 我的理解</p>
+      <p>作者管桦说，写这本书，是想让孩子们记住“我们是中国人，我们爱自己的祖国”。而我的理解是：读完《小英雄雨来》，最值得带走的不是某个情节，而是那句话本身——<b>爱国，从记住开始；勇敢，从练好本领开始。</b></p>
+    </div>
+    <p style="font-size:clamp(.8rem,1vw + .8vh,.92rem)">适合谁读：小学中高年级整本书阅读、四年级课文配套，也适合爸爸妈妈和孩子一起读。</p>
+  </section>
+
+</div><!-- /#deck -->
+
+<!-- ============ 全局翻页控件 ============ -->
+<div id="progress" class="js-only" role="presentation"></div>
+<div id="brand" class="js-only"><i></i><span>小英雄雨来 · 阅读笔记</span></div>
+<nav id="dots" class="js-only" aria-label="页码导航"></nav>
+<div id="counter" class="js-only"><b>1</b> / <span>1</span></div>
+<div id="navbtns" class="js-only">
+  <button id="prevBtn" aria-label="上一页">‹</button>
+  <button id="nextBtn" aria-label="下一页">›</button>
+</div>
+<p id="hint" class="js-only">滚轮 / <kbd>↑↓</kbd> / <kbd>空格</kbd> 翻页 · <kbd>Home</kbd> 回封面</p>
+
+<script>
+(function () {
+  'use strict';
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var prog = document.getElementById('progress');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = slides.length;
+  var idx = 0;
+  var H = deck.clientHeight || window.innerHeight;
+  var ticking = false;
+  var baseTitle = document.title;
+
+  function paint() {
+    var cur = Math.max(0, Math.min(total - 1, Math.round(deck.scrollTop / H)));
+    idx = cur;
+    var dots = dotsBox.children;
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === cur);
+      if (i === cur) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    }
+    counter.innerHTML = '<b>' + (cur + 1) + '</b> / ' + total;
+    prog.style.width = ((cur + 1) / total * 100) + '%';
+    document.title = baseTitle.replace(/^\d+ \/ \d+ · /, '');
+    document.title = (cur + 1) + ' / ' + total + ' · ' + document.title;
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        H = deck.clientHeight || window.innerHeight;
+        paint();
+        ticking = false;
+      });
+    }
+  }
+
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    try { deck.scrollTo({ top: i * H, behavior: reduced ? 'auto' : 'smooth' }); } catch (__e) { try { deck.scrollTop = i * H; } catch (_) {} }
+  }
+
+  for (var i = 0; i < total; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', '第 ' + (n + 1) + ' 页');
+      b.addEventListener('click', function () { go(n); });
+      dotsBox.appendChild(b);
+    })(i);
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', function () { go(idx - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { go(idx + 1); });
+
+  var tiles = document.querySelectorAll('[data-go]');
+  for (var t = 0; t < tiles.length; t++) {
+    (function (el) {
+      el.addEventListener('click', function () {
+        var target = document.querySelector(el.getAttribute('data-go'));
+        if (target) go(slides.indexOf(target));
+      });
+    })(tiles[t]);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(idx + 1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+  });
+
+  deck.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  paint();
+})();
+</script>
+<script>
+/* __TOC_SMOOTH_SCROLL__ 跨浏览器页内锚点滚动（兼容 QQ 浏览器 file:// 下原生 hash 跳转失效） */
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+
+</body>
+</html>

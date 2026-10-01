@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  读书笔记 · PPT 翻页阅读页（reading-notes-pptpage skill）
+  ------------------------------------------------------------
+  高尔基《童年》· 自传体小说 / 名著导读
+  类型：03 传记·回忆录（主），借鉴 02 文学·小说的"主题意象 + 叙事手法"
+  分页预算（共 16 页）：
+    封面 P1 · 目录 P2
+    01 书籍信息 P3 · 02 一句话总览 P4 · 03 传主画像 P5 · 04 人生时间线 P6
+    05 人物·光的一面 P7 · 06 人物·暗与灰度 P8 · 07 关键抉择 P9
+    08 主题与意象 P10 · 09 叙事与手法 P11 · 10 金句 P12
+    11 成败归因 P13 · 12 争议与阴影面 P14 · 13 我能带走什么 P15 · 结语 P16
+  交互：滚轮 / 方向键 / 空格翻页；右侧圆点可跳页。
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《童年》· PPT 阅读笔记</title>
+<meta name="description" content="把高尔基《童年》做成翻页式读书笔记：传主画像 / 人生时间线 / 人物群像 / 关键抉择 / 主题与叙事 / 金句 / 成败归因 / 争议面 / 行动启发，共 16 页。">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* 03 传记·回忆录：赭石 + 苔绿（年代感） */
+  --main:#8f6228; --accent:#5c6b3c;
+  --burgundy:#8a3a3a; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.9;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{ /* 纸纤维噪点 */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+/* ============ 无 JS 降级：页面退化为普通纵向文档 ============ */
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+.js-only{display:none!important;}
+html.js .js-only{display:block;}
+
+/* ==================== 幻灯容器 ==================== */
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(40px,5.4vh,64px) clamp(22px,5vw,72px) clamp(70px,9vh,96px);
+  overflow:hidden;isolation:isolate;
+  border-bottom:1px solid var(--rule);
+}
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;scrollbar-width:thin;}
+.s-body > *:last-child{margin-bottom:.5rem;}
+
+/* ==================== 页头（kicker + 标题） ==================== */
+.s-head{flex:0 0 auto;margin-bottom:clamp(14px,2.4vh,26px);}
+.kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 .55rem;
+  font-family:var(--serif-en);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:34px;height:1px;background:var(--main);opacity:.6;}
+.kicker b{color:var(--main);font-weight:600;letter-spacing:.12em;text-transform:none;}
+.s-head h2{margin:0;font-size:clamp(1.5rem,3.2vw + 1.1vh,2.4rem);font-weight:600;line-height:1.3;letter-spacing:.03em;color:var(--ink);}
+.s-head h2 em{font-style:normal;color:var(--accent);}
+.s-sub{margin:.5rem 0 0;color:var(--ink-soft);font-size:clamp(.82rem,1vw + .9vh,.95rem);}
+
+/* ==================== 封面页 ==================== */
+.slide.cover{padding:0;border-bottom:none;}
+/* 封面意象：旧俄木屋 · 昏黄窗光与油灯（纯 CSS 绘制） */
+.s-art{position:absolute;inset:0;background-color:#2a1c12;
+  background-image:
+    /* 木屋墙板：竖向木纹 */
+    repeating-linear-gradient(90deg, rgba(0,0,0,.34) 0 2px, rgba(255,222,170,.05) 2px 3px, rgba(0,0,0,0) 3px 34px, rgba(0,0,0,.22) 34px 35px),
+    repeating-linear-gradient(90deg, rgba(255,225,180,.045) 0 7px, rgba(0,0,0,.10) 7px 15px, rgba(255,225,180,.02) 15px 26px),
+    /* 窗：暖黄的光 */
+    radial-gradient(120px 150px at 72% 42%, rgba(255,214,142,.95), rgba(255,196,116,.55) 46%, rgba(255,190,110,0) 74%),
+    radial-gradient(230px 260px at 72% 42%, rgba(255,200,120,.22), rgba(255,200,120,0) 72%),
+    /* 窗棂：一横一竖两条暗线 */
+    linear-gradient(to right, transparent 0 72.2%, rgba(28,18,10,.85) 72.2%, rgba(28,18,10,.85) 73%, transparent 73%),
+    linear-gradient(to bottom, transparent 0 41.6%, rgba(28,18,10,.85) 41.6%, rgba(28,18,10,.85) 42.4%, transparent 42.4%),
+    /* 窗外的夜：伏尔加河方向的冷蓝 */
+    radial-gradient(300px 220px at 78% 34%, rgba(96,132,160,.5), rgba(60,90,120,.18) 58%, rgba(30,48,70,0) 78%),
+    /* 桌上油灯的光晕 */
+    radial-gradient(80px 90px at 34% 74%, rgba(255,206,132,.75), rgba(255,190,110,.28) 48%, rgba(255,190,110,0) 76%),
+    /* 木屋整体明暗：上暗下暖 */
+    linear-gradient(180deg,#3a2a1c 0%,#2c1e13 46%,#160f09 100%);
+  filter:saturate(.86) blur(.4px);transform:scale(1.04);z-index:-3;}
+.cover .beam{position:absolute;inset:0;z-index:-2;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 22% 10%,rgba(255,226,168,.26),transparent 62%),
+             radial-gradient(90% 70% at 84% 95%,rgba(255,206,140,.14),transparent 60%);}
+.cover .scrim{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(18,11,6,.95) 0%,rgba(24,15,9,.86) 30%,rgba(30,20,12,.58) 55%,rgba(38,26,16,.34) 76%,rgba(44,30,18,.46) 100%),
+             linear-gradient(to right,rgba(14,9,5,.74) 0%,rgba(14,9,5,.26) 55%,rgba(14,9,5,.62) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 220px rgba(0,0,0,.74);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;padding:clamp(48px,9vh,110px) clamp(22px,5vw,72px) clamp(46px,8vh,96px);color:#f4ecdc;}
+.cover .kicker{color:rgba(244,236,220,.72);justify-content:flex-start;}
+.cover .kicker::before{background:var(--accent);}
+.cover h1{font-size:clamp(1.9rem,6.2vw + 2.2vh,4.2rem);line-height:1.16;font-weight:600;margin:.6rem 0 0;letter-spacing:.08em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.cover h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.66rem,1.5vw + .6vh,.94rem);letter-spacing:.26em;font-weight:400;text-transform:uppercase;color:rgba(244,236,220,.72);margin-top:1.1rem;text-shadow:none;}
+.cover .byline{font-size:clamp(.92rem,1.8vw + 1vh,1.14rem);color:rgba(244,236,220,.9);margin:1rem 0 0;letter-spacing:.06em;}
+.cover .divider{width:82px;height:2px;margin:1.8rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(92,107,60,.15));}
+.cover .tagline{font-size:clamp(.92rem,1.8vw + 1vh,1.06rem);color:rgba(244,236,220,.86);max-width:46ch;margin:0;line-height:1.95;}
+.cover-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem;}
+.chip{font-size:.76rem;letter-spacing:.1em;padding:.34rem .82rem;border:1px solid rgba(244,236,220,.34);border-radius:999px;color:rgba(244,236,220,.9);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(92,107,60,.92);border-color:rgba(92,107,60,.95);color:#f7f4e8;}
+.cover-hint{position:absolute;left:0;right:0;bottom:clamp(12px,2.6vh,22px);z-index:4;display:flex;justify-content:center;gap:.6rem;align-items:center;
+  font-family:var(--serif-en);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,236,220,.6);}
+.cover-hint i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ==================== 目录总览页 ==================== */
+.toc-intro{margin:0 0 clamp(12px,2vh,20px);color:var(--ink-soft);font-size:clamp(.84rem,1vw + .9vh,.96rem);}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:clamp(9px,1.5vh,13px);}
+.toc-tile{position:relative;text-align:left;cursor:pointer;font-family:var(--serif);
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);
+  padding:clamp(9px,1.7vh,14px) clamp(12px,1.5vw,16px) clamp(9px,1.7vh,14px) clamp(38px,4vw,50px);
+  box-shadow:var(--shadow-1);color:var(--ink);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
+.toc-tile:hover{border-color:var(--main);transform:translateY(-2px);box-shadow:var(--shadow-2);}
+.toc-tile .num{position:absolute;left:clamp(10px,1.6vw,16px);top:50%;transform:translateY(-50%);
+  font-family:var(--serif-en);font-size:clamp(.78rem,1.5vw,1rem);color:var(--accent);font-weight:600;}
+.toc-tile .t{font-size:clamp(.92rem,1.5vw + .7vh,1.05rem);font-weight:600;margin:0 0 .1rem;letter-spacing:.03em;}
+.toc-tile .d{font-size:clamp(.7rem,.85vw + .65vh,.78rem);color:var(--ink-soft);line-height:1.5;margin:0;}
+.toc-tile .go{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--rule);font-size:1.05rem;transition:color .18s ease,transform .18s ease;}
+.toc-tile:hover .go{color:var(--main);transform:translate(3px,-50%);}
+
+/* ==================== 通用版式 ==================== */
+.lead{font-size:clamp(1.02rem,1.6vw + 1.3vh,1.24rem);color:var(--ink);line-height:1.95;margin:0 0 1rem;max-width:64ch;}
+.lead b,.tick b,.card b,.p b{color:var(--main);font-weight:600;}
+.muted{color:var(--ink-soft);}
+.small{font-size:clamp(.76rem,.95vw + .7vh,.85rem);line-height:1.75;color:var(--ink-soft);}
+p{margin:.35rem 0;}
+a{color:var(--main);}
+
+.grid{display:grid;gap:clamp(10px,1.8vh,16px);align-items:stretch;}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+
+.card{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(12px,2.4vh,20px) clamp(13px,1.8vw,20px);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:.3rem;}
+.card h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);line-height:1.5;letter-spacing:.02em;}
+.card .c-en{font-family:var(--serif-en);font-size:clamp(.62rem,.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 .1rem;}
+.card p{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;margin:.1rem 0;}
+.card .b{font-size:clamp(.7rem,.9vw + .65vh,.8rem);color:var(--ink-soft);border-top:1px dashed var(--rule-soft);padding-top:.5rem;margin-top:.35rem;line-height:1.7;}
+.card strong{color:var(--main);}
+/* 书签色带 */
+.ribbon{position:absolute;top:0;right:clamp(10px,1.6vw,16px);
+  font-size:.62rem;letter-spacing:.14em;padding:.32rem .72rem .3rem;color:#fdf6ea;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);}
+.ribbon.c-main{background:var(--main);} .ribbon.c-acc{background:var(--accent);}
+.ribbon.c-teal{background:var(--teal);} .ribbon.c-indigo{background:var(--indigo);}
+.ribbon.c-plum{background:var(--plum);} .ribbon.c-moss{background:var(--moss);}
+
+/* 双栏对照 */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(12px,2vh,18px);}
+.dcol{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.6vh,20px);box-shadow:var(--shadow-1);}
+.dcol .dh{display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem;}
+.dcol .dh .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+.dcol h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);}
+.dcol ul{margin:.2rem 0 0;padding:0;list-style:none;}
+.dcol li{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;padding:.24rem 0 .24rem 1.2rem;position:relative;color:var(--ink-soft);}
+.dcol li::before{content:"·";position:absolute;left:.2rem;color:var(--accent);font-weight:700;}
+.dcol li b{color:var(--ink);}
+
+/* 表格 */
+.twrap{position:relative;overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);scrollbar-width:thin;}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:clamp(.76rem,.95vw + .7vh,.86rem);}
+.tbl th{background:color-mix(in srgb,var(--main) 9%,var(--paper-2));color:var(--ink);font-weight:600;text-align:left;
+  padding:clamp(.5rem,.8vh,.68rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule);white-space:nowrap;letter-spacing:.04em;}
+.tbl td{padding:clamp(.48rem,.75vh,.62rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-soft);line-height:1.65;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td b,.tbl td strong{color:var(--ink);}
+.tbl tr:nth-child(even) td{background:rgba(143,98,40,.035);}
+.table-hint{display:none;}
+@media (max-width:600px){.table-hint{display:block;text-align:right;font-size:.68rem;color:var(--ink-faint);letter-spacing:.08em;margin:.3rem 0 0;}}
+
+/* 金句整页 */
+.quote-slide{justify-content:center;text-align:center;padding:clamp(40px,8vh,80px) clamp(24px,8vw,120px);}
+.q-mark{font-family:var(--serif-en);font-size:clamp(2rem,6vw,4rem);color:var(--accent);line-height:.5;margin:0 0 1.2rem;display:block;}
+.quote-slide blockquote{margin:0;font-size:clamp(1.25rem,2.6vw + 2.2vh,2rem);line-height:1.9;letter-spacing:.04em;color:var(--ink);max-width:34ch;margin-inline:auto;text-wrap:balance;}
+.quote-slide blockquote::before{content:"“";}
+.quote-slide blockquote::after{content:"”";}
+.quote-src{margin-top:2rem;color:var(--ink-faint);font-size:clamp(.74rem,1vw + .7vh,.86rem);letter-spacing:.18em;}
+.quote-src::before{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:.9rem auto;}
+
+/* 流程/脉络 */
+.flow{display:grid;gap:clamp(8px,1.4vh,12px);}
+.flow-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+.flow-5{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));}
+.fl-step{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.7vh,14px) clamp(10px,1.4vw,14px);box-shadow:var(--shadow-1);}
+.fl-step .n{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--accent);letter-spacing:.18em;display:block;margin-bottom:.15rem;}
+.fl-step h5{margin:0 0 .2rem;font-size:clamp(.88rem,1.4vw + .7vh,1rem);letter-spacing:.02em;}
+.fl-step p{margin:0;font-size:clamp(.72rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 「作者主张 / 我的理解」区分块 */
+.mine{background:color-mix(in srgb,var(--indigo) 8%,var(--paper-2));border:1px solid color-mix(in srgb,var(--indigo) 32%,var(--rule));border-left:3px solid var(--indigo);}
+.mine .m-h{display:flex;align-items:center;gap:.5rem;font-size:.76rem;letter-spacing:.14em;color:var(--indigo);margin:0 0 .3rem;}
+.mine .m-h::before{content:"◎";}
+.mine p{font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;color:var(--ink-soft);}
+.mine p b{color:var(--indigo);}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:.4rem 0;color:var(--ink-soft);font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;}
+.note b{color:var(--accent);}
+
+/* 行动清单 */
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.ticks li{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px) clamp(10px,1.9vh,15px) clamp(40px,4vw,46px);box-shadow:var(--shadow-1);}
+.ticks .i{position:absolute;left:clamp(9px,1.4vw,13px);top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;font-family:var(--serif-en);}
+.ticks .t{font-size:clamp(.92rem,1.5vw + .8vh,1.05rem);font-weight:600;margin:0 0 .1rem;color:var(--ink);}
+.ticks .t b{color:var(--main);}
+.ticks .d{font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;margin:0;}
+.ticks .d::before{content:"→ 做法：";color:var(--main);}
+
+/* 人群 / 标签分布 */
+.who{display:grid;gap:clamp(8px,1.4vh,12px);grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));}
+.who .w{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px);box-shadow:var(--shadow-1);}
+.who .w .emoji{font-size:1.1rem;margin-right:.4rem;}
+.who .w .nm{font-weight:600;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.who .w p{margin:.15rem 0 0;font-size:clamp(.73rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 结语页 */
+.end{justify-content:center;text-align:center;}
+.end .big{font-size:clamp(1.5rem,3.4vw + 2.4vh,2.6rem);font-weight:600;margin:1rem 0 0;}
+.end p{color:var(--ink-soft);max-width:44ch;margin:1rem auto 0;font-size:clamp(.9rem,1.2vw + 1vh,1.05rem);}
+.end-ribbon{display:inline-block;color:#fff;font-size:.74rem;letter-spacing:.3em;padding:.5rem 1.2rem .46rem;background:var(--main);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);}
+
+/* ==================== 全局悬浮装饰 ==================== */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:80;}
+#brand{position:fixed;top:clamp(12px,2vh,20px);left:clamp(14px,2.4vw,26px);z-index:70;display:flex;align-items:center;gap:.55rem;
+  font-size:.78rem;letter-spacing:.16em;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--rule);
+  padding:.4rem .9rem;border-radius:999px;box-shadow:var(--shadow-1);max-width:min(46vw,420px);}
+#brand i{width:7px;height:7px;border-radius:50%;background:var(--main);flex:0 0 auto;}
+#brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#dots{position:fixed;right:clamp(10px,1.6vw,18px);top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:9px;padding:10px 6px;background:rgba(251,246,236,.82);border:1px solid var(--rule-soft);border-radius:999px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);}
+#dots button{width:8px;height:8px;border-radius:999px;border:1px solid var(--rule);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;position:relative;}
+#dots button:hover{background:var(--rule);}
+#dots button.active{background:var(--main);border-color:var(--main);height:20px;}
+#navbtns{position:fixed;right:clamp(10px,1.6vw,18px);bottom:clamp(12px,2.4vh,22px);z-index:70;display:flex;align-items:center;gap:.4rem;}
+#navbtns button{width:clamp(34px,4.4vh,42px);height:clamp(34px,4.4vh,42px);border-radius:50%;border:1px solid var(--rule);
+  background:var(--paper-2);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow-1);line-height:1;transition:all .18s ease;font-family:var(--serif);}
+#navbtns button:hover{background:var(--main);color:#fdf6ea;border-color:var(--main);}
+#counter{position:fixed;right:clamp(14px,2.6vw,30px);bottom:clamp(58px,8vh,72px);z-index:70;text-align:right;
+  font-family:var(--serif-en);font-size:clamp(.78rem,1.4vw,.95rem);letter-spacing:.18em;color:var(--ink-soft);background:rgba(251,246,236,.85);border:1px solid var(--rule-soft);border-radius:999px;padding:.35rem .95rem;box-shadow:var(--shadow-1);}
+#counter b{color:var(--main);font-weight:600;}
+#hint{position:fixed;left:clamp(14px,2.4vw,26px);bottom:clamp(12px,2.4vh,22px);z-index:70;font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);}
+#hint kbd{font-family:var(--serif-en);border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 .32rem;background:var(--paper-2);font-size:.66rem;}
+@media (max-width:720px){
+  #dots{display:none;}
+  #brand{display:none;}
+  #hint{display:none;}
+}
+
+/* 横屏矮屏：收紧纵向留白 */
+@media (max-height:560px){
+  .slide{padding-top:clamp(26px,4vh,44px);padding-bottom:clamp(52px,10vh,72px);}
+  .s-head{margin-bottom:10px;}
+  #counter{bottom:46px;}
+}
+
+/* 尊重减弱动效 */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;animation:none!important;transition:none!important;}
+}
+
+/* ==================== 打印 / 导出 PDF ==================== */
+@media print{
+  @page{margin:15mm;}
+  body{background:#fff!important;}
+  body::after{display:none!important;}
+  html.js body{height:auto;overflow:visible;}
+  html.js #deck{height:auto;overflow:visible;scroll-snap-type:none;}
+  html.js .slide{height:auto;min-height:0;}
+  .slide{break-after:page;border-bottom:none;padding:0 0 4mm;overflow:visible;}
+  .s-body{overflow:visible;justify-content:flex-start;}
+  .js-only{display:none!important;}
+  .cover{padding:0 0 6mm;}
+  .s-art,.cover .beam,.cover .scrim,.cover .vig,.cover-hint{display:none!important;}
+  .cover-inner{color:var(--ink);padding:0;margin:0;}
+  .cover .kicker,.cover-inner .kicker,.cover h1 small,.cover .byline,.cover .tagline,.cover .chip{color:var(--ink-soft);border-color:var(--rule);}
+  .cover h1{color:var(--ink);font-size:24pt;text-shadow:none;}
+  .cover .chip{background:transparent;}
+  .cover .chip.ink{background:var(--main);color:#fff;}
+  #progress,#dots,#navbtns,#counter,#brand,#hint{display:none!important;}
+  .card,.dcol,.fl-step,.ticks li,.who .w,.toc-tile{box-shadow:none;break-inside:avoid;}
+  .s-head,.h2,h2,h3,h4,h5{break-after:avoid;}
+  table.tbl{min-width:0;font-size:9.5pt;}
+  .tbl th,.tbl td{padding:2mm 2.5mm;}
+  .twrap{overflow:visible;border:none;background:none;box-shadow:none;}
+  .grid,.duo,.flow,.ticks,.who{display:block;}
+  .grid>*,.duo>*,.flow>*,.ticks>li,.who>*,.cols-2>*,.cols-3>*,.cols-4>*{margin:0 0 2.5mm;}
+  .quote-slide{text-align:left;padding:4mm 0;}
+  .quote-slide blockquote{max-width:none;font-size:14pt;}
+  .quote-src{text-align:left;}
+  .quote-src::before{margin:.8rem 0;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#666;word-break:break-all;}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div id="deck">
+
+  <!-- ========== P1 · 封面 ========== -->
+  <section class="slide cover" id="s-cover" aria-label="封面">
+    <div class="s-art"></div><div class="beam"></div><div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker">自传体小说 · 名著导读 · READING NOTES</p>
+      <h1>童年
+        <small>ДЕТСТВО · 自传体三部曲之一</small>
+      </h1>
+      <p class="byline">马克西姆·高尔基 著（1868—1936）· 阿廖沙的三岁到十岁</p>
+      <div class="divider"></div>
+      <p class="tagline">一个在暴力与贫穷里长大的孩子，靠一位会讲故事的老人和几本书，学会了在黑暗中辨认光。</p>
+      <div class="cover-chips">
+        <span class="chip ink">世界文学经典</span><span class="chip">初中名著导读</span>
+        <span class="chip">苦难与成长</span><span class="chip">儿童视角</span>
+      </div>
+    </div>
+    <div class="cover-hint"><i></i>滚动继续 · Scroll &nbsp;|&nbsp; 或按 ↓</div>
+  </section>
+
+  <!-- ========== P2 · 目录总览 ========== -->
+  <section class="slide" id="s-toc" aria-labelledby="htoc">
+    <div class="s-head">
+      <p class="kicker"><b>CONTENTS</b>&nbsp;目录总览</p>
+      <h2 id="htoc">这份笔记讲什么 <em>· 一键直达</em></h2>
+    </div>
+    <div class="s-body">
+      <p class="toc-intro">共 16 页，按「拆一个人」的思路编排：先看清他经历了什么，再拆他为什么能走出来，最后说清这本书的争议与边界。滚轮 / 方向键逐页翻看，点击下方任一项可直接跳转。</p>
+      <div class="toc-grid">
+        <button class="toc-tile" data-go="#s-01"><span class="num">01</span><p class="t">这本书</p><p class="d">作者 · 三部曲 · 创作年代 · 版本</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-02"><span class="num">02</span><p class="t">一句话总览</p><p class="d">它在写什么，不是写什么</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-03"><span class="num">03</span><p class="t">传主画像</p><p class="d">阿廖沙 · 三个关键特质</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-04"><span class="num">04</span><p class="t">人生时间线</p><p class="d">六个转折点，不写流水账</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-05"><span class="num">05</span><p class="t">人物 · 光的一面</p><p class="d">外祖母 / 小茨冈 / 好事情</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-06"><span class="num">06</span><p class="t">人物 · 暗与灰度</p><p class="d">外祖父 / 舅舅 / 母亲 · 双方视角</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-07"><span class="num">07</span><p class="t">关键抉择时刻</p><p class="d">处境 / 怎么选 / 代价 / 结果</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-08"><span class="num">08</span><p class="t">主题与意象</p><p class="d">苦难 · 光 · 火 · 书</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-09"><span class="num">09</span><p class="t">叙事与手法</p><p class="d">儿童视角 / 对比 / 粗粝细节</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-10"><span class="num">10</span><p class="t">金句</p><p class="d">写外祖母的那一句</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-11"><span class="num">11</span><p class="t">成败归因</p><p class="d">可复制的 vs 时代与运气</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-12"><span class="num">12</span><p class="t">争议与阴影面</p><p class="d">虚构 / 美化 / 作者立场</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-13"><span class="num">13</span><p class="t">我能带走什么</p><p class="d">读完怎么用</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-end"><span class="num">—</span><p class="t">结语</p><p class="d">作者的主张 · 我的理解 · 适合谁读</p><span class="go">›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P3 · 01 书籍信息 ========== -->
+  <section class="slide" id="s-01" aria-labelledby="h01">
+    <div class="s-head">
+      <p class="kicker"><b>01</b>&nbsp;书籍信息</p>
+      <h2 id="h01">先看清这是一本什么书</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">作者</span><h4>马克西姆·高尔基</h4>
+          <p>原名阿列克谢·马克西莫维奇·彼什科夫（1868—1936）。生于木工家庭，早年丧父，当过学徒、码头工、面包师，靠自学成为作家——这本书写的就是他自己。</p></div>
+        <div class="card"><span class="ribbon c-acc">体裁</span><h4>自传体长篇小说 · 三部曲首部</h4>
+          <p>俄文名 Детство（童年）。后两部为《在人间》（1916）与《我的大学》（1923），合称“自传体三部曲”。主人公阿廖沙，即高尔基的乳名。</p></div>
+        <div class="card"><span class="ribbon c-teal">创作与传播</span><h4>写于 1912—1913 年</h4>
+          <p>1913 年 8 月至 1914 年 1 月连载于《俄罗斯言论报》，1914 年出版第一个单行本。中文译本众多（译者与是否为全译本差异较大），选书时留意版本与译者。</p></div>
+        <div class="card"><span class="ribbon c-indigo">今天的读者</span><h4>从名著导读到成人重读</h4>
+          <p>2020 年 4 月列入《中小学生阅读指导目录（2020 年版）》初中段。它既是语文课的名著，也是一本成年人重读会读出不同东西的书。</p></div>
+      </div>
+      <div class="note" style="margin-top:.7rem"><b>这本书因何而写（问题意识）：</b>不只是回忆。1905 年革命失败后，高尔基回头解剖俄罗斯的“小市民习气”——愚昧、自私、因循守旧、以欺凌弱者为乐。他曾自述为什么要讲这些讨厌的故事：“为的是你们，先生们，知道这种东西还没有过去……”（转引自研究资料，原句以原著译文为准）</div>
+    </div>
+  </section>
+
+  <!-- ========== P4 · 02 一句话总览 ========== -->
+  <section class="slide quote-slide" id="s-02" aria-label="一句话总览">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>它写的不是“苦难使人成长”，而是一个孩子如何在满是敌意的世界里，靠着具体的人和几本书，保住了自己的感受力。</blockquote>
+    <p class="quote-src">一句话总览 · 我的提炼（注意：苦难本身没有价值，有价值的是人的回应）</p>
+  </section>
+
+  <!-- ========== P5 · 03 传主画像 ========== -->
+  <section class="slide" id="s-03" aria-labelledby="h03">
+    <div class="s-head">
+      <p class="kicker"><b>03</b>&nbsp;传主画像</p>
+      <h2 id="h03">阿廖沙是个什么样的孩子</h2>
+    </div>
+    <div class="s-body">
+      <p class="lead" style="margin-bottom:.7rem">一句话定位：<b>一个在“卡希林王国”（弥漫着敌意的染坊主家庭）里，没有被黑暗同化的孩子。</b></p>
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-moss">特质 ①</span><h4>既记仇，也记恩</h4>
+          <p>他记得父亲下葬时被活活埋进墓穴的那只小蛤蟆，也记得外祖母讲过的每一个故事、唱过的每一首歌。苦难没有把他的记忆磨钝。</p>
+          <p class="b"><strong>对应的事：</strong>多年后他能把整个童年的气味、动作、原话一一写下来——这份“记得”，后来成了作家的本钱。</p></div>
+        <div class="card"><span class="ribbon c-teal">特质 ②</span><h4>会自己去找光</h4>
+          <p>外祖母的故事、房客“好事情”的房间、夏夜星空下的《安徒生童话》——他总是主动靠近那些“能给他东西”的人和书。</p>
+          <p class="b"><strong>对应的事：</strong>大人们不许他跟“好事情”来往，他还是偷偷去，最后这位房客成了他遇到的第一个“读书人”榜样。</p></div>
+        <div class="card"><span class="ribbon c-indigo">特质 ③</span><h4>屈辱里仍留着自尊与好奇</h4>
+          <p>被打、被排挤、被当作累赘，他依然要去观察、去追问、去交朋友——宁愿受伤，也不肯变得麻木。</p>
+          <p class="b"><strong>对应的事：</strong>外祖父破产、母亲去世后，他十岁出门谋生，捡破烂、卖破烂、做工，自己养活自己。</p></div>
+      </div>
+      <div class="note" style="margin-top:.6rem"><b>读法提醒：</b>小说里的“阿廖沙”是文学形象，历史上的高尔基是作者本人。自传体小说允许剪裁、合并与改写，二者要分开看——这也是第 12 页要展开的争议。</div>
+    </div>
+  </section>
+
+  <!-- ========== P6 · 04 人生时间线 ========== -->
+  <section class="slide" id="s-04" aria-labelledby="h04">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;人生时间线</p>
+      <h2 id="h04">六个转折点 · 三岁到十岁</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-plum">① 约 3 岁</span><h4>丧父</h4><p>父亲病逝，母亲瓦尔瓦拉带着他投奔外祖父家——尼日尼·诺夫哥罗德的一户染坊主。</p></div>
+        <div class="card"><span class="ribbon c-plum">② 到外祖父家</span><h4>进入“卡希林王国”</h4><p>舅舅们为分家产大打出手、互相使坏，家里“弥漫着剧烈的敌意”。这是他关于“家”的第一课。</p></div>
+        <div class="card"><span class="ribbon c-plum">③ 第一次挨打</span><h4>大人也能这样</h4><p>因小事被外祖父毒打到失去知觉，卧床数日。恐惧之外，他第一次看清了成人世界的另一面。</p></div>
+        <div class="card"><span class="ribbon c-moss">④ 外祖母的光</span><h4>有人把他领出来</h4><p>外祖母用民间故事、歌谣和“对一切受苦的人要心疼”的教导，把他从惊恐里一点点拉回来。</p></div>
+        <div class="card"><span class="ribbon c-teal">⑤ 失去与告别</span><h4>一个接一个地走</h4><p>小茨冈被十字架压死；老工人格里戈里失明后流落街头；母亲改嫁、患病、去世。</p></div>
+        <div class="card"><span class="ribbon c-main">⑥ 约 10 岁</span><h4>出门谋生</h4><p>外祖父破产，他读完三年级便辍学，去捡破烂、卖破烂、做工养活自己。小说收在“走向人间”。</p></div>
+      </div>
+      <p class="note" style="margin-top:.6rem"><b>时间线的读法：</b>这里只放真正改变走向的节点，不是年表。你会发现，几乎每一段都在“失去”——而作者真正要写的，是他用什么顶住了这些失去。</p>
+    </div>
+  </section>
+
+  <!-- ========== P7 · 05 人物·光的一面 ========== -->
+  <section class="slide" id="s-05" aria-labelledby="h05">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;人物群像 · 光的一面（第 1 页 / 共 2 页）</p>
+      <h2 id="h05">托住他的那些人</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-moss">外祖母</span><h4>阿库林娜·伊凡诺夫娜</h4>
+          <p>这个家里唯一的光。会讲数不清的民间故事与歌谣，敢在火灾里冲进去抢东西，也敢护着挨打的阿廖沙。她让他相信：世界上还有无私的爱。</p>
+          <p class="b"><strong>一句话判词：</strong>她的善良不是软弱，而是一种有力量的选择——在最脏的地方，她选择继续爱人。</p></div>
+        <div class="card"><span class="ribbon c-teal">小茨冈</span><h4>伊凡 · 被收养的学徒</h4>
+          <p>淳朴、能干、会跳舞，是阿廖沙最早的伙伴与玩伴；替这个家干活，也替它承受——最后在抬十字架时被压死。</p>
+          <p class="b"><strong>一句话判词：</strong>这个家最无辜的人，替它承受了最重的重量。</p></div>
+        <div class="card"><span class="ribbon c-indigo">格里戈里</span><h4>染坊的老工人</h4>
+          <p>正直、沉默，手艺好。后来眼睛瞎了，被赶出门去讨饭——阿廖沙看着他走，第一次明白“体面”也可能被生活碾碎。</p>
+          <p class="b"><strong>一句话判词：</strong>他让孩子看见：即便被碾碎，人还可以不卑贱。</p></div>
+        <div class="card"><span class="ribbon c-main">“好事情”</span><h4>沉默的房客</h4>
+          <p>整日摆弄瓶瓶罐罐，被所有人当成怪人。只有阿廖沙偷偷跟他做朋友，听他讲书、讲实验——第一次知道人可以为了“求知”本身而活。</p>
+          <p class="b"><strong>一句话判词：</strong>他是阿廖沙人生里的第一个“读书人”榜样，也是这本书里“知识的样子”。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P8 · 06 人物·暗与灰度 ========== -->
+  <section class="slide" id="s-06" aria-labelledby="h06">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;人物群像 · 暗与灰度（第 2 页 / 共 2 页）</p>
+      <h2 id="h06">这本书真正要批评的是什么</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-plum">外祖父</span><h4>卡希林 · 染坊主</h4>
+          <p>暴躁、吝啬、动手打孩子；可他也会在病中讲自己年轻时拉纤的往事，教阿廖沙认字识数，破产后对孩子说“你不是靠我养的”。</p>
+          <p class="b"><strong>灰度：</strong>他不是扁平的恶人——他也是被贫困和那一套生活逻辑捏出来的人。作者给了他来历。</p></div>
+        <div class="card"><span class="ribbon c-acc">两个舅舅</span><h4>米哈伊尔、雅科夫</h4>
+          <p>为分家产大打出手、设计陷害对方，甚至闹到要害死父亲。他们的争斗，占据了阿廖沙童年里大部分恐惧的来源。</p>
+          <p class="b"><strong>灰度：</strong>他们是“小市民习气”最直白的样本——作者把他们写成病症，而不是单纯写成坏人。</p></div>
+        <div class="card"><span class="ribbon c-indigo">母亲</span><h4>瓦尔瓦拉</h4>
+          <p>阿廖沙最亲的人，却也是最无力的人。改嫁后生活困顿，最终病逝；她的窘迫让孩子过早地看见：大人也有撑不住的时候。</p>
+          <p class="b"><strong>灰度：</strong>她不是不爱他，而是没有能力爱到底——这正是那个时代底层女性的处境。</p></div>
+      </div>
+      <div class="note" style="margin-top:.6rem"><b>双方视角：</b>把外祖父读成“纯反派”，就错过了这本书的靶心。它真正要批评的，从来不是某一个坏人，而是把人变成这样的生活与制度——连“恶”都有来历，这才是最冷的地方。</div>
+    </div>
+  </section>
+
+  <!-- ========== P9 · 07 关键抉择时刻 ========== -->
+  <section class="slide" id="s-07" aria-labelledby="h07">
+    <div class="s-head">
+      <p class="kicker"><b>07</b>&nbsp;关键抉择时刻</p>
+      <h2 id="h07">他在关键时刻，选了什么</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-plum">抉择 ①</span><h4>被打之后，要不要恨</h4>
+          <p><strong>处境：</strong>被外祖父毒打，被家里人当累赘。</p>
+          <p><strong>怎么选：</strong>他没有变成只会恨的人——外祖母的爱与故事，让他选择继续好奇、继续爱人。</p>
+          <p class="b"><strong>代价：</strong>恐惧与屈辱只能自己消化。<strong>结果：</strong>他保住了“感受力”，这后来成了一个作家最贵的东西。</p></div>
+        <div class="card"><span class="ribbon c-main">抉择 ②</span><h4>要不要靠近“好事情”</h4>
+          <p><strong>处境：</strong>大人都说这个房客是怪人，明令不许来往。</p>
+          <p><strong>怎么选：</strong>他偷偷去，听他讲书、讲实验，把他当朋友。</p>
+          <p class="b"><strong>代价：</strong>被大人训斥，友谊最终因房客被赶走而中断。<strong>结果：</strong>他第一次知道，人可以为一个“看不见结果的问题”倾注热情。</p></div>
+        <div class="card"><span class="ribbon c-teal">抉择 ③</span><h4>留下，还是出门谋生</h4>
+          <p><strong>处境：</strong>外祖父破产，母亲去世，家里再没有他的位置。</p>
+          <p><strong>怎么选：</strong>十岁辍学，去捡破烂、卖破烂、做工，自己养活自己。</p>
+          <p class="b"><strong>代价：</strong>过早失去童年。<strong>结果：</strong>“人间”成了他的新学校——三部曲的第二部，名字就叫《在人间》。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P10 · 08 主题与意象 ========== -->
+  <section class="slide" id="s-08" aria-labelledby="h08">
+    <div class="s-head">
+      <p class="kicker"><b>08</b>&nbsp;主题与意象</p>
+      <h2 id="h08">反复出现的四样东西</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-plum">主题 ①</span><h4>苦难没有被美化</h4>
+          <p>暴力、酗酒、算计、幸灾乐祸，都被写得极其具体。作者一点也没打算把贫穷写成风景——他要告诉你“这种东西还没有过去”。</p>
+          <p class="b"><strong>我的理解：</strong>读这本书时最容易犯的错，就是把苦难读成勋章。作者不歌颂苦难，他只是不肯替它遮羞。</p></div>
+        <div class="card"><span class="ribbon c-moss">主题 ②</span><h4>光来自具体的人</h4>
+          <p>救阿廖沙的不是“善良”这个抽象概念，而是一个会讲故事、会护短、会唱歌的老太太。<strong>救人的是人，不是道理。</strong></p>
+          <p class="b"><strong>可迁移：</strong>想想你生命里那个“外祖母式”的人——在最难的时候护着你、听你说话的那一个。</p></div>
+        <div class="card"><span class="ribbon c-acc">意象 ③</span><h4>火与灯</h4>
+          <p>外祖母像一团火：既能把人烤暖，也能在染坊大火里烧掉一切。这个家里的爱也是这样——又暖，又危险。</p>
+          <p class="b"><strong>发现它：</strong>留意书中几次写到火、写到灯，看看每次火出现时，是谁在受苦、谁在得救。</p></div>
+        <div class="card"><span class="ribbon c-indigo">意象 ④</span><h4>书是另一条路</h4>
+          <p>《安徒生童话》、“好事情”的瓶瓶罐罐、外祖母的民间故事——它们共同告诉他：这个小院子之外，还有别的世界、别的活法。</p>
+          <p class="b"><strong>可迁移：</strong>一个人被环境困住时，最先被夺走的往往是“想象另一种生活的能力”。书的作用，就是把这种能力还回去。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P11 · 09 叙事与手法 ========== -->
+  <section class="slide" id="s-09" aria-labelledby="h09">
+    <div class="s-head">
+      <p class="kicker"><b>09</b>&nbsp;叙事与手法</p>
+      <h2 id="h09">它为什么读起来又天真又锋利</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-teal">手法 ①</span><h4>孩子的眼睛 + 成人的叹息</h4>
+          <p>这是全书的“双重叙事视角”：用孩子的好奇去看见细节，用成年人的回望去给出判断——所以叙述既天真，又带着冷冷的剖析。</p>
+          <p class="b"><strong>发现它：</strong>找一段写打架或写挨打的文字，看看里面哪些句子像孩子说的，哪些句子只有大人才写得出来。</p></div>
+        <div class="card"><span class="ribbon c-moss">手法 ②</span><h4>两组形象互相照亮</h4>
+          <p>外祖母（宽厚、能干、会讲故事）与外祖父（暴躁、吝啬）并置；一个家，就是整个旧俄国的缩影——这是最省力的“以小见大”。</p>
+          <p class="b"><strong>发现它：</strong>把两人写同一件事（比如火灾、比如钱）的段落放在一起读，对比会自己跳出来。</p></div>
+        <div class="card"><span class="ribbon c-acc">手法 ③</span><h4>不回避难看的细节</h4>
+          <p>被活埋的小蛤蟆、染坊的颜料味、酒后的脏话……作者坚持把难看的东西写出来，正因为不体面，它才可信。</p>
+          <p class="b"><strong>可迁移：</strong>写作从“记录具体”开始，不从“堆形容词”开始——这是这本书最实用的一课。</p></div>
+        <div class="card"><span class="ribbon c-main">手法 ④</span><h4>结尾一转身</h4>
+          <p>全书收在阿廖沙离开外祖父家、走向社会的一句交代（中译常作“我就到人间去了”一类的句子，译文以所读版本为准）。没有煽情，没有总结。</p>
+          <p class="b"><strong>发现它：</strong>最好的结尾往往不总结，而是把门打开——下一部《在人间》就在门后。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P12 · 10 金句 ========== -->
+  <section class="slide quote-slide" id="s-10" aria-label="金句">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>在她没来以前，我仿佛是躲在黑暗中睡觉，但她一出现，就把我叫醒了，把我领到光明的地方……</blockquote>
+    <p class="quote-src">高尔基《童年》· 写外祖母（译文以所读版本为准）</p>
+  </section>
+
+  <!-- ========== P13 · 11 成败归因 ========== -->
+  <section class="slide" id="s-11" aria-labelledby="h11">
+    <div class="s-head">
+      <p class="kicker"><b>11</b>&nbsp;成败归因</p>
+      <h2 id="h11">他凭什么走出来 · 两半要分开算</h2>
+    </div>
+    <div class="s-body">
+      <div class="duo">
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--moss)"></span><h4>可复制的一半</h4></div>
+          <ul>
+            <li><b>主动靠近给你光的人：</b>外祖母、“好事情”、书——他都主动去靠近，而不是等别人来救。</li>
+            <li><b>把苦难转化为观察与记录：</b>敏感、记性好，加上不停写，痛苦被他变成了素材与理解力。</li>
+            <li><b>自学的能力：</b>他只上过很短时间的学，主要靠大量阅读与写作训练自己。</li>
+          </ul></div>
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--plum)"></span><h4>时代与运气的一半</h4></div>
+          <ul>
+            <li><b>他遇到了一个“例外”的外祖母：</b>同样处境的孩子，大多没有这份运气——这是幸存者偏差的第一来源。</li>
+            <li><b>他活下来了，并且有写作天赋：</b>活下来是运气，天赋不可复制。</li>
+            <li><b>时代需要这个形象：</b>“从底层走出来的作家”在革命年代的俄国被强烈需要，这给了他读者与位置。</li>
+          </ul></div>
+      </div>
+      <div class="mine" style="margin-top:.7rem"><p class="m-h">我的理解 · 防幸存者偏差</p><p>这本书的成功，容易让“苦难 → 成长”看起来像一条必然的路。但同样的苦难，沉默地毁掉了更多人。我们读到的是<b>走出来的那一个</b>写下的版本。读的时候要分清：<b>值得学习的是“他回应苦难的方式”，不是苦难本身。</b></p></div>
+    </div>
+  </section>
+
+  <!-- ========== P14 · 12 争议与阴影面 ========== -->
+  <section class="slide" id="s-12" aria-labelledby="h12">
+    <div class="s-head">
+      <p class="kicker"><b>12</b>&nbsp;争议与阴影面</p>
+      <h2 id="h12">别只读出“感动” · 这本书的四个边界</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-indigo">争议 ①</span><h4>它是“自传”，也是“小说”</h4>
+          <p>人物与事件大多有原型，但经过剪裁、合并与改写——真实经历与书中情节并非一一对应。</p>
+          <p class="b"><strong>读法：</strong>当作“回忆录与文学的混合体”读，不要当史料引用。</p></div>
+        <div class="card"><span class="ribbon c-plum">争议 ②</span><h4>“成长叙事”的危险</h4>
+          <p>苦难一旦被讲成“锻炼意志的养分”，就容易让人误以为苦难本身有价值——甚至为“让人吃苦”找到理由。</p>
+          <p class="b"><strong>读法：</strong>把句子改回来说一遍：不是“苦难造就了他”，而是“他在苦难里做了这些选择”。</p></div>
+        <div class="card"><span class="ribbon c-acc">争议 ③</span><h4>作者后来的立场</h4>
+          <p>高尔基后来成为苏联文学的旗帜人物，与政权关系密切；他对革命的态度、晚年的选择与评价，研究界一直有争议。</p>
+          <p class="b"><strong>读法：</strong>《童年》既是真诚的回忆，也带着作者后来思想的投影——感动之外，保留一点判断（此处只作提示，不作定论）。</p></div>
+        <div class="card"><span class="ribbon c-teal">争议 ④</span><h4>别把外祖父读扁了</h4>
+          <p>把他当成“纯反派”，就错过了这本书的靶心：它要批评的是把人捏成那样的生活与制度。</p>
+          <p class="b"><strong>读法：</strong>试着替外祖父写一段自述——你会发现他也有被贫困追着跑的一生。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P15 · 13 我能带走什么 ========== -->
+  <section class="slide" id="s-13" aria-labelledby="h13">
+    <div class="s-head">
+      <p class="kicker"><b>13</b>&nbsp;我能带走什么</p>
+      <h2 id="h13">读完，可以做的四件事</h2>
+    </div>
+    <div class="s-body">
+      <ul class="ticks">
+        <li><span class="i">01</span><p class="t">认出并谢过你的“外祖母”</p><p class="d">列出你生命里那个在最难时护着你、愿意听你说话的人，本周内认真地告诉他/她一句具体的话（不是“谢谢”，而是“你当时做的那件事对我意味着什么”）。</p></li>
+        <li><span class="i">02</span><p class="t">开始记“具体”</p><p class="d">学作者的习惯：每天写下一个真实瞬间——气味、动作、一句原话，不超过 5 行。写作从记录开始，不从形容词开始。</p></li>
+        <li><span class="i">03</span><p class="t">保住一件“没用”的好奇</p><p class="d">像阿廖沙靠近“好事情”那样，找一个你不懂但想懂的领域（天文、昆虫、一门手艺），给自己三个月，不求回报。</p></li>
+        <li><span class="i">04</span><p class="t">拿“小市民习气”照自己</p><p class="d">遇到好处就抢、见人受苦就躲、对新事物一律冷笑——作者当年批评的这些东西，今天也还在，包括在我们自己身上。列一张自查清单。</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== P16 · 结语 ========== -->
+  <section class="slide end" id="s-end" aria-label="结语">
+    <span class="end-ribbon">FIN · 阅毕</span>
+    <p class="big">苦难没有价值，回应的方式有价值</p>
+    <p>作者主张：把那些“极其讨厌的故事”讲出来，是为了让人知道——这种东西还没有过去，然后去改变它。</p>
+    <div class="mine" style="max-width:52ch;margin:1.1rem auto 0;text-align:left">
+      <p class="m-h" style="justify-content:center">我的理解</p>
+      <p>《童年》最动人的不是“他多苦”，而是“谁把他从苦里拉了出来”。所以这本书真正的问题其实抛给读者：<b>在别人最黑的时刻，你是那个拉人一把的人，还是那个袖手旁观的人？</b></p>
+    </div>
+    <p style="font-size:clamp(.8rem,1vw + .8vh,.92rem)">适合谁读：初中及以上；正在做名著导读的学生；也适合想重读“苦难如何被写成力量”的成年人。建议开读前先看一眼译本前言，弄清译者和是否为全译本。</p>
+  </section>
+
+</div><!-- /#deck -->
+
+<!-- ============ 全局翻页控件 ============ -->
+<div id="progress" class="js-only" role="presentation"></div>
+<div id="brand" class="js-only"><i></i><span>《童年》· 阅读笔记</span></div>
+<nav id="dots" class="js-only" aria-label="页码导航"></nav>
+<div id="counter" class="js-only"><b>1</b> / <span>1</span></div>
+<div id="navbtns" class="js-only">
+  <button id="prevBtn" aria-label="上一页">‹</button>
+  <button id="nextBtn" aria-label="下一页">›</button>
+</div>
+<p id="hint" class="js-only">滚轮 / <kbd>↑↓</kbd> / <kbd>空格</kbd> 翻页 · <kbd>Home</kbd> 回封面</p>
+
+<script>
+(function () {
+  'use strict';
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var prog = document.getElementById('progress');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = slides.length;
+  var idx = 0;
+  var H = deck.clientHeight || window.innerHeight;
+  var ticking = false;
+  var baseTitle = document.title;
+
+  function paint() {
+    var cur = Math.max(0, Math.min(total - 1, Math.round(deck.scrollTop / H)));
+    idx = cur;
+    var dots = dotsBox.children;
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === cur);
+      if (i === cur) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    }
+    counter.innerHTML = '<b>' + (cur + 1) + '</b> / ' + total;
+    prog.style.width = ((cur + 1) / total * 100) + '%';
+    document.title = baseTitle.replace(/^\d+ \/ \d+ · /, '');
+    document.title = (cur + 1) + ' / ' + total + ' · ' + document.title;
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        H = deck.clientHeight || window.innerHeight;
+        paint();
+        ticking = false;
+      });
+    }
+  }
+
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    try { deck.scrollTo({ top: i * H, behavior: reduced ? 'auto' : 'smooth' }); } catch (__e) { try { deck.scrollTop = i * H; } catch (_) {} }
+  }
+
+  for (var i = 0; i < total; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', '第 ' + (n + 1) + ' 页');
+      b.addEventListener('click', function () { go(n); });
+      dotsBox.appendChild(b);
+    })(i);
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', function () { go(idx - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { go(idx + 1); });
+
+  var tiles = document.querySelectorAll('[data-go]');
+  for (var t = 0; t < tiles.length; t++) {
+    (function (el) {
+      el.addEventListener('click', function () {
+        var target = document.querySelector(el.getAttribute('data-go'));
+        if (target) go(slides.indexOf(target));
+      });
+    })(tiles[t]);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(idx + 1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+  });
+
+  deck.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  paint();
+})();
+</script>
+<script>
+/* __TOC_SMOOTH_SCROLL__ 跨浏览器页内锚点滚动（兼容 QQ 浏览器 file:// 下原生 hash 跳转失效） */
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+
+</body>
+</html>

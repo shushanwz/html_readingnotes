@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  《置身事内：中国政府与经济发展》· 兰小欢 · PPT 翻页读书笔记
+  ------------------------------------------------------------
+  处方：书型 T4（通史 / 时代切面）· 主类 01 人文社科（制度史切面）· 中处方 · 轴C 纵向背景 + 轴B 视角矩阵 + 轴A 深度阶梯（总览 1 页）
+  深化页：轴C P11（制度演进时间线）· 轴B P12（四视角透镜）· 轴A P13（五层阶梯）
+  分页预算：封面 P1 · 目录 P2 · 书籍信息 P3 · 一句话总览 P4 · 核心框架 P5–P6 ·
+            关键论点 P7–P9 · 论证脉络 P10 · 深化 P11–P13 · 金句 P14–P15 ·
+            批判性思考 P16 · 现实与工作启发 P17–P18 · 适合谁读 P19 · 结语 P20
+            共 20 页 / 20 个 slide（封面、目录各 1 页，正文模块按预算拆页）
+  阅读场景：用户未指定，默认「自我提升」；P17–P18 结合笔记人工作背景（工程 / 基建行业）落地
+  内容纪律：引号内为原文或转引并标出处，未逐字核校的标（待核）；「我的理解」块为笔记人观点，非作者主张
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《置身事内》· 兰小欢 · PPT 阅读笔记</title>
+<meta name="description" content="《置身事内：中国政府与经济发展》结构化读书笔记：核心框架、六张论点卡、制度演进时间线、四视角透镜与五层深度阶梯。">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  --main:#8a3a3a; --accent:#a9762a;
+  --burgundy:#8a3a3a; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.9;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+/* ============ 无 JS 降级：页面退化为普通纵向文档 ============ */
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+.js-only{display:none;}
+html.js .js-only{display:block;}
+
+/* ==================== 幻灯容器 ==================== */
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(40px,5.4vh,64px) clamp(22px,5vw,72px) clamp(70px,9vh,96px);
+  overflow:hidden;isolation:isolate;
+  border-bottom:1px solid var(--rule);
+}
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:thin;}
+.s-body > *:last-child{margin-bottom:.5rem;}
+
+/* ==================== 页头 ==================== */
+.s-head{flex:0 0 auto;margin-bottom:clamp(14px,2.4vh,26px);}
+.kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 .55rem;
+  font-family:var(--serif-en);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:34px;height:1px;background:var(--main);opacity:.6;}
+.kicker b{color:var(--main);font-weight:600;letter-spacing:.12em;text-transform:none;}
+.s-head h2{margin:0;font-size:clamp(1.5rem,3.2vw + 1.1vh,2.4rem);font-weight:600;line-height:1.3;letter-spacing:.03em;color:var(--ink);}
+.s-head h2 em{font-style:normal;color:var(--accent);}
+.s-sub{margin:.5rem 0 0;color:var(--ink-soft);font-size:clamp(.82rem,1vw + .9vh,.95rem);}
+
+/* ==================== 封面页 ==================== */
+.slide.cover{padding:0;border-bottom:none;}
+/* 封面意象：夜色中的城市天际线 + 前景规划地块网格（纯 CSS，无外部图片） */
+.s-art{position:absolute;inset:0;background-color:#241a11;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(255,214,150,.11) 0 1px,rgba(255,214,150,0) 1px 56px),
+    repeating-linear-gradient(0deg,rgba(255,214,150,.07) 0 1px,rgba(255,214,150,0) 1px 28px),
+    repeating-linear-gradient(90deg,rgba(255,206,130,.17) 0 5px,rgba(255,206,130,0) 5px 17px,rgba(255,206,130,.09) 17px 20px,rgba(255,206,130,0) 20px 32px),
+    repeating-linear-gradient(90deg,#150e08 0 30px,#0e0905 30px 33px,#1d150e 33px 68px,#0e0905 68px 71px,#120c07 71px 106px,#0e0905 106px 109px),
+    repeating-linear-gradient(90deg,rgba(255,206,130,.11) 0 4px,rgba(255,206,130,0) 4px 22px),
+    repeating-linear-gradient(90deg,#2a1d13 0 24px,#170f09 24px 26px,#332417 26px 58px,#170f09 58px 60px,#2b1e14 60px 96px,#170f09 96px 98px,#221810 98px 132px,#170f09 132px 134px),
+    repeating-linear-gradient(90deg,#3b2a1b 0 18px,#2a1d13 18px 19px,#46331f 19px 41px,#2a1d13 41px 42px,#392819 42px 74px,#2a1d13 74px 75px),
+    radial-gradient(80% 42% at 50% 100%, rgba(255,190,110,.30), rgba(255,190,110,0) 70%),
+    linear-gradient(180deg,#4a3320 0%,#33241a 42%,#1e150d 74%,#150e08 100%);
+  background-size:100% 12%,100% 12%,100% 20%,100% 28%,100% 34%,100% 44%,100% 60%,100% 100%,100% 100%;
+  background-position:0 100%,0 100%,0 100%,0 100%,0 100%,0 100%,0 100%,0 0,0 0;
+  background-repeat:repeat-x,repeat-x,repeat-x,repeat-x,repeat-x,repeat-x,repeat-x,no-repeat,no-repeat;
+  filter:saturate(.9) blur(.4px);transform:scale(1.04);z-index:-3;}
+.cover .beam{position:absolute;inset:0;z-index:-2;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 18% 8%,rgba(255,226,168,.30),transparent 62%),
+             radial-gradient(90% 70% at 82% 96%,rgba(255,206,140,.16),transparent 60%);}
+.cover .scrim{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(20,14,9,.96) 0%,rgba(24,17,11,.86) 30%,rgba(30,21,13,.60) 55%,rgba(38,27,17,.36) 76%,rgba(44,32,20,.50) 100%),
+             linear-gradient(to right,rgba(16,11,7,.72) 0%,rgba(16,11,7,.28) 55%,rgba(16,11,7,.62) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 220px rgba(0,0,0,.72);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;padding:clamp(48px,9vh,110px) clamp(22px,5vw,72px) clamp(46px,8vh,96px);color:#f6ecd9;}
+.cover .kicker{color:rgba(246,236,217,.7);justify-content:flex-start;}
+.cover .kicker::before{background:var(--accent);}
+.cover h1{font-size:clamp(1.9rem,6.2vw + 2.2vh,4.2rem);line-height:1.16;font-weight:600;margin:.6rem 0 0;letter-spacing:.05em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.cover h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.72rem,1.5vw + .6vh,1rem);letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:rgba(246,236,217,.72);margin-top:1.1rem;text-shadow:none;}
+.cover .byline{font-size:clamp(.92rem,1.8vw + 1vh,1.14rem);color:rgba(246,236,217,.9);margin:1rem 0 0;letter-spacing:.06em;}
+.cover .divider{width:82px;height:2px;margin:1.8rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(169,118,42,.15));}
+.cover .tagline{font-size:clamp(.92rem,1.8vw + 1vh,1.06rem);color:rgba(246,236,217,.84);max-width:46ch;margin:0;line-height:1.95;}
+.cover-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem;}
+.chip{font-size:.76rem;letter-spacing:.1em;padding:.34rem .82rem;border:1px solid rgba(246,236,217,.34);border-radius:999px;color:rgba(246,236,217,.88);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(169,118,42,.88);border-color:rgba(169,118,42,.95);color:#fff8ec;}
+.cover-hint{position:absolute;left:0;right:0;bottom:clamp(12px,2.6vh,22px);z-index:4;display:flex;justify-content:center;gap:.6rem;align-items:center;
+  font-family:var(--serif-en);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,236,217,.6);}
+.cover-hint i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ==================== 目录总览页 ==================== */
+.toc-intro{margin:0 0 clamp(12px,2vh,20px);color:var(--ink-soft);font-size:clamp(.84rem,1vw + .9vh,.96rem);}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:clamp(9px,1.5vh,13px);}
+.toc-tile{position:relative;text-align:left;cursor:pointer;font-family:var(--serif);
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);
+  padding:clamp(9px,1.7vh,14px) clamp(12px,1.6vw,18px) clamp(9px,1.7vh,14px) clamp(40px,4vw,52px);
+  box-shadow:var(--shadow-1);color:var(--ink);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
+.toc-tile:hover{border-color:var(--main);transform:translateY(-2px);box-shadow:var(--shadow-2);}
+.toc-tile .num{position:absolute;left:clamp(10px,1.6vw,16px);top:50%;transform:translateY(-50%);
+  font-family:var(--serif-en);font-size:clamp(.8rem,1.6vw,1.05rem);color:var(--accent);font-weight:600;}
+.toc-tile .t{font-size:clamp(.95rem,1.6vw + .8vh,1.08rem);font-weight:600;margin:0 0 .15rem;letter-spacing:.03em;}
+.toc-tile .d{font-size:clamp(.72rem,.9vw + .7vh,.8rem);color:var(--ink-soft);line-height:1.55;margin:0;}
+.toc-tile .go{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--rule);font-size:1.05rem;transition:color .18s ease,transform .18s ease;}
+.toc-tile:hover .go{color:var(--main);transform:translate(3px,-50%);}
+
+/* ==================== 通用版式 ==================== */
+.lead{font-size:clamp(1.02rem,1.6vw + 1.3vh,1.24rem);color:var(--ink);line-height:1.95;margin:0 0 1rem;max-width:64ch;}
+.muted{color:var(--ink-soft);}
+.small{font-size:clamp(.76rem,.95vw + .7vh,.85rem);line-height:1.75;color:var(--ink-soft);}
+p{margin:.35rem 0;}
+a{color:var(--main);}
+
+.grid{display:grid;gap:clamp(10px,1.8vh,16px);align-items:stretch;}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+
+.card{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(12px,2.4vh,20px) clamp(13px,1.8vw,20px);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:.3rem;}
+.card h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);line-height:1.5;letter-spacing:.02em;}
+.card .c-en{font-family:var(--serif-en);font-size:clamp(.62rem,.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 .1rem;}
+.card p{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;margin:.1rem 0;}
+.card .b{font-size:clamp(.7rem,.9vw + .65vh,.8rem);color:var(--ink-soft);border-top:1px dashed var(--rule-soft);padding-top:.5rem;margin-top:.35rem;line-height:1.7;}
+.card strong{color:var(--main);}
+.ribbon{position:absolute;top:0;right:clamp(10px,1.6vw,16px);
+  font-size:.62rem;letter-spacing:.14em;padding:.32rem .72rem .3rem;color:#fdf6ea;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);}
+.ribbon.c-main{background:var(--main);} .ribbon.c-acc{background:var(--accent);}
+.ribbon.c-teal{background:var(--teal);} .ribbon.c-indigo{background:var(--indigo);}
+.ribbon.c-plum{background:var(--plum);} .ribbon.c-moss{background:var(--moss);}
+
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(12px,2vh,18px);}
+.dcol{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.6vh,20px);box-shadow:var(--shadow-1);}
+.dcol .dh{display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem;}
+.dcol .dh .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+.dcol h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);}
+.dcol ul{margin:.2rem 0 0;padding:0;list-style:none;}
+.dcol li{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;padding:.24rem 0 .24rem 1.2rem;position:relative;color:var(--ink-soft);}
+.dcol li::before{content:"·";position:absolute;left:.2rem;color:var(--accent);font-weight:700;}
+.dcol li b{color:var(--ink);}
+
+.twrap{position:relative;overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);scrollbar-width:thin;}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:clamp(.76rem,.95vw + .7vh,.86rem);}
+.tbl th{background:color-mix(in srgb,var(--main) 9%,var(--paper-2));color:var(--ink);font-weight:600;text-align:left;
+  padding:clamp(.5rem,.8vh,.68rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule);white-space:nowrap;letter-spacing:.04em;}
+.tbl td{padding:clamp(.48rem,.75vh,.62rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-soft);line-height:1.65;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td b,.tbl td strong{color:var(--ink);}
+.tbl tr:nth-child(even) td{background:rgba(138,58,58,.02);}
+.table-hint{display:none;}
+@media (max-width:600px){.table-hint{display:block;text-align:right;font-size:.68rem;color:var(--ink-faint);letter-spacing:.08em;margin:.3rem 0 0;}}
+
+.quote-slide{justify-content:center;text-align:center;padding:clamp(40px,8vh,80px) clamp(24px,8vw,120px);}
+.q-mark{font-family:var(--serif-en);font-size:clamp(2rem,6vw,4rem);color:var(--accent);line-height:.5;margin:0 0 1.2rem;display:block;}
+.quote-slide blockquote{margin:0;font-size:clamp(1.25rem,2.6vw + 2.2vh,2rem);line-height:1.9;letter-spacing:.04em;color:var(--ink);max-width:30ch;margin-inline:auto;text-wrap:balance;}
+.quote-slide blockquote::before{content:"“";}
+.quote-slide blockquote::after{content:"”";}
+.quote-src{margin-top:2rem;color:var(--ink-faint);font-size:clamp(.74rem,1vw + .7vh,.86rem);letter-spacing:.18em;}
+.quote-src::before{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:.9rem auto;}
+
+.flow{display:grid;gap:clamp(8px,1.4vh,12px);}
+.flow-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+.flow-5{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));}
+.fl-step{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.7vh,14px) clamp(10px,1.4vw,14px);box-shadow:var(--shadow-1);}
+.fl-step .n{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--accent);letter-spacing:.18em;display:block;margin-bottom:.15rem;}
+.fl-step h5{margin:0 0 .2rem;font-size:clamp(.88rem,1.4vw + .7vh,1rem);letter-spacing:.02em;}
+.fl-step p{margin:0;font-size:clamp(.72rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+.mine{background:color-mix(in srgb,var(--indigo) 8%,var(--paper-2));border:1px solid color-mix(in srgb,var(--indigo) 32%,var(--rule));border-left:3px solid var(--indigo);
+  padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px);border-radius:var(--radius);margin-top:.8rem;}
+.mine .m-h{display:flex;align-items:center;gap:.5rem;font-size:.76rem;letter-spacing:.14em;color:var(--indigo);margin:0 0 .3rem;}
+.mine .m-h::before{content:"◎";}
+.mine p{font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;color:var(--ink-soft);margin:.2rem 0;}
+.mine p b{color:var(--indigo);}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:.4rem 0;color:var(--ink-soft);font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;}
+.note b{color:var(--accent);}
+
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.ticks li{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px) clamp(10px,1.9vh,15px) clamp(40px,4vw,46px);box-shadow:var(--shadow-1);}
+.ticks .i{position:absolute;left:clamp(9px,1.4vw,13px);top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;font-family:var(--serif-en);}
+.ticks .t{font-size:clamp(.92rem,1.5vw + .8vh,1.05rem);font-weight:600;margin:0 0 .1rem;color:var(--ink);}
+.ticks .t b{color:var(--main);}
+.ticks .d{font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;margin:0;}
+.ticks .d::before{content:"→ 做法：";color:var(--main);}
+
+.who{display:grid;gap:clamp(8px,1.4vh,12px);grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));}
+.who .w{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px);box-shadow:var(--shadow-1);}
+.who .w .emoji{font-size:1.1rem;margin-right:.4rem;}
+.who .w .nm{font-weight:600;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.who .w p{margin:.15rem 0 0;font-size:clamp(.73rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+.end{justify-content:center;text-align:center;}
+.end .big{font-size:clamp(1.5rem,3.4vw + 2.4vh,2.6rem);font-weight:600;margin:1rem 0 0;}
+.end p{color:var(--ink-soft);max-width:44ch;margin:1rem auto 0;font-size:clamp(.9rem,1.2vw + 1vh,1.05rem);}
+.end-ribbon{display:inline-block;color:#fff;font-size:.74rem;letter-spacing:.3em;padding:.5rem 1.2rem .46rem;background:var(--main);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);}
+
+/* ==================== 左侧 sticky 目录 ==================== */
+:root{--tocw:min(212px,20vw);}
+.toc-side{position:fixed;left:clamp(8px,1.2vw,16px);top:50%;transform:translateY(-50%);z-index:60;
+  width:var(--tocw);max-height:min(66vh,560px);overflow-y:auto;scrollbar-width:thin;
+  background:rgba(251,246,236,.88);border:1px solid var(--rule-soft);border-radius:8px;
+  padding:12px 8px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);
+  font-size:clamp(.74rem,.85vw,.84rem);transition:opacity .28s ease,transform .28s ease;}
+body.on-cover .toc-side{opacity:0;transform:translate(calc(-1 * var(--tocw) / 4 - 10px),-50%);pointer-events:none;}
+.toc-side-title{margin:2px 6px 8px;font-family:var(--serif-en);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink-faint);display:flex;align-items:center;gap:.45rem;}
+.toc-side-title::before{content:"";width:16px;height:1px;background:var(--main);opacity:.55;}
+.ts-chap{margin:0 0 2px;}
+.ts-item{display:flex;align-items:baseline;gap:.45rem;text-decoration:none;color:var(--ink-soft);
+  padding:.22rem .5rem .22rem .7rem;border-left:2px solid transparent;border-radius:0 3px 3px 0;line-height:1.55;cursor:pointer;transition:all .15s ease;}
+.ts-item:hover{color:var(--main);background:rgba(138,58,58,.05);}
+.ts-item .no{font-family:var(--serif-en);font-size:.64rem;color:var(--ink-faint);letter-spacing:.05em;flex:0 0 auto;}
+.ts-item.l1{font-weight:600;}
+.ts-item.l2{padding-left:1.4rem;font-size:clamp(.68rem,.78vw,.78rem);color:var(--ink-faint);}
+.ts-chap.on > .ts-item.l1,.ts-item.active{color:var(--main);border-left-color:var(--main);background:rgba(138,58,58,.07);}
+.ts-item.active{font-weight:600;}
+@media (min-width:1180px){
+  html.js .slide:not(.cover){padding-left:calc(clamp(22px,5vw,72px) + var(--tocw) + 26px);}
+}
+@media (max-width:1179px){html.js .toc-side{display:none;}}
+
+/* ==================== 深化页组件 ==================== */
+.ladder{display:grid;gap:clamp(7px,1.3vh,11px);}
+.ld-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,1.6vw,16px);align-items:baseline;
+  background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(8px,1.6vh,13px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.ld-no{font-family:var(--serif-en);font-size:clamp(.68rem,.85vw,.8rem);letter-spacing:.16em;color:var(--main);white-space:nowrap;padding-top:.2rem;}
+.ld-row h4{margin:0 0 .1rem;font-size:clamp(.92rem,1.4vw + .8vh,1.05rem);}
+.ld-row p{margin:0;font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;}
+.ld-row .q{display:block;color:var(--ink-faint);font-size:clamp(.66rem,.85vw + .5vh,.75rem);margin-top:.1rem;}
+.lens{display:grid;gap:clamp(10px,1.6vh,14px);grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));}
+.ln{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.2vh,18px);box-shadow:var(--shadow-1);}
+.ln .who{font-family:var(--serif-en);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:.3rem;}
+.ln h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.ln p{margin:0;font-size:clamp(.75rem,.95vw + .68vh,.84rem);line-height:1.8;color:var(--ink-soft);}
+.ln .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:.35rem;vertical-align:0;}
+.cline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:clamp(8px,1.4vh,12px);}
+.cl-row{background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:var(--radius);padding:clamp(9px,1.7vh,14px);box-shadow:var(--shadow-1);}
+.cl-row .y{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--main);letter-spacing:.08em;display:block;margin-bottom:.2rem;}
+.cl-row h5{margin:0 0 .15rem;font-size:clamp(.86rem,1.3vw + .7vh,.98rem);}
+.cl-row p{margin:0;font-size:clamp(.7rem,.9vw + .64vh,.8rem);color:var(--ink-soft);line-height:1.7;}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.cmp{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(10px,1.9vh,15px);box-shadow:var(--shadow-1);}
+.cmp h4{margin:0 0 .3rem;font-size:clamp(.92rem,1.4vw + .7vh,1.02rem);}
+.cmp p{margin:0;font-size:clamp(.74rem,.9vw + .66vh,.84rem);color:var(--ink-soft);line-height:1.75;}
+
+/* ==================== 全局悬浮装饰 ==================== */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:80;}
+#brand{position:fixed;top:clamp(12px,2vh,20px);left:clamp(14px,2.4vw,26px);z-index:70;display:flex;align-items:center;gap:.55rem;
+  font-size:.78rem;letter-spacing:.16em;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--rule);
+  padding:.4rem .9rem;border-radius:999px;box-shadow:var(--shadow-1);max-width:min(46vw,420px);}
+#brand i{width:7px;height:7px;border-radius:50%;background:var(--main);flex:0 0 auto;}
+#brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#dots{position:fixed;right:clamp(10px,1.6vw,18px);top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:9px;padding:10px 6px;background:rgba(251,246,236,.82);border:1px solid var(--rule-soft);border-radius:999px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);}
+#dots button{width:8px;height:8px;border-radius:999px;border:1px solid var(--rule);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;position:relative;}
+#dots button:hover{background:var(--rule);}
+#dots button.active{background:var(--main);border-color:var(--main);height:20px;}
+#navbtns{position:fixed;right:clamp(10px,1.6vw,18px);bottom:clamp(12px,2.4vh,22px);z-index:70;display:flex;align-items:center;gap:.4rem;}
+#navbtns button{width:clamp(34px,4.4vh,42px);height:clamp(34px,4.4vh,42px);border-radius:50%;border:1px solid var(--rule);
+  background:var(--paper-2);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow-1);line-height:1;transition:all .18s ease;font-family:var(--serif);}
+#navbtns button:hover{background:var(--main);color:#fdf6ea;border-color:var(--main);}
+#counter{position:fixed;right:clamp(14px,2.6vw,30px);bottom:clamp(58px,8vh,72px);z-index:70;text-align:right;
+  font-family:var(--serif-en);font-size:clamp(.78rem,1.4vw,.95rem);letter-spacing:.18em;color:var(--ink-soft);background:rgba(251,246,236,.85);border:1px solid var(--rule-soft);border-radius:999px;padding:.35rem .95rem;box-shadow:var(--shadow-1);}
+#counter b{color:var(--main);font-weight:600;}
+#hint{position:fixed;left:clamp(14px,2.4vw,26px);bottom:clamp(12px,2.4vh,22px);z-index:70;font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);}
+#hint kbd{font-family:var(--serif-en);border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 .32rem;background:var(--paper-2);font-size:.66rem;}
+@media (max-width:720px){
+  #dots{display:none;}
+  #brand{display:none;}
+  #hint{display:none;}
+}
+@media (max-height:560px){
+  .slide{padding-top:clamp(26px,4vh,44px);padding-bottom:clamp(52px,10vh,72px);}
+  .s-head{margin-bottom:10px;}
+  #counter{bottom:46px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;animation:none!important;transition:none!important;}
+}
+
+/* ==================== 打印 / 导出 PDF ==================== */
+@media print{
+  @page{margin:15mm;}
+  body{background:#fff!important;}
+  body::after{display:none!important;}
+  html.js body{height:auto;overflow:visible;}
+  html.js #deck{height:auto;overflow:visible;scroll-snap-type:none;}
+  html.js .slide{height:auto;min-height:0;}
+  .slide{break-after:page;border-bottom:none;padding:0 0 4mm;overflow:visible;}
+  .s-body{overflow:visible;justify-content:flex-start;}
+  .js-only{display:none!important;}
+  .cover{padding:0 0 6mm;}
+  .s-art,.cover .beam,.cover .scrim,.cover .vig,.cover-hint{display:none!important;}
+  .cover-inner{color:var(--ink);padding:0;margin:0;}
+  .cover .kicker,.cover-inner .kicker,.cover h1 small,.cover .byline,.cover .tagline,.cover .chip{color:var(--ink-soft);border-color:var(--rule);}
+  .cover h1{color:var(--ink);font-size:24pt;text-shadow:none;}
+  .cover .chip{background:transparent;}
+  .cover .chip.ink{background:var(--main);color:#fff;}
+  #progress,#dots,#tocSide,#navbtns,#counter,#brand,#hint{display:none!important;}
+  .card,.dcol,.fl-step,.ticks li,.who .w,.toc-tile,.ld-row,.ln,.cl-row,.cmp,.quiz li,.rebut .rd{box-shadow:none;break-inside:avoid;}
+  .s-head,h2,h3,h4,h5{break-after:avoid;}
+  table.tbl{min-width:0;font-size:9.5pt;}
+  .tbl th,.tbl td{padding:2mm 2.5mm;}
+  .twrap{overflow:visible;border:none;background:none;box-shadow:none;}
+  .grid,.duo,.flow,.ticks,.who,.ladder,.lens,.cline,.compare{display:block;}
+  .grid>*,.duo>*,.flow>*,.ticks>li,.who>*,.cols-2>*,.cols-3>*,.cols-4>*,.ld-row,.ln,.cl-row,.cmp{margin:0 0 2.5mm;}
+  .quote-slide{text-align:left;padding:4mm 0;}
+  .quote-slide blockquote{max-width:none;font-size:14pt;}
+  .quote-src{text-align:left;}
+  .quote-src::before{margin:.8rem 0;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#666;word-break:break-all;}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div id="deck">
+
+  <!-- ========== P1 · 封面 ========== -->
+  <section class="slide cover" id="s-cover" aria-label="封面">
+    <div class="s-art"></div><div class="beam"></div><div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker">人文社科 · 中国政府与经济发展 · READING NOTES</p>
+      <h1>置身事内
+        <small>ZHISHEN SHINEI · 中国政府与经济发展</small>
+      </h1>
+      <p class="byline">兰小欢 · 复旦大学经济学院副教授 · 弗吉尼亚大学经济学博士</p>
+      <div class="divider"></div>
+      <p class="tagline">政府不但影响「蛋糕」的分配，也参与「蛋糕」的生产——所以要读懂中国经济，先读懂政府怎么想、怎么被约束。</p>
+      <div class="cover-chips">
+        <span class="chip ink">地方政府</span><span class="chip">土地财政</span>
+        <span class="chip">城投与债务</span><span class="chip">城市化</span><span class="chip">政府转型</span>
+      </div>
+    </div>
+    <div class="cover-hint"><i></i>滚动继续 · Scroll &nbsp;|&nbsp; 或按 ↓</div>
+  </section>
+
+  <!-- ========== P2 · 目录总览 ========== -->
+  <section class="slide" id="s-toc" aria-labelledby="htoc">
+    <div class="s-head">
+      <p class="kicker"><b>CONTENTS</b>&nbsp;目录总览</p>
+      <h2 id="htoc">这份笔记怎么读 <em>· 一键直达</em></h2>
+    </div>
+    <div class="s-body">
+      <p class="toc-intro">共 20 页。滚轮 / 方向键逐页翻看，点下方任一项可直接跳转。笔记是结构化拆解，不是内容摘要——引号内为原书或题词原文，未逐字核校的标（待核），靛蓝色块为笔记人自己的理解。</p>
+      <div class="toc-grid">
+        <button class="toc-tile" data-go="#s-01"><span class="num">01</span><p class="t">书籍信息</p><p class="d">作者 · 领域 · 出版 · 他到底在回应谁</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-02"><span class="num">02</span><p class="t">一句话总览</p><p class="d">这本书在争论什么</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-03"><span class="num">03</span><p class="t">核心框架</p><p class="d">事权划分三原则 · 央地关系四条线索（P5–P6）</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-05"><span class="num">04</span><p class="t">关键论点卡</p><p class="d">六张卡：论点 / 依据 / 例子 / 边界（P7–P9）</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-08"><span class="num">05</span><p class="t">论证脉络</p><p class="d">八章怎么一步步搭起来</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-09"><span class="num">06</span><p class="t">深化 · 三根轴</p><p class="d">轴C 时间线 · 轴B 四视角 · 轴A 五层阶梯（P11–P13）</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-12"><span class="num">07</span><p class="t">金句摘录</p><p class="d">题词与原文（P14–P15）</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-14"><span class="num">08</span><p class="t">批判性思考</p><p class="d">立场质疑 · 时效边界 · 方法边界</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-15"><span class="num">09</span><p class="t">现实与工作启发</p><p class="d">工程 / 基建视角的判断框架与行动清单（P17–P18）</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-17"><span class="num">10</span><p class="t">适合谁读</p><p class="d">门槛 · 建议读法</p><span class="go">›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P3 · 书籍信息 ========== -->
+  <section class="slide" id="s-01" aria-labelledby="h01">
+    <div class="s-head">
+      <p class="kicker"><b>01</b>&nbsp;书籍信息</p>
+      <h2 id="h01">他写这本书，是为了反驳一种读法</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-main">作者</span><h4>兰小欢</h4>
+          <p>美国弗吉尼亚大学经济学博士；复旦大学中国社会主义市场经济研究中心、经济学院副教授，上海国际金融与经济研究院研究员；曾任长江经济带产业基金战略与研究总监。</p></div>
+        <div class="card"><span class="ribbon c-acc">领域</span><h4>中国的政治经济</h4>
+          <p class="c-en">Political Economy · Development</p><p>政治经济学、发展经济学、公共经济学三条线交叉，主角是地方政府而不是价格机制。</p></div>
+        <div class="card"><span class="ribbon c-teal">出版</span><h4>2021 年 8 月</h4>
+          <p>上海人民出版社（世纪文景）第一版，约 340 页，ISBN 978-7-208-17133-6。脱胎于复旦与港中深的课程讲义。</p></div>
+        <div class="card"><span class="ribbon c-indigo">体裁</span><h4>通识讲义</h4>
+          <p>上篇讲微观机制（1–4 章），下篇讲宏观现象（5–8 章），全书没有公式，靠案例与制度细节推进。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>问题意识（作者主张）：</b>作者在前言明确反对「把舶来的理论化成先入为主的判断——看到现实与理论不符，便直斥现实之非，进而把要了解的现象变成了讥讽的对象」，认为那样就丧失了「同情的理解」的机会。所以这本书的方法论是：<strong>先讲清机制，再谈评价</strong>。</div>
+    </div>
+  </section>
+
+  <!-- ========== P4 · 一句话总览 ========== -->
+  <section class="slide quote-slide" id="s-02" aria-label="一句话总览">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>在我国，政府不但影响「蛋糕」的分配，也参与「蛋糕」的生产，所以我们不可能脱离政府谈经济。</blockquote>
+    <p class="quote-src">兰小欢《置身事内·前言》· 一句话总览</p>
+  </section>
+
+  <!-- ========== P5 · 核心框架 A ========== -->
+  <section class="slide" id="s-03" aria-labelledby="h03">
+    <div class="s-head">
+      <p class="kicker"><b>03</b>&nbsp;核心框架 · 上（第 1 页 / 共 2 页）</p>
+      <h2 id="h03">事权怎么分：三条原则 <em>不是价值判断，是约束条件</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-main">原则一</span><h4>外部性</h4><p class="c-en">Externalities</p>
+          <p>一件事的影响溢出到谁的辖区，事权就往谁那边靠。公共服务有规模经济，行政区不能无限细分，所以「管多大范围」由外部性边界决定。</p></div>
+        <div class="card"><span class="ribbon c-acc">原则二</span><h4>信息复杂性</h4><p class="c-en">Information Complexity</p>
+          <p>信息越难标准化、越依赖现场，权威就越往下沉。结果是上级握着形式上的权威，下级握着实际的信息优势——这是理解「上有政策、下有对策」的起点。</p></div>
+        <div class="card"><span class="ribbon c-teal">原则三</span><h4>激励相容</h4><p class="c-en">Incentive Compatibility</p>
+          <p>制度设计要让「对地方有利的事」同时对主事的个人也有利，否则执行必然走样。考核什么，就得到什么。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>出处：</b>第一章「地方政府的权力与事务」第二至四节。<b>我的理解：</b>这三条是全书的分析骨架——后面所有「地方为什么这么干」的问题，都能还原成外部性、信息、激励三个变量。</div>
+    </div>
+  </section>
+
+  <!-- ========== P6 · 核心框架 B ========== -->
+  <section class="slide" id="s-04" aria-labelledby="h04">
+    <div class="s-head">
+      <p class="kicker"><b>03</b>&nbsp;核心框架 · 下（第 2 页 / 共 2 页）</p>
+      <h2 id="h04">政府这台机器：四条制度线索</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-main">条块分割</span><h4>条与块</h4><p class="c-en">Tiao / Kuai</p>
+          <p>「条」是中央到地方的纵向部门，管业务指导；「块」是地方政府，管人事与财政。地方同时接受双重领导，协调成本就出在这里。</p></div>
+        <div class="card"><span class="ribbon c-acc">上级主导</span><h4>压力传导</h4><p class="c-en">Target Responsibility</p>
+          <p>事权层层下压、目标层层加码，配上目标责任制与「一票否决」，压力最终落到基层与主官身上。</p></div>
+        <div class="card"><span class="ribbon c-indigo">党政体制</span><h4>党管干部</h4><p class="c-en">Party-State</p>
+          <p>组织体系与行政体系并行，重大事项由党委决策、政府执行。理解政府行为必须把这条算进去，否则会低估协调能力。</p></div>
+        <div class="card"><span class="ribbon c-plum">官员激励</span><h4>地区间竞争</h4><p class="c-en">Tournament Competition</p>
+          <p>以经济增长、财政、招商等可量化指标为核心的考核，形成地方之间的锦标赛——这是效率与重复建设的共同来源。</p></div>
+      </div>
+      <div class="mine"><p class="m-h">我的理解</p>
+        <p>把这两页合起来看，地方政府其实是<b>一个同时受财政约束、信息约束、考核约束的经营者</b>：它手里有土地、融资平台、国企和政策工具，肩上压着增长与就业。后面所有行为——卖工业地招商、抬商住地价、举债搞基建——都是这套约束下的理性反应，而不是「乱来」。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P7 · 论点卡 ①② ========== -->
+  <section class="slide" id="s-05" aria-labelledby="h05">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;关键论点 · 第 1 页 / 共 3 页</p>
+      <h2 id="h05">钱从哪来：分税制与土地财政</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">论点 ①</span><h4>1994 年分税制，逼出了土地财政</h4>
+          <p><strong>依据（第二章）：</strong>增值税等大税种大头划归中央（增值税中央 75%、地方 25%），2002 年所得税又改为分享；财权上收、事权不动，地方出现「纵向不平衡」。</p>
+          <p><strong>例子：</strong>预算内不够花，地方转向预算外的土地出让收入与各类收费，形成「土地财政」。</p>
+          <p class="b"><strong>边界：</strong>资源型地区与高度依赖转移支付的省份，逻辑并不相同；不能用一个模式套全国。</p></div>
+        <div class="card"><span class="ribbon c-acc">论点 ②</span><h4>从土地财政到土地金融</h4>
+          <p><strong>依据（第三、二章）：</strong>1998 年房改与经营性用地「招拍挂」之后，地方政府垄断一级土地供给；工业用地低价招商、商住用地高价补缺口。</p>
+          <p><strong>例子：</strong>把土地注入城投公司（LGFV）作资产，抵押借款做「九通一平」——这就是「土地金融」。</p>
+          <p class="b"><strong>边界：</strong>只有人口持续流入、地价有上涨预期的地区，这个循环才转得起来。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P8 · 论点卡 ③④ ========== -->
+  <section class="slide" id="s-06" aria-labelledby="h06">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;关键论点 · 第 2 页 / 共 3 页</p>
+      <h2 id="h06">债怎么滚：平台、主官与重复建设</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-teal">论点 ③</span><h4>债务的风险不在总量，在错配</h4>
+          <p><strong>依据（第三、六章）：</strong>债务对应的是基础设施等长久期资产，但融资靠短久期的平台负债，现金流与期限天然错配；隐性债务又不够透明。</p>
+          <p><strong>例子：</strong>2014 年新《预算法》与债务置换，把一部分存量隐性债务换成显性地方债。</p>
+          <p class="b"><strong>边界：</strong>只要城市化还在推进、地价预期不反转，风险可控；一旦抵押品（土地）估值下行，链条会反向收缩。</p></div>
+        <div class="card"><span class="ribbon c-indigo">论点 ④</span><h4>地区竞争既造效率，也造过剩</h4>
+          <p><strong>依据（第三、四章）：</strong>晋升激励 + 可量化考核，让地方竞相招商引资、上项目；第三章专列一节讨论「招商引资中的地方官员」。</p>
+          <p><strong>例子：</strong>京东方的地方政府投资、光伏产业的补贴潮、遍地开花的政府产业引导基金。</p>
+          <p class="b"><strong>边界：</strong>技术路线明确的「追赶阶段」，政府敢赌且赌得对；到了无人指路的「前沿创新」阶段，这套打法容易失效。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P9 · 论点卡 ⑤⑥ ========== -->
+  <section class="slide" id="s-07" aria-labelledby="h07">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;关键论点 · 第 3 页 / 共 3 页</p>
+      <h2 id="h07">代价是什么：房价、失衡与转型</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-plum">论点 ⑤</span><h4>房价里装的是公共服务</h4>
+          <p><strong>依据（第五章）：</strong>人口向大城市集聚，但土地指标与公共服务供给受户籍、建设用地管控约束，稀缺被资本化进房价，同时推高居民债务。</p>
+          <p><strong>例子：</strong>人口流入城市与人口流出城市的分化；书中对比「中国人财富的压舱石是房子，美国人财富的压舱石是金融资产」（转引自书摘，章节待核）。</p>
+          <p class="b"><strong>边界：</strong>房价不只由货币决定，供给弹性与人口流向同样是主变量。</p></div>
+        <div class="card"><span class="ribbon c-moss">论点 ⑥</span><h4>重投资、轻消费是制度的结果</h4>
+          <p><strong>依据（第七、八章）：</strong>政府掌握土地、金融与产业政策资源，天然倾向于补贴生产与投资，居民收入占比与消费率因此偏低，另一面就是产能过剩与贸易冲突。</p>
+          <p><strong>出路（作者主张）：</strong>推进要素市场化改革（土地、户籍、资本），政府从「生产型」转向「服务型」。</p>
+          <p class="b"><strong>边界：</strong>这轮转型要动的是激励结构本身，不只是换个发展目标。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P10 · 论证脉络 ========== -->
+  <section class="slide" id="s-08" aria-labelledby="h08">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;论证脉络</p>
+      <h2 id="h08">八章是怎么一步步搭起来的</h2>
+    </div>
+    <div class="s-body">
+      <div class="flow flow-5">
+        <div class="fl-step"><span class="n">STEP 01 · 第一至二章</span><h5>政府手里有什么</h5><p>权力与事务的边界、收支结构；分税制后钱不够花。</p></div>
+        <div class="fl-step"><span class="n">STEP 02 · 第三至四章</span><h5>它怎么搞到钱</h5><p>土地财政 → 土地金融 → 城投与债务；用这笔钱招商引资、办产业。</p></div>
+        <div class="fl-step"><span class="n">STEP 03 · 第四章</span><h5>直接下场做产业</h5><p>京东方、光伏、产业引导基金：政府不只是裁判，还是投资人。</p></div>
+        <div class="fl-step"><span class="n">STEP 04 · 第五至七章</span><h5>宏观后果浮现</h5><p>城市化与房价、地区不平衡、债务风险、低消费与贸易失衡。</p></div>
+        <div class="fl-step"><span class="n">STEP 05 · 第八章</span><h5>回到政府转型</h5><p>地区间竞争的得失、政府的发展与转型、目标与过程之差。</p></div>
+      </div>
+      <p class="note" style="margin-top:.8rem"><b>推进逻辑：</b>上篇解释「微观机制」，下篇解释「这些机制如何产生宏观现象」。每一步都靠一个具体制度变化衔接（分税制 → 土地制度 → 融资平台 → 产业补贴 → 债务累积），不是观点罗列。</p>
+    </div>
+  </section>
+
+  <!-- ========== P11 · 轴C 纵向背景 ========== -->
+  <section class="slide" id="s-09" aria-labelledby="h09">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;深化 · 轴C 纵向背景</p>
+      <h2 id="h09">今天的机制，是哪几年定下来的</h2>
+    </div>
+    <div class="s-body">
+      <div class="cline">
+        <div class="cl-row"><span class="y">1994</span><h5>分税制改革</h5><p>财权上收、事权下沉，地方开始另找出路——全书因果链的起点。</p></div>
+        <div class="cl-row"><span class="y">1998</span><h5>住房制度改革</h5><p>停止福利分房，加上此后经营性用地「招拍挂」，土地价值被激活。</p></div>
+        <div class="cl-row"><span class="y">2001</span><h5>加入 WTO</h5><p>出口与工业化提速，地方政府招商引资进入白热化竞争阶段。</p></div>
+        <div class="cl-row"><span class="y">2008</span><h5>金融危机与扩内需</h5><p>地方融资平台大扩张，债务与基建投资同步起飞。</p></div>
+        <div class="cl-row"><span class="y">2014</span><h5>新《预算法》· 债务置换</h5><p>显性债与隐性债切割，旧模式第一次被正式收口。</p></div>
+        <div class="cl-row"><span class="y">2015–</span><h5>去杠杆与要素市场化</h5><p>债务化解、房地产定位调整、土地与户籍改革，转向服务型政府。</p></div>
+      </div>
+      <p class="note" style="margin-top:.8rem"><b>说明：</b>以上节点为公开制度大事记，书中用以解释机制变迁；具体表述与数据请以原书为准。这条线回答的是「为什么偏偏是土地」——因为它是分税制之后地方唯一能自己掌握的大宗资源。</p>
+    </div>
+  </section>
+
+  <!-- ========== P12 · 轴B 视角矩阵 ========== -->
+  <section class="slide" id="s-10" aria-labelledby="h10">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;深化 · 轴B 视角矩阵</p>
+      <h2 id="h10">同一个命题，四种看法</h2>
+    </div>
+    <div class="s-body">
+      <div class="lens">
+        <div class="ln"><span class="who">Author · 作者视角</span><h4><span class="dot" style="background:var(--main)"></span>先理解，再判断</h4>
+          <p>他的立场是反「裁判员心态」的：不要把舶来理论当成尺子去量现实，而要看清政府面对什么约束才做出这种选择。所谓「置身事内」，就是站到决策者的位置上算账。</p></div>
+        <div class="ln"><span class="who">Critic · 批判者视角</span><h4><span class="dot" style="background:var(--plum)"></span>体谅得多，追问得少</h4>
+          <p>最常见的质疑：对政府行为的机制解释很到位，但对居民部门承担的代价、无效投资与寻租空间的着墨相对克制。（此为外界批评的概括，非书中原话）</p></div>
+        <div class="ln"><span class="who">Practitioner · 实践者视角</span><h4><span class="dot" style="background:var(--teal)"></span>先看钱从哪来</h4>
+          <p>换到我的场景：判断一个地方项目，不先问技术难度，先问财政自给率、人口流向、土地出让收入和平台负债结构——因为回款能力是被这四条线决定的。</p></div>
+        <div class="ln"><span class="who">Cross-domain · 跨界者视角</span><h4><span class="dot" style="background:var(--indigo)"></span>三副别的眼镜</h4>
+          <p>历史学看到路径依赖：1994 年的制度遗产到今天仍在起效；金融学看到抵押品与期限错配：土地是整个体系的信用锚；公共管理看到激励设计：考核指标就是真实的指挥棒。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P13 · 轴A 深度阶梯 ========== -->
+  <section class="slide" id="s-11" aria-labelledby="h11">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;深化 · 轴A 深度阶梯</p>
+      <h2 id="h11">把核心命题纵向打穿五层</h2>
+    </div>
+    <div class="s-body">
+      <div class="ladder">
+        <div class="ld-row"><span class="ld-no">L1 表层</span>
+          <div><h4>地方政府是经营者，不只是监管者</h4><p>卖工业地招商、抬商住地价、举债搞基建、直接入股产业——它深度参与生产。</p>
+          <span class="q">自查：每条都能在目录里找到出处吗？→ 第一、二、三、四章。</span></div></div>
+        <div class="ld-row"><span class="ld-no">L2 结构</span>
+          <div><h4>资源 × 约束 = 行为</h4><p>资源端：土地、融资平台、国企、政策工具；约束端：事权下压、财权上收、考核激励、信息不对称。</p>
+          <span class="q">自查：不看书能画出这张骨架图吗？→ 能，两列四行。</span></div></div>
+        <div class="ld-row"><span class="ld-no">L3 机理</span>
+          <div><h4>正反馈循环：地价 → 抵押能力 → 基建 → 地价</h4><p>地价上涨抬高平台抵押能力，基建投资改善区位又抬升地价，形成自我强化的城市化加速器。<b>隐藏前提</b>：人口持续流入 + 地价上涨预期。</p>
+          <span class="q">自查：抽掉任一前提结论还成立吗？→ 不成立，见 L4。</span></div></div>
+        <div class="ld-row"><span class="ld-no">L4 边界</span>
+          <div><h4>循环会反转</h4><p>人口流出地区、地价预期下行、中央收紧隐性债务，任一条件变化都会让正反馈变成负反馈。作者自己的保留：不同理论只反映现象的不同侧面（前言）。</p>
+          <span class="q">自查：作者承认的局限与别人指出的局限各写了一条吗？→ 已各写一条。</span></div></div>
+        <div class="ld-row"><span class="ld-no">L5 本质</span>
+          <div><h4>难的不是定目标，是管过程</h4><p>转型真正的难题不是把「投资」换成「消费」这个目标，而是换掉一整套激励与约束——否则目标换了，行为不变。</p>
+          <span class="q">自查：换到企业管理、个人成长还能复述吗？→ 能：改结果不如改考核。</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P14 · 金句整页 ========== -->
+  <section class="slide quote-slide" id="s-12" aria-label="金句一">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>这本书讲的是我们国家的经济故事，其中有让我们骄傲的繁华，也有让我们梦碎的房价。</blockquote>
+    <p class="quote-src">兰小欢《置身事内·前言》开篇</p>
+  </section>
+
+  <!-- ========== P15 · 金句四则 ========== -->
+  <section class="slide" id="s-13" aria-labelledby="h13">
+    <div class="s-head">
+      <p class="kicker"><b>07</b>&nbsp;金句摘录</p>
+      <h2 id="h13">题词与结语 <em>· 四则</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">题词</span><h4>事莫明于有效，论莫定于有证。</h4>
+          <p>—— 王充《论衡》（本书题词）。放在全书开头，等于给方法论定调：拿证据说话，不拿立场说话。</p></div>
+        <div class="card"><span class="ribbon c-acc">题词</span><h4>没有什么事是纯粹经济的，其他维度永远存在，且往往更为重要。</h4>
+          <p>—— 约瑟夫·熊彼特《经济发展理论》（本书题词）。这句解释了为什么这本书必须越出经济学边界去谈政治与制度。</p></div>
+        <div class="card"><span class="ribbon c-teal">正文</span><h4>成功的政策背后是成功的协商和妥协，理解利益冲突、协调和解决机制，是理解政策的基础。</h4>
+          <p>—— 转引自公开书摘（章节待核）。这句是读政策文件的方法：别把博弈结果当成博弈过程。</p></div>
+        <div class="card"><span class="ribbon c-indigo">结束语</span><h4>我是个经济学家，基于专业训练的朴素信念也有一个：生活过得好一点，比大多数宏伟更宏伟。</h4>
+          <p>—— 结束语（转引，待核）。宏大叙事最后落回个人生活，这是全书温度所在。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P16 · 批判性思考 ========== -->
+  <section class="slide" id="s-14" aria-labelledby="h14">
+    <div class="s-head">
+      <p class="kicker"><b>08</b>&nbsp;批判性思考</p>
+      <h2 id="h14">这本书的边界在哪</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-plum">立场</span><h4>被质疑「过于体谅」</h4>
+          <p>解释政府行为的机制时极为耐心，但对居民部门承担的代价、无效投资与寻租空间的着墨相对克制。读者容易从「理解」滑向「认同」。</p>
+          <p class="b">这是外界批评的概括，非书中原话。</p></div>
+        <div class="card"><span class="ribbon c-moss">时效</span><h4>数据停在 2020 年前后</h4>
+          <p>2021 年之后房地产深度调整、地方债务化解、保障性住房与「三大工程」等新变化，书中都不可能涉及。用它解释过去比预测未来可靠。</p>
+          <p class="b">读法建议：当机制说明书，别当预测报告。</p></div>
+        <div class="card"><span class="ribbon c-indigo">方法</span><h4>主角只有一个</h4>
+          <p>以地方政府为绝对主角，金融体系、货币政策、全球价值链主要作为背景出现。作者自己也在前言交代：不同理论与信息只能反映现象的不同侧面。</p>
+          <p class="b">补足：可搭配金融周期与国际收支视角一起读。</p></div>
+      </div>
+      <div class="mine"><p class="m-h">我的理解</p>
+        <p>这本书最大的价值不是「结论正确」，而是<b>提供了一套可复用的拆解顺序：先看资源与约束，再看激励，最后才评价</b>。我的用法是拿它解释现象、避免情绪化判断，而不是拿它押注拐点——因为它的分析框架是稳态的，而现实已经越过书里写的那个阶段。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P17 · 启发 · 判断框架 ========== -->
+  <section class="slide" id="s-15" aria-labelledby="h15">
+    <div class="s-head">
+      <p class="kicker"><b>09</b>&nbsp;现实与启发 · 第 1 页 / 共 2 页</p>
+      <h2 id="h15">判断一个地方项目，先看四条线</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-main">看财政</span><h4>钱从哪来</h4>
+          <p>一般公共预算看「吃饭钱」，政府性基金（土地出让收入）才是「建设钱」。后者是城投还款能力的真正来源，也是最早失速的一项。</p></div>
+        <div class="card"><span class="ribbon c-acc">看人口</span><h4>谁来接盘</h4>
+          <p>常住人口是否净流入，决定地价与房价的长期支撑。人口流出地区，「以地生财」的链条迟早会断。</p></div>
+        <div class="card"><span class="ribbon c-teal">看平台</span><h4>债扛不扛得住</h4>
+          <p>当地主要城投的负债率、到期结构与经营性现金流。有没有真实现金流，决定它是「资产」还是「借新还旧」。</p></div>
+        <div class="card"><span class="ribbon c-indigo">看项目性质</span><h4>回款逻辑</h4>
+          <p>公益性（财政兜底）/ 准经营性 / 经营性——性质不同，付款主体、风险与工期谈判策略完全不同。</p></div>
+      </div>
+      <p class="note" style="margin-top:.8rem"><b>说明：</b>阅读场景未指定，默认「自我提升」；这页结合笔记人的工程 / 基建行业背景改写。这四条线是<b>我的归纳</b>，书中并无此清单，是由第二章（财税）、第三章（城投与债务）、第五章（人口与房价）的机制推导出来的。</p>
+    </div>
+  </section>
+
+  <!-- ========== P18 · 启发 · 行动清单 ========== -->
+  <section class="slide" id="s-16" aria-labelledby="h16">
+    <div class="s-head">
+      <p class="kicker"><b>09</b>&nbsp;现实与启发 · 第 2 页 / 共 2 页</p>
+      <h2 id="h16">读完可以立刻做的四件事</h2>
+    </div>
+    <div class="s-body">
+      <ul class="ticks">
+        <li><span class="i">01</span><p class="t">读文件之前，先读财政</p><p class="d">拿到一个地区的项目或招标公告，先查它去年的一般公共预算收入、政府性基金收入与财政自给率，再谈技术方案。「钱从哪来」优先于「活怎么干」。</p></li>
+        <li><span class="i">02</span><p class="t">建一页「地区档案」</p><p class="d">每个常打交道的地区建一张表：一般公共预算 + 政府性基金 + 常住人口变化 + 土地成交金额 + 主要平台有息负债。一年更新一次，比看新闻有用。</p></li>
+        <li><span class="i">03</span><p class="t">遇到新政策，先问三个问题</p><p class="d">谁出钱、谁受益、谁承担风险。问不出这三件事，说明还没读懂政策，只记住了口号。</p></li>
+        <li><span class="i">04</span><p class="t">把宏大判断降级为跟踪指标</p><p class="d">不预测拐点，只跟踪四个可观测数：土地出让金同比、城投债净融资、常住人口变化、财政自给率。数据变了再调判断。</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== P19 · 适合谁读 ========== -->
+  <section class="slide" id="s-17" aria-labelledby="h17">
+    <div class="s-head">
+      <p class="kicker"><b>10</b>&nbsp;适合谁读</p>
+      <h2 id="h17">门槛很低，但别跳读</h2>
+    </div>
+    <div class="s-body">
+      <div class="who">
+        <div class="w"><p class="nm">关心房价与城市的普通读者</p><p>能解释「为什么我们这的房子涨不动、那的还在涨」这类日常困惑。</p></div>
+        <div class="w"><p class="nm">公务员与城投 / 从业者</p><p>把自己所处的机制讲清楚，理解上级为什么这样考核、资金为什么这样走。</p></div>
+        <div class="w"><p class="nm">金融 / 投资 / 基建从业者</p><p>提供判断地方信用与项目回款的分析顺序，比评级报告更接地气。</p></div>
+        <div class="w"><p class="nm">经济学学生</p><p>从抽象模型回到制度细节，看理论是怎么被现实修正的。</p></div>
+      </div>
+      <div class="duo" style="margin-top:.9rem">
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--main)"></span><h4>阅读门槛</h4></div>
+          <ul><li><b>知识：</b>不需要经济学基础，全书没有公式。</li>
+          <li><b>耐心：</b>有大量数据、脚注与制度细节，跳着读会失去因果链。</li></ul></div>
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--teal)"></span><h4>建议读法</h4></div>
+          <ul><li><b>顺序：</b>先读前言 + 第八章（总结），再按 1→7 章顺序读。</li>
+          <li><b>别跳过：</b>每章末尾的「结语」和「扩展阅读」是全书含金量最高的部分。</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P20 · 结语 ========== -->
+  <section class="slide end" id="s-end" aria-label="结语">
+    <span class="end-ribbon">FIN · 阅毕</span>
+    <p class="big">先理解，再判断。</p>
+    <p>政府不但分配蛋糕，也参与做蛋糕。读懂它握有什么资源、受什么约束、被什么激励驱动，才算真的读懂了我们身处其中的这套经济机制。</p>
+    <p class="small" style="margin-top:1.6rem">本笔记为结构化拆解，非内容摘要。引号内句子均标注出处，未逐字核校的标（待核）；靛蓝色「我的理解」块为笔记人观点，不代表作者主张。原书：兰小欢《置身事内：中国政府与经济发展》，上海人民出版社，2021。</p>
+  </section>
+
+</div><!-- /#deck -->
+
+<!-- ============ 左侧 sticky 目录 ============ -->
+<nav class="toc-side js-only" id="tocSide" aria-label="章节目录">
+  <p class="toc-side-title">CONTENTS · 目录</p>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-toc"><span class="no">—</span>目录总览</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-01"><span class="no">01</span>书籍信息</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-02"><span class="no">02</span>一句话总览</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-03"><span class="no">03</span>核心框架</a>
+    <a class="ts-item l2" data-go="#s-03">事权划分三原则</a>
+    <a class="ts-item l2" data-go="#s-04">四条制度线索</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-05"><span class="no">04</span>关键论点</a>
+    <a class="ts-item l2" data-go="#s-05">分税制与土地财政</a>
+    <a class="ts-item l2" data-go="#s-06">平台、主官与过剩</a>
+    <a class="ts-item l2" data-go="#s-07">房价、失衡与转型</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-08"><span class="no">05</span>论证脉络</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-09"><span class="no">06</span>深化 · 三根轴</a>
+    <a class="ts-item l2" data-go="#s-09">轴C 制度时间线</a>
+    <a class="ts-item l2" data-go="#s-10">轴B 四视角透镜</a>
+    <a class="ts-item l2" data-go="#s-11">轴A 五层阶梯</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-12"><span class="no">07</span>金句摘录</a>
+    <a class="ts-item l2" data-go="#s-13">题词与结语四则</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-14"><span class="no">08</span>批判性思考</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-15"><span class="no">09</span>现实与启发</a>
+    <a class="ts-item l2" data-go="#s-15">判断框架四条线</a>
+    <a class="ts-item l2" data-go="#s-16">行动清单</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-17"><span class="no">10</span>适合谁读</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-end"><span class="no">—</span>结语</a></div>
+</nav>
+
+<!-- ============ 全局翻页控件 ============ -->
+<div id="progress" class="js-only" role="presentation"></div>
+<div id="brand" class="js-only"><i></i><span>置身事内 · 兰小欢</span></div>
+<nav id="dots" class="js-only" aria-label="页码导航"></nav>
+<div id="counter" class="js-only"><b>1</b> / <span>1</span></div>
+<div id="navbtns" class="js-only">
+  <button id="prevBtn" aria-label="上一页">‹</button>
+  <button id="nextBtn" aria-label="下一页">›</button>
+</div>
+<p id="hint" class="js-only">滚轮 / <kbd>↑↓</kbd> / <kbd>空格</kbd> 翻页 · <kbd>Home</kbd> 回封面</p>
+
+<script>
+(function () {
+  'use strict';
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var prog = document.getElementById('progress');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = slides.length;
+  var idx = 0;
+  var H = deck.clientHeight || window.innerHeight;
+  var ticking = false;
+  var baseTitle = document.title;
+
+  function paint() {
+    var cur = Math.max(0, Math.min(total - 1, Math.round(deck.scrollTop / H)));
+    idx = cur;
+    var dots = dotsBox.children;
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === cur);
+      if (i === cur) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    }
+    counter.innerHTML = '<b>' + (cur + 1) + '</b> / ' + total;
+    prog.style.width = ((cur + 1) / total * 100) + '%';
+    document.title = baseTitle.replace(/^\d+ \/ \d+ · /, '');
+    document.title = (cur + 1) + ' / ' + total + ' · ' + document.title;
+    document.body.classList.toggle('on-cover', cur === 0);
+    var curId = slides[cur] ? slides[cur].id : '';
+    var chaps = document.querySelectorAll('.ts-chap');
+    for (var c = 0; c < chaps.length; c++) {
+      chaps[c].classList.toggle('on', !!chaps[c].querySelector('.ts-item[data-go="#' + curId + '"]'));
+    }
+    var tsItems = document.querySelectorAll('.ts-item');
+    for (var m = 0; m < tsItems.length; m++) {
+      tsItems[m].classList.toggle('active', tsItems[m].getAttribute('data-go') === '#' + curId);
+    }
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        H = deck.clientHeight || window.innerHeight;
+        paint();
+        ticking = false;
+      });
+    }
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    try { deck.scrollTo({ top: i * H, behavior: reduced ? 'auto' : 'smooth' }); } catch (__e) { try { deck.scrollTop = i * H; } catch (_) {} }
+  }
+
+  for (var i = 0; i < total; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', '第 ' + (n + 1) + ' 页');
+      b.addEventListener('click', function () { go(n); });
+      dotsBox.appendChild(b);
+    })(i);
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', function () { go(idx - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { go(idx + 1); });
+
+  var tiles = document.querySelectorAll('[data-go]');
+  for (var t = 0; t < tiles.length; t++) {
+    (function (el) {
+      el.addEventListener('click', function () {
+        var target = document.querySelector(el.getAttribute('data-go'));
+        if (target) go(slides.indexOf(target));
+      });
+    })(tiles[t]);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(idx + 1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+  });
+
+  deck.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  paint();
+})();
+</script>
+<script>
+/* __TOC_SMOOTH_SCROLL__ 跨浏览器页内锚点滚动（兼容 QQ 浏览器 file:// 下原生 hash 跳转失效） */
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+
+</body>
+</html>

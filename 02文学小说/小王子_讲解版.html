@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  讲解版笔记骨架（reading-notes-videopage skill）
+  ------------------------------------------------------------
+  定位：一支视频，两个段落
+    第一段「导读」= 讲给没读过的人听，让人看懂这本书
+    第二段「深挖」= 讲给读过的人听，加深 / 升华 / 扩展 / 批判
+  用途：既能在电脑上快速翻看，更是「讲解视频」的画面来源。
+  交互：滚轮 / 方向键 / 空格翻页；顶部细进度条 + 右下角页码。
+  规则：
+   1. 只改标了 [替换] 的地方；CSS 与 JS 不要动
+   2. 文件名 = 中文书名 + "_讲解版.html"
+   3. 四种特殊页：cover（封面）/ divider（分段页）/ closing（结语），
+      以及 9 种内容版式：plain / statement / quote / duo / stats /
+      steps / cards / layers / question（详见 CSS「版式系统」一节）。
+      由讲稿头部第二个字段决定，生成器打出 data-layout
+   4. 一页只装「1 个主论点 + 最多 3 条支撑」，屏上合计 ≤92 字；超了就拆页
+   5. 正文字号不得小于 32px（1080p 下手机也看得清）；放不下就拆页，绝不压字号
+   6. 禁止引入任何外部资源（字体 / 图片 / JS 库），装饰一律纯 CSS 绘制
+   7. 版式装饰必须是**静态**的，一个动画都不许加 —— 视频逐页截图取画面
+  ------------------------------------------------------------
+  结构契约（视频流水线依赖，勿改）：
+   #deck 容器 + section.slide（类名 slide）；.s-body 供溢出审计（可省略但有更安全）
+  注意：注释里不要写出 slide 的 class 字面量（引号形式），
+  索引脚本按字面量数页，会多算一页。
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《小王子》· 讲解版</title>
+<meta name="description" content="前半段把这本书讲清楚，后半段深挖它——那朵玫瑰、那句金句、写它的那个人，以及被读错的地方">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#544c40; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* [替换] 主色 + 点缀色：按 12 类配色表改（02 文学小说 = 紫褐） */
+  --main:#6e4a68; --accent:#a9762a;
+  /* 主色的透明度阶梯（8 位十六进制，末两位是 alpha）。
+     生成器会按 --main 自动重算这四项 —— 换书换分类时，
+     引号水印 / 点阵 / 斜线网 / 同心圆 / 层叠条会一起变色，
+     不会残留上一本书的颜色。手改主色时记得同步这四个。 */
+  --a08:#6e4a6814; --a15:#6e4a6826; --a22:#6e4a6838; --a30:#6e4a684C;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow:0 1px 2px rgba(80,64,40,.05),0 10px 30px rgba(80,64,40,.07);
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.78), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.5), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.32), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.6;letter-spacing:.012em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{ /* 纸纤维噪点 */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.42;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.26'/%3E%3C/svg%3E");
+}
+
+/* ============ 无 JS 降级：退化为普通纵向文档 ============ */
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+html.js .slide{opacity:0;transition:opacity .26s ease-out;}
+html.js .slide.is-on{opacity:1;}
+@media (prefers-reduced-motion:reduce){html.js .slide{transition:none;}}
+
+/* ==================== 舞台 ==================== */
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(46px,6.4vh,84px) clamp(46px,7vw,150px) clamp(60px,8vh,104px);
+  overflow:hidden;isolation:isolate;border-bottom:1px solid var(--rule-soft);
+}
+/* 正文区：一屏放下；万一略高可独立细滚，绝不裁切文字 */
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:thin;}
+.s-body.center{justify-content:center;text-align:center;align-items:center;}
+
+/* ==================== 页眉 ==================== */
+.s-head{flex:0 0 auto;margin-bottom:clamp(22px,3.6vh,48px);}
+.kicker{display:flex;align-items:center;gap:.8rem;margin:0 0 clamp(12px,1.8vh,22px);
+  font-family:var(--serif-en);font-size:clamp(15px,.9vw,20px);letter-spacing:.3em;
+  text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:clamp(28px,2.6vw,46px);height:2px;background:var(--main);opacity:.5;}
+.kicker b{color:var(--ink-soft);font-weight:600;letter-spacing:.16em;text-transform:none;font-family:var(--serif);}
+.kicker .dot{opacity:.45;}
+
+/* ============ 两段的视觉区分 ============
+   深挖层的页眉标记由「细横线」换成「实心方块」，页脚再多一条主色窄带；
+   读者翻到这儿能立刻感知：换段了，语气也要变了。 */
+.slide[data-seg="深挖"] .kicker::before{width:11px;height:11px;border-radius:2px;
+  background:var(--main);opacity:.8;}
+.slide[data-seg="深挖"] .kicker b{color:var(--main);}
+.slide[data-seg="深挖"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;
+  background:linear-gradient(90deg,var(--main),var(--a08));}
+
+/* ==================== 大标题（主论点） ==================== */
+.s-head h2{
+  margin:0;font-size:clamp(2.6rem,3.4vw,4rem);font-weight:600;
+  line-height:1.32;letter-spacing:.025em;color:var(--ink);text-wrap:balance;
+}
+.s-head h2 em{font-style:normal;color:var(--main);}
+
+/* ==================== 支撑条目 ==================== */
+.pts{list-style:none;margin:clamp(6px,1vh,14px) 0 0;padding:0;display:grid;gap:clamp(16px,2.4vh,30px);}
+.pts li{
+  position:relative;padding-left:clamp(38px,3.1vw,56px);
+  font-size:clamp(2rem,1.9vw,2.3rem);line-height:1.5;color:var(--ink-soft);
+}
+.pts li::before{
+  content:"";position:absolute;left:0;top:.66em;
+  width:clamp(20px,1.7vw,30px);height:2px;background:var(--main);opacity:.5;
+}
+.pts li b{color:var(--ink);font-weight:600;}
+
+/* ==================== 版式系统（9 种） ====================
+   讲稿头部第二个字段即版式名，生成器据此给 .slide 打 data-layout。
+   版式只改变「怎么排」，不改变「放什么」——内容红线一条不变：
+   1 主论点 + ≤3 支撑 / 正文 ≥32px / 屏上 ≤92 字 / 论点 ≤34 字。
+
+   ⚠ 所有装饰都是纯 CSS 静态绘制，一律不含动画。
+   视频靠逐页截图取画面，有动画就会抓到中间帧。
+   ⚠ 各版式的 ::before 只作装饰（z-index:-1），::after 留给深挖段色带，
+   两者别抢。 */
+
+/* ---- 1 · plain　基准：左对齐标题 + 缩进列表 ---------------- */
+/* 左侧一条装订线，让文字"落"在格子里，不是浮在纸上 */
+.slide[data-layout="plain"] .s-body{
+  border-left:1px solid var(--rule-soft);
+  padding-left:clamp(22px,2.4vw,48px);}
+
+/* ---- 2 · statement　大字陈述：整页一句，支撑降为底部注解 ---- */
+.slide[data-layout="statement"] .s-body{
+  justify-content:center;align-items:center;text-align:center;}
+.slide[data-layout="statement"] .s-head{margin-bottom:clamp(26px,4.2vh,54px);}
+.slide[data-layout="statement"] .s-head h2{
+  font-size:clamp(2.9rem,4.5vw,5.2rem);line-height:1.28;max-width:24ch;}
+.slide[data-layout="statement"] .pts{
+  justify-items:center;gap:clamp(12px,1.8vh,22px);margin-top:0;}
+.slide[data-layout="statement"] .pts li{
+  padding-left:0;text-align:center;font-size:clamp(1.7rem,1.72vw,2.1rem);
+  line-height:1.6;color:var(--ink-faint);}
+.slide[data-layout="statement"] .pts li::before{display:none;}
+.slide[data-layout="statement"] .pts li b{color:var(--main);}
+.slide[data-layout="statement"]::before{
+  content:"";position:absolute;z-index:-1;left:50%;top:clamp(34px,6vh,78px);
+  transform:translateX(-50%);width:clamp(64px,7.4vw,148px);height:3px;opacity:.5;
+  background:linear-gradient(90deg,transparent,var(--main),transparent);}
+
+/* ---- 3 · quote　引文：衬线大字 + 出处 + 注解 ----------------- */
+.slide[data-layout="quote"] .s-body{justify-content:center;}
+.slide[data-layout="quote"] .s-head{margin-bottom:clamp(10px,1.6vh,22px);}
+.slide[data-layout="quote"] .s-head h2{
+  font-size:clamp(2.5rem,3.6vw,4.4rem);line-height:1.38;
+  font-weight:600;letter-spacing:.02em;max-width:26ch;}
+.slide[data-layout="quote"] .pts{
+  margin-top:clamp(24px,3.6vh,48px);padding-top:clamp(20px,3vh,38px);
+  gap:clamp(10px,1.5vh,18px);border-top:1px solid var(--rule);}
+.slide[data-layout="quote"] .pts li{
+  padding-left:0;font-size:clamp(1.8rem,1.75vw,2.15rem);line-height:1.6;
+  letter-spacing:.04em;color:var(--ink-faint);}
+.slide[data-layout="quote"] .pts li::before{display:none;}
+.slide[data-layout="quote"] .pts li:first-child{color:var(--ink-soft);}
+/* 一个巨大的主色引号，压在左上方当水印 */
+.slide[data-layout="quote"]::before{
+  content:"\201C";position:absolute;z-index:-1;pointer-events:none;
+  left:clamp(16px,2.6vw,52px);top:clamp(-76px,-5vh,-8px);
+  font-family:var(--serif-en);font-size:clamp(240px,27vw,540px);line-height:1;
+  color:var(--main);opacity:.085;}
+
+/* ---- 4 · duo　双栏对照：左弱（旧/误解）右强（新/实情） ------- */
+.slide[data-layout="duo"] .s-head{margin-bottom:clamp(24px,3.8vh,48px);}
+.slide[data-layout="duo"] .pts{
+  grid-template-columns:1fr 1fr;column-gap:clamp(34px,4.6vw,110px);
+  row-gap:clamp(16px,2.4vh,30px);margin-top:clamp(8px,1.4vh,20px);}
+.slide[data-layout="duo"] .pts li{
+  padding:clamp(10px,1.6vh,22px) 0 clamp(10px,1.6vh,22px) clamp(20px,1.9vw,38px);
+  border-left:3px solid var(--main);opacity:.48;
+  font-size:clamp(1.75rem,1.95vw,2.4rem);line-height:1.48;}
+.slide[data-layout="duo"] .pts li::before{display:none;}
+.slide[data-layout="duo"] .pts li:nth-child(even){opacity:1;}
+.slide[data-layout="duo"] .pts li:nth-child(even) b{color:var(--main);}
+/* 「标签｜正文」里的标签：小字、mono、加字距 */
+.slide[data-layout="duo"] .pts li .lb{
+  display:block;margin-bottom:.5em;font-family:var(--serif-en);
+  font-size:clamp(16px,1.1vw,24px);font-weight:400;letter-spacing:.26em;
+  color:var(--ink-faint);}
+.slide[data-layout="duo"] .pts li:nth-child(even) .lb{color:var(--main);opacity:.85;}
+
+/* ---- 5 · stats　数字横条：==数字== 放大成主色大字 ------------ */
+.slide[data-layout="stats"] .s-head{margin-bottom:clamp(18px,3vh,40px);}
+.slide[data-layout="stats"] .pts{
+  grid-template-columns:repeat(auto-fit,minmax(min(232px,100%),1fr));
+  column-gap:clamp(26px,3.4vw,72px);row-gap:clamp(18px,2.6vh,34px);
+  margin-top:clamp(14px,2.2vh,32px);align-items:start;}
+.slide[data-layout="stats"] .pts li{
+  padding-left:0;padding-top:clamp(16px,2.6vh,34px);
+  border-top:2px solid var(--rule);
+  font-size:clamp(1.7rem,1.7vw,2.05rem);line-height:1.55;color:var(--ink-soft);}
+.slide[data-layout="stats"] .pts li::before{display:none;}
+.slide[data-layout="stats"] .pts li em{
+  display:block;margin-bottom:.28em;font-style:normal;font-weight:600;
+  font-family:var(--serif-en);font-size:clamp(2.6rem,4.1vw,4.8rem);
+  line-height:1.04;letter-spacing:-.01em;color:var(--main);}
+/* 点阵铺在右上角，给数字页一点"图表纸"的质感 */
+.slide[data-layout="stats"]::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  right:0;top:0;width:32vw;height:42vh;opacity:.2;
+  background-image:radial-gradient(var(--main) 1.6px,transparent 1.7px);
+  background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(70% 70% at 100% 0%,#000,transparent 72%);
+  mask-image:radial-gradient(70% 70% at 100% 0%,#000,transparent 72%);}
+
+/* ---- 6 · steps　横向递进：一根细线串起 ≤3 个节点 ------------ */
+.slide[data-layout="steps"] .s-head{margin-bottom:clamp(20px,3.2vh,44px);}
+.slide[data-layout="steps"] .pts{
+  grid-auto-flow:column;grid-auto-columns:1fr;
+  column-gap:clamp(20px,2.6vw,56px);row-gap:0;
+  margin-top:clamp(30px,4.6vh,62px);position:relative;}
+.slide[data-layout="steps"] .pts::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--rule);}
+.slide[data-layout="steps"] .pts li{
+  padding-left:0;padding-right:clamp(10px,1.2vw,26px);
+  padding-top:clamp(26px,3.6vh,46px);
+  font-size:clamp(1.7rem,1.8vw,2.2rem);line-height:1.5;}
+/* 节点方块骑在横线上：第 1 个实心，越往后越轻 —— 表示推进 */
+.slide[data-layout="steps"] .pts li::before{
+  content:"";left:0;top:-6px;width:12px;height:12px;border-radius:2px;
+  background:var(--main);opacity:.9;}
+.slide[data-layout="steps"] .pts li:nth-child(2)::before{
+  background:var(--paper);box-shadow:inset 0 0 0 2px var(--main);opacity:.8;}
+.slide[data-layout="steps"] .pts li:nth-child(3)::before{
+  background:var(--paper);box-shadow:inset 0 0 0 2px var(--main);opacity:.5;}
+/* 节点序号（生成器按顺序注入） */
+.slide[data-layout="steps"] .pts li .lb{
+  display:block;margin-bottom:.7em;font-family:var(--serif-en);
+  font-size:clamp(15px,1vw,22px);letter-spacing:.24em;color:var(--ink-faint);}
+
+/* ---- 7 · cards　卡片格：一条支撑一张直角卡 ------------------- */
+.slide[data-layout="cards"] .s-head{margin-bottom:clamp(20px,3.2vh,44px);}
+.slide[data-layout="cards"] .pts{
+  grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));
+  column-gap:clamp(20px,2.4vw,48px);row-gap:clamp(18px,2.6vh,34px);
+  margin-top:clamp(14px,2.2vh,32px);}
+.slide[data-layout="cards"] .pts li{
+  padding:clamp(24px,3.2vh,42px) clamp(20px,1.9vw,36px);
+  background:rgba(255,255,255,.5);border:1px solid var(--rule);
+  border-top:3px solid var(--main);border-radius:3px;
+  font-size:clamp(1.65rem,1.72vw,2.1rem);line-height:1.55;}
+.slide[data-layout="cards"] .pts li::before{display:none;}
+.slide[data-layout="cards"] .pts li b{color:var(--main);}
+/* 左下角斜线网，跟卡片的直角形成呼应。
+   注意：遮罩圆心必须落在元素可见范围内，否则整块被裁没了 */
+.slide[data-layout="cards"]::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:0;bottom:0;width:36vw;height:34vh;opacity:.13;
+  background-image:repeating-linear-gradient(45deg,
+    var(--main) 0 1px,transparent 1px 16px);
+  -webkit-mask-image:radial-gradient(72% 72% at 0% 100%,#000,transparent 74%);
+  mask-image:radial-gradient(72% 72% at 0% 100%,#000,transparent 74%);}
+
+/* ---- 8 · layers　层叠条：三层递进，逐层收窄 ------------------ */
+.slide[data-layout="layers"] .s-head{margin-bottom:clamp(20px,3.2vh,44px);}
+.slide[data-layout="layers"] .pts{
+  gap:clamp(10px,1.5vh,18px);margin-top:clamp(14px,2.2vh,32px);}
+.slide[data-layout="layers"] .pts li{
+  padding:clamp(16px,2.3vh,30px) clamp(24px,2.4vw,50px);
+  border-left:3px solid var(--main);border-radius:0 3px 3px 0;
+  background-image:linear-gradient(90deg,var(--a15),var(--a08));
+  font-size:clamp(1.75rem,1.85vw,2.25rem);line-height:1.45;}
+.slide[data-layout="layers"] .pts li::before{display:none;}
+.slide[data-layout="layers"] .pts li:nth-child(1){width:100%;}
+.slide[data-layout="layers"] .pts li:nth-child(2){width:84%;}
+.slide[data-layout="layers"] .pts li:nth-child(3){width:68%;}
+.slide[data-layout="layers"] .pts li b{color:var(--main);}
+
+/* ---- 9 · question　悬念页：整页一问，同心圆作底 -------------- */
+.slide[data-layout="question"] .s-body{
+  justify-content:center;align-items:flex-start;border-left:none;}
+.slide[data-layout="question"] .s-head h2{
+  font-size:clamp(2.7rem,4.1vw,4.9rem);line-height:1.3;max-width:23ch;}
+.slide[data-layout="question"] .pts{margin-top:clamp(26px,4vh,50px);}
+.slide[data-layout="question"] .pts li{
+  padding-left:0;font-size:clamp(1.7rem,1.75vw,2.15rem);
+  line-height:1.6;color:var(--ink-faint);}
+.slide[data-layout="question"] .pts li::before{display:none;}
+.slide[data-layout="question"] .pts li b{color:var(--main);}
+.slide[data-layout="question"]::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  right:clamp(-150px,-7.4vw,-40px);top:50%;transform:translateY(-50%);
+  width:clamp(420px,44vw,820px);aspect-ratio:1/1;border-radius:50%;opacity:.24;
+  background-image:repeating-radial-gradient(circle at 50% 50%,
+    var(--main) 0 1px,transparent 1px 30px);
+  -webkit-mask-image:radial-gradient(closest-side,#000 0 56%,transparent 76%);
+  mask-image:radial-gradient(closest-side,#000 0 56%,transparent 76%);}
+
+/* ==================== 封面 ==================== */
+.slide.cover{padding:0;border-bottom:none;}
+/* [替换] .s-art 是封面主视觉（纯 CSS 绘制）。
+   每本书单独设计，不要套用别的书；同主类也要换。
+   多层 background-image 时，background-size / -position / -repeat 三个列表
+   必须与图层数逐项对齐，少一项整块背景会失效。 */
+.cover .s-art{position:absolute;inset:0;z-index:-3;background-color:#3a2e3c;
+  background-image:
+    /* 星点 */
+    radial-gradient(2.4px 2.4px at 16% 20%, rgba(255,248,232,.95), transparent 60%),
+    radial-gradient(1.8px 1.8px at 34% 12%, rgba(255,248,232,.8), transparent 60%),
+    radial-gradient(1.6px 1.6px at 47% 31%, rgba(255,248,232,.62), transparent 60%),
+    radial-gradient(2px 2px at 76% 11%, rgba(255,248,232,.85), transparent 60%),
+    radial-gradient(1.5px 1.5px at 88% 26%, rgba(255,248,232,.6), transparent 60%),
+    radial-gradient(1.7px 1.7px at 8% 45%, rgba(255,248,232,.5), transparent 60%),
+    radial-gradient(2.8px 2.8px at 61% 6%, rgba(255,238,206,.9), transparent 62%),
+    radial-gradient(1.4px 1.4px at 24% 58%, rgba(255,248,232,.42), transparent 60%),
+    /* 星云的冷暖对撞 */
+    radial-gradient(52% 48% at 22% 26%, rgba(126,96,140,.55), transparent 66%),
+    radial-gradient(44% 42% at 84% 20%, rgba(150,92,86,.40), transparent 66%),
+    /* 底色 */
+    linear-gradient(168deg,#2c2233 0%,#3b2e3f 44%,#4a3742 72%,#5a4038 100%);
+  filter:saturate(.92);transform:scale(1.03);}
+/* 星球 + 站在星球上的小王子：整组放在右侧，文字留在左边 */
+.cover .scene{position:absolute;z-index:-1;right:clamp(24px,5.5vw,130px);
+  bottom:clamp(50px,9vh,120px);width:clamp(320px,27vw,540px);aspect-ratio:1/1;}
+/* 球顶背光：让小王子剪影在暗底上能被看清（放在最底层，只露出球外那一圈） */
+.cover .scene::before{content:"";position:absolute;left:50%;bottom:74%;width:86%;height:50%;
+  transform:translateX(-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side, rgba(255,220,158,.34), rgba(255,220,158,0) 74%);
+  filter:blur(18px);}
+.cover .orb{position:absolute;inset:0;border-radius:50%;
+  background-image:
+    radial-gradient(circle at 28% 22%, rgba(255,248,232,.62), transparent 38%),
+    radial-gradient(circle at 72% 68%, rgba(122,78,44,.42), transparent 30%),
+    radial-gradient(circle at 42% 84%, rgba(122,78,44,.32), transparent 24%),
+    radial-gradient(circle at 64% 34%, rgba(122,78,44,.24), transparent 20%),
+    radial-gradient(circle at 32% 30%, #ffeecb 0%, #eec084 34%, #b07a42 74%, #5e3c1c 100%);
+  box-shadow:inset -46px -56px 96px rgba(40,22,8,.62),
+             0 0 130px 46px rgba(232,184,119,.18),
+             0 40px 90px rgba(0,0,0,.42);}
+/* 小王子剪影（内联 SVG，非外部资源），站在球顶 */
+.cover .fig{position:absolute;left:50%;bottom:87%;width:clamp(84px,6.2vw,120px);
+  transform:translateX(-46%);filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));}
+.cover .fig path,.cover .fig rect{fill:#221a24;}
+.cover .rose{position:absolute;left:22%;bottom:80%;width:clamp(40px,3.2vw,62px);
+  transform:rotate(-6deg);filter:drop-shadow(0 4px 10px rgba(0,0,0,.45));}
+.cover .rose path,.cover .rose rect{fill:#2a1f2c;}
+.cover .scrim{position:absolute;inset:0;z-index:0;
+  background:linear-gradient(to top,rgba(18,13,20,.92) 0%,rgba(22,16,24,.78) 24%,rgba(28,20,30,.38) 50%,rgba(34,25,36,.14) 72%,rgba(30,22,32,.40) 100%),
+             linear-gradient(to right,rgba(14,10,16,.72) 0%,rgba(14,10,16,.30) 52%,rgba(14,10,16,.18) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:0;box-shadow:inset 0 0 260px rgba(0,0,0,.7);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;
+  padding:clamp(56px,10vh,120px) clamp(46px,7vw,150px) clamp(56px,9vh,110px);color:#f7eddc;}
+.cover .kicker{color:rgba(247,237,220,.68);}
+.cover .kicker::before{background:var(--accent);opacity:.85;}
+.cover .kicker b{color:rgba(247,237,220,.9);}
+.cover h1{margin:.4rem 0 0;font-size:clamp(3.2rem,6vw,7rem);line-height:1.1;
+  font-weight:600;letter-spacing:.06em;text-shadow:0 4px 34px rgba(0,0,0,.6);}
+.cover h1 small{display:block;margin-top:1.1rem;font-family:var(--serif-en);
+  font-size:clamp(16px,1.1vw,22px);font-weight:400;letter-spacing:.3em;
+  text-transform:uppercase;color:rgba(247,237,220,.66);text-shadow:none;}
+.cover .byline{margin:1.2rem 0 0;font-size:clamp(20px,1.35vw,28px);
+  letter-spacing:.06em;color:rgba(247,237,220,.86);}
+.cover .rule{width:clamp(70px,6vw,104px);height:2px;margin:1.9rem 0 1.6rem;
+  background:linear-gradient(90deg,var(--accent),rgba(169,118,42,.12));}
+.cover .tagline{margin:0;max-width:44ch;font-size:clamp(21px,1.5vw,30px);
+  line-height:1.74;color:rgba(247,237,220,.82);}
+
+/* ==================== 分段页（两段交界） ==================== */
+.slide.divider{justify-content:center;}
+.slide.divider .s-art{position:absolute;inset:0;z-index:-2;
+  background-image:
+    radial-gradient(64% 54% at 50% 50%, rgba(255,255,255,.74), transparent 70%),
+    linear-gradient(180deg,var(--a22),transparent 34%),
+    linear-gradient(0deg,var(--a22),transparent 34%);}
+/* 底部主色色带：让观众一眼看出「换段了」 */
+.slide.divider::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;
+  background:linear-gradient(90deg,var(--main),var(--a08));}
+.divider .s-body{gap:clamp(16px,2.6vh,32px);}
+/* 描边印章样式的小标 */
+.divider .mark{display:inline-flex;align-items:center;justify-content:center;
+  padding:.52rem 1.1rem;border:1px solid var(--main);border-radius:2px;
+  font-family:var(--serif-en);font-size:clamp(15px,.94vw,21px);letter-spacing:.36em;
+  text-transform:uppercase;color:var(--main);opacity:.9;text-indent:.36em;}
+.divider h2{margin:0;font-size:clamp(2.4rem,3.2vw,3.6rem);font-weight:600;
+  line-height:1.34;letter-spacing:.05em;color:var(--ink);text-wrap:balance;}
+.divider .sub{margin:0;max-width:38ch;font-size:clamp(1.6rem,1.5vw,2rem);
+  line-height:1.6;color:var(--ink-faint);}
+
+/* ==================== 结语 ==================== */
+.slide.closing{justify-content:center;}
+.slide.closing .s-art{position:absolute;inset:0;z-index:-2;
+  background-image:
+    radial-gradient(58% 52% at 50% 52%, rgba(255,255,255,.72), transparent 70%),
+    linear-gradient(180deg,var(--a08),transparent 50%);}
+.closing .quote{margin:0;max-width:30ch;font-size:clamp(2.4rem,3vw,3.5rem);
+  font-weight:600;line-height:1.44;letter-spacing:.04em;color:var(--ink);text-wrap:balance;}
+.closing .quote em{font-style:normal;color:var(--main);}
+.closing .sign{margin:clamp(22px,3.4vh,42px) 0 0;font-size:clamp(18px,1.15vw,24px);
+  letter-spacing:.22em;color:var(--ink-faint);}
+.closing .sign::before{content:"";display:block;width:clamp(56px,4.6vw,84px);height:1px;
+  margin:0 auto clamp(20px,3vh,36px);background:var(--rule);}
+
+/* ==================== 固定装饰：进度条 + 页码 + 裁切角标 ==================== */
+/* 一对对角裁切标记：给整支片子一个稳定的"成片框"，
+   静态、极轻，不跟内容抢。深挖段会换成主色。 */
+#deck::before,#deck::after{content:"";position:fixed;z-index:19;
+  width:clamp(18px,1.6vw,30px);height:clamp(18px,1.6vw,30px);
+  pointer-events:none;border:1px solid var(--rule);}
+#deck::before{left:clamp(14px,1.3vw,26px);top:clamp(14px,1.3vw,26px);
+  border-right:none;border-bottom:none;}
+#deck::after{right:clamp(14px,1.3vw,26px);bottom:clamp(14px,1.3vw,26px);
+  border-left:none;border-top:none;}
+#progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:20;background:rgba(220,205,178,.5);}
+#progress i{display:block;height:100%;width:0;background:var(--main);opacity:.7;
+  transition:width .18s linear;}
+#pg{position:fixed;right:clamp(18px,1.7vw,32px);bottom:clamp(14px,1.7vh,26px);z-index:20;
+  font-family:var(--serif-en);font-size:clamp(16px,1vw,22px);letter-spacing:.2em;
+  color:var(--ink-faint);opacity:.62;font-variant-numeric:tabular-nums;}
+
+/* ============ 打印 / 导出 PDF ============ */
+@media print{
+  html.js body{overflow:visible;height:auto;}
+  html.js #deck{height:auto;overflow:visible;}
+  html.js .slide{height:auto;min-height:auto;opacity:1!important;transition:none!important;}
+  .slide{padding:16mm 18mm;break-inside:avoid;page-break-inside:avoid;break-after:page;}
+  #progress,#pg{display:none!important;}
+  #deck::before,#deck::after{display:none!important;}
+  .cover .s-art,.cover .scrim,.cover .vig,.cover .orb,.cover .fig{display:none!important;}
+  .slide.cover{background:#3a2e3c;}
+  /* 版式装饰（大引号 / 点阵 / 斜线网 / 同心圆）不进纸面，省墨也更干净 */
+  .slide::before{display:none!important;}
+  .slide[data-layout="duo"] .pts{grid-template-columns:1fr;}
+  .slide[data-layout="layers"] .pts li{width:100%!important;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"><i></i></div>
+<div id="pg">1 / 1</div>
+
+<main id="deck">
+<!-- SLIDES:START -->
+
+  <section class="slide cover" id="s-cover" data-seg="封面">
+    <div class="s-art"></div>
+    <div class="scene">
+      <div class="orb"></div>
+      <svg class="fig" viewBox="0 0 120 180" aria-hidden="true">
+        <path d="M40 40 L44 6 L58 34 Z"/>
+        <path d="M54 32 L68 4 L74 34 Z"/>
+        <path d="M72 34 L84 10 L86 40 Z"/>
+        <circle cx="63" cy="52" r="23"/>
+        <path d="M46 76 Q72 90 108 68 Q104 82 94 88 Q64 100 44 86 Z"/>
+        <path d="M48 78 L78 78 L86 132 L40 132 Z"/>
+        <rect x="46" y="130" width="11" height="50" rx="5"/>
+        <rect x="69" y="130" width="11" height="50" rx="5"/>
+      </svg>
+      <svg class="rose" viewBox="0 0 40 92" aria-hidden="true">
+        <rect x="18" y="32" width="4" height="60" rx="2"/>
+        <path d="M20 4 L34 20 L25 23 L34 36 L20 31 Z"/>
+        <path d="M18 54 Q3 48 1 34 Q14 39 18 50 Z"/>
+      </svg>
+    </div>
+    <div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker"><b>讲解版</b><span class="dot">·</span><span>圣埃克苏佩里</span></p>
+      <h1>小王子<small>Le Petit Prince</small></h1>
+      <p class="byline">圣埃克苏佩里 · 一九四三</p>
+      <div class="rule"></div>
+      <p class="tagline">你读过它，但你可能读错了它</p>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="steps" id="s-02" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>它从哪来</span></p>
+        <h2>它诞生于一个人最不像能写出童话的时刻</h2>
+      </div>
+      <ul class="pts">
+        <li><b class="lb">01</b>一九四〇年法国战败，他流亡美国</li>
+        <li><b class="lb">02</b>出版商的妻子劝他：写一本童书吧</li>
+        <li><b class="lb">03</b>他在长岛一栋二十二个房间的宅子里写完</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="duo" id="s-03" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>故事怎么开场</span></p>
+        <h2>故事的开头，是作者自己的坠机</h2>
+      </div>
+      <ul class="pts">
+        <li><b class="lb">他画的</b>一条蟒蛇吞下了一头大象</li>
+        <li><b class="lb">大人看见的</b>那不就是一顶帽子吗</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="cards" id="s-04" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>六颗星球</span></p>
+        <h2>那六颗星球，是一个大人观察样本库</h2>
+      </div>
+      <ul class="pts">
+        <li>国王、爱慕虚荣的人、酒鬼、商人、点灯人、地理学家</li>
+        <li>每个人都只关心自己那一件事</li>
+        <li>点灯人是唯一一个他愿意做朋友的</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="statement" id="s-05" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>玫瑰园与狐狸</span></p>
+        <h2>全书真正的转折，是走进那座玫瑰园</h2>
+      </div>
+      <ul class="pts">
+        <li>五千朵一模一样的玫瑰，让他当场哭了</li>
+        <li>唯一不是因为独特，是因为你花了时间</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="plain" id="s-06" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>结尾</span></p>
+        <h2>结尾没有写死，但它写的就是死</h2>
+      </div>
+      <ul class="pts">
+        <li>他去找那条蛇，请蛇帮他「回去」</li>
+        <li>他说身体太重带不走，让飞行员别难过</li>
+        <li>第二天早上，飞行员没有找到他</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="layers" id="s-07" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>它到底在说什么</span></p>
+        <h2>与其说是童话，不如说是一份关系的说明书</h2>
+      </div>
+      <ul class="pts">
+        <li>全书的核心动作只有一个：建立联系</li>
+        <li>它反对用数字衡量一切的那种活法</li>
+        <li>它开的药方是时间，不是道理</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide divider" id="s-08" data-seg="深挖">
+    <div class="s-art"></div>
+    <div class="s-body center">
+      <p class="mark">深挖</p>
+      <h2>故事讲完了，我们换个问题</h2>
+      <p class="sub">接下来这四件事，读过的人才用得上</p>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="duo" id="s-09" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>加深 · 玫瑰园</span></p>
+        <h2>全书最狠的一刀，是那五千朵玫瑰</h2>
+      </div>
+      <ul class="pts">
+        <li><b class="lb">它击碎的</b>不是爱情，是「我与众不同」的幻觉</li>
+        <li><b class="lb">被忽略的顺序</b>小王子先崩溃，之后才遇到狐狸</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="quote" id="s-10" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>加深 · 那句金句</span></p>
+        <h2>真正重要的东西，眼睛是看不见的</h2>
+      </div>
+      <ul class="pts">
+        <li>—— 研究者把它追溯到他在纽约的一位女友西尔维亚</li>
+        <li>狐狸那段玫瑰之论，也被指向同一来源</li>
+        <li>最被传诵的一句，他本人从未认领</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="cards" id="s-11" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>加深 · 三次重复</span></p>
+        <h2>这本书用重复代替说理，有三样东西反复出现</h2>
+      </div>
+      <ul class="pts">
+        <li>帽子：画给大人看，大人每次都看不出来</li>
+        <li>日落：他难过的时候就看，一天看了四十三次</li>
+        <li>仪式：狐狸说，你四点来，我从三点就开始高兴</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="question" id="s-12" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>升华 · 失去</span></p>
+        <h2>它真正的主题不是爱，是怎么承受失去</h2>
+      </div>
+      <ul class="pts">
+        <li>全书每一段关系，最后都以告别收场</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="plain" id="s-13" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>升华 · 驯养的代价</span></p>
+        <h2>狐狸那番话里，有一个代价没被说出口</h2>
+      </div>
+      <ul class="pts">
+        <li>建立联系，意味着你从此可以被伤害</li>
+        <li>麦田对狐狸本来毫无意义，之后却让它会疼</li>
+        <li>那半句「你变得重要」，总是更容易被听见</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="steps" id="s-14" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>扩展 · 他是谁</span></p>
+        <h2>写这本书的人，最后没有回来</h2>
+      </div>
+      <ul class="pts">
+        <li><b class="lb">01</b>一九三五年他在沙漠坠机，四天后被人救起</li>
+        <li><b class="lb">02</b>一九四四年他驾机侦察，失踪，年仅四十四</li>
+        <li><b class="lb">03</b>上前线时，他随身带着这本书的副本</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="cards" id="s-15" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>扩展 · 那两年</span></p>
+        <h2>一本教人「用心看」的书，最初是为了让他放松</h2>
+      </div>
+      <ul class="pts">
+        <li>他嫌房子太大：「我只要间小屋，你把凡尔赛宫搬来了」</li>
+        <li>他一边写一边画，书里的水彩都是自己画的</li>
+        <li>为晒太阳，他把椅子一个房间一个房间地挪</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="plain" id="s-16" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>扩展 · 都有出处</span></p>
+        <h2>这本书里几乎没有一样东西是凭空编的</h2>
+      </div>
+      <ul class="pts">
+        <li>小行星编号来自萨尔瓦多，他妻子的祖国</li>
+        <li>猴面包树，研究者读作当时的纳粹</li>
+        <li>狐狸的原型，是他在撒哈拉见过的耳廓狐</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="duo" id="s-17" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>批判 · 最大的误读</span></p>
+        <h2>它被读成了恋爱话术，这是它流传最广的一种窄化</h2>
+      </div>
+      <ul class="pts">
+        <li><b class="lb">被读成</b>关于仪式感、关于珍惜眼前人</li>
+        <li><b class="lb">实际在讲</b>一种要你承认的义务</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="statement" id="s-18" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>批判 · 孩子即真理</span></p>
+        <h2>把「孩子」当成真理，是这本书的漏洞</h2>
+      </div>
+      <ul class="pts">
+        <li>书里几乎没有一个被认真对待的成年人</li>
+        <li>它也带着一种怀旧，对现代世界抱着不适</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="stats" id="s-19" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>批判 · 谁把它抬上去的</span></p>
+        <h2>读者把它抬进了经典，当年的评价并不高</h2>
+      </div>
+      <ul class="pts">
+        <li><em>一九五五</em> 作家们的书单里，排第二百七十二</li>
+        <li><em>一九九九</em> 「世纪之书」评选，它升到第四</li>
+        <li><em>两三百</em> 种语言，它被译到了今天</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide closing" id="s-end" data-seg="深挖">
+    <div class="s-art"></div>
+    <div class="s-body center">
+      <p class="quote">真正的问题不是你有没有读懂它，是<em>你还敢不敢承认自己失去了什么</em></p>
+      <p class="sign">小王子 · 讲解版完</p>
+    </div>
+  </section>
+
+<!-- SLIDES:END -->
+</main>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var deck = document.getElementById('deck');
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var bar = document.querySelector('#progress i');
+  var pg = document.getElementById('pg');
+  var cur = 0;
+
+  function render(){
+    var i = 0, best = Infinity;
+    for (var k = 0; k < slides.length; k++){
+      var d = Math.abs(slides[k].offsetTop - deck.scrollTop);
+      if (d < best){ best = d; i = k; }
+    }
+    if (i !== cur){ cur = i; }
+    slides.forEach(function(s, k){ s.classList.toggle('is-on', k === i); });
+    pg.textContent = (i + 1) + ' / ' + slides.length;
+    var max = deck.scrollHeight - deck.clientHeight;
+    bar.style.width = (max > 0 ? (deck.scrollTop / max * 100) : 0) + '%';
+  }
+
+  function go(n){
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    deck.scrollTo({ top: slides[n].offsetTop, behavior: 'smooth' });
+  }
+
+  deck.addEventListener('scroll', function(){ window.requestAnimationFrame(render); }, { passive: true });
+  window.addEventListener('resize', render);
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter'){
+      e.preventDefault(); go(cur + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'Backspace'){
+      e.preventDefault(); go(cur - 1);
+    } else if (e.key === 'Home'){ e.preventDefault(); go(0); }
+    else if (e.key === 'End'){ e.preventDefault(); go(slides.length - 1); }
+  });
+
+  // 触屏上下滑：交给原生滚动 + scroll-snap
+  render();
+  window.requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

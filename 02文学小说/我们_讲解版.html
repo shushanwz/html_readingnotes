@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  讲解版笔记骨架（reading-notes-videopage skill）
+  ------------------------------------------------------------
+  定位：一支视频，两个段落
+    第一段「导读」= 讲给没读过的人听，让人看懂这本书
+    第二段「深挖」= 讲给读过的人听，加深 / 升华 / 扩展 / 批判
+  用途：既能在电脑上快速翻看，更是「讲解视频」的画面来源。
+  交互：滚轮 / 方向键 / 空格翻页；顶部细进度条 + 右下角页码。
+  规则：
+   1. 只改标了 [替换] 的地方；CSS 与 JS 不要动
+   2. 文件名 = 中文书名 + "_讲解版.html"
+   3. 四种特殊页：cover（封面）/ divider（分段页）/ closing（结语），
+      以及 9 种内容版式：plain / statement / quote / duo / stats /
+      steps / cards / layers / question（详见 CSS「版式系统」一节）。
+      由讲稿头部第二个字段决定，生成器打出 data-layout
+   4. 一页只装「1 个主论点 + 最多 3 条支撑」，屏上合计 ≤92 字；超了就拆页
+   5. 正文字号不得小于 32px（1080p 下手机也看得清）；放不下就拆页，绝不压字号
+   6. 禁止引入任何外部资源（字体 / 图片 / JS 库），装饰一律纯 CSS 绘制
+   7. 版式装饰必须是**静态**的，一个动画都不许加 —— 视频逐页截图取画面
+  ------------------------------------------------------------
+  结构契约（视频流水线依赖，勿改）：
+   #deck 容器 + section.slide（类名 slide）；.s-body 供溢出审计（可省略但有更安全）
+  注意：注释里不要写出 slide 的 class 字面量（引号形式），
+  索引脚本按字面量数页，会多算一页。
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《我们》· 讲解版</title>
+<meta name="description" content="前半段把这本书讲清楚，后半段说它的来历、它到底在骂谁，以及它自己没看见的地方">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#544c40; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* [替换] 主色 + 点缀色：按 12 类配色表改（02 文学小说 = 紫褐） */
+  --main:#6e4a68; --accent:#a9762a;
+  /* 主色的透明度阶梯（8 位十六进制，末两位是 alpha）。
+     生成器会按 --main 自动重算这四项 —— 换书换分类时，
+     引号水印 / 点阵 / 斜线网 / 同心圆 / 层叠条会一起变色，
+     不会残留上一本书的颜色。手改主色时记得同步这四个。 */
+  --a08:#6e4a6814; --a15:#6e4a6826; --a22:#6e4a6838; --a30:#6e4a684C;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow:0 1px 2px rgba(80,64,40,.05),0 10px 30px rgba(80,64,40,.07);
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.78), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.5), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.32), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.6;letter-spacing:.012em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{ /* 纸纤维噪点 */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.42;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.26'/%3E%3C/svg%3E");
+}
+
+/* ============ 无 JS 降级：退化为普通纵向文档 ============ */
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+html.js .slide{opacity:0;transition:opacity .26s ease-out;}
+html.js .slide.is-on{opacity:1;}
+@media (prefers-reduced-motion:reduce){html.js .slide{transition:none;}}
+
+/* ==================== 舞台 ==================== */
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(46px,6.4vh,84px) clamp(46px,7vw,150px) clamp(60px,8vh,104px);
+  overflow:hidden;isolation:isolate;border-bottom:1px solid var(--rule-soft);
+}
+/* 正文区：一屏放下；万一略高可独立细滚，绝不裁切文字 */
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:thin;}
+.s-body.center{justify-content:center;text-align:center;align-items:center;}
+
+/* ==================== 页眉 ==================== */
+.s-head{flex:0 0 auto;margin-bottom:clamp(22px,3.6vh,48px);}
+.kicker{display:flex;align-items:center;gap:.8rem;margin:0 0 clamp(12px,1.8vh,22px);
+  font-family:var(--serif-en);font-size:clamp(15px,.9vw,20px);letter-spacing:.3em;
+  text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:clamp(28px,2.6vw,46px);height:2px;background:var(--main);opacity:.5;}
+.kicker b{color:var(--ink-soft);font-weight:600;letter-spacing:.16em;text-transform:none;font-family:var(--serif);}
+.kicker .dot{opacity:.45;}
+
+/* ============ 两段的视觉区分 ============
+   深挖层的页眉标记由「细横线」换成「实心方块」，页脚再多一条主色窄带；
+   读者翻到这儿能立刻感知：换段了，语气也要变了。 */
+.slide[data-seg="深挖"] .kicker::before{width:11px;height:11px;border-radius:2px;
+  background:var(--main);opacity:.8;}
+.slide[data-seg="深挖"] .kicker b{color:var(--main);}
+.slide[data-seg="深挖"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;
+  background:linear-gradient(90deg,var(--main),var(--a08));}
+
+/* ==================== 大标题（主论点） ==================== */
+.s-head h2{
+  margin:0;font-size:clamp(2.6rem,3.4vw,4rem);font-weight:600;
+  line-height:1.32;letter-spacing:.025em;color:var(--ink);text-wrap:balance;
+}
+.s-head h2 em{font-style:normal;color:var(--main);}
+
+/* ==================== 支撑条目 ==================== */
+.pts{list-style:none;margin:clamp(6px,1vh,14px) 0 0;padding:0;display:grid;gap:clamp(16px,2.4vh,30px);}
+.pts li{
+  position:relative;padding-left:clamp(38px,3.1vw,56px);
+  font-size:clamp(2rem,1.9vw,2.3rem);line-height:1.5;color:var(--ink-soft);
+}
+.pts li::before{
+  content:"";position:absolute;left:0;top:.66em;
+  width:clamp(20px,1.7vw,30px);height:2px;background:var(--main);opacity:.5;
+}
+.pts li b{color:var(--ink);font-weight:600;}
+
+/* ==================== 版式系统（9 种） ====================
+   讲稿头部第二个字段即版式名，生成器据此给 .slide 打 data-layout。
+   版式只改变「怎么排」，不改变「放什么」——内容红线一条不变：
+   1 主论点 + ≤3 支撑 / 正文 ≥32px / 屏上 ≤92 字 / 论点 ≤34 字。
+
+   ⚠ 所有装饰都是纯 CSS 静态绘制，一律不含动画。
+   视频靠逐页截图取画面，有动画就会抓到中间帧。
+   ⚠ 各版式的 ::before 只作装饰（z-index:-1），::after 留给深挖段色带，
+   两者别抢。 */
+
+/* ---- 1 · plain　基准：左对齐标题 + 缩进列表 ---------------- */
+/* 左侧一条装订线，让文字"落"在格子里，不是浮在纸上 */
+.slide[data-layout="plain"] .s-body{
+  border-left:1px solid var(--rule-soft);
+  padding-left:clamp(22px,2.4vw,48px);}
+
+/* ---- 2 · statement　大字陈述：整页一句，支撑降为底部注解 ---- */
+.slide[data-layout="statement"] .s-body{
+  justify-content:center;align-items:center;text-align:center;}
+.slide[data-layout="statement"] .s-head{margin-bottom:clamp(26px,4.2vh,54px);}
+.slide[data-layout="statement"] .s-head h2{
+  font-size:clamp(2.9rem,4.5vw,5.2rem);line-height:1.28;max-width:24ch;}
+.slide[data-layout="statement"] .pts{
+  justify-items:center;gap:clamp(12px,1.8vh,22px);margin-top:0;}
+.slide[data-layout="statement"] .pts li{
+  padding-left:0;text-align:center;font-size:clamp(1.7rem,1.72vw,2.1rem);
+  line-height:1.6;color:var(--ink-faint);}
+.slide[data-layout="statement"] .pts li::before{display:none;}
+.slide[data-layout="statement"] .pts li b{color:var(--main);}
+.slide[data-layout="statement"]::before{
+  content:"";position:absolute;z-index:-1;left:50%;top:clamp(34px,6vh,78px);
+  transform:translateX(-50%);width:clamp(64px,7.4vw,148px);height:3px;opacity:.5;
+  background:linear-gradient(90deg,transparent,var(--main),transparent);}
+
+/* ---- 3 · quote　引文：衬线大字 + 出处 + 注解 ----------------- */
+.slide[data-layout="quote"] .s-body{justify-content:center;}
+.slide[data-layout="quote"] .s-head{margin-bottom:clamp(10px,1.6vh,22px);}
+.slide[data-layout="quote"] .s-head h2{
+  font-size:clamp(2.5rem,3.6vw,4.4rem);line-height:1.38;
+  font-weight:600;letter-spacing:.02em;max-width:26ch;}
+.slide[data-layout="quote"] .pts{
+  margin-top:clamp(24px,3.6vh,48px);padding-top:clamp(20px,3vh,38px);
+  gap:clamp(10px,1.5vh,18px);border-top:1px solid var(--rule);}
+.slide[data-layout="quote"] .pts li{
+  padding-left:0;font-size:clamp(1.8rem,1.75vw,2.15rem);line-height:1.6;
+  letter-spacing:.04em;color:var(--ink-faint);}
+.slide[data-layout="quote"] .pts li::before{display:none;}
+.slide[data-layout="quote"] .pts li:first-child{color:var(--ink-soft);}
+/* 一个巨大的主色引号，压在左上方当水印 */
+.slide[data-layout="quote"]::before{
+  content:"\201C";position:absolute;z-index:-1;pointer-events:none;
+  left:clamp(16px,2.6vw,52px);top:clamp(-76px,-5vh,-8px);
+  font-family:var(--serif-en);font-size:clamp(240px,27vw,540px);line-height:1;
+  color:var(--main);opacity:.085;}
+
+/* ---- 4 · duo　双栏对照：左弱（旧/误解）右强（新/实情） ------- */
+.slide[data-layout="duo"] .s-head{margin-bottom:clamp(24px,3.8vh,48px);}
+.slide[data-layout="duo"] .pts{
+  grid-template-columns:1fr 1fr;column-gap:clamp(34px,4.6vw,110px);
+  row-gap:clamp(16px,2.4vh,30px);margin-top:clamp(8px,1.4vh,20px);}
+.slide[data-layout="duo"] .pts li{
+  padding:clamp(10px,1.6vh,22px) 0 clamp(10px,1.6vh,22px) clamp(20px,1.9vw,38px);
+  border-left:3px solid var(--main);opacity:.48;
+  font-size:clamp(1.75rem,1.95vw,2.4rem);line-height:1.48;}
+.slide[data-layout="duo"] .pts li::before{display:none;}
+.slide[data-layout="duo"] .pts li:nth-child(even){opacity:1;}
+.slide[data-layout="duo"] .pts li:nth-child(even) b{color:var(--main);}
+/* 「标签｜正文」里的标签：小字、mono、加字距 */
+.slide[data-layout="duo"] .pts li .lb{
+  display:block;margin-bottom:.5em;font-family:var(--serif-en);
+  font-size:clamp(16px,1.1vw,24px);font-weight:400;letter-spacing:.26em;
+  color:var(--ink-faint);}
+.slide[data-layout="duo"] .pts li:nth-child(even) .lb{color:var(--main);opacity:.85;}
+
+/* ---- 5 · stats　数字横条：==数字== 放大成主色大字 ------------ */
+.slide[data-layout="stats"] .s-head{margin-bottom:clamp(18px,3vh,40px);}
+.slide[data-layout="stats"] .pts{
+  grid-template-columns:repeat(auto-fit,minmax(min(232px,100%),1fr));
+  column-gap:clamp(26px,3.4vw,72px);row-gap:clamp(18px,2.6vh,34px);
+  margin-top:clamp(14px,2.2vh,32px);align-items:start;}
+.slide[data-layout="stats"] .pts li{
+  padding-left:0;padding-top:clamp(16px,2.6vh,34px);
+  border-top:2px solid var(--rule);
+  font-size:clamp(1.7rem,1.7vw,2.05rem);line-height:1.55;color:var(--ink-soft);}
+.slide[data-layout="stats"] .pts li::before{display:none;}
+.slide[data-layout="stats"] .pts li em{
+  display:block;margin-bottom:.28em;font-style:normal;font-weight:600;
+  font-family:var(--serif-en);font-size:clamp(2.6rem,4.1vw,4.8rem);
+  line-height:1.04;letter-spacing:-.01em;color:var(--main);}
+/* 点阵铺在右上角，给数字页一点"图表纸"的质感 */
+.slide[data-layout="stats"]::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  right:0;top:0;width:32vw;height:42vh;opacity:.2;
+  background-image:radial-gradient(var(--main) 1.6px,transparent 1.7px);
+  background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(70% 70% at 100% 0%,#000,transparent 72%);
+  mask-image:radial-gradient(70% 70% at 100% 0%,#000,transparent 72%);}
+
+/* ---- 6 · steps　横向递进：一根细线串起 ≤3 个节点 ------------ */
+.slide[data-layout="steps"] .s-head{margin-bottom:clamp(20px,3.2vh,44px);}
+.slide[data-layout="steps"] .pts{
+  grid-auto-flow:column;grid-auto-columns:1fr;
+  column-gap:clamp(20px,2.6vw,56px);row-gap:0;
+  margin-top:clamp(30px,4.6vh,62px);position:relative;}
+.slide[data-layout="steps"] .pts::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--rule);}
+.slide[data-layout="steps"] .pts li{
+  padding-left:0;padding-right:clamp(10px,1.2vw,26px);
+  padding-top:clamp(26px,3.6vh,46px);
+  font-size:clamp(1.7rem,1.8vw,2.2rem);line-height:1.5;}
+/* 节点方块骑在横线上：第 1 个实心，越往后越轻 —— 表示推进 */
+.slide[data-layout="steps"] .pts li::before{
+  content:"";left:0;top:-6px;width:12px;height:12px;border-radius:2px;
+  background:var(--main);opacity:.9;}
+.slide[data-layout="steps"] .pts li:nth-child(2)::before{
+  background:var(--paper);box-shadow:inset 0 0 0 2px var(--main);opacity:.8;}
+.slide[data-layout="steps"] .pts li:nth-child(3)::before{
+  background:var(--paper);box-shadow:inset 0 0 0 2px var(--main);opacity:.5;}
+/* 节点序号（生成器按顺序注入） */
+.slide[data-layout="steps"] .pts li .lb{
+  display:block;margin-bottom:.7em;font-family:var(--serif-en);
+  font-size:clamp(15px,1vw,22px);letter-spacing:.24em;color:var(--ink-faint);}
+
+/* ---- 7 · cards　卡片格：一条支撑一张直角卡 ------------------- */
+.slide[data-layout="cards"] .s-head{margin-bottom:clamp(20px,3.2vh,44px);}
+.slide[data-layout="cards"] .pts{
+  grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));
+  column-gap:clamp(20px,2.4vw,48px);row-gap:clamp(18px,2.6vh,34px);
+  margin-top:clamp(14px,2.2vh,32px);}
+.slide[data-layout="cards"] .pts li{
+  padding:clamp(24px,3.2vh,42px) clamp(20px,1.9vw,36px);
+  /* 卡片底色只用主色低透明度渐变。**不许用半透明白**——
+     在纸色底(#f4ecdd)上叠白，会合成出一块明显发白的方块，
+     在视频里就是"字下面有一块白底"，与整页纸感冲突。 */
+  background:linear-gradient(180deg,var(--a22),var(--a08));
+  border:1px solid var(--rule);
+  border-top:3px solid var(--main);border-radius:3px;
+  font-size:clamp(1.65rem,1.72vw,2.1rem);line-height:1.55;}
+.slide[data-layout="cards"] .pts li::before{display:none;}
+.slide[data-layout="cards"] .pts li b{color:var(--main);}
+/* 左下角斜线网，跟卡片的直角形成呼应。
+   注意：遮罩圆心必须落在元素可见范围内，否则整块被裁没了 */
+.slide[data-layout="cards"]::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:0;bottom:0;width:36vw;height:34vh;opacity:.13;
+  background-image:repeating-linear-gradient(45deg,
+    var(--main) 0 1px,transparent 1px 16px);
+  -webkit-mask-image:radial-gradient(72% 72% at 0% 100%,#000,transparent 74%);
+  mask-image:radial-gradient(72% 72% at 0% 100%,#000,transparent 74%);}
+
+/* ---- 8 · layers　层叠条：三层递进，逐层收窄 ------------------ */
+.slide[data-layout="layers"] .s-head{margin-bottom:clamp(20px,3.2vh,44px);}
+.slide[data-layout="layers"] .pts{
+  gap:clamp(10px,1.5vh,18px);margin-top:clamp(14px,2.2vh,32px);}
+.slide[data-layout="layers"] .pts li{
+  padding:clamp(16px,2.3vh,30px) clamp(24px,2.4vw,50px);
+  border-left:3px solid var(--main);border-radius:0 3px 3px 0;
+  background-image:linear-gradient(90deg,var(--a15),var(--a08));
+  font-size:clamp(1.75rem,1.85vw,2.25rem);line-height:1.45;}
+.slide[data-layout="layers"] .pts li::before{display:none;}
+.slide[data-layout="layers"] .pts li:nth-child(1){width:100%;}
+.slide[data-layout="layers"] .pts li:nth-child(2){width:84%;}
+.slide[data-layout="layers"] .pts li:nth-child(3){width:68%;}
+.slide[data-layout="layers"] .pts li b{color:var(--main);}
+
+/* ---- 9 · question　悬念页：整页一问，同心圆作底 -------------- */
+.slide[data-layout="question"] .s-body{
+  justify-content:center;align-items:flex-start;border-left:none;}
+.slide[data-layout="question"] .s-head h2{
+  font-size:clamp(2.7rem,4.1vw,4.9rem);line-height:1.3;max-width:23ch;}
+.slide[data-layout="question"] .pts{margin-top:clamp(26px,4vh,50px);}
+.slide[data-layout="question"] .pts li{
+  padding-left:0;font-size:clamp(1.7rem,1.75vw,2.15rem);
+  line-height:1.6;color:var(--ink-faint);}
+.slide[data-layout="question"] .pts li::before{display:none;}
+.slide[data-layout="question"] .pts li b{color:var(--main);}
+.slide[data-layout="question"]::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  right:clamp(-150px,-7.4vw,-40px);top:50%;transform:translateY(-50%);
+  width:clamp(420px,44vw,820px);aspect-ratio:1/1;border-radius:50%;opacity:.24;
+  background-image:repeating-radial-gradient(circle at 50% 50%,
+    var(--main) 0 1px,transparent 1px 30px);
+  -webkit-mask-image:radial-gradient(closest-side,#000 0 56%,transparent 76%);
+  mask-image:radial-gradient(closest-side,#000 0 56%,transparent 76%);}
+
+/* ==================== 封面 ==================== */
+.slide.cover{padding:0;border-bottom:none;}
+/* [封面视觉] 这里的整段 CSS ＋ 封面里的 HTML，生成器会按讲稿 frontmatter 的
+   cover: 字段替换成 assets/covers/ 下同名文件的 CSS 与 HTML 片段。
+   下面标记之间是**中性兜底**（不绑定任何书目），骨架直接打开也能看。
+   给某本书设计专属封面：在 assets/covers/ 下新建 <名字>.html，格式 =
+   纯 CSS ＋ 一行分隔标记 ＋ 封面内的 HTML 片段（不含 scrim/vig/cover-inner）。
+   分隔标记的字面量见 scripts/build_html.py 的 load_cover()。
+   注意：在 CSS 里写注释时，注释正文不要出现成对的星号斜杠，
+   也不要用 HTML 注释标记 —— 前者会提前截断注释，后者会被当成 CDO 记号，
+   两种都会连带吃掉紧随其后的第一条规则（踩过：整个封面主视觉就是这么不见的）。
+   多层 background-image 时，background-size / -position / -repeat 三个列表
+   必须与图层数逐项对齐，少一项整块背景就会失效。 */
+/* COVER-ART:START */
+.cover .s-art{position:absolute;inset:0;z-index:-3;background-color:#05080c;
+  background-image:
+    
+    repeating-linear-gradient(90deg, rgba(150,215,225,.075) 0 1px, transparent 1px 84px),
+    repeating-linear-gradient(0deg, rgba(150,215,225,.052) 0 1px, transparent 1px 84px),
+    
+    radial-gradient(84% 34% at 60% 44%, rgba(96,226,166,.34), transparent 74%),
+    
+    radial-gradient(60% 28% at 84% 32%, rgba(122,204,228,.18), transparent 76%),
+    
+    linear-gradient(180deg,
+      #070d13 0%, #0b1a22 18%, #102a34 36%, #17414a 45%, #123033 52%, #08121a 72%, #060a0e 100%);
+  filter:saturate(1.08);}
+
+.cover .scene{position:absolute;inset:0;z-index:-1;pointer-events:none;}
+.cover .city{position:absolute;left:0;top:0;width:100%;height:100%;display:block;}
+.cover .city .far .slab{fill:rgba(96,158,176,.15);stroke:rgba(150,215,225,.20);stroke-width:1;}
+.cover .city .far .win{fill:rgba(170,225,235,.24);}
+.cover .city .near .slab{fill:url(#wglass);stroke:rgba(158,222,232,.44);stroke-width:1.2;}
+.cover .city .near .roof{stroke:rgba(206,246,250,.58);stroke-width:2;fill:none;}
+.cover .city .near .win{fill:rgba(206,246,250,.50);}
+.cover .city .trail{fill:rgba(228,248,254,.9);}
+.cover .city .halo{fill:rgba(156,230,242,.18);}
+.cover .city .body{fill:#eefaff;}
+
+.cover .wall{position:absolute;left:0;right:0;top:43.5%;height:3px;
+  background:linear-gradient(90deg,
+    rgba(66,182,132,.26) 0%, #55dc9e 12%, #7bf7bd 50%, #55dc9e 88%, rgba(66,182,132,.26) 100%);
+  box-shadow:0 0 26px 7px rgba(80,224,164,.50), 0 0 96px 30px rgba(52,182,128,.26);}
+
+.cover .ground{position:absolute;left:0;right:0;top:43.5%;bottom:0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(140,210,225,.066) 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(90deg, rgba(140,210,225,.050) 0 1px, transparent 1px 84px),
+    radial-gradient(82% 40% at 50% 0%, rgba(64,196,142,.20), transparent 72%),
+    linear-gradient(180deg, rgba(30,70,80,.32) 0%, rgba(12,24,28,.15) 34%, transparent 76%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 30%,transparent 76%);
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.5) 30%,transparent 76%);}
+
+.slide.cover .scrim{background:linear-gradient(to top,
+    rgba(4,7,10,.92) 0%, rgba(6,10,14,.78) 20%, rgba(8,14,18,.34) 42%,
+    rgba(9,16,20,.04) 58%, rgba(8,14,18,.20) 100%),
+  linear-gradient(to right,
+    rgba(4,8,11,.80) 0%, rgba(4,8,11,.36) 48%, rgba(4,8,11,.08) 100%);}
+.slide.cover .vig{box-shadow:inset 0 0 240px rgba(0,0,0,.58);}
+
+.slide.cover .rule{background:linear-gradient(90deg,#5fd6a4,rgba(95,214,164,.10));}
+.slide.cover .kicker::before{background:#5fd6a4;opacity:.9;}
+/* COVER-ART:END */
+.cover .scrim{position:absolute;inset:0;z-index:0;
+  background:linear-gradient(to top,rgba(18,13,20,.92) 0%,rgba(22,16,24,.78) 24%,rgba(28,20,30,.38) 50%,rgba(34,25,36,.14) 72%,rgba(30,22,32,.40) 100%),
+             linear-gradient(to right,rgba(14,10,16,.72) 0%,rgba(14,10,16,.30) 52%,rgba(14,10,16,.18) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:0;box-shadow:inset 0 0 260px rgba(0,0,0,.7);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;
+  padding:clamp(56px,10vh,120px) clamp(46px,7vw,150px) clamp(56px,9vh,110px);color:#f7eddc;}
+.cover .kicker{color:rgba(247,237,220,.68);}
+.cover .kicker::before{background:var(--accent);opacity:.85;}
+.cover .kicker b{color:rgba(247,237,220,.9);}
+.cover h1{margin:.4rem 0 0;font-size:clamp(3.2rem,6vw,7rem);line-height:1.1;
+  font-weight:600;letter-spacing:.06em;text-shadow:0 4px 34px rgba(0,0,0,.6);}
+.cover h1 small{display:block;margin-top:1.1rem;font-family:var(--serif-en);
+  font-size:clamp(16px,1.1vw,22px);font-weight:400;letter-spacing:.3em;
+  text-transform:uppercase;color:rgba(247,237,220,.66);text-shadow:none;}
+.cover .byline{margin:1.2rem 0 0;font-size:clamp(20px,1.35vw,28px);
+  letter-spacing:.06em;color:rgba(247,237,220,.86);}
+.cover .rule{width:clamp(70px,6vw,104px);height:2px;margin:1.9rem 0 1.6rem;
+  background:linear-gradient(90deg,var(--accent),rgba(169,118,42,.12));}
+.cover .tagline{margin:0;max-width:44ch;font-size:clamp(21px,1.5vw,30px);
+  line-height:1.74;color:rgba(247,237,220,.82);}
+
+/* ==================== 分段页（两段交界） ==================== */
+.slide.divider{justify-content:center;}
+.slide.divider .s-art{position:absolute;inset:0;z-index:-2;
+  background-image:
+    radial-gradient(64% 54% at 50% 50%, rgba(255,255,255,.74), transparent 70%),
+    linear-gradient(180deg,var(--a22),transparent 34%),
+    linear-gradient(0deg,var(--a22),transparent 34%);}
+/* 底部主色色带：让观众一眼看出「换段了」 */
+.slide.divider::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;
+  background:linear-gradient(90deg,var(--main),var(--a08));}
+.divider .s-body{gap:clamp(16px,2.6vh,32px);}
+/* 描边印章样式的小标 */
+.divider .mark{display:inline-flex;align-items:center;justify-content:center;
+  padding:.52rem 1.1rem;border:1px solid var(--main);border-radius:2px;
+  font-family:var(--serif-en);font-size:clamp(15px,.94vw,21px);letter-spacing:.36em;
+  text-transform:uppercase;color:var(--main);opacity:.9;text-indent:.36em;}
+.divider h2{margin:0;font-size:clamp(2.4rem,3.2vw,3.6rem);font-weight:600;
+  line-height:1.34;letter-spacing:.05em;color:var(--ink);text-wrap:balance;}
+.divider .sub{margin:0;max-width:38ch;font-size:clamp(1.6rem,1.5vw,2rem);
+  line-height:1.6;color:var(--ink-faint);}
+
+/* ==================== 结语 ==================== */
+.slide.closing{justify-content:center;}
+.slide.closing .s-art{position:absolute;inset:0;z-index:-2;
+  background-image:
+    radial-gradient(58% 52% at 50% 52%, rgba(255,255,255,.72), transparent 70%),
+    linear-gradient(180deg,var(--a08),transparent 50%);}
+.closing .quote{margin:0;max-width:30ch;font-size:clamp(2.4rem,3vw,3.5rem);
+  font-weight:600;line-height:1.44;letter-spacing:.04em;color:var(--ink);text-wrap:balance;}
+.closing .quote em{font-style:normal;color:var(--main);}
+.closing .sign{margin:clamp(22px,3.4vh,42px) 0 0;font-size:clamp(18px,1.15vw,24px);
+  letter-spacing:.22em;color:var(--ink-faint);}
+.closing .sign::before{content:"";display:block;width:clamp(56px,4.6vw,84px);height:1px;
+  margin:0 auto clamp(20px,3vh,36px);background:var(--rule);}
+
+/* ==================== 固定装饰：进度条 + 页码 + 裁切角标 ==================== */
+/* 一对对角裁切标记：给整支片子一个稳定的"成片框"，
+   静态、极轻，不跟内容抢。深挖段会换成主色。 */
+#deck::before,#deck::after{content:"";position:fixed;z-index:19;
+  width:clamp(18px,1.6vw,30px);height:clamp(18px,1.6vw,30px);
+  pointer-events:none;border:1px solid var(--rule);}
+#deck::before{left:clamp(14px,1.3vw,26px);top:clamp(14px,1.3vw,26px);
+  border-right:none;border-bottom:none;}
+#deck::after{right:clamp(14px,1.3vw,26px);bottom:clamp(14px,1.3vw,26px);
+  border-left:none;border-top:none;}
+#progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:20;background:rgba(220,205,178,.5);}
+#progress i{display:block;height:100%;width:0;background:var(--main);opacity:.7;
+  transition:width .18s linear;}
+#pg{position:fixed;right:clamp(18px,1.7vw,32px);bottom:clamp(14px,1.7vh,26px);z-index:20;
+  font-family:var(--serif-en);font-size:clamp(16px,1vw,22px);letter-spacing:.2em;
+  color:var(--ink-faint);opacity:.62;font-variant-numeric:tabular-nums;}
+
+/* ============ 打印 / 导出 PDF ============ */
+@media print{
+  html.js body{overflow:visible;height:auto;}
+  html.js #deck{height:auto;overflow:visible;}
+  html.js .slide{height:auto;min-height:auto;opacity:1!important;transition:none!important;}
+  .slide{padding:16mm 18mm;break-inside:avoid;page-break-inside:avoid;break-after:page;}
+  #progress,#pg{display:none!important;}
+  #deck::before,#deck::after{display:none!important;}
+  .cover .s-art,.cover .scrim,.cover .vig,.cover .scene,.cover .scene *{display:none!important;}
+  .slide.cover{background:#3a2e3c;}
+  /* 版式装饰（大引号 / 点阵 / 斜线网 / 同心圆）不进纸面，省墨也更干净 */
+  .slide::before{display:none!important;}
+  .slide[data-layout="duo"] .pts{grid-template-columns:1fr;}
+  .slide[data-layout="layers"] .pts li{width:100%!important;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"><i></i></div>
+<div id="pg">1 / 1</div>
+
+<main id="deck">
+<!-- SLIDES:START -->
+
+  <section class="slide cover" id="s-cover" data-seg="封面">
+<div class="s-art"></div>
+    <div class="scene">
+      <div class="ground"></div>
+      <svg class="city" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="wglass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#9fd8e4" stop-opacity=".30"/>
+            <stop offset=".45" stop-color="#6fb3c6" stop-opacity=".20"/>
+            <stop offset="1" stop-color="#3d7d92" stop-opacity=".34"/>
+          </linearGradient>
+        </defs>
+        <g class="far">
+          <rect class="slab" x="13.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="24.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="24.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="24.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="24.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="97.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="108.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="108.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="108.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="108.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="181.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="192.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="192.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="192.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="192.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="265.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="276.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="276.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="276.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="276.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="349.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="360.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="360.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="360.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="360.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="433.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="444.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="444.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="444.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="444.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="517.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="528.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="528.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="528.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="528.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="601.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="612.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="612.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="612.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="612.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="685.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="696.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="696.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="696.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="696.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="769.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="780.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="780.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="780.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="780.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="853.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="864.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="864.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="864.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="864.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="937.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="948.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="948.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="948.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="948.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="1021.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="1032.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="1032.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="1032.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="1032.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="1105.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="1116.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="1116.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="1116.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="1116.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="1189.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="1200.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="1200.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="1200.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="1200.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="1273.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="1284.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="1284.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="1284.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="1284.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="1357.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="1368.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="1368.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="1368.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="1368.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="1441.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="1452.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="1452.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="1452.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="1452.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="1525.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="1536.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="1536.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="1536.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="1536.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="1609.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="1620.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="1620.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="1620.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="1620.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="1693.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="1704.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="1704.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="1704.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="1704.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="1777.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="1788.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="1788.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="1788.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="1788.0" y="424.0" width="8" height="13"/>
+          <rect class="slab" x="1861.0" y="280.0" width="30" height="190"/>
+          <rect class="win" x="1872.0" y="304.0" width="8" height="13"/>
+          <rect class="win" x="1872.0" y="344.0" width="8" height="13"/>
+          <rect class="win" x="1872.0" y="384.0" width="8" height="13"/>
+          <rect class="win" x="1872.0" y="424.0" width="8" height="13"/>
+        </g>
+        <g class="near">
+          <rect class="slab" x="-29.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M-28.0 185.0 H16.0"/>
+          <rect class="win" x="-20.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="-20.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="-20.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="-20.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="-20.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="-20.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="-2.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="-2.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="-2.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="-2.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="-2.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="-2.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="55.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M56.0 185.0 H100.0"/>
+          <rect class="win" x="64.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="64.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="64.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="64.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="64.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="64.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="82.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="82.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="82.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="82.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="82.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="82.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="139.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M140.0 185.0 H184.0"/>
+          <rect class="win" x="148.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="148.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="148.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="148.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="148.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="148.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="166.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="166.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="166.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="166.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="166.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="166.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="223.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M224.0 185.0 H268.0"/>
+          <rect class="win" x="232.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="232.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="232.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="232.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="232.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="232.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="250.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="250.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="250.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="250.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="250.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="250.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="307.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M308.0 185.0 H352.0"/>
+          <rect class="win" x="316.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="316.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="316.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="316.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="316.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="316.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="334.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="334.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="334.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="334.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="334.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="334.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="391.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M392.0 185.0 H436.0"/>
+          <rect class="win" x="400.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="400.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="400.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="400.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="400.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="400.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="418.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="418.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="418.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="418.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="418.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="418.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="475.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M476.0 185.0 H520.0"/>
+          <rect class="win" x="484.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="484.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="484.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="484.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="484.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="484.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="502.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="502.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="502.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="502.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="502.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="502.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="559.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M560.0 185.0 H604.0"/>
+          <rect class="win" x="568.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="568.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="568.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="568.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="568.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="568.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="586.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="586.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="586.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="586.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="586.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="586.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="643.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M644.0 185.0 H688.0"/>
+          <rect class="win" x="652.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="652.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="652.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="652.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="652.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="652.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="670.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="670.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="670.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="670.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="670.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="670.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="727.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M728.0 185.0 H772.0"/>
+          <rect class="win" x="736.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="736.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="736.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="736.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="736.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="736.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="754.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="754.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="754.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="754.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="754.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="754.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="811.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M812.0 185.0 H856.0"/>
+          <rect class="win" x="820.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="820.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="820.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="820.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="820.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="820.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="838.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="838.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="838.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="838.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="838.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="838.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="895.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M896.0 185.0 H940.0"/>
+          <rect class="win" x="904.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="904.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="904.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="904.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="904.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="904.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="922.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="922.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="922.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="922.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="922.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="922.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="979.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M980.0 185.0 H1024.0"/>
+          <rect class="win" x="988.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="988.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="988.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="988.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="988.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="988.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="1006.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1006.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1006.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1006.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1006.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1006.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="1063.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M1064.0 185.0 H1108.0"/>
+          <rect class="win" x="1072.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1072.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1072.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1072.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1072.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1072.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="1090.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1090.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1090.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1090.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1090.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1090.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="1147.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M1148.0 185.0 H1192.0"/>
+          <rect class="win" x="1156.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1156.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1156.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1156.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1156.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1156.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="1174.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1174.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1174.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1174.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1174.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1174.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="1231.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M1232.0 185.0 H1276.0"/>
+          <rect class="win" x="1240.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1240.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1240.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1240.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1240.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1240.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="1258.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1258.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1258.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1258.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1258.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1258.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="1315.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M1316.0 185.0 H1360.0"/>
+          <rect class="win" x="1324.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1324.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1324.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1324.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1324.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1324.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="1342.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1342.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1342.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1342.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1342.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1342.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="1399.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M1400.0 185.0 H1444.0"/>
+          <rect class="win" x="1408.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1408.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1408.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1408.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1408.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1408.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="1426.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1426.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1426.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1426.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1426.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1426.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="1483.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M1484.0 185.0 H1528.0"/>
+          <rect class="win" x="1492.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1492.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1492.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1492.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1492.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1492.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="1510.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1510.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1510.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1510.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1510.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1510.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="1567.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M1568.0 185.0 H1612.0"/>
+          <rect class="win" x="1576.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1576.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1576.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1576.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1576.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1576.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="1594.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1594.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1594.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1594.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1594.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1594.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="1651.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M1652.0 185.0 H1696.0"/>
+          <rect class="win" x="1660.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1660.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1660.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1660.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1660.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1660.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="1678.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1678.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1678.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1678.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1678.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1678.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="1735.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M1736.0 185.0 H1780.0"/>
+          <rect class="win" x="1744.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1744.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1744.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1744.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1744.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1744.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="1762.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1762.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1762.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1762.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1762.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1762.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="1819.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M1820.0 185.0 H1864.0"/>
+          <rect class="win" x="1828.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1828.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1828.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1828.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1828.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1828.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="1846.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1846.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1846.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1846.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1846.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1846.0" y="412.0" width="10" height="15"/>
+          <rect class="slab" x="1903.0" y="170.0" width="46" height="300"/>
+          <path class="roof" d="M1904.0 185.0 H1948.0"/>
+          <rect class="win" x="1912.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1912.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1912.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1912.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1912.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1912.0" y="412.0" width="10" height="15"/>
+          <rect class="win" x="1930.0" y="212.0" width="10" height="15"/>
+          <rect class="win" x="1930.0" y="252.0" width="10" height="15"/>
+          <rect class="win" x="1930.0" y="292.0" width="10" height="15"/>
+          <rect class="win" x="1930.0" y="332.0" width="10" height="15"/>
+          <rect class="win" x="1930.0" y="372.0" width="10" height="15"/>
+          <rect class="win" x="1930.0" y="412.0" width="10" height="15"/>
+        </g>
+        <g class="craft">
+          <circle class="trail" cx="1120.0" cy="322.0" r="1.10" opacity="0.14"/>
+          <circle class="trail" cx="1138.4" cy="305.8" r="1.21" opacity="0.17"/>
+          <circle class="trail" cx="1157.2" cy="290.2" r="1.32" opacity="0.19"/>
+          <circle class="trail" cx="1176.2" cy="275.2" r="1.43" opacity="0.22"/>
+          <circle class="trail" cx="1195.6" cy="260.8" r="1.53" opacity="0.24"/>
+          <circle class="trail" cx="1215.4" cy="247.0" r="1.64" opacity="0.27"/>
+          <circle class="trail" cx="1235.4" cy="233.9" r="1.75" opacity="0.29"/>
+          <circle class="trail" cx="1255.8" cy="221.4" r="1.86" opacity="0.32"/>
+          <circle class="trail" cx="1276.5" cy="209.4" r="1.97" opacity="0.34"/>
+          <circle class="trail" cx="1297.5" cy="198.1" r="2.08" opacity="0.37"/>
+          <circle class="trail" cx="1318.9" cy="187.4" r="2.19" opacity="0.39"/>
+          <circle class="trail" cx="1340.5" cy="177.3" r="2.30" opacity="0.42"/>
+          <circle class="trail" cx="1362.5" cy="167.8" r="2.40" opacity="0.44"/>
+          <circle class="trail" cx="1384.9" cy="159.0" r="2.51" opacity="0.47"/>
+          <circle class="trail" cx="1407.5" cy="150.7" r="2.62" opacity="0.49"/>
+          <circle class="trail" cx="1430.5" cy="143.1" r="2.73" opacity="0.52"/>
+          <circle class="trail" cx="1453.8" cy="136.0" r="2.84" opacity="0.54"/>
+          <circle class="trail" cx="1477.4" cy="129.6" r="2.95" opacity="0.57"/>
+          <circle class="trail" cx="1501.4" cy="123.8" r="3.06" opacity="0.59"/>
+          <circle class="trail" cx="1525.6" cy="118.6" r="3.17" opacity="0.62"/>
+          <circle class="trail" cx="1550.2" cy="114.1" r="3.27" opacity="0.64"/>
+          <circle class="trail" cx="1575.2" cy="110.1" r="3.38" opacity="0.67"/>
+          <circle class="trail" cx="1600.4" cy="106.7" r="3.49" opacity="0.69"/>
+          <circle class="trail" cx="1626.0" cy="104.0" r="3.60" opacity="0.72"/>
+          <ellipse class="halo" cx="1646" cy="98" rx="52" ry="26" transform="rotate(-16 1646 98)"/>
+          <ellipse class="body" cx="1646" cy="98" rx="27" ry="8.5" transform="rotate(-16 1646 98)"/>
+        </g>
+      </svg>
+      <div class="wall"></div>
+    </div>
+    <div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker"><b>讲解版</b><span class="dot">·</span><span>叶夫根尼·扎米亚京</span></p>
+      <h1>我们<small>Мы</small></h1>
+      <p class="byline">叶夫根尼·扎米亚京 · 一九二〇—一九二一</p>
+      <div class="rule"></div>
+      <p class="tagline">你读过《一九八四》，但它的源头你未必读过</p>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="steps" id="s-02" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>它从哪来</span></p>
+        <h2>写这本书的人，本职是造船工程师</h2>
+      </div>
+      <ul class="pts">
+        <li><b class="lb">01</b>一九〇五年入党，被捕、流放</li>
+        <li><b class="lb">02</b>一九一六年被派去英国造破冰船</li>
+        <li><b class="lb">03</b>一九二〇到二一年，写成了它</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="stats" id="s-03" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>它发不出去</span></p>
+        <h2>这本俄国小说，在自己国家迟到了六十七年</h2>
+      </div>
+      <ul class="pts">
+        <li><em>一九二四</em> 最早的版本是英文，在纽约</li>
+        <li><em>一九五二</em> 俄文全本才在纽约印出来</li>
+        <li><em>一九八八</em> 苏联自己的《旗》杂志连载</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="duo" id="s-04" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>开场：一份写给外星人的报告</span></p>
+        <h2>它先是一份自我感觉良好的工作报告</h2>
+      </div>
+      <ul class="pts">
+        <li><b class="lb">通常记得的</b>对极权的一份控诉</li>
+        <li><b class="lb">真正读到的</b>一个拥护者写给外星人的报告</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="plain" id="s-05" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>城里的一天</span></p>
+        <h2>自由是被一件一件拿走的，每一件都像恩惠</h2>
+      </div>
+      <ul class="pts">
+        <li>房子是玻璃造的，睡觉也不拉窗帘</li>
+        <li>什么时候散步、走多快，写在戒律表上</li>
+        <li>吃的食品从石油里来，一口要嚼五十下</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="statement" id="s-06" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>最狠的一台手术</span></p>
+        <h2>它把治好一个人和毁掉一个人，写成了同一件事</h2>
+      </div>
+      <ul class="pts">
+        <li>医生给出的诊断是：他得了想象力</li>
+        <li>治疗办法是切掉那根神经，术后判为痊愈</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="plain" id="s-07" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>结局：他痊愈了</span></p>
+        <h2>最后一页，他平静地出卖了所有人</h2>
+      </div>
+      <ul class="pts">
+        <li>他接受手术，不再痛苦</li>
+        <li>他供出了 I-330 和其他人的名字</li>
+        <li>他看着反抗者被处决，觉得理所当然</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide divider" id="s-08" data-seg="导读">
+    <div class="s-art"></div>
+    <div class="s-body center">
+      <p class="mark">深挖</p>
+      <h2>故事讲完了，我们换个问题</h2>
+      <p class="sub">它到底在写什么，为什么后来的人吵了七十年</p>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="plain" id="s-09" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>加深 · 一个代词在打架</span></p>
+        <h2>整本书的题目，是一场语法上的争夺</h2>
+      </div>
+      <ul class="pts">
+        <li>书名是第一人称复数：我们</li>
+        <li>叙述是第一人称单数：我</li>
+        <li>两个代词在同一句里互相改写</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="duo" id="s-10" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>加深 · 先有诊断，才有手术</span></p>
+        <h2>可怕的不是手术，是它前面那张诊断书</h2>
+      </div>
+      <ul class="pts">
+        <li><b class="lb">我们记得的</b>那台切掉想象力的手术</li>
+        <li><b class="lb">容易漏掉的</b>它前面那张诊断书</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="statement" id="s-11" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>加深 · 最自由的人，作者不写她的心里</span></p>
+        <h2>全书最自由的一个人，作者从不写她在想什么</h2>
+      </div>
+      <ul class="pts">
+        <li>I-330 每次出场，只有动作和台词</li>
+        <li>读者从来没有进过她的脑子</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="layers" id="s-12" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>升华 · 墙的三层</span></p>
+        <h2>这本书里的墙，从来不是在保护人</h2>
+      </div>
+      <ul class="pts">
+        <li>第一层｜墙挡住的，是墙外的野地</li>
+        <li>第二层｜墙挡住的，是没法计算的东西</li>
+        <li>第三层｜它真正护着的，是那套世界观</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="quote" id="s-13" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>升华 · 没有最后一个数</span></p>
+        <h2>数字是无限的，那你为什么说这是最后一场革命</h2>
+      </div>
+      <ul class="pts">
+        <li>—— 书里 I-330 反问 D-503 的那一段</li>
+        <li>这本书里最锋利的一次反驳，用的正是数学</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="steps" id="s-14" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>扩展 · 它是从船厂里长出来的</span></p>
+        <h2>他写统一国的那双眼睛，是在英国练出来的</h2>
+      </div>
+      <ul class="pts">
+        <li><b class="lb">01</b>一九一六年，他被派到泰恩河畔造破冰船</li>
+        <li><b class="lb">02</b>在那儿，他看见劳动被切成标准动作</li>
+        <li><b class="lb">03</b>同一年他动笔写《岛民》，讽刺英国生活</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="duo" id="s-15" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>扩展 · 它到底在说谁</span></p>
+        <h2>它到底在骂谁，一九四六年就有过一场公开争论</h2>
+      </div>
+      <ul class="pts">
+        <li><b class="lb">通常的读法</b>它预言了苏联的结局</li>
+        <li><b class="lb">更麻烦的一层</b>作者自己说，他写的是「任何国家」</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="cards" id="s-16" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>扩展 · 它生了谁</span></p>
+        <h2>后来的三本书，都在这本书划出的坐标里</h2>
+      </div>
+      <ul class="pts">
+        <li>《美丽新世界》｜赫胥黎说他没读过，评论界不信</li>
+        <li>《一九八四》｜奥威尔亲自给它写过书评</li>
+        <li>《自动钢琴》｜冯内古特承认自己抄了前者</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="plain" id="s-17" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>批判 · 「预言」把它说小了</span></p>
+        <h2>把它读成预言，反而放过了它真正在说的</h2>
+      </div>
+      <ul class="pts">
+        <li>它动笔的时候，列宁还在世，谈不上影射斯大林</li>
+        <li>它推的不是某个政权的下一步</li>
+        <li>它推的是一种想法走到尽头的样子</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="statement" id="s-18" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>批判 · 它想象不出不强迫的我们</span></p>
+        <h2>这本书里的「我们」，只以一种面貌出现过</h2>
+      </div>
+      <ul class="pts">
+        <li>集合在书里只有一副面孔：吃掉个人</li>
+        <li>于是自由和归属，被写成了二选一</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="question" id="s-19" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>批判 · 一个被当成可怜的要求</span></p>
+        <h2>她只想要一个孩子，书里为什么只给了同情</h2>
+      </div>
+      <ul class="pts">
+        <li>她的愿望在制度的表格里没有格子可填</li>
+        <li>小说同情她，却没有把它当成一个主张</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide closing" id="s-end" data-seg="深挖">
+    <div class="s-art"></div>
+    <div class="s-body center">
+      <p class="quote"><em>它写的不是谁会被治好，是一个人怎样同意了自己被治好</em></p>
+      <p class="sign">我们 · 讲解版完</p>
+    </div>
+  </section>
+
+<!-- SLIDES:END -->
+</main>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var deck = document.getElementById('deck');
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var bar = document.querySelector('#progress i');
+  var pg = document.getElementById('pg');
+  var cur = 0;
+
+  function render(){
+    var i = 0, best = Infinity;
+    for (var k = 0; k < slides.length; k++){
+      var d = Math.abs(slides[k].offsetTop - deck.scrollTop);
+      if (d < best){ best = d; i = k; }
+    }
+    if (i !== cur){ cur = i; }
+    slides.forEach(function(s, k){ s.classList.toggle('is-on', k === i); });
+    pg.textContent = (i + 1) + ' / ' + slides.length;
+    var max = deck.scrollHeight - deck.clientHeight;
+    bar.style.width = (max > 0 ? (deck.scrollTop / max * 100) : 0) + '%';
+  }
+
+  function go(n){
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    deck.scrollTo({ top: slides[n].offsetTop, behavior: 'smooth' });
+  }
+
+  deck.addEventListener('scroll', function(){ window.requestAnimationFrame(render); }, { passive: true });
+  window.addEventListener('resize', render);
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter'){
+      e.preventDefault(); go(cur + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'Backspace'){
+      e.preventDefault(); go(cur - 1);
+    } else if (e.key === 'Home'){ e.preventDefault(); go(0); }
+    else if (e.key === 'End'){ e.preventDefault(); go(slides.length - 1); }
+  });
+
+  // 触屏上下滑：交给原生滚动 + scroll-snap
+  render();
+  window.requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

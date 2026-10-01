@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  讲解版笔记骨架（reading-notes-videopage skill）
+  ------------------------------------------------------------
+  定位：一支视频，两个段落
+    第一段「导读」= 讲给没读过的人听，让人看懂这本书
+    第二段「深挖」= 讲给读过的人听，加深 / 升华 / 扩展 / 批判
+  用途：既能在电脑上快速翻看，更是「讲解视频」的画面来源。
+  交互：滚轮 / 方向键 / 空格翻页；顶部细进度条 + 右下角页码。
+  规则：
+   1. 只改标了 [替换] 的地方；CSS 与 JS 不要动
+   2. 文件名 = 中文书名 + "_讲解版.html"
+   3. 四种特殊页：cover（封面）/ divider（分段页）/ closing（结语），
+      以及 9 种内容版式：plain / statement / quote / duo / stats /
+      steps / cards / layers / question（详见 CSS「版式系统」一节）。
+      由讲稿头部第二个字段决定，生成器打出 data-layout
+   4. 一页只装「1 个主论点 + 最多 3 条支撑」，屏上合计 ≤92 字；超了就拆页
+   5. 正文字号不得小于 32px（1080p 下手机也看得清）；放不下就拆页，绝不压字号
+   6. 禁止引入任何外部资源（字体 / 图片 / JS 库），装饰一律纯 CSS 绘制
+   7. 版式装饰必须是**静态**的，一个动画都不许加 —— 视频逐页截图取画面
+  ------------------------------------------------------------
+  结构契约（视频流水线依赖，勿改）：
+   #deck 容器 + section.slide（类名 slide）；.s-body 供溢出审计（可省略但有更安全）
+  注意：注释里不要写出 slide 的 class 字面量（引号形式），
+  索引脚本按字面量数页，会多算一页。
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《小英雄雨来》· 讲解版</title>
+<meta name="description" content="前半段把课文讲清楚，后半段专门说它的写法、来历，以及课堂上最容易跳过去的东西">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#544c40; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* [替换] 主色 + 点缀色：按 12 类配色表改（02 文学小说 = 紫褐） */
+  --main:#c2922f; --accent:#8a5a3a;
+  /* 主色的透明度阶梯（8 位十六进制，末两位是 alpha）。
+     生成器会按 --main 自动重算这四项 —— 换书换分类时，
+     引号水印 / 点阵 / 斜线网 / 同心圆 / 层叠条会一起变色，
+     不会残留上一本书的颜色。手改主色时记得同步这四个。 */
+  --a08:#c2922f14; --a15:#c2922f26; --a22:#c2922f38; --a30:#c2922f4C;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow:0 1px 2px rgba(80,64,40,.05),0 10px 30px rgba(80,64,40,.07);
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.78), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.5), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.32), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.6;letter-spacing:.012em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{ /* 纸纤维噪点 */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.42;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.26'/%3E%3C/svg%3E");
+}
+
+/* ============ 无 JS 降级：退化为普通纵向文档 ============ */
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+html.js .slide{opacity:0;transition:opacity .26s ease-out;}
+html.js .slide.is-on{opacity:1;}
+@media (prefers-reduced-motion:reduce){html.js .slide{transition:none;}}
+
+/* ==================== 舞台 ==================== */
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(46px,6.4vh,84px) clamp(46px,7vw,150px) clamp(60px,8vh,104px);
+  overflow:hidden;isolation:isolate;border-bottom:1px solid var(--rule-soft);
+}
+/* 正文区：一屏放下；万一略高可独立细滚，绝不裁切文字 */
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:thin;}
+.s-body.center{justify-content:center;text-align:center;align-items:center;}
+
+/* ==================== 页眉 ==================== */
+.s-head{flex:0 0 auto;margin-bottom:clamp(22px,3.6vh,48px);}
+.kicker{display:flex;align-items:center;gap:.8rem;margin:0 0 clamp(12px,1.8vh,22px);
+  font-family:var(--serif-en);font-size:clamp(15px,.9vw,20px);letter-spacing:.3em;
+  text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:clamp(28px,2.6vw,46px);height:2px;background:var(--main);opacity:.5;}
+.kicker b{color:var(--ink-soft);font-weight:600;letter-spacing:.16em;text-transform:none;font-family:var(--serif);}
+.kicker .dot{opacity:.45;}
+
+/* ============ 两段的视觉区分 ============
+   深挖层的页眉标记由「细横线」换成「实心方块」，页脚再多一条主色窄带；
+   读者翻到这儿能立刻感知：换段了，语气也要变了。 */
+.slide[data-seg="深挖"] .kicker::before{width:11px;height:11px;border-radius:2px;
+  background:var(--main);opacity:.8;}
+.slide[data-seg="深挖"] .kicker b{color:var(--main);}
+.slide[data-seg="深挖"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;
+  background:linear-gradient(90deg,var(--main),var(--a08));}
+
+/* ==================== 大标题（主论点） ==================== */
+.s-head h2{
+  margin:0;font-size:clamp(2.6rem,3.4vw,4rem);font-weight:600;
+  line-height:1.32;letter-spacing:.025em;color:var(--ink);text-wrap:balance;
+}
+.s-head h2 em{font-style:normal;color:var(--main);}
+
+/* ==================== 支撑条目 ==================== */
+.pts{list-style:none;margin:clamp(6px,1vh,14px) 0 0;padding:0;display:grid;gap:clamp(16px,2.4vh,30px);}
+.pts li{
+  position:relative;padding-left:clamp(38px,3.1vw,56px);
+  font-size:clamp(2rem,1.9vw,2.3rem);line-height:1.5;color:var(--ink-soft);
+}
+.pts li::before{
+  content:"";position:absolute;left:0;top:.66em;
+  width:clamp(20px,1.7vw,30px);height:2px;background:var(--main);opacity:.5;
+}
+.pts li b{color:var(--ink);font-weight:600;}
+
+/* ==================== 版式系统（9 种） ====================
+   讲稿头部第二个字段即版式名，生成器据此给 .slide 打 data-layout。
+   版式只改变「怎么排」，不改变「放什么」——内容红线一条不变：
+   1 主论点 + ≤3 支撑 / 正文 ≥32px / 屏上 ≤92 字 / 论点 ≤34 字。
+
+   ⚠ 所有装饰都是纯 CSS 静态绘制，一律不含动画。
+   视频靠逐页截图取画面，有动画就会抓到中间帧。
+   ⚠ 各版式的 ::before 只作装饰（z-index:-1），::after 留给深挖段色带，
+   两者别抢。 */
+
+/* ---- 1 · plain　基准：左对齐标题 + 缩进列表 ---------------- */
+/* 左侧一条装订线，让文字"落"在格子里，不是浮在纸上 */
+.slide[data-layout="plain"] .s-body{
+  border-left:1px solid var(--rule-soft);
+  padding-left:clamp(22px,2.4vw,48px);}
+
+/* ---- 2 · statement　大字陈述：整页一句，支撑降为底部注解 ---- */
+.slide[data-layout="statement"] .s-body{
+  justify-content:center;align-items:center;text-align:center;}
+.slide[data-layout="statement"] .s-head{margin-bottom:clamp(26px,4.2vh,54px);}
+.slide[data-layout="statement"] .s-head h2{
+  font-size:clamp(2.9rem,4.5vw,5.2rem);line-height:1.28;max-width:24ch;}
+.slide[data-layout="statement"] .pts{
+  justify-items:center;gap:clamp(12px,1.8vh,22px);margin-top:0;}
+.slide[data-layout="statement"] .pts li{
+  padding-left:0;text-align:center;font-size:clamp(1.7rem,1.72vw,2.1rem);
+  line-height:1.6;color:var(--ink-faint);}
+.slide[data-layout="statement"] .pts li::before{display:none;}
+.slide[data-layout="statement"] .pts li b{color:var(--main);}
+.slide[data-layout="statement"]::before{
+  content:"";position:absolute;z-index:-1;left:50%;top:clamp(34px,6vh,78px);
+  transform:translateX(-50%);width:clamp(64px,7.4vw,148px);height:3px;opacity:.5;
+  background:linear-gradient(90deg,transparent,var(--main),transparent);}
+
+/* ---- 3 · quote　引文：衬线大字 + 出处 + 注解 ----------------- */
+.slide[data-layout="quote"] .s-body{justify-content:center;}
+.slide[data-layout="quote"] .s-head{margin-bottom:clamp(10px,1.6vh,22px);}
+.slide[data-layout="quote"] .s-head h2{
+  font-size:clamp(2.5rem,3.6vw,4.4rem);line-height:1.38;
+  font-weight:600;letter-spacing:.02em;max-width:26ch;}
+.slide[data-layout="quote"] .pts{
+  margin-top:clamp(24px,3.6vh,48px);padding-top:clamp(20px,3vh,38px);
+  gap:clamp(10px,1.5vh,18px);border-top:1px solid var(--rule);}
+.slide[data-layout="quote"] .pts li{
+  padding-left:0;font-size:clamp(1.8rem,1.75vw,2.15rem);line-height:1.6;
+  letter-spacing:.04em;color:var(--ink-faint);}
+.slide[data-layout="quote"] .pts li::before{display:none;}
+.slide[data-layout="quote"] .pts li:first-child{color:var(--ink-soft);}
+/* 一个巨大的主色引号，压在左上方当水印 */
+.slide[data-layout="quote"]::before{
+  content:"\201C";position:absolute;z-index:-1;pointer-events:none;
+  left:clamp(16px,2.6vw,52px);top:clamp(-76px,-5vh,-8px);
+  font-family:var(--serif-en);font-size:clamp(240px,27vw,540px);line-height:1;
+  color:var(--main);opacity:.085;}
+
+/* ---- 4 · duo　双栏对照：左弱（旧/误解）右强（新/实情） ------- */
+.slide[data-layout="duo"] .s-head{margin-bottom:clamp(24px,3.8vh,48px);}
+.slide[data-layout="duo"] .pts{
+  grid-template-columns:1fr 1fr;column-gap:clamp(34px,4.6vw,110px);
+  row-gap:clamp(16px,2.4vh,30px);margin-top:clamp(8px,1.4vh,20px);}
+.slide[data-layout="duo"] .pts li{
+  padding:clamp(10px,1.6vh,22px) 0 clamp(10px,1.6vh,22px) clamp(20px,1.9vw,38px);
+  border-left:3px solid var(--main);opacity:.48;
+  font-size:clamp(1.75rem,1.95vw,2.4rem);line-height:1.48;}
+.slide[data-layout="duo"] .pts li::before{display:none;}
+.slide[data-layout="duo"] .pts li:nth-child(even){opacity:1;}
+.slide[data-layout="duo"] .pts li:nth-child(even) b{color:var(--main);}
+/* 「标签｜正文」里的标签：小字、mono、加字距 */
+.slide[data-layout="duo"] .pts li .lb{
+  display:block;margin-bottom:.5em;font-family:var(--serif-en);
+  font-size:clamp(16px,1.1vw,24px);font-weight:400;letter-spacing:.26em;
+  color:var(--ink-faint);}
+.slide[data-layout="duo"] .pts li:nth-child(even) .lb{color:var(--main);opacity:.85;}
+
+/* ---- 5 · stats　数字横条：==数字== 放大成主色大字 ------------ */
+.slide[data-layout="stats"] .s-head{margin-bottom:clamp(18px,3vh,40px);}
+.slide[data-layout="stats"] .pts{
+  grid-template-columns:repeat(auto-fit,minmax(min(232px,100%),1fr));
+  column-gap:clamp(26px,3.4vw,72px);row-gap:clamp(18px,2.6vh,34px);
+  margin-top:clamp(14px,2.2vh,32px);align-items:start;}
+.slide[data-layout="stats"] .pts li{
+  padding-left:0;padding-top:clamp(16px,2.6vh,34px);
+  border-top:2px solid var(--rule);
+  font-size:clamp(1.7rem,1.7vw,2.05rem);line-height:1.55;color:var(--ink-soft);}
+.slide[data-layout="stats"] .pts li::before{display:none;}
+.slide[data-layout="stats"] .pts li em{
+  display:block;margin-bottom:.28em;font-style:normal;font-weight:600;
+  font-family:var(--serif-en);font-size:clamp(2.6rem,4.1vw,4.8rem);
+  line-height:1.04;letter-spacing:-.01em;color:var(--main);}
+/* 点阵铺在右上角，给数字页一点"图表纸"的质感 */
+.slide[data-layout="stats"]::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  right:0;top:0;width:32vw;height:42vh;opacity:.2;
+  background-image:radial-gradient(var(--main) 1.6px,transparent 1.7px);
+  background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(70% 70% at 100% 0%,#000,transparent 72%);
+  mask-image:radial-gradient(70% 70% at 100% 0%,#000,transparent 72%);}
+
+/* ---- 6 · steps　横向递进：一根细线串起 ≤3 个节点 ------------ */
+.slide[data-layout="steps"] .s-head{margin-bottom:clamp(20px,3.2vh,44px);}
+.slide[data-layout="steps"] .pts{
+  grid-auto-flow:column;grid-auto-columns:1fr;
+  column-gap:clamp(20px,2.6vw,56px);row-gap:0;
+  margin-top:clamp(30px,4.6vh,62px);position:relative;}
+.slide[data-layout="steps"] .pts::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--rule);}
+.slide[data-layout="steps"] .pts li{
+  padding-left:0;padding-right:clamp(10px,1.2vw,26px);
+  padding-top:clamp(26px,3.6vh,46px);
+  font-size:clamp(1.7rem,1.8vw,2.2rem);line-height:1.5;}
+/* 节点方块骑在横线上：第 1 个实心，越往后越轻 —— 表示推进 */
+.slide[data-layout="steps"] .pts li::before{
+  content:"";left:0;top:-6px;width:12px;height:12px;border-radius:2px;
+  background:var(--main);opacity:.9;}
+.slide[data-layout="steps"] .pts li:nth-child(2)::before{
+  background:var(--paper);box-shadow:inset 0 0 0 2px var(--main);opacity:.8;}
+.slide[data-layout="steps"] .pts li:nth-child(3)::before{
+  background:var(--paper);box-shadow:inset 0 0 0 2px var(--main);opacity:.5;}
+/* 节点序号（生成器按顺序注入） */
+.slide[data-layout="steps"] .pts li .lb{
+  display:block;margin-bottom:.7em;font-family:var(--serif-en);
+  font-size:clamp(15px,1vw,22px);letter-spacing:.24em;color:var(--ink-faint);}
+
+/* ---- 7 · cards　卡片格：一条支撑一张直角卡 ------------------- */
+.slide[data-layout="cards"] .s-head{margin-bottom:clamp(20px,3.2vh,44px);}
+.slide[data-layout="cards"] .pts{
+  grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));
+  column-gap:clamp(20px,2.4vw,48px);row-gap:clamp(18px,2.6vh,34px);
+  margin-top:clamp(14px,2.2vh,32px);}
+.slide[data-layout="cards"] .pts li{
+  padding:clamp(24px,3.2vh,42px) clamp(20px,1.9vw,36px);
+  background:rgba(255,255,255,.5);border:1px solid var(--rule);
+  border-top:3px solid var(--main);border-radius:3px;
+  font-size:clamp(1.65rem,1.72vw,2.1rem);line-height:1.55;}
+.slide[data-layout="cards"] .pts li::before{display:none;}
+.slide[data-layout="cards"] .pts li b{color:var(--main);}
+/* 左下角斜线网，跟卡片的直角形成呼应。
+   注意：遮罩圆心必须落在元素可见范围内，否则整块被裁没了 */
+.slide[data-layout="cards"]::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:0;bottom:0;width:36vw;height:34vh;opacity:.13;
+  background-image:repeating-linear-gradient(45deg,
+    var(--main) 0 1px,transparent 1px 16px);
+  -webkit-mask-image:radial-gradient(72% 72% at 0% 100%,#000,transparent 74%);
+  mask-image:radial-gradient(72% 72% at 0% 100%,#000,transparent 74%);}
+
+/* ---- 8 · layers　层叠条：三层递进，逐层收窄 ------------------ */
+.slide[data-layout="layers"] .s-head{margin-bottom:clamp(20px,3.2vh,44px);}
+.slide[data-layout="layers"] .pts{
+  gap:clamp(10px,1.5vh,18px);margin-top:clamp(14px,2.2vh,32px);}
+.slide[data-layout="layers"] .pts li{
+  padding:clamp(16px,2.3vh,30px) clamp(24px,2.4vw,50px);
+  border-left:3px solid var(--main);border-radius:0 3px 3px 0;
+  background-image:linear-gradient(90deg,var(--a15),var(--a08));
+  font-size:clamp(1.75rem,1.85vw,2.25rem);line-height:1.45;}
+.slide[data-layout="layers"] .pts li::before{display:none;}
+.slide[data-layout="layers"] .pts li:nth-child(1){width:100%;}
+.slide[data-layout="layers"] .pts li:nth-child(2){width:84%;}
+.slide[data-layout="layers"] .pts li:nth-child(3){width:68%;}
+.slide[data-layout="layers"] .pts li b{color:var(--main);}
+
+/* ---- 9 · question　悬念页：整页一问，同心圆作底 -------------- */
+.slide[data-layout="question"] .s-body{
+  justify-content:center;align-items:flex-start;border-left:none;}
+.slide[data-layout="question"] .s-head h2{
+  font-size:clamp(2.7rem,4.1vw,4.9rem);line-height:1.3;max-width:23ch;}
+.slide[data-layout="question"] .pts{margin-top:clamp(26px,4vh,50px);}
+.slide[data-layout="question"] .pts li{
+  padding-left:0;font-size:clamp(1.7rem,1.75vw,2.15rem);
+  line-height:1.6;color:var(--ink-faint);}
+.slide[data-layout="question"] .pts li::before{display:none;}
+.slide[data-layout="question"] .pts li b{color:var(--main);}
+.slide[data-layout="question"]::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  right:clamp(-150px,-7.4vw,-40px);top:50%;transform:translateY(-50%);
+  width:clamp(420px,44vw,820px);aspect-ratio:1/1;border-radius:50%;opacity:.24;
+  background-image:repeating-radial-gradient(circle at 50% 50%,
+    var(--main) 0 1px,transparent 1px 30px);
+  -webkit-mask-image:radial-gradient(closest-side,#000 0 56%,transparent 76%);
+  mask-image:radial-gradient(closest-side,#000 0 56%,transparent 76%);}
+
+/* ==================== 封面 ==================== */
+.slide.cover{padding:0;border-bottom:none;}
+/* [封面视觉] 这里的整段 CSS ＋ 封面里的 HTML，生成器会按讲稿 frontmatter 的
+   cover: 字段替换成 assets/covers/ 下同名文件的 CSS 与 HTML 片段。
+   下面标记之间是**中性兜底**（不绑定任何书目），骨架直接打开也能看。
+   给某本书设计专属封面：在 assets/covers/ 下新建 <名字>.html，格式 =
+   纯 CSS ＋ 一行分隔标记 ＋ 封面内的 HTML 片段（不含 scrim/vig/cover-inner）。
+   分隔标记的字面量见 scripts/build_html.py 的 load_cover()。
+   注意：在 CSS 里写注释时，注释正文不要出现成对的星号斜杠，
+   也不要用 HTML 注释标记 —— 前者会提前截断注释，后者会被当成 CDO 记号，
+   两种都会连带吃掉紧随其后的第一条规则（踩过：整个封面主视觉就是这么不见的）。
+   多层 background-image 时，background-size / -position / -repeat 三个列表
+   必须与图层数逐项对齐，少一项整块背景就会失效。 */
+/* COVER-ART:START */
+.cover .s-art{position:absolute;inset:0;z-index:-3;background-color:#2a2119;
+  background-image:
+    
+    radial-gradient(3px 3px at 14% 17%, rgba(255,250,240,.72), transparent 62%),
+    radial-gradient(2.2px 2.2px at 27% 10%, rgba(255,250,240,.55), transparent 62%),
+    radial-gradient(2.6px 2.6px at 44% 21%, rgba(255,250,240,.64), transparent 62%),
+    radial-gradient(2px 2px at 58% 8%, rgba(255,250,240,.46), transparent 62%),
+    radial-gradient(2.4px 2.4px at 76% 15%, rgba(255,250,240,.58), transparent 62%),
+    radial-gradient(1.8px 1.8px at 8% 30%, rgba(255,250,240,.4), transparent 62%),
+    radial-gradient(2.2px 2.2px at 36% 36%, rgba(255,250,240,.34), transparent 62%),
+    radial-gradient(1.9px 1.9px at 66% 30%, rgba(255,250,240,.4), transparent 62%),
+    radial-gradient(1.7px 1.7px at 88% 9%, rgba(255,250,240,.44), transparent 62%),
+    radial-gradient(2px 2px at 94% 26%, rgba(255,250,240,.34), transparent 62%),
+    
+    radial-gradient(50% 34% at 74% 58%, rgba(255,206,126,.50), transparent 74%),
+    radial-gradient(40% 26% at 26% 30%, rgba(196,96,72,.26), transparent 76%),
+    radial-gradient(30% 20% at 88% 22%, rgba(206,104,78,.22), transparent 76%),
+    
+    radial-gradient(66% 11% at 62% 63%, rgba(255,220,150,.50), transparent 72%),
+    
+    linear-gradient(180deg,
+      #241a28 0%, #3f2a2c 14%, #6b4326 30%, #9c5f24 44%,
+      #c07f2a 54%, #e0a746 63%, #c07a22 73%, #6b4418 86%, #2b1d12 100%);
+  filter:saturate(1.06);}
+
+.cover .scene{position:absolute;z-index:-1;left:0;right:0;bottom:0;height:70%;
+  pointer-events:none;}
+
+.cover .sun{position:absolute;left:74%;bottom:52%;width:clamp(160px,16vw,320px);
+  aspect-ratio:1/1;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, #fff4d6 0%, #f9ce85 38%, #e0a04a 68%, #b8783a 100%);
+  box-shadow:0 0 150px 52px rgba(240,182,96,.34);}
+
+.cover .reeds{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.cover .reeds .st{fill:none;stroke:#1b1512;stroke-width:6;stroke-linecap:round;}
+.cover .reeds .pm{fill:#1b1512;}
+.cover .reeds .lf{fill:none;stroke:#1b1512;stroke-width:4.2;stroke-linecap:round;}
+.cover .reeds .fare{opacity:.52;}
+.cover .reeds .fare .st{stroke:#3d2c1c;stroke-width:3.6;}
+.cover .reeds .fare .pm{fill:#3d2c1c;}
+.cover .reeds .fare .lf{stroke:#3d2c1c;stroke-width:2.6;}
+
+.cover .water{position:absolute;left:0;right:0;bottom:0;height:15%;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,232,186,.42) 0 1.6px, transparent 1.6px 13px),
+    repeating-linear-gradient(0deg, rgba(255,190,110,.24) 0 2px, transparent 2px 31px),
+    radial-gradient(46% 120% at 74% 0%, rgba(255,206,128,.34), transparent 74%),
+    linear-gradient(0deg, rgba(8,5,3,.66) 0%, rgba(8,5,3,.20) 58%, transparent 100%);}
+
+.slide.cover .scrim{background:linear-gradient(to top,
+    rgba(14,9,6,.80) 0%, rgba(18,12,8,.48) 16%, rgba(24,16,10,.10) 40%,
+    rgba(28,20,14,0) 62%, rgba(22,16,12,.22) 100%),
+  linear-gradient(to right,
+    rgba(10,6,4,.62) 0%, rgba(10,6,4,.20) 46%, rgba(10,6,4,0) 100%);}
+.slide.cover .vig{box-shadow:inset 0 0 230px rgba(0,0,0,.46);}
+/* COVER-ART:END */
+.cover .scrim{position:absolute;inset:0;z-index:0;
+  background:linear-gradient(to top,rgba(18,13,20,.92) 0%,rgba(22,16,24,.78) 24%,rgba(28,20,30,.38) 50%,rgba(34,25,36,.14) 72%,rgba(30,22,32,.40) 100%),
+             linear-gradient(to right,rgba(14,10,16,.72) 0%,rgba(14,10,16,.30) 52%,rgba(14,10,16,.18) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:0;box-shadow:inset 0 0 260px rgba(0,0,0,.7);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;
+  padding:clamp(56px,10vh,120px) clamp(46px,7vw,150px) clamp(56px,9vh,110px);color:#f7eddc;}
+.cover .kicker{color:rgba(247,237,220,.68);}
+.cover .kicker::before{background:var(--accent);opacity:.85;}
+.cover .kicker b{color:rgba(247,237,220,.9);}
+.cover h1{margin:.4rem 0 0;font-size:clamp(3.2rem,6vw,7rem);line-height:1.1;
+  font-weight:600;letter-spacing:.06em;text-shadow:0 4px 34px rgba(0,0,0,.6);}
+.cover h1 small{display:block;margin-top:1.1rem;font-family:var(--serif-en);
+  font-size:clamp(16px,1.1vw,22px);font-weight:400;letter-spacing:.3em;
+  text-transform:uppercase;color:rgba(247,237,220,.66);text-shadow:none;}
+.cover .byline{margin:1.2rem 0 0;font-size:clamp(20px,1.35vw,28px);
+  letter-spacing:.06em;color:rgba(247,237,220,.86);}
+.cover .rule{width:clamp(70px,6vw,104px);height:2px;margin:1.9rem 0 1.6rem;
+  background:linear-gradient(90deg,var(--accent),rgba(169,118,42,.12));}
+.cover .tagline{margin:0;max-width:44ch;font-size:clamp(21px,1.5vw,30px);
+  line-height:1.74;color:rgba(247,237,220,.82);}
+
+/* ==================== 分段页（两段交界） ==================== */
+.slide.divider{justify-content:center;}
+.slide.divider .s-art{position:absolute;inset:0;z-index:-2;
+  background-image:
+    radial-gradient(64% 54% at 50% 50%, rgba(255,255,255,.74), transparent 70%),
+    linear-gradient(180deg,var(--a22),transparent 34%),
+    linear-gradient(0deg,var(--a22),transparent 34%);}
+/* 底部主色色带：让观众一眼看出「换段了」 */
+.slide.divider::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;
+  background:linear-gradient(90deg,var(--main),var(--a08));}
+.divider .s-body{gap:clamp(16px,2.6vh,32px);}
+/* 描边印章样式的小标 */
+.divider .mark{display:inline-flex;align-items:center;justify-content:center;
+  padding:.52rem 1.1rem;border:1px solid var(--main);border-radius:2px;
+  font-family:var(--serif-en);font-size:clamp(15px,.94vw,21px);letter-spacing:.36em;
+  text-transform:uppercase;color:var(--main);opacity:.9;text-indent:.36em;}
+.divider h2{margin:0;font-size:clamp(2.4rem,3.2vw,3.6rem);font-weight:600;
+  line-height:1.34;letter-spacing:.05em;color:var(--ink);text-wrap:balance;}
+.divider .sub{margin:0;max-width:38ch;font-size:clamp(1.6rem,1.5vw,2rem);
+  line-height:1.6;color:var(--ink-faint);}
+
+/* ==================== 结语 ==================== */
+.slide.closing{justify-content:center;}
+.slide.closing .s-art{position:absolute;inset:0;z-index:-2;
+  background-image:
+    radial-gradient(58% 52% at 50% 52%, rgba(255,255,255,.72), transparent 70%),
+    linear-gradient(180deg,var(--a08),transparent 50%);}
+.closing .quote{margin:0;max-width:30ch;font-size:clamp(2.4rem,3vw,3.5rem);
+  font-weight:600;line-height:1.44;letter-spacing:.04em;color:var(--ink);text-wrap:balance;}
+.closing .quote em{font-style:normal;color:var(--main);}
+.closing .sign{margin:clamp(22px,3.4vh,42px) 0 0;font-size:clamp(18px,1.15vw,24px);
+  letter-spacing:.22em;color:var(--ink-faint);}
+.closing .sign::before{content:"";display:block;width:clamp(56px,4.6vw,84px);height:1px;
+  margin:0 auto clamp(20px,3vh,36px);background:var(--rule);}
+
+/* ==================== 固定装饰：进度条 + 页码 + 裁切角标 ==================== */
+/* 一对对角裁切标记：给整支片子一个稳定的"成片框"，
+   静态、极轻，不跟内容抢。深挖段会换成主色。 */
+#deck::before,#deck::after{content:"";position:fixed;z-index:19;
+  width:clamp(18px,1.6vw,30px);height:clamp(18px,1.6vw,30px);
+  pointer-events:none;border:1px solid var(--rule);}
+#deck::before{left:clamp(14px,1.3vw,26px);top:clamp(14px,1.3vw,26px);
+  border-right:none;border-bottom:none;}
+#deck::after{right:clamp(14px,1.3vw,26px);bottom:clamp(14px,1.3vw,26px);
+  border-left:none;border-top:none;}
+#progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:20;background:rgba(220,205,178,.5);}
+#progress i{display:block;height:100%;width:0;background:var(--main);opacity:.7;
+  transition:width .18s linear;}
+#pg{position:fixed;right:clamp(18px,1.7vw,32px);bottom:clamp(14px,1.7vh,26px);z-index:20;
+  font-family:var(--serif-en);font-size:clamp(16px,1vw,22px);letter-spacing:.2em;
+  color:var(--ink-faint);opacity:.62;font-variant-numeric:tabular-nums;}
+
+/* ============ 打印 / 导出 PDF ============ */
+@media print{
+  html.js body{overflow:visible;height:auto;}
+  html.js #deck{height:auto;overflow:visible;}
+  html.js .slide{height:auto;min-height:auto;opacity:1!important;transition:none!important;}
+  .slide{padding:16mm 18mm;break-inside:avoid;page-break-inside:avoid;break-after:page;}
+  #progress,#pg{display:none!important;}
+  #deck::before,#deck::after{display:none!important;}
+  .cover .s-art,.cover .scrim,.cover .vig,.cover .scene,.cover .scene *{display:none!important;}
+  .slide.cover{background:#3a2e3c;}
+  /* 版式装饰（大引号 / 点阵 / 斜线网 / 同心圆）不进纸面，省墨也更干净 */
+  .slide::before{display:none!important;}
+  .slide[data-layout="duo"] .pts{grid-template-columns:1fr;}
+  .slide[data-layout="layers"] .pts li{width:100%!important;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"><i></i></div>
+<div id="pg">1 / 1</div>
+
+<main id="deck">
+<!-- SLIDES:START -->
+
+  <section class="slide cover" id="s-cover" data-seg="封面">
+<div class="s-art"></div>
+    <div class="scene">
+      <div class="sun"></div>
+      <svg class="reeds" viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g class="fare">
+          <path class="st" d="M-26.3 462 C-49.2 352 -8.6 212 -51.1 270.5"/>
+          <ellipse class="pm" cx="-51.1" cy="283.1" rx="10.5" ry="22.9" transform="rotate(-12.4 -51.1 283.1)"/>
+          <path class="lf" d="M-26.3 341.7 C-56.3 315.7 -100.3 331.7 -122.3 375.7"/>
+          <path class="st" d="M70.8 462 C58.1 352 93.6 212 55.6 241.8"/>
+          <ellipse class="pm" cx="55.6" cy="254.7" rx="10.6" ry="23.4" transform="rotate(-7.6 55.6 254.7)"/>
+          <path class="lf" d="M70.8 384 C100.8 358 144.8 374 166.8 418"/>
+          <path class="st" d="M144.3 462 C123.7 352 154.1 212 144.8 359.2"/>
+          <ellipse class="pm" cx="144.8" cy="375.3" rx="10.1" ry="29.2" transform="rotate(0.2 144.8 375.3)"/>
+          <path class="lf" d="M144.3 424.2 C114.3 398.2 70.3 414.2 48.3 458.2"/>
+          <path class="st" d="M251 462 C232.7 352 276.8 212 254 330"/>
+          <ellipse class="pm" cx="254" cy="341.7" rx="9.1" ry="21.2" transform="rotate(1.5 254 341.7)"/>
+          <path class="st" d="M352.6 462 C334.9 352 376.2 212 372.7 365.5"/>
+          <ellipse class="pm" cx="372.7" cy="377.2" rx="7.9" ry="21.2" transform="rotate(10.1 372.7 377.2)"/>
+          <path class="lf" d="M352.6 504.6 C322.6 478.6 278.6 494.6 256.6 538.6"/>
+          <path class="st" d="M438.6 462 C416.8 352 457.5 212 446.9 250.8"/>
+          <ellipse class="pm" cx="446.9" cy="264.8" rx="9.7" ry="25.4" transform="rotate(4.2 446.9 264.8)"/>
+          <path class="lf" d="M438.6 317.8 C468.6 291.8 512.6 307.8 534.6 351.8"/>
+          <path class="st" d="M520.6 462 C497.8 352 542.1 212 532 260.4"/>
+          <ellipse class="pm" cx="532" cy="272.1" rx="9.5" ry="21.3" transform="rotate(5.7 532 272.1)"/>
+          <path class="lf" d="M520.6 357.8 C490.6 331.8 446.6 347.8 424.6 391.8"/>
+          <path class="st" d="M617.2 462 C605.1 352 628.7 212 607.2 280.6"/>
+          <ellipse class="pm" cx="607.2" cy="295.6" rx="11" ry="27.3" transform="rotate(-5 607.2 295.6)"/>
+          <path class="lf" d="M617.2 383.8 C647.2 357.8 691.2 373.8 713.2 417.8"/>
+          <path class="st" d="M695.3 462 C687 352 711.3 212 705.8 250.5"/>
+          <ellipse class="pm" cx="705.8" cy="261.1" rx="10.9" ry="19.2" transform="rotate(5.2 705.8 261.1)"/>
+          <path class="st" d="M787.8 462 C774.2 352 808.7 212 812.8 294.6"/>
+          <ellipse class="pm" cx="812.8" cy="307.5" rx="11.2" ry="23.4" transform="rotate(12.5 812.8 307.5)"/>
+          <path class="lf" d="M787.8 460 C757.8 434 713.8 450 691.8 494"/>
+          <path class="st" d="M880.8 462 C858.4 352 900.9 212 905 290.1"/>
+          <ellipse class="pm" cx="905" cy="301.6" rx="10.4" ry="20.9" transform="rotate(12.1 905 301.6)"/>
+          <path class="lf" d="M880.8 352.8 C910.8 326.8 954.8 342.8 976.8 386.8"/>
+          <path class="st" d="M971.1 462 C960.2 352 991.7 212 951.6 312.2"/>
+          <ellipse class="pm" cx="951.6" cy="324" rx="8.5" ry="21.4" transform="rotate(-9.8 951.6 324)"/>
+          <path class="lf" d="M971.1 426.6 C941.1 400.6 897.1 416.6 875.1 460.6"/>
+          <path class="st" d="M1071.6 462 C1052.5 352 1096.7 212 1089.5 254.4"/>
+          <ellipse class="pm" cx="1089.5" cy="265.6" rx="11.7" ry="20.3" transform="rotate(8.9 1089.5 265.6)"/>
+          <path class="st" d="M1181.6 462 C1172.9 352 1193 212 1197.6 245.9"/>
+          <ellipse class="pm" cx="1197.6" cy="257" rx="7.2" ry="20.1" transform="rotate(8 1197.6 257)"/>
+          <path class="st" d="M1247.8 462 C1232.4 352 1270.5 212 1225.4 317.3"/>
+          <ellipse class="pm" cx="1225.4" cy="329.9" rx="7.9" ry="22.9" transform="rotate(-11.2 1225.4 329.9)"/>
+          <path class="st" d="M1339.4 462 C1322.6 352 1360.7 212 1343.9 263.2"/>
+          <ellipse class="pm" cx="1343.9" cy="277.4" rx="11.6" ry="25.9" transform="rotate(2.2 1343.9 277.4)"/>
+          <path class="st" d="M1450.4 462 C1435.2 352 1459 212 1426.8 308.9"/>
+          <ellipse class="pm" cx="1426.8" cy="319.4" rx="10.1" ry="19.1" transform="rotate(-11.8 1426.8 319.4)"/>
+          <path class="lf" d="M1450.4 463.3 C1480.4 437.3 1524.4 453.3 1546.4 497.3"/>
+          <path class="st" d="M1537.8 462 C1512.5 352 1551.7 212 1524.8 331.2"/>
+          <ellipse class="pm" cx="1524.8" cy="345.8" rx="9.5" ry="26.6" transform="rotate(-6.5 1524.8 345.8)"/>
+          <path class="lf" d="M1537.8 473 C1507.8 447 1463.8 463 1441.8 507"/>
+          <path class="st" d="M1643 462 C1623.8 352 1652.6 212 1635.7 369.7"/>
+          <ellipse class="pm" cx="1635.7" cy="383.1" rx="10" ry="24.3" transform="rotate(-3.6 1635.7 383.1)"/>
+        </g>
+        <g class="near">
+          <path class="st" d="M-27.3 462 C-51.1 352 -2.8 212 -51.4 120.3"/>
+          <ellipse class="pm" cx="-51.4" cy="136.2" rx="10.2" ry="28.9" transform="rotate(-12.1 -51.4 136.2)"/>
+          <path class="st" d="M93.9 462 C70.6 352 113.6 212 115.1 226"/>
+          <ellipse class="pm" cx="115.1" cy="242.1" rx="10.1" ry="29.3" transform="rotate(10.6 115.1 242.1)"/>
+          <path class="st" d="M183.5 462 C161.8 352 205.3 212 168 196.1"/>
+          <ellipse class="pm" cx="168" cy="206.9" rx="7.9" ry="19.6" transform="rotate(-7.8 168 206.9)"/>
+          <path class="lf" d="M183.5 258.9 C153.5 232.9 109.5 248.9 87.5 292.9"/>
+          <path class="st" d="M286.4 462 C277.4 352 307.3 212 267.5 98.4"/>
+          <ellipse class="pm" cx="267.5" cy="109.7" rx="8.9" ry="20.5" transform="rotate(-9.4 267.5 109.7)"/>
+          <path class="lf" d="M286.4 163.1 C256.4 137.1 212.4 153.1 190.4 197.1"/>
+          <path class="st" d="M385.3 462 C362.7 352 406.7 212 410.5 157.8"/>
+          <ellipse class="pm" cx="410.5" cy="174.1" rx="9.5" ry="29.6" transform="rotate(12.6 410.5 174.1)"/>
+          <path class="lf" d="M385.3 224.9 C415.3 198.9 459.3 214.9 481.3 258.9"/>
+          <path class="st" d="M499.3 462 C482.3 352 518.5 212 491.6 155"/>
+          <ellipse class="pm" cx="491.6" cy="169.2" rx="7" ry="25.8" transform="rotate(-3.9 491.6 169.2)"/>
+          <path class="st" d="M601.5 462 C585.5 352 622.5 212 583.4 171.2"/>
+          <ellipse class="pm" cx="583.4" cy="186.5" rx="10.7" ry="27.9" transform="rotate(-9.1 583.4 186.5)"/>
+          <path class="lf" d="M601.5 247 C631.5 221 675.5 237 697.5 281"/>
+          <path class="st" d="M701.8 462 C691.5 352 712.1 212 716.8 256.8"/>
+          <ellipse class="pm" cx="716.8" cy="270.7" rx="7.6" ry="25.2" transform="rotate(7.5 716.8 270.7)"/>
+          <path class="lf" d="M701.8 376 C671.8 350 627.8 366 605.8 410"/>
+          <path class="st" d="M789.5 462 C766.5 352 811.6 212 788.9 207.1"/>
+          <ellipse class="pm" cx="788.9" cy="223.3" rx="8.6" ry="29.4" transform="rotate(-0.3 788.9 223.3)"/>
+          <path class="st" d="M903.5 462 C884.9 352 911.7 212 883.7 101.6"/>
+          <ellipse class="pm" cx="883.7" cy="114.7" rx="8.4" ry="23.9" transform="rotate(-9.9 883.7 114.7)"/>
+          <path class="lf" d="M903.5 257.1 C873.5 231.1 829.5 247.1 807.5 291.1"/>
+          <path class="st" d="M994.9 462 C982.3 352 1003.1 212 1001.2 237.8"/>
+          <ellipse class="pm" cx="1001.2" cy="249.9" rx="7.8" ry="22" transform="rotate(3.1 1001.2 249.9)"/>
+          <path class="st" d="M1106.1 462 C1083.2 352 1122.6 212 1101.9 284.2"/>
+          <ellipse class="pm" cx="1101.9" cy="299.6" rx="7.3" ry="28" transform="rotate(-2.1 1101.9 299.6)"/>
+          <path class="lf" d="M1106.1 452.8 C1076.1 426.8 1032.1 442.8 1010.1 486.8"/>
+          <path class="st" d="M1206 462 C1192.6 352 1230.7 212 1194.7 208.7"/>
+          <ellipse class="pm" cx="1194.7" cy="222.2" rx="11.8" ry="24.6" transform="rotate(-5.7 1194.7 222.2)"/>
+          <path class="lf" d="M1206 316.6 C1236 290.6 1280 306.6 1302 350.6"/>
+          <path class="st" d="M1308.1 462 C1294.7 352 1330.3 212 1298.1 230.7"/>
+          <ellipse class="pm" cx="1298.1" cy="245.9" rx="10.5" ry="27.7" transform="rotate(-5 1298.1 245.9)"/>
+          <path class="st" d="M1413.3 462 C1401.8 352 1433.8 212 1430.9 190.4"/>
+          <ellipse class="pm" cx="1430.9" cy="204.3" rx="11.6" ry="25.3" transform="rotate(8.8 1430.9 204.3)"/>
+          <path class="st" d="M1516.6 462 C1492.8 352 1532.5 212 1523.2 226.3"/>
+          <ellipse class="pm" cx="1523.2" cy="241.8" rx="11.3" ry="28.2" transform="rotate(3.3 1523.2 241.8)"/>
+          <path class="st" d="M1628.5 462 C1609.7 352 1645.5 212 1638.6 247.9"/>
+          <ellipse class="pm" cx="1638.6" cy="261.3" rx="9.4" ry="24.4" transform="rotate(5 1638.6 261.3)"/>
+          <path class="lf" d="M1628.5 361.7 C1598.5 335.7 1554.5 351.7 1532.5 395.7"/>
+        </g>
+      </svg>
+      <div class="water"></div>
+    </div>
+    <div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker"><b>讲解版</b><span class="dot">·</span><span>管桦</span></p>
+      <h1>小英雄雨来<small>雨来没有死（初稿名）</small></h1>
+      <p class="byline">管桦 · 一九四八</p>
+      <div class="rule"></div>
+      <p class="tagline">你学过这篇课文，但你可能没读出它的写法</p>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="steps" id="s-02" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>它从哪来</span></p>
+        <h2>它先是一篇小说，后来才变成课文</h2>
+      </div>
+      <ul class="pts">
+        <li><b class="lb">01</b>一九四八年刊于《晋察冀日报》副刊</li>
+        <li><b class="lb">02</b>一九四九年《人民日报》刊发</li>
+        <li><b class="lb">03</b>一九五三年选进中学语文课本</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="plain" id="s-03" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>故事在哪发生</span></p>
+        <h2>课文用了整整一段来写景，这不是闲笔</h2>
+      </div>
+      <ul class="pts">
+        <li>还乡河在晋察冀边区的北部</li>
+        <li>芦花开时，远看像盖了一层白雪</li>
+        <li>风一吹，苇絮像鹅毛飘起来</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="duo" id="s-04" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>雨来是谁</span></p>
+        <h2>课文里的雨来，一半是孩子，一半是英雄</h2>
+      </div>
+      <ul class="pts">
+        <li><b class="lb">孩子的那半</b>狗刨、立浮、仰浮，能脸朝天躺着</li>
+        <li><b class="lb">英雄的那半</b>掩护李大叔，挨打也不开口</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="steps" id="s-05" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>事情是怎么发生的</span></p>
+        <h2>从掩护到枪响，中间只有半天</h2>
+      </div>
+      <ul class="pts">
+        <li><b class="lb">01</b>鬼子进村扫荡，爸爸去区上集合</li>
+        <li><b class="lb">02</b>李大叔躲进地洞，雨来把缸挪回去</li>
+        <li><b class="lb">03</b>被抓住，拉到河沿，响起枪声</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="plain" id="s-06" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>结局</span></p>
+        <h2>结尾没有写英雄，写的是乡亲们的哭</h2>
+      </div>
+      <ul class="pts">
+        <li>乡亲们以为他死了，都往河沿跑</li>
+        <li>别说尸首，连一滴血也没看见</li>
+        <li>原来枪响以前，他已经扎进河里</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="statement" id="s-07" data-seg="导读">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>导读</b><span class="dot">·</span><span>课文真正在教的那句话</span></p>
+        <h2>我们是中国人，我们爱自己的祖国</h2>
+      </div>
+      <ul class="pts">
+        <li>第二部分在夜校念过一遍</li>
+        <li>第四部分，血溅在了那几行字上</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide divider" id="s-08" data-seg="导读">
+    <div class="s-art"></div>
+    <div class="s-body center">
+      <p class="mark">深挖</p>
+      <h2>课文讲完了，我们换个读法</h2>
+      <p class="sub">接下来这四件事，教的时候最容易跳过</p>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="cards" id="s-09" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>加深 · 三处景物描写</span></p>
+        <h2>同一片芦苇荡，课文写了三次</h2>
+      </div>
+      <ul class="pts">
+        <li>开头：芦花像白雪，苇絮像鹅毛</li>
+        <li>第五部分：浮云像红绸子，映在河上像鸡冠花</li>
+        <li>第六部分：河水打漩涡，虫子在草窝里叫</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="duo" id="s-10" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>加深 · 那一行字的两次出现</span></p>
+        <h2>同一句话，第一次是念的，第二次是溅上去的</h2>
+      </div>
+      <ul class="pts">
+        <li><b class="lb">第一次</b>夜校里，跟着老师轻声念</li>
+        <li><b class="lb">第二次</b>血一滴一滴，溅在那几行字上</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="question" id="s-11" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>加深 · 为什么先用一整节写他死了</span></p>
+        <h2>为什么先用整整一节，写他死了？</h2>
+      </div>
+      <ul class="pts">
+        <li>这一节没有战斗，只有乡亲们的反应</li>
+        <li>有志不在年高，是别人说他的</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="layers" id="s-12" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>升华 · 救他的东西，都是日子给的</span></p>
+        <h2>最后救他命的，是课文开头写的那点本事</h2>
+      </div>
+      <ul class="pts">
+        <li>夏天在河里练出来的仰浮，带他从水底游走</li>
+        <li>夜校认下的那行字，撑住他挨打时不开口</li>
+        <li>而这两样，都是一个十二岁孩子最普通的日子</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="statement" id="s-13" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>升华 · 他害怕过，才叫勇敢</span></p>
+        <h2>承认害怕，勇敢才成立</h2>
+      </div>
+      <ul class="pts">
+        <li>课文写了他的心里话：糟了，这回可活不成了</li>
+        <li>他还自己找台阶：离八路军住的地方远</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="steps" id="s-14" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>扩展 · 雨来是有原型的</span></p>
+        <h2>雨来不是一个孩子的真名，是许多孩子的合并</h2>
+      </div>
+      <ul class="pts">
+        <li><b class="lb">01</b>一九四五年，带路的少年牺牲在管桦身边</li>
+        <li><b class="lb">02</b>另一件事：有孩子把敌人引进了地雷阵</li>
+        <li><b class="lb">03</b>管桦说：我把三十多个孩子的故事熔铸成雨来</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="stats" id="s-15" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>扩展 · 它走过的路</span></p>
+        <h2>它从一篇副刊小说，走到了国家一级文物</h2>
+      </div>
+      <ul class="pts">
+        <li><em>一九五一</em> 年结集出版，首印一万册，三个月售罄</li>
+        <li><em>一九五三</em> 年入选语文课本，从中学一直教到小学</li>
+        <li><em>二〇二三</em> 年，手稿被定为国家一级文物</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="cards" id="s-16" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>扩展 · 改动就写在教材里</span></p>
+        <h2>课文的改动，教材自己写明了</h2>
+      </div>
+      <ul class="pts">
+        <li>教材简说里写着：选入课文时有改动</li>
+        <li>全文被分成六个部分，用序号标出来</li>
+        <li>标题后面加了两个字：节选</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="duo" id="s-17" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>批判 · 节选留下的那个缺口</span></p>
+        <h2>课文里的雨来，从一开始就是勇敢的</h2>
+      </div>
+      <ul class="pts">
+        <li><b class="lb">课文里的</b>六个部分，他出场就带着本事</li>
+        <li><b class="lb">原著里的</b>他是从调皮、逃学，一点点长成担当的</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="statement" id="s-18" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>批判 · 别把它只教成一句口号</span></p>
+        <h2>它最结实的地方是细节，不是结论</h2>
+      </div>
+      <ul class="pts">
+        <li>血滴在字上、滑得像条泥鳅，都比口号有力</li>
+        <li>只背中心思想，等于把最值钱的部分丢了</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-layout="plain" id="s-19" data-seg="深挖">
+    <div class="s-body">
+      <div class="s-head">
+        <p class="kicker"><b>深挖</b><span class="dot">·</span><span>批判 · 小英雄这三个字盖住了什么</span></p>
+        <h2>他先是孩子，然后才是英雄</h2>
+      </div>
+      <ul class="pts">
+        <li>课文写了他在心里给自己壮胆</li>
+        <li>也写了他怕被挖眼睛的那一瞬间</li>
+        <li>这些「不英雄」的地方，是他可信的原因</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide closing" id="s-end" data-seg="深挖">
+    <div class="s-art"></div>
+    <div class="s-body center">
+      <p class="quote"><em>它把英雄写成了一个会害怕的孩子</em></p>
+      <p class="sign">小英雄雨来 · 讲解版完</p>
+    </div>
+  </section>
+
+<!-- SLIDES:END -->
+</main>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var deck = document.getElementById('deck');
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var bar = document.querySelector('#progress i');
+  var pg = document.getElementById('pg');
+  var cur = 0;
+
+  function render(){
+    var i = 0, best = Infinity;
+    for (var k = 0; k < slides.length; k++){
+      var d = Math.abs(slides[k].offsetTop - deck.scrollTop);
+      if (d < best){ best = d; i = k; }
+    }
+    if (i !== cur){ cur = i; }
+    slides.forEach(function(s, k){ s.classList.toggle('is-on', k === i); });
+    pg.textContent = (i + 1) + ' / ' + slides.length;
+    var max = deck.scrollHeight - deck.clientHeight;
+    bar.style.width = (max > 0 ? (deck.scrollTop / max * 100) : 0) + '%';
+  }
+
+  function go(n){
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    deck.scrollTo({ top: slides[n].offsetTop, behavior: 'smooth' });
+  }
+
+  deck.addEventListener('scroll', function(){ window.requestAnimationFrame(render); }, { passive: true });
+  window.addEventListener('resize', render);
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ' || e.key === 'Enter'){
+      e.preventDefault(); go(cur + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'Backspace'){
+      e.preventDefault(); go(cur - 1);
+    } else if (e.key === 'Home'){ e.preventDefault(); go(0); }
+    else if (e.key === 'End'){ e.preventDefault(); go(slides.length - 1); }
+  });
+
+  // 触屏上下滑：交给原生滚动 + scroll-snap
+  render();
+  window.requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

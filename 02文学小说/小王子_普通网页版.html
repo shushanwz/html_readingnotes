@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  读书笔记网页 · 骨架模板（reading-notes-page skill）
+  ------------------------------------------------------------
+  类型：02 文学小说 · 寓言式哲理童话
+  书名：小王子（Le Petit Prince）· 圣埃克苏佩里
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《小王子》读书笔记 · 圣埃克苏佩里</title>
+<meta name="description" content="《小王子》读书笔记：驯养、本质与成人世界的寓言，按文学小说模板生成。">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* [替换] 主色：02 文学小说 → 紫褐 + 靛蓝 */
+  --main:#6e4a68; --accent:#4c5478;
+  --burgundy:#8a3a3a; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+  --toc-w:224px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  background-attachment:fixed;
+  color:var(--ink);font-family:var(--serif);
+  font-size:17px;line-height:1.95;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:70;transition:width .1s linear;}
+
+/* ==================== Hero ==================== */
+/* [替换] 02 文学小说 · 小王子：黄昏沙漠夜空（星点 + 暖色地平线） */
+.hero{position:relative;min-height:clamp(460px,70vh,720px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--rule);isolation:isolate;}
+.shelf{
+  position:absolute;inset:0;background-color:#1d1822;
+  background-image:
+    radial-gradient(1px 1px at 18% 16%, rgba(255,250,235,.95), transparent 60%),
+    radial-gradient(1.4px 1.4px at 42% 10%, rgba(255,246,222,.9), transparent 60%),
+    radial-gradient(1px 1px at 63% 20%, rgba(255,250,235,.7), transparent 60%),
+    radial-gradient(1.2px 1.2px at 78% 12%, rgba(255,244,220,.85), transparent 60%),
+    radial-gradient(1px 1px at 88% 26%, rgba(255,250,235,.7), transparent 60%),
+    radial-gradient(1px 1px at 30% 28%, rgba(255,250,235,.6), transparent 60%),
+    radial-gradient(1.3px 1.3px at 54% 33%, rgba(255,246,222,.7), transparent 60%),
+    radial-gradient(1px 1px at 70% 38%, rgba(255,250,235,.55), transparent 60%),
+    radial-gradient(1px 1px at 12% 36%, rgba(255,250,235,.55), transparent 60%),
+    radial-gradient(1.2px 1.2px at 92% 44%, rgba(255,244,220,.6), transparent 60%),
+    radial-gradient(120% 95% at 50% 122%, #574461 0%, #382b40 42%, #241d2c 78%),
+    radial-gradient(70% 45% at 22% 96%, rgba(214,138,90,.34), transparent 60%);
+  filter:saturate(.92) blur(.3px);transform:scale(1.04);
+}
+.hero .beam{position:absolute;inset:0;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 18% 8%,rgba(255,226,168,.24),transparent 62%),
+             radial-gradient(90% 70% at 82% 96%,rgba(255,206,140,.14),transparent 60%);}
+.hero .scrim{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(20,14,9,.95) 0%,rgba(24,17,11,.86) 26%,rgba(30,21,13,.60) 52%,rgba(38,27,17,.34) 74%,rgba(44,32,20,.44) 100%),
+             linear-gradient(to right,rgba(16,11,7,.72) 0%,rgba(16,11,7,.28) 52%,rgba(16,11,7,.60) 100%);}
+.hero .vig{position:absolute;inset:0;box-shadow:inset 0 0 200px rgba(0,0,0,.72);}
+.hero-inner{position:relative;z-index:3;width:100%;max-width:1120px;margin:0 auto;padding:clamp(40px,8vh,84px) clamp(20px,5vw,40px) clamp(38px,6vh,64px);color:#f6ecd9;}
+.hero .kicker{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.36em;text-transform:uppercase;color:rgba(246,236,217,.72);margin:0 0 1.3rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;}
+.hero .kicker i{width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block;}
+.hero h1{font-size:clamp(2.1rem,7.2vw,4.3rem);line-height:1.14;font-weight:600;margin:0;letter-spacing:.06em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.hero h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.74rem,2vw,1.02rem);letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:rgba(246,236,217,.74);margin-top:1.05rem;text-shadow:none;}
+.hero .byline{font-size:clamp(.95rem,2.4vw,1.12rem);color:rgba(246,236,217,.9);margin:.9rem 0 0;letter-spacing:.06em;}
+.hero .divider{width:82px;height:2px;margin:1.7rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(76,84,120,.15));}
+.hero .tagline{font-size:clamp(.95rem,2.3vw,1.08rem);color:rgba(246,236,217,.82);max-width:44ch;margin:0;line-height:1.9;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.9rem;}
+.chip{font-size:.78rem;letter-spacing:.1em;padding:.34rem .8rem;border:1px solid rgba(246,236,217,.34);border-radius:999px;color:rgba(246,236,217,.88);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(76,84,120,.85);border-color:rgba(76,84,120,.9);color:#fff8ec;}
+
+/* ==================== 布局 + 目录 ==================== */
+.layout{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,40px);position:relative;z-index:2;
+  display:grid;grid-template-columns:var(--toc-w) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;}
+.toc{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;padding:26px 0 40px;border-right:1px solid var(--rule-soft);scrollbar-width:thin;}
+.toc h5{font-family:var(--serif-en);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 1rem;font-weight:400;}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t;}
+.toc > ol > li{counter-increment:t;margin-bottom:.15rem;}
+.toc a{display:block;text-decoration:none;border:none;color:var(--ink-soft);font-size:.86rem;line-height:1.6;padding:.34rem .6rem .34rem 1.5rem;position:relative;border-left:2px solid transparent;transition:all .18s ease;}
+.toc > ol > li > a::before{content:counter(t,decimal-leading-zero);position:absolute;left:.1rem;top:.42rem;font-family:var(--serif-en);font-size:.66rem;color:var(--ink-faint);letter-spacing:.04em;}
+.toc a:hover{color:var(--main);}
+.toc a.active{color:var(--main);border-left-color:var(--main);background:rgba(110,74,104,.07);font-weight:600;}
+.toc .sub{list-style:none;margin:.1rem 0 .5rem;padding:0 0 0 1.5rem;}
+.toc .sub a{font-size:.79rem;padding:.2rem .5rem;color:var(--ink-faint);border-left:1px solid var(--rule);}
+.toc .sub a.active{color:var(--accent);border-left-color:var(--accent);background:rgba(76,84,120,.07);font-weight:400;}
+.toc-foot{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--rule-soft);font-size:.74rem;color:var(--ink-faint);line-height:1.7;}
+#tocBtn{position:fixed;right:16px;bottom:20px;z-index:65;display:none;align-items:center;gap:.4rem;
+  font-family:var(--serif);font-size:.86rem;letter-spacing:.1em;padding:.6rem 1rem;
+  background:var(--paper-2);color:var(--ink);border:1px solid var(--rule);border-radius:999px;
+  box-shadow:0 4px 18px rgba(80,64,40,.18);cursor:pointer;}
+#tocBack{position:fixed;inset:0;z-index:63;background:rgba(40,32,22,.42);opacity:0;pointer-events:none;transition:opacity .22s ease;}
+@media (max-width:999px){
+  .layout{grid-template-columns:minmax(0,1fr);}
+  .toc{position:fixed;top:0;right:0;z-index:64;height:100%;width:min(78vw,300px);max-height:none;
+    background:var(--paper-2);border-left:1px solid var(--rule);border-right:none;padding:26px 20px 40px;
+    box-shadow:-8px 0 30px rgba(60,48,30,.18);transform:translateX(102%);transition:transform .28s cubic-bezier(.22,.61,.36,1);}
+  body.toc-open .toc{transform:none;}
+  body.toc-open #tocBack{opacity:1;pointer-events:auto;}
+  #tocBtn{display:inline-flex;}
+}
+
+/* ==================== 正文排版 ==================== */
+.content{min-width:0;max-width:820px;}
+section{padding:clamp(48px,7vw,84px) 0;scroll-margin-top:24px;}
+section + section{border-top:1px solid var(--rule-soft);}
+.eyebrow{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .8rem;display:flex;align-items:center;gap:.7rem;}
+.eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--rule),transparent);}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:600;margin:0 0 .5rem;letter-spacing:.05em;line-height:1.4;}
+.kicker{font-family:var(--serif-en);font-style:italic;color:var(--ink-faint);font-size:.9rem;margin:0 0 2.2rem;letter-spacing:.04em;}
+h3{font-size:1.06rem;font-weight:600;margin:2.4rem 0 .9rem;letter-spacing:.05em;scroll-margin-top:24px;padding-left:.7rem;border-left:3px solid var(--accent);}
+h3:first-of-type{margin-top:1.8rem;}
+p{color:var(--ink-soft);}
+strong{color:var(--ink);}
+
+/* 书签色带（卡片右上角） */
+.ribbon{position:absolute;top:-1px;right:24px;width:30px;height:52px;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);box-shadow:0 3px 8px rgba(70,52,30,.24);z-index:2;}
+.ribbon::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.34),rgba(255,255,255,0) 34%,rgba(0,0,0,.22));}
+.r-burgundy{background:linear-gradient(180deg,#9c4545,#7c2f2f);}
+.r-teal{background:linear-gradient(180deg,#48786f,#335c56);}
+.r-ochre{background:linear-gradient(180deg,#c08a35,#9c6a1f);}
+.r-indigo{background:linear-gradient(180deg,#5b6389,#414868);}
+.r-plum{background:linear-gradient(180deg,#7e5678,#5f3d5a);}
+.r-moss{background:linear-gradient(180deg,#6b7c46,#4f5d31);}
+
+/* 元信息卡片网格 */
+.card{position:relative;background:linear-gradient(180deg,var(--paper-2),#f7f0e3);border:1px solid var(--rule);border-radius:var(--radius);padding:28px 24px 24px;box-shadow:var(--shadow-1);}
+.card .label{font-family:var(--serif-en);font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .7rem;}
+.card .value{font-size:1.05rem;font-weight:600;margin:0 0 .5rem;line-height:1.6;letter-spacing:.03em;color:var(--ink);}
+.card .note{font-size:.88rem;color:var(--ink-soft);margin:0;line-height:1.85;}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:2rem;}
+.card.span2{grid-column:span 2;}
+@media (max-width:600px){.card.span2{grid-column:span 1;}}
+
+/* 一句话总览 / 引言块 */
+.overview blockquote{margin:0;padding:1.6rem 0 .2rem;font-size:clamp(1.14rem,3.1vw,1.55rem);line-height:2;letter-spacing:.03em;color:var(--ink);}
+.overview .sub{margin-top:1.4rem;font-size:.96rem;color:var(--ink-soft);max-width:62ch;}
+.mark{background:linear-gradient(180deg,transparent 62%,rgba(76,84,120,.20) 62%);padding:0 .1em;}
+
+/* 双栏对照 + 表格 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:2rem;}
+@media (max-width:820px){.duo{grid-template-columns:1fr;}}
+.sys{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:32px 26px 26px;box-shadow:var(--shadow-1);overflow:hidden;}
+.sys::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;}
+.sys1::before{background:linear-gradient(90deg,var(--plum),#9a7b94);}
+.sys2::before{background:linear-gradient(90deg,var(--indigo),#7a82a6);}
+.sys .no{font-family:var(--serif-en);font-size:3.2rem;line-height:1;font-weight:700;margin:0;}
+.sys1 .no{color:var(--plum);} .sys2 .no{color:var(--indigo);}
+.sys h4{margin:0 0 .2rem;font-size:1.1rem;letter-spacing:.08em;color:var(--ink);}
+.sys .en{font-family:var(--serif-en);font-style:italic;color:var(--ink-faint);font-size:.82rem;margin:0 0 1.2rem;}
+.sys ul{margin:0;padding:0;list-style:none;}
+.sys li{padding:.66rem 0 .66rem 1.3rem;border-top:1px dashed var(--rule);position:relative;font-size:.92rem;line-height:1.85;color:var(--ink-soft);}
+.sys li::before{content:"";position:absolute;left:0;top:1.25rem;width:6px;height:6px;transform:rotate(45deg);}
+.sys1 li::before{background:var(--plum);} .sys2 li::before{background:var(--indigo);}
+.sys li b{color:var(--ink);font-weight:600;}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);margin-top:22px;}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:.9rem;}
+thead th{background:linear-gradient(180deg,#efe6d5,#e8ddc8);color:var(--ink);font-weight:600;letter-spacing:.1em;padding:13px 15px;text-align:left;border-bottom:1px solid var(--rule);font-size:.82rem;white-space:nowrap;}
+tbody td{padding:12px 15px;border-bottom:1px solid var(--rule-soft);vertical-align:top;line-height:1.8;color:var(--ink-soft);}
+tbody tr:last-child td{border-bottom:none;}
+tbody td:first-child{font-weight:600;color:var(--ink);white-space:nowrap;background:rgba(255,255,255,.34);}
+tbody tr:nth-child(even){background:rgba(255,255,255,.24);}
+.hint{display:none;font-size:.75rem;color:var(--ink-faint);margin:.55rem 0 0;text-align:right;font-style:italic;}
+@media (max-width:600px){.hint{display:block;}}
+.bridge{margin-top:22px;padding:18px 22px;border-left:3px solid var(--accent);background:linear-gradient(90deg,rgba(76,84,120,.10),rgba(76,84,120,.02));border-radius:0 var(--radius) var(--radius) 0;font-size:.93rem;color:var(--ink-soft);}
+.bridge b{color:var(--ink);}
+
+/* 论点 / 概念卡片网格（复用：人物卡 / 主题卡） */
+.args{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:18px;margin-top:2rem;}
+.arg{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:30px 22px 22px;box-shadow:var(--shadow-1);transition:transform .28s ease,box-shadow .28s ease;}
+.arg:hover{transform:translateY(-3px);box-shadow:var(--shadow-2);}
+.arg .idx{font-family:var(--serif-en);font-size:.69rem;letter-spacing:.24em;color:var(--ink-faint);margin:0 0 .45rem;}
+.arg h4{margin:0 0 .2rem;font-size:1.05rem;font-weight:600;letter-spacing:.06em;line-height:1.6;color:var(--ink);}
+.arg .en{font-family:var(--serif-en);font-style:italic;font-size:.78rem;color:var(--ink-faint);margin:0 0 .9rem;}
+.arg dl{margin:0;}
+.arg dt{font-size:.75rem;letter-spacing:.14em;color:var(--main);margin:.7rem 0 .15rem;font-weight:600;}
+.arg dd{margin:0;font-size:.89rem;line-height:1.82;color:var(--ink-soft);}
+.arg dd b{color:var(--ink);font-weight:600;}
+
+/* 金句 */
+.quotes{margin-top:2rem;display:grid;gap:18px;}
+.q{position:relative;background:linear-gradient(180deg,var(--paper-2),#f8f1e4);border:1px solid var(--rule);border-radius:var(--radius);padding:28px 28px 24px 32px;box-shadow:var(--shadow-1);}
+.q::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--ochre),rgba(169,118,42,.25));}
+.q p{font-size:clamp(1.0rem,2.5vw,1.2rem);line-height:2.05;letter-spacing:.03em;margin:0;color:var(--ink);}
+.q .src{margin:.85rem 0 0;font-family:var(--serif-en);font-style:italic;font-size:.78rem;color:var(--ink-faint);letter-spacing:.06em;}
+.q:nth-child(2)::before{background:linear-gradient(180deg,var(--burgundy),rgba(138,58,58,.25));}
+.q:nth-child(3)::before{background:linear-gradient(180deg,var(--teal),rgba(60,107,100,.25));}
+.q:nth-child(4)::before{background:linear-gradient(180deg,var(--indigo),rgba(76,84,120,.25));}
+.q:nth-child(5)::before{background:linear-gradient(180deg,var(--plum),rgba(110,74,104,.25));}
+
+/* 批判 / 争议块 */
+.crit{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:24px 24px 20px;margin:1.1rem 0;box-shadow:var(--shadow-1);}
+.crit h4{margin:0 0 .5rem;font-size:1rem;font-weight:600;letter-spacing:.05em;color:var(--ink);}
+.crit p{margin:0 0 .7rem;font-size:.91rem;line-height:1.85;}
+.crit p:last-child{margin-bottom:0;}
+.crit .mine{font-size:.87rem;color:var(--ink-soft);background:rgba(76,84,120,.07);border-left:2px solid var(--indigo);padding:.65rem .85rem;margin-top:.8rem;line-height:1.8;}
+.crit .mine b{color:var(--indigo);}
+.tagline-mini{display:inline-block;font-size:.7rem;letter-spacing:.14em;padding:.2rem .55rem;border-radius:999px;margin-bottom:.6rem;border:1px solid currentColor;}
+.t-red{color:var(--burgundy);} .t-teal{color:var(--teal);} .t-ochre{color:var(--ochre);}
+.t-indigo{color:var(--indigo);} .t-moss{color:var(--moss);} .t-plum{color:var(--plum);}
+
+/* 行动项 */
+.acts{margin-top:2rem;display:grid;gap:14px;}
+.act{display:grid;grid-template-columns:52px 1fr;gap:6px;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-1);align-items:start;}
+.act .n{font-family:var(--serif-en);font-size:1.5rem;font-weight:700;line-height:1.15;color:var(--accent);opacity:.75;}
+.act h4{margin:0 0 .3rem;font-size:1rem;font-weight:600;letter-spacing:.05em;color:var(--ink);}
+.act p{margin:0;font-size:.91rem;line-height:1.85;}
+.act .how{display:block;margin-top:.5rem;font-size:.85rem;color:var(--main);letter-spacing:.03em;}
+@media (max-width:600px){.act{grid-template-columns:1fr;gap:2px;padding:16px;}.act .n{font-size:1.15rem;}}
+
+/* 适合谁读 / 延伸阅读 */
+.who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:2rem;}
+.who{border:1px solid var(--rule);border-radius:var(--radius);padding:20px;background:var(--paper-2);box-shadow:var(--shadow-1);}
+.who .tag{display:inline-block;font-size:.7rem;letter-spacing:.16em;padding:.22rem .58rem;border-radius:999px;margin-bottom:.8rem;border:1px solid currentColor;}
+.who h4{margin:0 0 .4rem;font-size:.97rem;font-weight:600;letter-spacing:.05em;color:var(--ink);}
+.who p{margin:0;font-size:.87rem;line-height:1.8;}
+.caution{margin-top:22px;padding:16px 20px;border:1px dashed var(--rule);border-radius:var(--radius);background:rgba(110,74,104,.05);font-size:.9rem;color:var(--ink-soft);}
+.caution b{color:var(--plum);}
+
+footer{border-top:1px solid var(--rule);padding:40px 0 60px;text-align:center;color:var(--ink-faint);font-size:.82rem;position:relative;z-index:2;}
+footer .fl{font-family:var(--serif-en);letter-spacing:.5em;margin-bottom:.9rem;}
+
+/* 入场动画 + 降级 */
+.reveal-ready .reveal{opacity:0;transform:translateY(16px);}
+.reveal{transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);}
+.reveal.in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}html{scroll-behavior:auto;}.reveal-ready .reveal{opacity:1;transform:none;}}
+@media (max-width:480px){
+  body{font-size:16px;line-height:1.9;}
+  .card,.arg,.sys{padding-left:20px;padding-right:20px;}
+  .q{padding:22px 18px 20px 26px;}
+  .hero{min-height:52vh;}
+}
+
+/* ==================== 打印 / 导出 PDF（勿删） ==================== */
+@media print{
+  @page{margin:15mm;}
+  #progress,.toc,#tocBtn,#tocBack{display:none !important;}
+  body::after{display:none !important;}
+  html,body{background:#fff !important;background-image:none !important;color:#000;font-size:10.5pt;line-height:1.6;letter-spacing:0;}
+  .layout{display:block !important;max-width:none;padding:0;}
+  .content{max-width:none;}
+  *{box-shadow:none !important;text-shadow:none !important;}
+  .reveal,.reveal-ready .reveal{opacity:1 !important;transform:none !important;}
+  .hero{min-height:0 !important;display:block !important;border-bottom:1px solid #666 !important;page-break-inside:avoid;}
+  .hero .shelf,.hero .beam,.hero .scrim,.hero .vig{display:none !important;}
+  .hero-inner{padding:0 0 4mm !important;color:#000 !important;max-width:none;}
+  .hero .kicker{color:#444 !important;font-size:8pt;letter-spacing:.12em;margin-bottom:2mm;}
+  .hero h1{font-size:20pt !important;color:#000 !important;letter-spacing:.02em;}
+  .hero h1 small{font-size:9pt !important;color:#444 !important;letter-spacing:.1em;margin-top:1mm;}
+  .hero .byline,.hero .tagline{font-size:10pt !important;color:#222 !important;}
+  .hero .divider{margin:2mm 0;}
+  .hero-chips{margin-top:2mm;}
+  .chip{border:1px solid #888 !important;color:#000 !important;background:none !important;font-size:8pt;}
+  section{padding:5mm 0 !important;border-top:1px solid #ccc !important;}
+  section:first-of-type{border-top:none !important;}
+  h2{font-size:14pt !important;break-after:avoid;page-break-after:avoid;}
+  h3{font-size:11.5pt !important;margin:4mm 0 2mm;break-after:avoid;page-break-after:avoid;}
+  h4,h5{break-after:avoid;page-break-after:avoid;}
+  .card,.arg,.sys,.q,.act,.who,.crit,.arc,.bridge,.node{break-inside:avoid;page-break-inside:avoid;background:#fff !important;border:1px solid #ccc !important;border-radius:2px;}
+  .meta-grid,.args,.duo,.who-grid,.quotes{display:block !important;}
+  .meta-grid>*,.args>*,.duo>*,.who-grid>*,.quotes>*{margin-bottom:3mm;}
+  .tscroll{overflow:visible !important;border:1px solid #ccc !important;box-shadow:none !important;}
+  table{min-width:0 !important;width:100% !important;}
+  thead th{background:#f0f0f0 !important;color:#000 !important;font-size:9pt;}
+  tbody td{font-size:9pt;border-bottom:1px solid #e0e0e0 !important;background:none !important;}
+  tr{break-inside:avoid;page-break-inside:avoid;}
+  .ribbon{display:none !important;}
+  a{color:#000 !important;border:none !important;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#444;}
+  footer{border-top:1px solid #ccc !important;padding-top:4mm;font-size:8pt;color:#444 !important;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ==================== HERO ==================== -->
+<header class="hero">
+  <div class="shelf" aria-hidden="true"></div>
+  <div class="beam" aria-hidden="true"></div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="vig" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="kicker">读书笔记 <i></i> 文学小说 · 寓言式哲理童话 <i></i> No.22</p>
+    <h1>小王子
+      <small>Le Petit Prince</small>
+    </h1>
+    <p class="byline">安托万·德·圣埃克苏佩里 &nbsp;·&nbsp; 法国作家、飞行员</p>
+    <div class="divider"></div>
+    <p class="tagline">一个从自己星球出走的孩子，用一路遇见的大人，照见成人世界里被弄丢的「重要的事」。</p>
+    <div class="hero-chips">
+      <span class="chip ink">阅读场景 · 成年重读童话</span>
+      <span class="chip">纯真与成长</span>
+      <span class="chip">存在主义寓言</span>
+      <span class="chip">经典重读</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- ==================== 目录 ==================== -->
+  <aside class="toc" id="toc">
+    <h5>Contents</h5>
+    <ol>
+      <li><a href="#s1">01 · 书籍信息</a></li>
+      <li><a href="#s2">02 · 一句话总览</a></li>
+      <li><a href="#s3">03 · 故事梗概</a></li>
+      <li><a href="#s4">04 · 人物关系图</a></li>
+      <li><a href="#s5">05 · 主题与意象</a></li>
+      <li><a href="#s6">06 · 叙事与手法</a></li>
+      <li><a href="#s7">07 · 金句与片段</a></li>
+      <li><a href="#s8">08 · 我的感受与联想</a></li>
+      <li><a href="#s9">09 · 延伸阅读</a></li>
+      <li><a href="#s10">10 · 适合谁读</a></li>
+    </ol>
+    <p class="toc-foot">按「文学小说」模板生成<br>小王子 · 圣埃克苏佩里</p>
+  </aside>
+
+  <div class="content">
+
+<!-- ==================== 01 书籍信息 ==================== -->
+<section id="s1">
+  <p class="eyebrow reveal">01 &nbsp;/&nbsp; About the Book</p>
+  <h2 class="reveal">书籍信息</h2>
+  <p class="kicker reveal">作者 · 国别 · 流派 · 译者</p>
+
+  <div class="meta-grid">
+    <div class="card reveal">
+      <span class="ribbon r-plum"></span>
+      <p class="label">作者</p>
+      <p class="value">安托万·德·圣埃克苏佩里</p>
+      <p class="note">Antoine de Saint-Exupéry（1900–1944），法国作家、飞行员。作品多写飞行、孤独与人的责任。</p>
+    </div>
+    <div class="card reveal">
+      <span class="ribbon r-indigo"></span>
+      <p class="label">国别 / 年代</p>
+      <p class="value">法国 · 1943</p>
+      <p class="note">1942 年写于纽约，1943 年由纽约出版法语原版；作者 1944 年执行飞行任务失踪。</p>
+    </div>
+    <div class="card reveal">
+      <span class="ribbon r-plum"></span>
+      <p class="label">文学流派</p>
+      <p class="value">寓言式哲理童话</p>
+      <p class="note">表面是儿童童话，常归入存在主义文学支流；用极简童话承载「孤独、联结、责任」的命题。</p>
+    </div>
+    <div class="card reveal">
+      <span class="ribbon r-indigo"></span>
+      <p class="label">译者（通行本）</p>
+      <p class="value">李继宏 译本</p>
+      <p class="note">附译者长序与注解，把书中隐喻与作者生平、其他作品对读；出版社与年份以手中本为准（待核）。</p>
+    </div>
+    <div class="card span2 reveal">
+      <span class="ribbon r-plum"></span>
+      <p class="label">一句话定位</p>
+      <p class="value">写给大人的童话：如何不弄丢心上那朵玫瑰</p>
+      <p class="note">它用孩子的纯真反衬成人世界的荒诞，真正要回答的是——长大后，我们为什么渐渐看不见「重要的东西」。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 02 一句话总览 ==================== -->
+<section id="s2" class="overview">
+  <p class="eyebrow reveal">02 &nbsp;/&nbsp; In One Line</p>
+  <h2 class="reveal">一句话总览</h2>
+  <blockquote class="reveal">小王子离开自己的小行星，穿越六颗只住着一个大人的星球，最终在地球明白——「真正重要的东西，用眼睛是看不见的」。</blockquote>
+  <p class="sub reveal">全书以飞行员的视角回望，用孩子的认真，照出成人世界里那些被认真对待、其实空无一物的执念。</p>
+</section>
+
+<!-- ==================== 03 故事梗概 ==================== -->
+<section id="s3">
+  <p class="eyebrow reveal">03 &nbsp;/&nbsp; Synopsis</p>
+  <h2 class="reveal">故事梗概</h2>
+  <p class="kicker reveal">不剧透版 · 150 字内</p>
+  <p class="reveal">一位因飞机故障困在撒哈拉的飞行员，遇见一个来自外星的小男孩。男孩请他画一只羊，并讲述自己离开小小星球、穿越数颗星球的旅行，以及他心底那朵骄傲又脆弱的玫瑰。两人在沙漠里相伴数日，男孩终要回到自己的星球——以飞行员修好飞机、在星空中听见笑声作结。</p>
+
+  <details class="reveal" style="margin-top:1.8rem;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:0 22px;">
+    <summary style="cursor:pointer;padding:16px 0;font-weight:600;color:var(--main);letter-spacing:.04em;">⚠ 以下含关键转折 · 点开看完整情节（导出的 PDF / 打印前请先展开此区，否则内容不会出现在纸上）</summary>
+    <div style="padding:0 0 22px;">
+      <p class="reveal">小王子一路拜访六颗小行星上的成人：国王、虚荣的人、爱喝酒的酒鬼、商人、点灯人、地理学家。每个人都被困在自己的执念里——权力的空转、他人的眼光、逃避、对星星的「占有」、机械的职守、纸上谈兵。越看，小王子越困惑：大人们怎么都活成了这样？</p>
+      <p class="reveal">抵达地球后，他遇见狐狸。狐狸请他「驯养」自己，并讲出全书最关键的道理：你为对方投入的时间，使对方在万千之中变得独一无二；分别时要「负责」。小王子这才懂，自己星球上那朵会撒谎、会别扭的玫瑰，正因为被他浇灌过、盖过玻璃罩、听过她咳嗽，才如此重要。</p>
+      <p class="reveal">结尾，小王子让沙漠里的蛇咬他，以抛下沉重躯壳的方式回到自己的星球。飞行员修好飞机离去，从此在星空中听见某个星球的笑声——他不知道小王子是否真的回了家，只知道「重要的东西，眼睛看不见」。</p>
+    </div>
+  </details>
+</section>
+
+<!-- ==================== 04 人物关系图 ==================== -->
+<section id="s4">
+  <p class="eyebrow reveal">04 &nbsp;/&nbsp; Characters</p>
+  <h2 class="reveal">人物关系图</h2>
+  <p class="kicker reveal">角色 · 性格核心 · 与小王子的关系</p>
+  <div class="args">
+    <article class="arg reveal">
+      <span class="ribbon r-plum"></span>
+      <p class="idx">NO. 01</p>
+      <h4>小王子</h4>
+      <p class="en">Le Petit Prince</p>
+      <dl>
+        <dt>身份 · 来历</dt><dd>B612 小行星的居民，金发男孩，从一颗比自己大不了多少的星球出走。</dd>
+        <dt>性格核心</dt><dd>纯真、执拗、爱追问「为什么」；对一朵花认真到近乎笨拙。</dd>
+        <dt>一句话判词</dt><dd>用孩子的认真，戳破成人世界的自以为是。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-indigo"></span>
+      <p class="idx">NO. 02</p>
+      <h4>飞行员 / 叙述者</h4>
+      <p class="en">Le Aviateur</p>
+      <dl>
+        <dt>身份 · 来历</dt><dd>迫降撒哈拉的成年飞行员，全书以他的第一人称回忆展开。</dd>
+        <dt>性格核心</dt><dd>务实、起初被「大人逻辑」困住；被男孩重新教会「用心去看」。</dd>
+        <dt>一句话判词</dt><dd>作者本人的影子——在责任与童心之间挣扎的成人。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-plum"></span>
+      <p class="idx">NO. 03</p>
+      <h4>玫瑰</h4>
+      <p class="en">La Rose</p>
+      <dl>
+        <dt>身份 · 来历</dt><dd>小王子星球上唯一一朵花，骄傲、爱面子、会撒谎。</dd>
+        <dt>性格核心</dt><dd>脆弱又别扭，怕被看出孤单，用刺和谎话掩饰依赖。</dd>
+        <dt>一句话判词</dt><dd>爱里最难的，是接住对方的脆弱而不逃开。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-indigo"></span>
+      <p class="idx">NO. 04</p>
+      <h4>狐狸</h4>
+      <p class="en">Le Renard</p>
+      <dl>
+        <dt>身份 · 来历</dt><dd>地球上一只等待被「驯养」的狐狸，温柔而通透。</dd>
+        <dt>性格核心</dt><dd>会讲道理，把「驯养」「仪式」「负责」一一说清。</dd>
+        <dt>一句话判词</dt><dd>全书哲理的代言人——「你为你的玫瑰失去的时间，使你的玫瑰重要」。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-plum"></span>
+      <p class="idx">NO. 05</p>
+      <h4>蛇</h4>
+      <p class="en">Le Serpent</p>
+      <dl>
+        <dt>身份 · 来历</dt><dd>沙漠里许诺送小王子回家的使者，神秘而冷峻。</dd>
+        <dt>性格核心</dt><dd>像死亡的隐喻，说话不多却句句落地。</dd>
+        <dt>一句话判词</dt><dd>作者留给成人的一个温柔又疼痛的出口。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-indigo"></span>
+      <p class="idx">NO. 06</p>
+      <h4>途中遇见的成人（群像）</h4>
+      <p class="en">Les Grandes Personnes</p>
+      <dl>
+        <dt>身份 · 来历</dt><dd>国王、虚荣的人、酒鬼、商人、点灯人、地理学家，各占一颗小行星。</dd>
+        <dt>性格核心</dt><dd>各自困在权力的空转、他人的眼光、逃避、占有、机械职守、纸上谈兵。</dd>
+        <dt>一句话判词</dt><dd>对「认真做着无意义之事」的成人世界，一记漫画式讽刺。</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ==================== 05 主题与意象 ==================== -->
+<section id="s5">
+  <p class="eyebrow reveal">05 &nbsp;/&nbsp; Themes & Motifs</p>
+  <h2 class="reveal">主题与意象</h2>
+  <p class="kicker reveal">反复出现的母题 · 文本证据 · 我的解读</p>
+  <div class="args">
+    <article class="arg reveal">
+      <span class="ribbon r-plum"></span>
+      <p class="idx">THEME 01</p>
+      <h4>驯养 · 建立联结</h4>
+      <p class="en">Apprivoiser</p>
+      <dl>
+        <dt>文本证据</dt><dd>狐狸请小王子驯养它，说「你下午四点来，三点我就开始高兴」。</dd>
+        <dt>我的解读</dt><dd>爱不是占有，而是彼此「投入时间」之后，对方在万千之中变得独一无二。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-indigo"></span>
+      <p class="idx">THEME 02</p>
+      <h4>本质看不见</h4>
+      <p class="en">L'essentiel est invisible</p>
+      <dl>
+        <dt>文本证据</dt><dd>狐狸最后说：「只有用心才能看清楚；重要的东西，眼睛是看不见的。」</dd>
+        <dt>我的解读</dt><dd>玫瑰的珍贵、一段关系的重量，都不在表象，而藏在共同的经历里。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-plum"></span>
+      <p class="idx">THEME 03</p>
+      <h4>星星与沙漠：距离即思念</h4>
+      <p class="en">Les Étoiles & le Désert</p>
+      <dl>
+        <dt>文本证据</dt><dd>小王子说他的星在地球「正上方」，让飞行员看星星就当听见他的笑；沙漠因一口井而美丽。</dd>
+        <dt>我的解读</dt><dd>物理的距离被情感改写——你牵挂的地方，处处都是他。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-indigo"></span>
+      <p class="idx">THEME 04</p>
+      <h4>玫瑰与责任</h4>
+      <p class="en">La Rose & la Responsabilité</p>
+      <dl>
+        <dt>文本证据</dt><dd>小王子终于懂：「我早该猜到，在她那可笑的伎俩后面，是脉脉含情。」</dd>
+        <dt>我的解读</dt><dd>爱是看清对方的全部（包括别扭）之后，仍愿负起照料的责任。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-plum"></span>
+      <p class="idx">THEME 05</p>
+      <h4>成人世界的荒谬</h4>
+      <p class="en">L'Absurdité des Adultes</p>
+      <dl>
+        <dt>文本证据</dt><dd>商人数星星说「我拥有它们」；地理学家只记录却从不亲见。</dd>
+        <dt>我的解读</dt><dd>作者讽刺大人用「数字、占有、头衔」替代了真实的感受与联结。</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ==================== 06 叙事与手法 ==================== -->
+<section id="s6">
+  <p class="eyebrow reveal">06 &nbsp;/&nbsp; Craft & Style</p>
+  <h2 class="reveal">叙事与手法</h2>
+  <p class="kicker reveal">视角 · 结构 · 语言</p>
+
+  <div class="duo reveal">
+    <div class="sys sys1">
+      <span class="ribbon r-plum"></span>
+      <p class="no">1</p>
+      <h4>双重叙述视角与结构</h4>
+      <p class="en">Narrative Structure</p>
+      <ul>
+        <li><b>外层</b>：飞行员第一人称回忆，以成年世界的「务实」作底</li>
+        <li><b>内层</b>：小王子的讲述，儿童视角反衬成人荒唐</li>
+        <li><b>钥匙道具</b>：「盒子里的羊」串起相遇与信任</li>
+        <li><b>结局</b>：开放式，蛇的「送归」留下温柔悬念</li>
+      </ul>
+    </div>
+    <div class="sys sys2">
+      <span class="ribbon r-indigo"></span>
+      <p class="no">2</p>
+      <h4>语言风格与意象调度</h4>
+      <p class="en">Style & Imagery</p>
+      <ul>
+        <li><b>口吻</b>：童话式、极简句式，却承载存在主义命题</li>
+        <li><b>推进</b>：以对话体讲哲理，不长篇说教</li>
+        <li><b>母题重复</b>：驯养、仪式、本质看不见</li>
+        <li><b>意象</b>：水井、日落、猴面包树 = 孤独、乡愁、日常的侵蚀</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bridge reveal"><b>同源</b>：表层是童话，内核是圣埃克苏佩里对「责任与孤独」的一贯书写——与《夜航》《人类的大地》同源。</div>
+</section>
+
+<!-- ==================== 07 金句与片段 ==================== -->
+<section id="s7">
+  <p class="eyebrow reveal">07 &nbsp;/&nbsp; Lines to Keep</p>
+  <h2 class="reveal">金句与片段</h2>
+  <p class="kicker reveal">引用短而准 · 章节为通行本大致位置（待核）</p>
+  <div class="quotes">
+    <blockquote class="q reveal"><p>所有大人都曾经是小孩，虽然，只有少数的人记得。</p><p class="src">— 第 1 章（待核：章节为通行本大致位置）</p></blockquote>
+    <blockquote class="q reveal"><p>你在你的玫瑰花身上耗费的时间，使得你的玫瑰花变得如此重要。</p><p class="src">— 第 21 章 · 狐狸（待核）</p></blockquote>
+    <blockquote class="q reveal"><p>一个人只有用心去看，才能看到真实。事情的真相只用眼睛是看不见的。</p><p class="src">— 第 21 章 · 狐狸（待核）</p></blockquote>
+    <blockquote class="q reveal"><p>如果你驯服了我，我们就互相不可缺少了。</p><p class="src">— 第 21 章 · 狐狸（待核）</p></blockquote>
+    <blockquote class="q reveal"><p>也许世界上也有五千朵和你一模一样的花，但只有你浇灌的那朵才属于你。</p><p class="src">— 第 8 章 · 玫瑰（待核）</p></blockquote>
+  </div>
+</section>
+
+<!-- ==================== 08 我的感受与联想 ==================== -->
+<section id="s8">
+  <p class="eyebrow reveal">08 &nbsp;/&nbsp; My Reading</p>
+  <h2 class="reveal">我的感受与联想</h2>
+  <p class="kicker reveal">情绪曲线 · 跨书联想</p>
+  <p class="reveal">初读是轻盈的童话，越到狐狸那一章越沉。第一次读结尾「让蛇咬他」是懵的，后来才懂那是一份「回家」的代价——把沉重的躯壳留在沙漠，把笑声留在星空中。它不催人「变幼稚」，而是提醒：别把心上的玫瑰弄丢。</p>
+  <p class="reveal">与《夜航》《人类的大地》对读，能看出同一位飞行员作家反复写「人在辽阔天地里的孤独与责任」；也让我想起成年后慢慢弄丢的那种「为一朵花弯腰」的耐心。它真正的锋利处，是逼大人承认：我们大多数人早已活在数字和头衔里，忘了自己也曾是那个画「盒子里的羊」的孩子。</p>
+  <div class="bridge reveal"><b>重读建议</b>：先以孩子的速度读一遍，再翻到狐狸与玫瑰两章慢读——这两章几乎是全书的心脏，跳读会错过重量。</div>
+</section>
+
+<!-- ==================== 09 延伸阅读 ==================== -->
+<section id="s9">
+  <p class="eyebrow reveal">09 &nbsp;/&nbsp; Further Reading</p>
+  <h2 class="reveal">延伸阅读</h2>
+  <p class="kicker reveal">同作者 · 同气质 · 同母题</p>
+  <div class="who-grid">
+    <div class="who reveal">
+      <span class="tag t-plum">同作者</span>
+      <h4>《夜航》</h4>
+      <p>圣埃克苏佩里更早的中篇，写飞行员在夜空中与孤独、职责搏斗，是《小王子》的精神前传。</p>
+    </div>
+    <div class="who reveal">
+      <span class="tag t-indigo">同作者</span>
+      <h4>《人类的大地》</h4>
+      <p>Terre des hommes，散文式，飞行员视角的生命沉思，把「行动、友谊、死亡」讲得辽阔。</p>
+    </div>
+    <div class="who reveal">
+      <span class="tag t-plum">同气质</span>
+      <h4>《夏洛的网》</h4>
+      <p>E.B.怀特。同样用动物寓言讲「爱与失去」，结尾的平静与本书异曲同工。</p>
+    </div>
+    <div class="who reveal">
+      <span class="tag t-indigo">同母题</span>
+      <h4>《毛毛》</h4>
+      <p>米切尔·恩德。时间被「灰先生」偷走，纯真被成人效率吞噬——与本书的成人批判呼应。</p>
+    </div>
+    <div class="who reveal">
+      <span class="tag t-plum">同气质</span>
+      <h4>《彼得·潘》</h4>
+      <p>巴里。「永远不长大的孩子」的另一面，对照着小王子「选择回去」的成熟。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 10 适合谁读 ==================== -->
+<section id="s10">
+  <p class="eyebrow reveal">10 &nbsp;/&nbsp; Who It's For</p>
+  <h2 class="reveal">适合谁读</h2>
+  <p class="kicker reveal">以及什么状态下读最好</p>
+  <div class="who-grid">
+    <div class="who reveal">
+      <span class="tag t-plum">推荐</span>
+      <h4>想在成年里保留童心的人</h4>
+      <p>它不教你「变幼稚」，而是提醒别把心上的玫瑰弄丢。</p>
+    </div>
+    <div class="who reveal">
+      <span class="tag t-indigo">推荐</span>
+      <h4>在关系里感到疏离的人</h4>
+      <p>狐狸的「驯养」几乎是关系的最小说明书：投入时间，才彼此重要。</p>
+    </div>
+    <div class="who reveal">
+      <span class="tag t-plum">推荐</span>
+      <h4>亲子共读（家长先读一遍）</h4>
+      <p>孩子看故事，大人看自己；建议家长先读，再决定怎么讲给孩子。</p>
+    </div>
+    <div class="who reveal">
+      <span class="tag t-indigo">看状态</span>
+      <h4>需要慢下来的夜晚</h4>
+      <p>适合安静、不被打扰时读，配一杯茶；别在通勤碎片时间里翻。</p>
+    </div>
+  </div>
+  <div class="caution reveal"><b>提醒</b>：它不是儿童绘本（虽有插图），低龄孩子需要家长导读；也别当成「心灵鸡汤」速读——跳读会错过狐狸与玫瑰两章的重量。</div>
+</section>
+
+  </div><!-- /content -->
+</div><!-- /layout -->
+
+<button id="tocBtn" hidden aria-label="打开目录">☰ 目录</button>
+<div id="tocBack"></div>
+
+<footer>
+  <p class="fl">❧</p>
+  <p>小王子 读书笔记 &nbsp;·&nbsp; 安托万·德·圣埃克苏佩里, <em>Le Petit Prince</em> (1943)</p>
+  <p style="margin-top:.4rem;">按「文学小说」模板生成 &nbsp;·&nbsp; 延伸阅读见正文第 09 节</p>
+</footer>
+
+<script>
+(function(){
+  /* ---------- 阅读进度条 ---------- */
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0) + '%';
+  }
+
+  /* ---------- 移动端目录抽屉 ---------- */
+  var toc = document.getElementById('toc');
+  var btn = document.getElementById('tocBtn');
+  var back = document.getElementById('tocBack');
+  if (btn) {
+    btn.removeAttribute('hidden');
+    function close(){ document.body.classList.remove('toc-open'); }
+    btn.addEventListener('click', function(){ document.body.classList.toggle('toc-open'); });
+    back.addEventListener('click', close);
+    toc.addEventListener('click', function(e){ if (e.target.tagName === 'A') close(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  }
+
+  /* ---------- 当前章节高亮 ---------- */
+  var links = [].slice.call(toc.querySelectorAll('a[href^="#"]'));
+  var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); })
+                     .filter(function(el){ return !!el; });
+  function setActive(id){
+    links.forEach(function(a){
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', on);
+      if (on){
+        var sub = a.parentElement.parentElement;
+        if (sub && sub.classList.contains('sub')){
+          var parentA = sub.previousElementSibling;
+          if (parentA && parentA.tagName === 'A') parentA.classList.add('active');
+        }
+      }
+    });
+  }
+  function pickByPos(){
+    var top = -1, pick = null;
+    targets.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top <= 120 && r.top > top){ top = r.top; pick = el.id; }
+    });
+    if (pick) setActive(pick);
+  }
+  if ('IntersectionObserver' in window){
+    var seen = {};
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ seen[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+      var best = null, bestRatio = 0;
+      Object.keys(seen).forEach(function(id){ if (seen[id] > bestRatio){ bestRatio = seen[id]; best = id; } });
+      if (best){ setActive(best); return; }
+      pickByPos();
+    }, {rootMargin:'-10% 0px -55% 0px', threshold:[0, .15, .4, .75, 1]});
+    targets.forEach(function(el){ io.observe(el); });
+  } else {
+    window.addEventListener('scroll', pickByPos, {passive:true});
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ---------- 入场动画 ---------- */
+  var items = [].slice.call(document.querySelectorAll('.reveal'));
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  document.documentElement.classList.add('reveal-ready');
+  var io2 = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io2.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+  items.forEach(function(el, i){
+    el.style.transitionDelay = (Math.min(i % 5, 4) * 60) + 'ms';
+    io2.observe(el);
+  });
+})();
+</script>
+
+<script>
+/* __TOC_SMOOTH_SCROLL__ 跨浏览器页内锚点滚动（兼容 QQ 浏览器 file:// 下原生 hash 跳转失效） */
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+</body>
+</html>

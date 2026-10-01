@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  读书笔记 · PPT 翻页阅读页
+  ------------------------------------------------------------
+  书名：枪炮、病菌与钢铁：人类社会的命运
+  作者：贾雷德·戴蒙德（Jared Diamond）
+  类型：07 科普科学 · 跨学科大历史
+  书型：T1 理论建构型（含 T5 论战色彩：正面反驳种族主义史观）
+  处方：书型 T1 理论建构 · 主类 07 科普科学 · 短 · 轴A(深度阶梯) + 轴B(视角矩阵：作者/批判者/实践者/跨界者)
+  分页预算：封面1 + 目录1 + 书籍信息1 + 亚力之问1 + 一句话总览1 + 关键概念1 + 核心框架1 + 四大地理因素1
+            + 因果脉络1 + 关键证据1 + 时间尺度1 + 轴A深度阶梯1 + 轴B视角矩阵1 + 争议与局限1
+            + 金句1 + 读后疑问1 + 适合谁读1 + 结语1 = 共 18 页
+  深化页：P12 轴A 深度阶梯（关键命题：地理环境是历史差异的终极原因）；P13 轴B 视角矩阵
+  内容可靠性：论点/章节/出版信息取自上海译文版目录与普利策奖等公开资料；金句尽量标出处，
+              不可考者标（待核）；批评意见标出提出者，与作者主张分开。
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《枪炮、病菌与钢铁》· PPT 阅读笔记</title>
+<meta name="description" content="戴蒙德《枪炮、病菌与钢铁》PPT 翻页版读书笔记：亚力之问、终极原因与近似原因、四大地理因素与主要争议">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* 07 科普科学主色：靛蓝 + 墨绿 */
+  --main:#4c5478; --accent:#3c6b64;
+  --burgundy:#6e4a68; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.9;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+/* ============ 无 JS 降级 ============ */
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+.js-only{display:none;}
+html.js .js-only{display:block;}
+
+/* ==================== 幻灯容器 ==================== */
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(40px,5.4vh,64px) clamp(22px,5vw,72px) clamp(70px,9vh,96px);
+  overflow:hidden;isolation:isolate;
+  border-bottom:1px solid var(--rule);
+}
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:thin;}
+.s-body > *:last-child{margin-bottom:.5rem;}
+
+/* ==================== 页头 ==================== */
+.s-head{flex:0 0 auto;margin-bottom:clamp(14px,2.4vh,26px);}
+.kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 .55rem;
+  font-family:var(--serif-en);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:34px;height:1px;background:var(--main);opacity:.6;}
+.kicker b{color:var(--main);font-weight:600;letter-spacing:.12em;text-transform:none;}
+.s-head h2{margin:0;font-size:clamp(1.5rem,3.2vw + 1.1vh,2.4rem);font-weight:600;line-height:1.3;letter-spacing:.03em;color:var(--ink);}
+.s-head h2 em{font-style:normal;color:var(--accent);}
+.s-sub{margin:.5rem 0 0;color:var(--ink-soft);font-size:clamp(.82rem,1vw + .9vh,.95rem);}
+
+/* ==================== 封面页 ==================== */
+.slide.cover{padding:0;border-bottom:none;}
+/* 07 科普科学 · 星空与大陆轴线意象（纯 CSS 绘制） */
+.s-art{position:absolute;inset:0;background-color:#0e1828;
+  background-image:
+    radial-gradient(1.6px 1.6px at 16% 20%, rgba(255,255,255,.92), transparent),
+    radial-gradient(1.4px 1.4px at 41% 11%, rgba(255,255,255,.80), transparent),
+    radial-gradient(1.6px 1.6px at 63% 26%, rgba(255,255,255,.72), transparent),
+    radial-gradient(1.3px 1.3px at 79% 15%, rgba(255,255,255,.85), transparent),
+    radial-gradient(1.5px 1.5px at 88% 40%, rgba(255,255,255,.60), transparent),
+    radial-gradient(1.4px 1.4px at 27% 38%, rgba(255,255,255,.62), transparent),
+    radial-gradient(1.3px 1.3px at 54% 47%, rgba(255,255,255,.50), transparent),
+    radial-gradient(1.4px 1.4px at 70% 58%, rgba(255,255,255,.44), transparent),
+    linear-gradient(102deg, transparent 18%, rgba(60,107,100,.16) 32%, rgba(60,107,100,.30) 46%, rgba(76,84,120,.26) 60%, rgba(60,107,100,.14) 72%, transparent 86%),
+    repeating-linear-gradient(90deg, rgba(150,205,196,.10) 0 1px, transparent 1px 74px),
+    repeating-linear-gradient(0deg, rgba(150,205,196,.08) 0 1px, transparent 1px 64px),
+    radial-gradient(120% 62% at 50% 110%, rgba(169,118,42,.34), transparent 60%),
+    linear-gradient(180deg,#0b1522 0%, #10203a 42%, #16304a 70%, #0d1a2c 100%);
+  filter:saturate(1) blur(.3px);transform:scale(1.04);z-index:-3;}
+.cover .beam{position:absolute;inset:0;z-index:-2;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 18% 8%,rgba(190,220,240,.24),transparent 62%),
+             radial-gradient(90% 70% at 82% 96%,rgba(190,170,120,.16),transparent 60%);}
+.cover .scrim{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(8,14,24,.96) 0%,rgba(10,18,30,.86) 30%,rgba(13,24,38,.60) 55%,rgba(16,30,46,.36) 76%,rgba(18,34,52,.50) 100%),
+             linear-gradient(to right,rgba(6,11,18,.72) 0%,rgba(6,11,18,.28) 55%,rgba(6,11,18,.62) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 220px rgba(0,0,0,.72);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;padding:clamp(48px,9vh,110px) clamp(22px,5vw,72px) clamp(46px,8vh,96px);color:#f6ecd9;}
+.cover .kicker{color:rgba(226,238,246,.72);justify-content:flex-start;}
+.cover .kicker::before{background:var(--accent);}
+.cover h1{font-size:clamp(1.9rem,6.2vw + 2.2vh,4.2rem);line-height:1.16;font-weight:600;margin:.6rem 0 0;letter-spacing:.05em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.cover h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.72rem,1.5vw + .6vh,1rem);letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:rgba(226,238,246,.72);margin-top:1.1rem;text-shadow:none;}
+.cover .byline{font-size:clamp(.92rem,1.8vw + 1vh,1.14rem);color:rgba(226,238,246,.9);margin:1rem 0 0;letter-spacing:.06em;}
+.cover .divider{width:82px;height:2px;margin:1.8rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(60,107,100,.15));}
+.cover .tagline{font-size:clamp(.92rem,1.8vw + 1vh,1.06rem);color:rgba(226,238,246,.84);max-width:46ch;margin:0;line-height:1.95;}
+.cover-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem;}
+.chip{font-size:.76rem;letter-spacing:.1em;padding:.34rem .82rem;border:1px solid rgba(226,238,246,.34);border-radius:999px;color:rgba(226,238,246,.88);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(60,107,100,.9);border-color:rgba(60,107,100,.95);color:#f2fbf8;}
+.cover-hint{position:absolute;left:0;right:0;bottom:clamp(12px,2.6vh,22px);z-index:4;display:flex;justify-content:center;gap:.6rem;align-items:center;
+  font-family:var(--serif-en);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(226,238,246,.6);}
+.cover-hint i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ==================== 目录总览页 ==================== */
+.toc-intro{margin:0 0 clamp(12px,2vh,20px);color:var(--ink-soft);font-size:clamp(.84rem,1vw + .9vh,.96rem);}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.toc-tile{position:relative;text-align:left;cursor:pointer;font-family:var(--serif);
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);
+  padding:clamp(10px,1.9vh,16px) clamp(12px,1.6vw,18px) clamp(10px,1.9vh,16px) clamp(40px,4vw,52px);
+  box-shadow:var(--shadow-1);color:var(--ink);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
+.toc-tile:hover{border-color:var(--main);transform:translateY(-2px);box-shadow:var(--shadow-2);}
+.toc-tile .num{position:absolute;left:clamp(10px,1.6vw,16px);top:50%;transform:translateY(-50%);
+  font-family:var(--serif-en);font-size:clamp(.8rem,1.6vw,1.05rem);color:var(--accent);font-weight:600;}
+.toc-tile .t{font-size:clamp(.95rem,1.6vw + .8vh,1.08rem);font-weight:600;margin:0 0 .15rem;letter-spacing:.03em;}
+.toc-tile .d{font-size:clamp(.72rem,.9vw + .7vh,.8rem);color:var(--ink-soft);line-height:1.55;margin:0;}
+.toc-tile .go{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--rule);font-size:1.05rem;transition:color .18s ease,transform .18s ease;}
+.toc-tile:hover .go{color:var(--main);transform:translate(3px,-50%);}
+
+/* ==================== 通用版式 ==================== */
+.lead{font-size:clamp(1.02rem,1.6vw + 1.3vh,1.24rem);color:var(--ink);line-height:1.95;margin:0 0 1rem;max-width:64ch;}
+.lead b,.tick b,.card b,.p b{color:var(--main);font-weight:600;}
+.muted{color:var(--ink-soft);}
+.small{font-size:clamp(.76rem,.95vw + .7vh,.85rem);line-height:1.75;color:var(--ink-soft);}
+p{margin:.35rem 0;}
+a{color:var(--main);}
+
+.grid{display:grid;gap:clamp(10px,1.8vh,16px);align-items:stretch;}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+
+.card{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(12px,2.4vh,20px) clamp(13px,1.8vw,20px);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:.3rem;}
+.card h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);line-height:1.5;letter-spacing:.02em;}
+.card .c-en{font-family:var(--serif-en);font-size:clamp(.62rem,.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 .1rem;}
+.card p{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;margin:.1rem 0;}
+.card .b{font-size:clamp(.7rem,.9vw + .65vh,.8rem);color:var(--ink-soft);border-top:1px dashed var(--rule-soft);padding-top:.5rem;margin-top:.35rem;line-height:1.7;}
+.card strong{color:var(--main);}
+.ribbon{position:absolute;top:0;right:clamp(10px,1.6vw,16px);
+  font-size:.62rem;letter-spacing:.14em;padding:.32rem .72rem .3rem;color:#fdf6ea;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);}
+.ribbon.c-main{background:var(--main);} .ribbon.c-acc{background:var(--accent);}
+.ribbon.c-teal{background:var(--teal);} .ribbon.c-indigo{background:var(--indigo);}
+.ribbon.c-plum{background:var(--plum);} .ribbon.c-moss{background:var(--moss);}
+
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(12px,2vh,18px);}
+.dcol{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.6vh,20px);box-shadow:var(--shadow-1);}
+.dcol .dh{display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem;}
+.dcol .dh .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+.dcol h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);}
+.dcol ul{margin:.2rem 0 0;padding:0;list-style:none;}
+.dcol li{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;padding:.24rem 0 .24rem 1.2rem;position:relative;color:var(--ink-soft);}
+.dcol li::before{content:"·";position:absolute;left:.2rem;color:var(--accent);font-weight:700;}
+.dcol li b{color:var(--ink);}
+
+.twrap{position:relative;overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);scrollbar-width:thin;}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:clamp(.76rem,.95vw + .7vh,.86rem);}
+.tbl th{background:color-mix(in srgb,var(--main) 9%,var(--paper-2));color:var(--ink);font-weight:600;text-align:left;
+  padding:clamp(.5rem,.8vh,.68rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule);white-space:nowrap;letter-spacing:.04em;}
+.tbl td{padding:clamp(.48rem,.75vh,.62rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-soft);line-height:1.65;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td b,.tbl td strong{color:var(--ink);}
+.tbl tr:nth-child(even) td{background:rgba(76,84,120,.03);}
+.table-hint{display:none;}
+@media (max-width:600px){.table-hint{display:block;text-align:right;font-size:.68rem;color:var(--ink-faint);letter-spacing:.08em;margin:.3rem 0 0;}}
+
+.quote-slide{justify-content:center;text-align:center;padding:clamp(40px,8vh,80px) clamp(24px,8vw,120px);}
+.q-mark{font-family:var(--serif-en);font-size:clamp(2rem,6vw,4rem);color:var(--accent);line-height:.5;margin:0 0 1.2rem;display:block;}
+.quote-slide blockquote{margin:0;font-size:clamp(1.25rem,2.6vw + 2.2vh,2rem);line-height:1.9;letter-spacing:.04em;color:var(--ink);max-width:30ch;margin-inline:auto;text-wrap:balance;}
+.quote-slide blockquote::before{content:"“";}
+.quote-slide blockquote::after{content:"”";}
+.quote-src{margin-top:2rem;color:var(--ink-faint);font-size:clamp(.74rem,1vw + .7vh,.86rem);letter-spacing:.18em;}
+.quote-src::before{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:.9rem auto;}
+
+.flow{display:grid;gap:clamp(8px,1.4vh,12px);}
+.flow-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+.flow-5{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));}
+.fl-step{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.7vh,14px) clamp(10px,1.4vw,14px);box-shadow:var(--shadow-1);}
+.fl-step .n{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--accent);letter-spacing:.18em;display:block;margin-bottom:.15rem;}
+.fl-step h5{margin:0 0 .2rem;font-size:clamp(.88rem,1.4vw + .7vh,1rem);letter-spacing:.02em;}
+.fl-step p{margin:0;font-size:clamp(.72rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+.mine{background:color-mix(in srgb,var(--indigo) 8%,var(--paper-2));border:1px solid color-mix(in srgb,var(--indigo) 32%,var(--rule));border-left:3px solid var(--indigo);}
+.mine .m-h{display:flex;align-items:center;gap:.5rem;font-size:.76rem;letter-spacing:.14em;color:var(--indigo);margin:0 0 .3rem;}
+.mine .m-h::before{content:"◎";}
+.mine p{font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;color:var(--ink-soft);}
+.mine p b{color:var(--indigo);}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:.4rem 0;color:var(--ink-soft);font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;}
+.note b{color:var(--accent);}
+
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.ticks li{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px) clamp(10px,1.9vh,15px) clamp(40px,4vw,46px);box-shadow:var(--shadow-1);}
+.ticks .i{position:absolute;left:clamp(9px,1.4vw,13px);top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;font-family:var(--serif-en);}
+.ticks .t{font-size:clamp(.92rem,1.5vw + .8vh,1.05rem);font-weight:600;margin:0 0 .1rem;color:var(--ink);}
+.ticks .t b{color:var(--main);}
+.ticks .d{font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;margin:0;}
+
+.who{display:grid;gap:clamp(8px,1.4vh,12px);grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));}
+.who .w{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px);box-shadow:var(--shadow-1);}
+.who .w .emoji{font-size:1.1rem;margin-right:.4rem;}
+.who .w .nm{font-weight:600;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.who .w p{margin:.15rem 0 0;font-size:clamp(.73rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+.end{justify-content:center;text-align:center;}
+.end .big{font-size:clamp(1.5rem,3.4vw + 2.4vh,2.6rem);font-weight:600;margin:1rem 0 0;}
+.end p{color:var(--ink-soft);max-width:44ch;margin:1rem auto 0;font-size:clamp(.9rem,1.2vw + 1vh,1.05rem);}
+.end-ribbon{display:inline-block;color:#fff;font-size:.74rem;letter-spacing:.3em;padding:.5rem 1.2rem .46rem;background:var(--main);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);}
+
+/* ==================== 左侧 sticky 目录 ==================== */
+:root{--tocw:min(212px,20vw);}
+.toc-side{position:fixed;left:clamp(8px,1.2vw,16px);top:50%;transform:translateY(-50%);z-index:60;
+  width:var(--tocw);max-height:min(66vh,560px);overflow-y:auto;scrollbar-width:thin;
+  background:rgba(251,246,236,.88);border:1px solid var(--rule-soft);border-radius:8px;
+  padding:12px 8px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);
+  font-size:clamp(.74rem,.85vw,.84rem);transition:opacity .28s ease,transform .28s ease;}
+body.on-cover .toc-side{opacity:0;transform:translate(calc(-1 * var(--tocw) / 4 - 10px),-50%);pointer-events:none;}
+.toc-side-title{margin:2px 6px 8px;font-family:var(--serif-en);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink-faint);display:flex;align-items:center;gap:.45rem;}
+.toc-side-title::before{content:"";width:16px;height:1px;background:var(--main);opacity:.55;}
+.ts-chap{margin:0 0 2px;}
+.ts-item{display:flex;align-items:baseline;gap:.45rem;text-decoration:none;color:var(--ink-soft);
+  padding:.22rem .5rem .22rem .7rem;border-left:2px solid transparent;border-radius:0 3px 3px 0;line-height:1.55;cursor:pointer;transition:all .15s ease;}
+.ts-item:hover{color:var(--main);background:rgba(76,84,120,.05);}
+.ts-item .no{font-family:var(--serif-en);font-size:.64rem;color:var(--ink-faint);letter-spacing:.05em;flex:0 0 auto;}
+.ts-item.l1{font-weight:600;}
+.ts-item.l2{padding-left:1.4rem;font-size:clamp(.68rem,.78vw,.78rem);color:var(--ink-faint);}
+.ts-chap.on > .ts-item.l1,.ts-item.active{color:var(--main);border-left-color:var(--main);background:rgba(76,84,120,.07);}
+.ts-item.active{font-weight:600;}
+@media (min-width:1180px){
+  html.js .slide:not(.cover){padding-left:calc(clamp(22px,5vw,72px) + var(--tocw) + 26px);}
+}
+@media (max-width:1179px){html.js .toc-side{display:none;}}
+
+/* ==================== 深化页组件 ==================== */
+.ladder{display:grid;gap:clamp(8px,1.4vh,12px);}
+.ld-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,1.6vw,16px);align-items:baseline;
+  background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.ld-no{font-family:var(--serif-en);font-size:clamp(.68rem,.85vw,.8rem);letter-spacing:.16em;color:var(--main);white-space:nowrap;padding-top:.2rem;}
+.ld-row h4{margin:0 0 .1rem;font-size:clamp(.92rem,1.4vw + .8vh,1.05rem);}
+.ld-row p{margin:0;font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;}
+.ld-row .q{display:block;color:var(--ink-faint);font-size:clamp(.68rem,.85vw + .5vh,.76rem);margin-top:.1rem;}
+.lens{display:grid;gap:clamp(10px,1.6vh,14px);grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));}
+.ln{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.2vh,18px);box-shadow:var(--shadow-1);}
+.ln .who{font-family:var(--serif-en);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:.3rem;}
+.ln h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.ln p{margin:0;font-size:clamp(.75rem,.95vw + .68vh,.84rem);line-height:1.8;color:var(--ink-soft);}
+.ln .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:.35rem;vertical-align:0;}
+.cline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:clamp(8px,1.4vh,12px);}
+.cl-row{background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:var(--radius);padding:clamp(9px,1.7vh,14px);box-shadow:var(--shadow-1);}
+.cl-row .y{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--main);letter-spacing:.08em;display:block;margin-bottom:.2rem;}
+.cl-row h5{margin:0 0 .15rem;font-size:clamp(.86rem,1.3vw + .7vh,.98rem);}
+.cl-row p{margin:0;font-size:clamp(.7rem,.9vw + .64vh,.8rem);color:var(--ink-soft);line-height:1.7;}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.cmp{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(10px,1.9vh,15px);box-shadow:var(--shadow-1);}
+.cmp h4{margin:0 0 .3rem;font-size:clamp(.92rem,1.4vw + .7vh,1.02rem);}
+.cmp p{margin:0;font-size:clamp(.74rem,.9vw + .66vh,.84rem);color:var(--ink-soft);line-height:1.75;}
+.quiz{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.quiz li{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.quiz .qno{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:.15rem;}
+.quiz p{margin:0;font-size:clamp(.78rem,1vw + .72vh,.88rem);color:var(--ink);line-height:1.8;}
+.quiz .blank{display:block;margin-top:.5rem;color:var(--ink-faint);font-size:clamp(.7rem,.9vw,.8rem);letter-spacing:.08em;}
+.rebut{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.rebut .rd{border-radius:var(--radius);padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);border:1px solid var(--rule);}
+.rebut .rd h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.rebut .rd p{margin:0;font-size:clamp(.74rem,.92vw + .66vh,.84rem);line-height:1.78;color:var(--ink-soft);}
+.rebut .rd.vs{background:color-mix(in srgb,var(--plum) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--plum) 30%,var(--rule));}
+.rebut .rd.back{background:color-mix(in srgb,var(--teal) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--teal) 30%,var(--rule));}
+.mk{display:inline-block;font-size:.62rem;letter-spacing:.08em;padding:.12rem .55rem;border-radius:999px;margin-right:.4rem;vertical-align:.12rem;}
+.mk.drv{background:var(--teal);color:#f2fbf8;}
+.mk.rej{background:var(--plum);color:#faf2f6;}
+.mk.rel{background:var(--accent);color:#fdf6ea;}
+
+/* ==================== 全局悬浮装饰 ==================== */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:80;}
+#brand{position:fixed;top:clamp(12px,2vh,20px);left:clamp(14px,2.4vw,26px);z-index:70;display:flex;align-items:center;gap:.55rem;
+  font-size:.78rem;letter-spacing:.16em;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--rule);
+  padding:.4rem .9rem;border-radius:999px;box-shadow:var(--shadow-1);max-width:min(46vw,420px);}
+#brand i{width:7px;height:7px;border-radius:50%;background:var(--main);flex:0 0 auto;}
+#brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#dots{position:fixed;right:clamp(10px,1.6vw,18px);top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:9px;padding:10px 6px;background:rgba(251,246,236,.82);border:1px solid var(--rule-soft);border-radius:999px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);}
+#dots button{width:8px;height:8px;border-radius:999px;border:1px solid var(--rule);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;position:relative;}
+#dots button:hover{background:var(--rule);}
+#dots button.active{background:var(--main);border-color:var(--main);height:20px;}
+#navbtns{position:fixed;right:clamp(10px,1.6vw,18px);bottom:clamp(12px,2.4vh,22px);z-index:70;display:flex;align-items:center;gap:.4rem;}
+#navbtns button{width:clamp(34px,4.4vh,42px);height:clamp(34px,4.4vh,42px);border-radius:50%;border:1px solid var(--rule);
+  background:var(--paper-2);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow-1);line-height:1;transition:all .18s ease;font-family:var(--serif);}
+#navbtns button:hover{background:var(--main);color:#fdf6ea;border-color:var(--main);}
+#counter{position:fixed;right:clamp(14px,2.6vw,30px);bottom:clamp(58px,8vh,72px);z-index:70;text-align:right;
+  font-family:var(--serif-en);font-size:clamp(.78rem,1.4vw,.95rem);letter-spacing:.18em;color:var(--ink-soft);background:rgba(251,246,236,.85);border:1px solid var(--rule-soft);border-radius:999px;padding:.35rem .95rem;box-shadow:var(--shadow-1);}
+#counter b{color:var(--main);font-weight:600;}
+#hint{position:fixed;left:clamp(14px,2.4vw,26px);bottom:clamp(12px,2.4vh,22px);z-index:70;font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);}
+#hint kbd{font-family:var(--serif-en);border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 .32rem;background:var(--paper-2);font-size:.66rem;}
+@media (max-width:720px){
+  #dots{display:none;}
+  #brand{display:none;}
+  #hint{display:none;}
+}
+
+@media (max-height:560px){
+  .slide{padding-top:clamp(26px,4vh,44px);padding-bottom:clamp(52px,10vh,72px);}
+  .s-head{margin-bottom:10px;}
+  #counter{bottom:46px;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;animation:none!important;transition:none!important;}
+}
+
+/* ==================== 打印 / 导出 PDF ==================== */
+@media print{
+  @page{margin:15mm;}
+  body{background:#fff!important;}
+  body::after{display:none!important;}
+  html.js body{height:auto;overflow:visible;}
+  html.js #deck{height:auto;overflow:visible;scroll-snap-type:none;}
+  html.js .slide{height:auto;min-height:0;}
+  .slide{break-after:page;border-bottom:none;padding:0 0 4mm;overflow:visible;}
+  .s-body{overflow:visible;justify-content:flex-start;}
+  .js-only{display:none!important;}
+  .cover{padding:0 0 6mm;}
+  .s-art,.cover .beam,.cover .scrim,.cover .vig,.cover-hint{display:none!important;}
+  .cover-inner{color:var(--ink);padding:0;margin:0;}
+  .cover .kicker,.cover-inner .kicker,.cover h1 small,.cover .byline,.cover .tagline,.cover .chip{color:var(--ink-soft);border-color:var(--rule);}
+  .cover h1{color:var(--ink);font-size:24pt;text-shadow:none;}
+  .cover .chip{background:transparent;}
+  .cover .chip.ink{background:var(--main);color:#fff;}
+  #progress,#dots,#tocSide,#navbtns,#counter,#brand,#hint{display:none!important;}
+  .card,.dcol,.fl-step,.ticks li,.who .w,.toc-tile,.ld-row,.ln,.cl-row,.cmp,.quiz li,.rebut .rd{box-shadow:none;break-inside:avoid;}
+  .s-head,.h2,h2,h3,h4,h5{break-after:avoid;}
+  table.tbl{min-width:0;font-size:9.5pt;}
+  .tbl th,.tbl td{padding:2mm 2.5mm;}
+  .twrap{overflow:visible;border:none;background:none;box-shadow:none;}
+  .grid,.duo,.flow,.ticks,.who,.ladder,.lens,.cline,.compare,.quiz,.rebut{display:block;}
+  .grid>*,.duo>*,.flow>*,.ticks>li,.who>*,.cols-2>*,.cols-3>*,.cols-4>*,.ld-row,.ln,.cl-row,.cmp,.quiz>li,.rebut .rd{margin:0 0 2.5mm;}
+  .quote-slide{text-align:left;padding:4mm 0;}
+  .quote-slide blockquote{max-width:none;font-size:14pt;}
+  .quote-src{text-align:left;}
+  .quote-src::before{margin:.8rem 0;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#666;word-break:break-all;}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div id="deck">
+
+  <!-- ========== P1 · 封面 ========== -->
+  <section class="slide cover" id="s-cover" aria-label="封面">
+    <div class="s-art"></div><div class="beam"></div><div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker">大历史 · 科普 · READING NOTES</p>
+      <h1>枪炮、病菌与钢铁
+        <small>Guns, Germs, and Steel · The Fates of Human Societies</small>
+      </h1>
+      <p class="byline">贾雷德·戴蒙德　著　（美国演化生物学家 · UCLA 教授）</p>
+      <div class="divider"></div>
+      <p class="tagline">历史的大格局，也许不取决于人聪不聪明，而取决于各大洲给了你什么、又让你多容易传播。</p>
+      <div class="cover-chips">
+        <span class="chip ink">大历史</span><span class="chip">地理与环境</span>
+        <span class="chip">普利策奖</span><span class="chip">13000 年尺度</span>
+      </div>
+    </div>
+    <div class="cover-hint"><i></i>滚动继续 · Scroll &nbsp;|&nbsp; 或按 ↓</div>
+  </section>
+
+  <!-- ========== P2 · 目录总览 ========== -->
+  <section class="slide" id="s-toc" aria-labelledby="htoc">
+    <div class="s-head">
+      <p class="kicker"><b>CONTENTS</b>&nbsp;目录总览</p>
+      <h2 id="htoc">这份笔记讲什么 <em>· 一键直达</em></h2>
+    </div>
+    <div class="s-body">
+      <p class="toc-intro">共 18 页。滚轮 / 方向键逐页翻看，点击下方任一项可直接跳转。凡属读者解读或不可考之处，均标（待核）或注明「我的理解」。</p>
+      <div class="toc-grid">
+        <button class="toc-tile" data-go="#s-01"><span class="num">01</span><p class="t">书籍信息</p><p class="d">作者 · 领域 · 中译 · 荣誉 · 结构</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-02"><span class="num">02</span><p class="t">亚力之问</p><p class="d">全书的总问题从哪来</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-03"><span class="num">03</span><p class="t">一句话总览</p><p class="d">这本书的核心论断</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-04"><span class="num">04</span><p class="t">关键概念</p><p class="d">七个术语，附英文原名</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-05"><span class="num">05</span><p class="t">核心框架</p><p class="d">终极原因 vs 近似原因</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-06"><span class="num">06</span><p class="t">四大地理因素</p><p class="d">终极原因怎么起作用</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-07"><span class="num">07</span><p class="t">因果脉络</p><p class="d">从环境到征服的一条链</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-08"><span class="num">08</span><p class="t">关键证据</p><p class="d">卡哈马卡 / 波利尼西亚 / 驯化</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-09"><span class="num">09</span><p class="t">时间尺度</p><p class="d">13000 年的节点表</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-10"><span class="num">10</span><p class="t">轴A · 深度阶梯</p><p class="d">把核心命题打穿五层</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-11"><span class="num">11</span><p class="t">轴B · 视角矩阵</p><p class="d">作者 / 批判者 / 实践者 / 跨界者</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-12"><span class="num">12</span><p class="t">争议与局限</p><p class="d">它被批评的三处</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-13"><span class="num">13</span><p class="t">金句摘录</p><p class="d">全书的结论句</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-14"><span class="num">14</span><p class="t">读后疑问</p><p class="d">五个值得继续查的问题</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-15"><span class="num">15</span><p class="t">适合谁读</p><p class="d">谁会在这本书里受益</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-end"><span class="num">—</span><p class="t">结语</p><p class="d">一句话收束</p><span class="go">›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P3 · 书籍信息 ========== -->
+  <section class="slide" id="s-01" aria-labelledby="h01">
+    <div class="s-head">
+      <p class="kicker"><b>01</b>&nbsp;书籍信息</p>
+      <h2 id="h01">当一位生物学家问起「为什么穷的是我们」</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-main">作者</span><h4>贾雷德·戴蒙德</h4><p>美国演化生物学家、生理学家、地理学家，UCLA 教授；曾三十余次赴新几内亚研究鸟类。</p></div>
+        <div class="card"><span class="ribbon c-acc">领域</span><h4>大历史 · 科普</h4><p>横跨生物学、地理学、考古学、语言学，用自然科学工具回答一个历史问题。</p></div>
+        <div class="card"><span class="ribbon c-teal">中译本</span><h4>上海译文出版社</h4><p>谢延光 译；初版 2006，修订版 2016（约 493 页）。上海译文版目录分四部分共 19 章。</p></div>
+        <div class="card"><span class="ribbon c-indigo">荣誉</span><h4>1998 普利策奖</h4><p>原版 1997 年出版；获 1998 年普利策奖（非虚构）与英国科普图书奖，长期列《纽约时报》畅销榜。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>结构速览：</b>前言「耶利的问题」→ 从伊甸园到卡哈马卡（1–3 章）→ 粮食生产的出现和传播（4–10 章）→ 从粮食到枪炮、病菌与钢铁（11–14 章）→ 在五章中环游世界（15–19 章）→ 后记。</div>
+    </div>
+  </section>
+
+  <!-- ========== P4 · 亚力之问 ========== -->
+  <section class="slide quote-slide" id="s-02" aria-label="亚力之问">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>为什么是白人制造出这么多货物，再运来这里？为什么我们黑人没搞出过什么名堂？</blockquote>
+    <p class="quote-src">新几内亚政治人物亚力（Yali）· 1972 年 · 即「亚力之问」</p>
+  </section>
+
+  <!-- ========== P5 · 一句话总览 ========== -->
+  <section class="slide quote-slide" id="s-03" aria-label="一句话总览">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>各大洲民族长期历史的巨大差异，不是因为他们天资不同，而是因为他们的环境不同——尤其是有没有可驯化的动植物，以及大陆是东西走向还是南北走向。</blockquote>
+    <p class="quote-src">一句话总览 · 我的提炼</p>
+  </section>
+
+  <!-- ========== P6 · 关键概念 ========== -->
+  <section class="slide" id="s-04" aria-labelledby="h04">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;关键概念</p>
+      <h2 id="h04">七个术语，先把语言对齐</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-main">01</span><h4>亚力之问</h4><p class="c-en">Yali's Question</p><p>为什么货物与权力集中在某些民族手里？全书的总问题。</p></div>
+        <div class="card"><span class="ribbon c-acc">02</span><h4>近似原因</h4><p class="c-en">Proximate Causes</p><p>征服当场起作用的直接因素：枪炮、钢铁、病菌、文字、国家。</p></div>
+        <div class="card"><span class="ribbon c-teal">03</span><h4>终极原因</h4><p class="c-en">Ultimate Causes</p><p>各大洲环境禀赋的差异——本书真正的解释核心。</p></div>
+        <div class="card"><span class="ribbon c-indigo">04</span><h4>粮食生产</h4><p class="c-en">Food Production</p><p>农业与畜牧的出现，是一切的<b>分水岭</b>：有了盈余才有专职者。</p></div>
+        <div class="card"><span class="ribbon c-plum">05</span><h4>安娜·卡列尼娜原则</h4><p class="c-en">Anna Karenina Principle</p><p>可驯化的动物都相似，不可驯化的各有各的原因（借托尔斯泰语改写，待核）。</p></div>
+        <div class="card"><span class="ribbon c-moss">06</span><h4>大陆轴线</h4><p class="c-en">Continental Axes</p><p>欧亚东西向、非洲美洲南北向，决定作物牲畜<b>传播的快慢</b>。</p></div>
+        <div class="card"><span class="ribbon c-main">07</span><h4>牲畜的致命礼物</h4><p class="c-en">Lethal Gifts of Livestock</p><p>人畜共处使天花等病传给人；欧亚人由此获得免疫力，成为无形武器。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P7 · 核心框架 ========== -->
+  <section class="slide" id="s-05" aria-labelledby="h05">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;核心框架 · 心智模型</p>
+      <h2 id="h05">两套原因：看得见的 vs 决定性的</h2>
+    </div>
+    <div class="s-body">
+      <div class="duo">
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--main)"></span><h4>近似原因 · 征服工具</h4></div>
+          <ul>
+            <li><b>枪炮与钢铁：</b>军事与冶金技术的直接优势。</li>
+            <li><b>病菌：</b>天花、麻疹、流感，传播甚至快过殖民者本人。</li>
+            <li><b>文字：</b>让指令与知识跨越时空。</li>
+            <li><b>国家组织：</b>能调动资源、发动持久战争。</li>
+          </ul></div>
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--accent)"></span><h4>终极原因 · 它们从哪儿来</h4></div>
+          <ul>
+            <li><b>可驯化物种：</b>分布不均，新月沃地最富。</li>
+            <li><b>大陆轴线：</b>东西向传播快，南北向传播慢。</li>
+            <li><b>大陆间交流：</b>欧亚连通，美洲澳洲孤立。</li>
+            <li><b>面积与人口：</b>基数越大，发明者与竞争者越多。</li>
+          </ul></div>
+      </div>
+      <div class="mine" style="margin-top:.8rem"><p class="m-h">我的理解</p><p>这个框架真正的锋利之处，是<b>把「用什么征服」和「为什么是他们有」拆成两个层次</b>——前一层看得见，后一层才是这本书要回答的。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P8 · 四大地理因素 ========== -->
+  <section class="slide" id="s-06" aria-labelledby="h06">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;核心框架 · 四大地理因素</p>
+      <h2 id="h06">终极原因怎么具体起作用</h2>
+    </div>
+    <div class="s-body">
+      <div class="twrap">
+        <table class="tbl">
+          <tr><th>地理终极因素</th><th>作用机制</th><th>结果</th></tr>
+          <tr><td>可驯化物种</td><td>新月沃地拥有最多可驯化的禾本科植物与大型哺乳动物</td><td>粮食生产最早出现</td></tr>
+          <tr><td>大陆轴线</td><td>欧亚东西走向，同纬度气候相近，作物牲畜易扩散</td><td>农业与技术在欧亚传播最快</td></tr>
+          <tr><td>大陆间交流</td><td>欧亚是一整块连通大陆，美洲、澳洲长期相对孤立</td><td>技术互相借鉴或被阻断</td></tr>
+          <tr><td>面积与人口</td><td>更大的土地与人口意味着更多发明者、更多社会竞争</td><td>创新累积速度更高</td></tr>
+        </table>
+      </div>
+      <p class="table-hint">← 左右滑动查看 →</p>
+      <p class="note"><b>一句话串起来：</b>近似原因是「看得到的枪炮、病菌与钢铁」，终极原因是「它们为什么出现在欧亚」。戴蒙德把前者当现象，把后者当解释。</p>
+    </div>
+  </section>
+
+  <!-- ========== P9 · 因果脉络 ========== -->
+  <section class="slide" id="s-07" aria-labelledby="h07">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;因果脉络</p>
+      <h2 id="h07">环境如何一步步变成征服</h2>
+    </div>
+    <div class="s-body">
+      <div class="flow flow-5">
+        <div class="fl-step"><span class="n">STEP 01</span><h5>环境禀赋</h5><p>各大陆可驯化的动植物分布不均，新月沃地最富。</p></div>
+        <div class="fl-step"><span class="n">STEP 02</span><h5>粮食生产</h5><p>农业与畜牧出现，食物盈余成为可能（4–10 章）。</p></div>
+        <div class="fl-step"><span class="n">STEP 03</span><h5>人口与分工</h5><p>定居、人口稠密，出现专职工匠、官僚与军队。</p></div>
+        <div class="fl-step"><span class="n">STEP 04</span><h5>病菌·文字·技术·国家</h5><p>与人畜共病获得免疫；文字与国家组织、钢铁与枪炮（11–14 章）。</p></div>
+        <div class="fl-step"><span class="n">STEP 05</span><h5>征服</h5><p>欧亚人带着枪炮病菌钢铁征服其他大陆，如 1532 年卡哈马卡。</p></div>
+      </div>
+      <p class="note"><b>推进逻辑：</b>每一步都是前一步的必要条件；链条一旦跑起来，差距便不断自我强化。</p>
+    </div>
+  </section>
+
+  <!-- ========== P10 · 关键证据 ========== -->
+  <section class="slide" id="s-08" aria-labelledby="h08">
+    <div class="s-head">
+      <p class="kicker"><b>07</b>&nbsp;关键证据与案例</p>
+      <h2 id="h08">四个撑起全书的案例</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">CASE 01</span><h4>卡哈马卡，1532</h4>
+          <p>皮萨罗率不足两百名西班牙人，俘虏了拥有数万军队的印加皇帝阿塔瓦尔帕。</p>
+          <p class="b"><strong>意义：</strong>本书开篇的缩影——把「为什么是欧洲人征服」压缩成一次冲突。</p></div>
+        <div class="card"><span class="ribbon c-acc">CASE 02</span><h4>波利尼西亚：自然实验</h4>
+          <p>同一批祖先、不同的岛屿环境，几百年间分化出从部落到原始国家的不同社会。</p>
+          <p class="b"><strong>意义：</strong>最接近对照实验的样本，为「环境塑造社会」作证。</p></div>
+        <div class="card"><span class="ribbon c-teal">CASE 03</span><h4>十几种被驯化的哺乳动物</h4>
+          <p>大型陆生食草动物数以百计，最终被驯化的却只有十几种，且高度集中于欧亚。</p>
+          <p class="b"><strong>意义：</strong>缺牲畜不是当地人笨，而是本地没有可驯化的物种。</p></div>
+        <div class="card"><span class="ribbon c-indigo">CASE 04</span><h4>新月沃地 vs 其他地区</h4>
+          <p>新月沃地运气极佳：可驯化植物与动物都最多，粮食生产最早。</p>
+          <p class="b"><strong>意义：</strong>农业在哪出现，很大程度是物种禀赋问题，而非选择问题。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P11 · 时间尺度 ========== -->
+  <section class="slide" id="s-09" aria-labelledby="h09">
+    <div class="s-head">
+      <p class="kicker"><b>08</b>&nbsp;时间尺度与节点</p>
+      <h2 id="h09">13000 年，只看六个节点</h2>
+    </div>
+    <div class="s-body">
+      <div class="twrap">
+        <table class="tbl">
+          <tr><th>时间</th><th>节点</th><th>对本书的意义</th></tr>
+          <tr><td>约前 11000 年</td><td>各大陆的「起跑线」</td><td>此时差异尚小，之后才分岔</td></tr>
+          <tr><td>约前 8500 年</td><td>新月沃地出现粮食生产</td><td>最早的农业中心之一，优势开始累积</td></tr>
+          <tr><td>此后数千年</td><td>中国等地独立发展农业与文字</td><td>农业在多地独立起源，但条件各异</td></tr>
+          <tr><td>1532 年</td><td>卡哈马卡冲突</td><td>直接原因的集中展示</td></tr>
+          <tr><td>1492 年后</td><td>欧洲全球殖民</td><td>病菌传播甚至先于殖民者本人</td></tr>
+          <tr><td>1972 年</td><td>亚力之问</td><td>全书的问题源头</td></tr>
+        </table>
+      </div>
+      <p class="table-hint">← 左右滑动查看 →</p>
+    </div>
+  </section>
+
+  <!-- ========== P12 · 轴A 深度阶梯 ========== -->
+  <section class="slide" id="s-10" aria-labelledby="h10">
+    <div class="s-head">
+      <p class="kicker"><b>09</b>&nbsp;轴A · 深度阶梯（核心命题 · 1/1）</p>
+      <h2 id="h10">「地理是终极原因」被打穿五层</h2>
+    </div>
+    <div class="s-body">
+      <div class="ladder">
+        <div class="ld-row"><span class="ld-no">L1</span><div><h4>表层：它说了什么</h4><p>各大洲差异源于环境而非人种；近似原因是枪炮病菌钢铁，终极原因是地理禀赋。</p><span class="q">自查：每条主张都能在目录里找到出处吗？</span></div></div>
+        <div class="ld-row"><span class="ld-no">L2</span><div><h4>结构层：框架怎么搭</h4><p>环境禀赋 → 粮食生产 → 人口分工 → 病菌/文字/技术/国家 → 征服，一条单向强化链。</p><span class="q">自查：不看原书，能否画出这条骨架？</span></div></div>
+        <div class="ld-row"><span class="ld-no">L3</span><div><h4>机理层：它凭什么成立</h4><p>靠「必要条件」串联：没有可驯化物种就没有盈余，没有盈余就没有专职者与稠密人口。<b>隐藏前提</b>是：差异主要是洲际的，且可追溯到数千年前的初始条件。</p><span class="q">自查：去掉「初始条件差异足够大」，结论还成立吗？</span></div></div>
+        <div class="ld-row"><span class="ld-no">L4</span><div><h4>边界层：什么时候失效</h4><p>作者承认：对中短时段、欧亚内部差异解释力不足。他人发现：控制制度因素后纬度收入差几乎消失；人的能动性与殖民政治被淡化。</p><span class="q">自查：作者自陈的局限 vs 别人指出的局限，都写到了吗？</span></div></div>
+        <div class="ld-row"><span class="ld-no">L5</span><div><h4>本质层：它真正在回答什么</h4><p>它在回答「不平等的起源能不能被去道德化」——把「你落后是因为你不行」换成了「你落后是因为你起跑时的禀赋不同」。</p><span class="q">自查：换到公司/城市，能否复述这个洞见？</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P13 · 轴B 视角矩阵 ========== -->
+  <section class="slide" id="s-11" aria-labelledby="h11">
+    <div class="s-head">
+      <p class="kicker"><b>10</b>&nbsp;轴B · 视角矩阵</p>
+      <h2 id="h11">同一条论断，四种看法</h2>
+    </div>
+    <div class="s-body">
+      <div class="lens">
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--main)"></span>作者</span><h4>戴蒙德：用科学反驳种族主义</h4><p>他主张差异来自环境，公开宣称自己的研究是对种族主义思潮的最有力回击——这是他写作的核心动机。</p></div>
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--accent)"></span>批判者</span><h4>制度派与人类学家</h4><p>最强反驳：控制制度后，国家间纬度收入差几乎消失（阿杰姆奥卢等）；且它忽视人的能动性，把被征服者写成被动受害者。</p></div>
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--teal)"></span>实践者</span><h4>换到「我的场景」</h4><p>可用于重看行业/城市差距：先问禀赋（资源、位置、传播条件），再问人。但别把环境解释用成「宿命论」的借口。</p></div>
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--indigo)"></span>跨界者</span><h4>别的学科怎么看</h4><p>经济学看激励与制度；演化生物学看物种禀赋；网络科学看传播效率——同一现象，三种机制，互不排斥。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P14 · 争议与局限 ========== -->
+  <section class="slide" id="s-12" aria-labelledby="h12">
+    <div class="s-head">
+      <p class="kicker"><b>11</b>&nbsp;争议与局限</p>
+      <h2 id="h12">它被批评的三处</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-plum">争议一</span><h4>地理决定论 / 宿命论</h4>
+          <p>批评者认为它虽反对种族决定论，却用「环境决定论」取而代之，把复杂历史压成单线条，忽视人的能动性。</p>
+          <p class="b"><strong>我的理解：</strong>它是「提出框架」而非「给出唯一答案」，当思考起点可以，当结论照收则危险。</p></div>
+        <div class="card"><span class="ribbon c-indigo">争议二</span><h4>制度 vs 地理</h4>
+          <p>阿杰姆奥卢等发现控制制度后纬度收入差几乎消失，主张<b>制度</b>更根本（《国家为什么会失败》2012）；也有研究称地形只是充分而非必要条件。</p>
+          <p class="b"><strong>我的理解：</strong>二者更像不同时间尺度上的解释：地理解释起点，制度解释后来的分岔。</p></div>
+        <div class="card"><span class="ribbon c-moss">争议三</span><h4>欧洲中心视角</h4>
+          <p>布劳特（Blaut）批评其重振环境决定论、术语不严；也有学者指出它淡化了殖民暴力、结盟与内战等具体因素。</p>
+          <p class="b"><strong>我的理解：</strong>读时不妨把「病菌与钢铁」和「结盟与屠杀」并列看待。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P15 · 金句 ========== -->
+  <section class="slide quote-slide" id="s-13" aria-label="金句">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>各大陆民族长期历史之间的显著差异，不是源自这些民族本身的天生差异，而是源自他们所处的环境的差异。</blockquote>
+    <p class="quote-src">尾声「人类史作为一门科学的未来」· 全书的结论句</p>
+  </section>
+
+  <!-- ========== P16 · 读后疑问 ========== -->
+  <section class="slide" id="s-14" aria-labelledby="h14">
+    <div class="s-head">
+      <p class="kicker"><b>13</b>&nbsp;读后疑问清单</p>
+      <h2 id="h14">五个值得继续查的问题</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-main">Q1</span><h4>洲内差异怎么解释？</h4><p>地理能解释洲际差距，却难解释欧亚内部（西欧与东欧、沿海与内陆）的落差。</p></div>
+        <div class="card"><span class="ribbon c-acc">Q2</span><h4>制度与地理谁更根本？</h4><p>若控制制度后纬度差异几乎消失，「终极原因」是否该让位给「制度」？</p></div>
+        <div class="card"><span class="ribbon c-teal">Q3</span><h4>技术削弱地理后，框架还成立吗？</h4><p>航运、通信与疫苗大幅松绑了地理约束，今天的不平等还能这样解释吗？</p></div>
+        <div class="card"><span class="ribbon c-indigo">Q4</span><h4>中国为何曾领先又转向内向？</h4><p>这既是对他框架的例证，也是考验——第十五、十六章与后记里有线索。</p></div>
+        <div class="card"><span class="ribbon c-plum">Q5</span><h4>能否重写我自己的处境？</h4><p>把「我这行/这城为什么落后」从「人不行」改成「禀赋与传播条件如何」会怎样？</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P17 · 适合谁读 ========== -->
+  <section class="slide" id="s-15" aria-labelledby="h15">
+    <div class="s-head">
+      <p class="kicker"><b>14</b>&nbsp;适合谁读</p>
+      <h2 id="h15">谁会在这本书里受益</h2>
+    </div>
+    <div class="s-body">
+      <div class="who">
+        <div class="w"><span class="emoji">🧭</span><span class="nm">想建立大图景思维的人</span><p>它示范了如何把多学科拼成一条可检验的因果链。</p></div>
+        <div class="w"><span class="emoji">⚖️</span><span class="nm">关心「不平等从何而来」的人</span><p>即便不认同结论，「反种族主义地提问」本身就值得读。</p></div>
+        <div class="w"><span class="emoji">📜</span><span class="nm">历史与社科爱好者</span><p>适合当一张「地图」来读：给坐标，不给所有细节。</p></div>
+        <div class="w"><span class="emoji">⚠️</span><span class="nm">慎读：反感决定论者</span><p>若想要严密的可重复验证，会觉得它偏叙事化，不少论断仍是假说。</p></div>
+      </div>
+      <p class="note" style="margin-top:.8rem"><b>阅读建议：</b>书较长（修订版约 493 页）、跨学科、部分结论带推测性质。带着「作者论点 → 反驳意见」的双栏心态读；书中数字与引文，引用前请以中文版原著核校。</p>
+    </div>
+  </section>
+
+  <!-- ========== P18 · 结语 ========== -->
+  <section class="slide end" id="s-end" aria-label="结语">
+    <span class="end-ribbon">FIN · 阅毕</span>
+    <p class="big">它把「你落后是因为你不行」，换成了「你落后是因为你的起点不同」。</p>
+    <p>这个转换未必全对，却让一个道德问题，第一次变成了可以追问、可以被反驳的科学问题。</p>
+  </section>
+
+</div><!-- /#deck -->
+
+<!-- ============ 左侧 sticky 目录 ============ -->
+<nav class="toc-side js-only" id="tocSide" aria-label="章节目录">
+  <p class="toc-side-title">CONTENTS · 目录</p>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-01"><span class="no">01</span>书籍信息</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-02"><span class="no">02</span>亚力之问</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-03"><span class="no">03</span>一句话总览</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-04"><span class="no">04</span>关键概念</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-05"><span class="no">05</span>核心框架</a>
+    <a class="ts-item l2" data-go="#s-06">四大地理因素</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-07"><span class="no">06</span>因果脉络</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-08"><span class="no">07</span>关键证据</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-09"><span class="no">08</span>时间尺度</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-10"><span class="no">09</span>轴A 深度阶梯</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-11"><span class="no">10</span>轴B 视角矩阵</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-12"><span class="no">11</span>争议与局限</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-13"><span class="no">12</span>金句摘录</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-14"><span class="no">13</span>读后疑问</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-15"><span class="no">14</span>适合谁读</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-end"><span class="no">—</span>结语</a></div>
+</nav>
+
+<!-- ============ 全局翻页控件 ============ -->
+<div id="progress" class="js-only" role="presentation"></div>
+<div id="brand" class="js-only"><i></i><span>枪炮、病菌与钢铁</span></div>
+<nav id="dots" class="js-only" aria-label="页码导航"></nav>
+<div id="counter" class="js-only"><b>1</b> / <span>1</span></div>
+<div id="navbtns" class="js-only">
+  <button id="prevBtn" aria-label="上一页">‹</button>
+  <button id="nextBtn" aria-label="下一页">›</button>
+</div>
+<p id="hint" class="js-only">滚轮 / <kbd>↑↓</kbd> / <kbd>空格</kbd> 翻页 · <kbd>Home</kbd> 回封面</p>
+
+<script>
+(function () {
+  'use strict';
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var prog = document.getElementById('progress');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = slides.length;
+  var idx = 0;
+  var H = deck.clientHeight || window.innerHeight;
+  var ticking = false;
+  var baseTitle = document.title;
+
+  function paint() {
+    var cur = Math.max(0, Math.min(total - 1, Math.round(deck.scrollTop / H)));
+    idx = cur;
+    var dots = dotsBox.children;
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === cur);
+      if (i === cur) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    }
+    counter.innerHTML = '<b>' + (cur + 1) + '</b> / ' + total;
+    prog.style.width = ((cur + 1) / total * 100) + '%';
+    document.title = baseTitle.replace(/^\d+ \/ \d+ · /, '');
+    document.title = (cur + 1) + ' / ' + total + ' · ' + document.title;
+    document.body.classList.toggle('on-cover', cur === 0);
+    var curId = slides[cur] ? slides[cur].id : '';
+    var chaps = document.querySelectorAll('.ts-chap');
+    for (var c = 0; c < chaps.length; c++) {
+      chaps[c].classList.toggle('on', !!chaps[c].querySelector('.ts-item[data-go="#' + curId + '"]'));
+    }
+    var tsItems = document.querySelectorAll('.ts-item');
+    for (var m = 0; m < tsItems.length; m++) {
+      tsItems[m].classList.toggle('active', tsItems[m].getAttribute('data-go') === '#' + curId);
+    }
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        H = deck.clientHeight || window.innerHeight;
+        paint();
+        ticking = false;
+      });
+    }
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    try { deck.scrollTo({ top: i * H, behavior: reduced ? 'auto' : 'smooth' }); } catch (__e) { try { deck.scrollTop = i * H; } catch (_) {} }
+  }
+  for (var i = 0; i < total; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', '第 ' + (n + 1) + ' 页');
+      b.addEventListener('click', function () { go(n); });
+      dotsBox.appendChild(b);
+    })(i);
+  }
+  document.getElementById('prevBtn').addEventListener('click', function () { go(idx - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { go(idx + 1); });
+  var tiles = document.querySelectorAll('[data-go]');
+  for (var t = 0; t < tiles.length; t++) {
+    (function (el) {
+      el.addEventListener('click', function () {
+        var target = document.querySelector(el.getAttribute('data-go'));
+        if (target) go(slides.indexOf(target));
+      });
+    })(tiles[t]);
+  }
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(idx + 1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+  });
+  deck.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  paint();
+})();
+</script>
+<script>
+/* __TOC_SMOOTH_SCROLL__ 跨浏览器页内锚点滚动（兼容 QQ 浏览器 file:// 下原生 hash 跳转失效） */
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+
+</body>
+</html>

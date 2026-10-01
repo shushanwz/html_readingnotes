@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<!--
+  处方：书型 T4 · 主类 07 · 短处方 · 轴C 纵向背景（计算机发展时间线 s-08）+ 轴B 视角矩阵（四种视角 s-11）
+  深化页在 P08（轴C 时间线）/ P11（轴B 视角矩阵）
+  生成于 reading-notes-suite 技能 · 07 科普科学模板（含统一模块「本书主要概念解释」s-10）
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《计算机简史（第 3 版）》· PPT 阅读笔记</title>
+<meta name="description" content="一部把计算当作「信息机器」连续谱来写的通史：从人肉计算员到制表机，到通用电子计算机、微处理器与个人计算机，再到互联网。">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* 07 科普科学：靛蓝 + 墨绿 */
+  --main:#4c5478; --accent:#3c6b64;
+  --burgundy:#8a3a3a; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.9;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+/* 无 JS 降级 */
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+.js-only{display:none;}
+html.js .js-only{display:block;}
+
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(40px,5.4vh,64px) clamp(22px,5vw,72px) clamp(70px,9vh,96px);
+  overflow:hidden;isolation:isolate;
+  border-bottom:1px solid var(--rule);
+}
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:thin;}
+.s-body > *:last-child{margin-bottom:.5rem;}
+
+.s-head{flex:0 0 auto;margin-bottom:clamp(14px,2.4vh,26px);}
+.kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 .55rem;
+  font-family:var(--serif-en);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:34px;height:1px;background:var(--main);opacity:.6;}
+.kicker b{color:var(--main);font-weight:600;letter-spacing:.12em;text-transform:none;}
+.s-head h2{margin:0;font-size:clamp(1.5rem,3.2vw + 1.1vh,2.4rem);font-weight:600;line-height:1.3;letter-spacing:.03em;color:var(--ink);}
+.s-head h2 em{font-style:normal;color:var(--accent);}
+.s-sub{margin:.5rem 0 0;color:var(--ink-soft);font-size:clamp(.82rem,1vw + .9vh,.95rem);}
+
+/* 封面 */
+.slide.cover{padding:0;border-bottom:none;}
+.s-art{position:absolute;inset:0;background-color:#10182e;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(124,142,200,.10) 0 1px, transparent 1px 38px),
+    repeating-linear-gradient(90deg, rgba(124,142,200,.10) 0 1px, transparent 1px 38px),
+    radial-gradient(60% 60% at 22% 18%, rgba(76,84,120,.55), transparent 62%),
+    radial-gradient(72% 72% at 84% 88%, rgba(60,107,100,.42), transparent 60%),
+    linear-gradient(160deg,#172240,#0b1022);
+  filter:saturate(.96);transform:scale(1.04);z-index:-3;}
+.cover .beam{position:absolute;inset:0;z-index:-2;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 18% 8%,rgba(150,180,255,.28),transparent 62%),
+             radial-gradient(90% 70% at 82% 96%,rgba(120,200,180,.16),transparent 60%);}
+.cover .scrim{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(10,16,34,.96) 0%,rgba(14,22,44,.86) 30%,rgba(18,28,52,.60) 55%,rgba(22,32,58,.36) 76%,rgba(26,38,64,.50) 100%),
+             linear-gradient(to right,rgba(8,12,26,.72) 0%,rgba(8,12,26,.28) 55%,rgba(8,12,26,.62) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 220px rgba(0,0,0,.72);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;padding:clamp(48px,9vh,110px) clamp(22px,5vw,72px) clamp(46px,8vh,96px);color:#f6ecd9;}
+.cover .kicker{color:rgba(246,236,217,.7);justify-content:flex-start;}
+.cover .kicker::before{background:var(--accent);}
+.cover h1{font-size:clamp(1.9rem,6.2vw + 2.2vh,4.2rem);line-height:1.16;font-weight:600;margin:.6rem 0 0;letter-spacing:.05em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.cover h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.72rem,1.5vw + .6vh,1rem);letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:rgba(246,236,217,.72);margin-top:1.1rem;text-shadow:none;}
+.cover .byline{font-size:clamp(.92rem,1.8vw + 1vh,1.14rem);color:rgba(246,236,217,.9);margin:1rem 0 0;letter-spacing:.06em;}
+.cover .divider{width:82px;height:2px;margin:1.8rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(60,107,100,.15));}
+.cover .tagline{font-size:clamp(.92rem,1.8vw + 1vh,1.06rem);color:rgba(246,236,217,.84);max-width:46ch;margin:0;line-height:1.95;}
+.cover-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem;}
+.chip{font-size:.76rem;letter-spacing:.1em;padding:.34rem .82rem;border:1px solid rgba(246,236,217,.34);border-radius:999px;color:rgba(246,236,217,.88);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(60,107,100,.88);border-color:rgba(60,107,100,.95);color:#fff8ec;}
+.cover-hint{position:absolute;left:0;right:0;bottom:clamp(12px,2.6vh,22px);z-index:4;display:flex;justify-content:center;gap:.6rem;align-items:center;
+  font-family:var(--serif-en);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,236,217,.6);}
+.cover-hint i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* 目录总览 */
+.toc-intro{margin:0 0 clamp(12px,2vh,20px);color:var(--ink-soft);font-size:clamp(.84rem,1vw + .9vh,.96rem);}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.toc-tile{position:relative;text-align:left;cursor:pointer;font-family:var(--serif);
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);
+  padding:clamp(10px,1.9vh,16px) clamp(12px,1.6vw,18px) clamp(10px,1.9vh,16px) clamp(40px,4vw,52px);
+  box-shadow:var(--shadow-1);color:var(--ink);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
+.toc-tile:hover{border-color:var(--main);transform:translateY(-2px);box-shadow:var(--shadow-2);}
+.toc-tile .num{position:absolute;left:clamp(10px,1.6vw,16px);top:50%;transform:translateY(-50%);
+  font-family:var(--serif-en);font-size:clamp(.8rem,1.6vw,1.05rem);color:var(--accent);font-weight:600;}
+.toc-tile .t{font-size:clamp(.95rem,1.6vw + .8vh,1.08rem);font-weight:600;margin:0 0 .15rem;letter-spacing:.03em;}
+.toc-tile .d{font-size:clamp(.72rem,.9vw + .7vh,.8rem);color:var(--ink-soft);line-height:1.55;margin:0;}
+.toc-tile .go{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--rule);font-size:1.05rem;transition:color .18s ease,transform .18s ease;}
+.toc-tile:hover .go{color:var(--main);transform:translate(3px,-50%);}
+
+/* 通用版式 */
+.lead{font-size:clamp(1.02rem,1.6vw + 1.3vh,1.24rem);color:var(--ink);line-height:1.95;margin:0 0 1rem;max-width:64ch;}
+.lead b,.tick b,.card b,.p b{color:var(--main);font-weight:600;}
+.muted{color:var(--ink-soft);}
+.small{font-size:clamp(.76rem,.95vw + .7vh,.85rem);line-height:1.75;color:var(--ink-soft);}
+p{margin:.35rem 0;}
+a{color:var(--main);}
+
+.grid{display:grid;gap:clamp(10px,1.8vh,16px);align-items:stretch;}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+
+.card{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(12px,2.4vh,20px) clamp(13px,1.8vw,20px);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:.3rem;}
+.card h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);line-height:1.5;letter-spacing:.02em;}
+.card .c-en{font-family:var(--serif-en);font-size:clamp(.62rem,.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 .1rem;}
+.card p{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;margin:.1rem 0;}
+.card .b{font-size:clamp(.7rem,.9vw + .65vh,.8rem);color:var(--ink-soft);border-top:1px dashed var(--rule-soft);padding-top:.5rem;margin-top:.35rem;line-height:1.7;}
+.card strong{color:var(--main);}
+.ribbon{position:absolute;top:0;right:clamp(10px,1.6vw,16px);
+  font-size:.62rem;letter-spacing:.14em;padding:.32rem .72rem .3rem;color:#fdf6ea;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);}
+.ribbon.c-main{background:var(--main);} .ribbon.c-acc{background:var(--accent);}
+.ribbon.c-teal{background:var(--teal);} .ribbon.c-indigo{background:var(--indigo);}
+.ribbon.c-plum{background:var(--plum);} .ribbon.c-moss{background:var(--moss);} .ribbon.c-ochre{background:var(--ochre);}
+
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(12px,2vh,18px);}
+.dcol{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.6vh,20px);box-shadow:var(--shadow-1);}
+.dcol .dh{display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem;}
+.dcol .dh .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+.dcol h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);}
+.dcol ul{margin:.2rem 0 0;padding:0;list-style:none;}
+.dcol li{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;padding:.24rem 0 .24rem 1.2rem;position:relative;color:var(--ink-soft);}
+.dcol li::before{content:"·";position:absolute;left:.2rem;color:var(--accent);font-weight:700;}
+.dcol li b{color:var(--ink);}
+
+.twrap{position:relative;overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);scrollbar-width:thin;}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:clamp(.76rem,.95vw + .7vh,.86rem);}
+.tbl th{background:color-mix(in srgb,var(--main) 9%,var(--paper-2));color:var(--ink);font-weight:600;text-align:left;
+  padding:clamp(.5rem,.8vh,.68rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule);white-space:nowrap;letter-spacing:.04em;}
+.tbl td{padding:clamp(.48rem,.75vh,.62rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-soft);line-height:1.65;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td b,.tbl td strong{color:var(--ink);}
+.tbl tr:nth-child(even) td{background:rgba(76,84,120,.03);}
+.table-hint{display:none;}
+@media (max-width:600px){.table-hint{display:block;text-align:right;font-size:.68rem;color:var(--ink-faint);letter-spacing:.08em;margin:.3rem 0 0;}}
+
+.quote-slide{justify-content:center;text-align:center;padding:clamp(40px,8vh,80px) clamp(24px,8vw,120px);}
+.q-mark{font-family:var(--serif-en);font-size:clamp(2rem,6vw,4rem);color:var(--accent);line-height:.5;margin:0 0 1.2rem;display:block;}
+.quote-slide blockquote{margin:0;font-size:clamp(1.25rem,2.6vw + 2.2vh,2rem);line-height:1.9;letter-spacing:.04em;color:var(--ink);max-width:30ch;margin-inline:auto;text-wrap:balance;}
+.quote-slide blockquote::before{content:"“";}
+.quote-slide blockquote::after{content:"”";}
+.quote-src{margin-top:2rem;color:var(--ink-faint);font-size:clamp(.74rem,1vw + .7vh,.86rem);letter-spacing:.18em;}
+.quote-src::before{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:.9rem auto;}
+
+.flow{display:grid;gap:clamp(8px,1.4vh,12px);}
+.flow-5{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));}
+.fl-step{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.7vh,14px) clamp(10px,1.4vw,14px);box-shadow:var(--shadow-1);}
+.fl-step .n{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--accent);letter-spacing:.18em;display:block;margin-bottom:.15rem;}
+.fl-step h5{margin:0 0 .2rem;font-size:clamp(.88rem,1.4vw + .7vh,1rem);letter-spacing:.02em;}
+.fl-step p{margin:0;font-size:clamp(.72rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+.mine{background:color-mix(in srgb,var(--indigo) 8%,var(--paper-2));border:1px solid color-mix(in srgb,var(--indigo) 32%,var(--rule));border-left:3px solid var(--indigo);}
+.mine .m-h{display:flex;align-items:center;gap:.5rem;font-size:.76rem;letter-spacing:.14em;color:var(--indigo);margin:0 0 .3rem;}
+.mine .m-h::before{content:"◎";}
+.mine p{font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;color:var(--ink-soft);}
+.mine p b{color:var(--indigo);}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:.4rem 0;color:var(--ink-soft);font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;}
+.note b{color:var(--accent);}
+
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.ticks li{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px) clamp(10px,1.9vh,15px) clamp(40px,4vw,46px);box-shadow:var(--shadow-1);}
+.ticks .i{position:absolute;left:clamp(9px,1.4vw,13px);top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;font-family:var(--serif-en);}
+.ticks .t{font-size:clamp(.92rem,1.5vw + .8vh,1.05rem);font-weight:600;margin:0 0 .1rem;color:var(--ink);}
+.ticks .t b{color:var(--main);}
+.ticks .d{font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;margin:0;}
+.ticks .d::before{content:"→ 做法：";color:var(--main);}
+
+.who{display:grid;gap:clamp(8px,1.4vh,12px);grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));}
+.who .w{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px);box-shadow:var(--shadow-1);}
+.who .w .emoji{font-size:1.1rem;margin-right:.4rem;}
+.who .w .nm{font-weight:600;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.who .w p{margin:.15rem 0 0;font-size:clamp(.73rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+.end{justify-content:center;text-align:center;}
+.end .big{font-size:clamp(1.5rem,3.4vw + 2.4vh,2.6rem);font-weight:600;margin:1rem 0 0;}
+.end p{color:var(--ink-soft);max-width:44ch;margin:1rem auto 0;font-size:clamp(.9rem,1.2vw + 1vh,1.05rem);}
+.end-ribbon{display:inline-block;color:#fff;font-size:.74rem;letter-spacing:.3em;padding:.5rem 1.2rem .46rem;background:var(--main);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);}
+
+/* 左侧 sticky 目录 */
+:root{--tocw:min(212px,20vw);}
+.toc-side{position:fixed;left:clamp(8px,1.2vw,16px);top:50%;transform:translateY(-50%);z-index:60;
+  width:var(--tocw);max-height:min(66vh,560px);overflow-y:auto;scrollbar-width:thin;
+  background:rgba(251,246,236,.88);border:1px solid var(--rule-soft);border-radius:8px;
+  padding:12px 8px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);
+  font-size:clamp(.74rem,.85vw,.84rem);transition:opacity .28s ease,transform .28s ease;}
+body.on-cover .toc-side{opacity:0;transform:translate(calc(-1 * var(--tocw) / 4 - 10px),-50%);pointer-events:none;}
+.toc-side-title{margin:2px 6px 8px;font-family:var(--serif-en);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink-faint);display:flex;align-items:center;gap:.45rem;}
+.toc-side-title::before{content:"";width:16px;height:1px;background:var(--main);opacity:.55;}
+.ts-chap{margin:0 0 2px;}
+.ts-item{display:flex;align-items:baseline;gap:.45rem;text-decoration:none;color:var(--ink-soft);
+  padding:.22rem .5rem .22rem .7rem;border-left:2px solid transparent;border-radius:0 3px 3px 0;line-height:1.55;cursor:pointer;transition:all .15s ease;}
+.ts-item:hover{color:var(--main);background:rgba(76,84,120,.05);}
+.ts-item .no{font-family:var(--serif-en);font-size:.64rem;color:var(--ink-faint);letter-spacing:.05em;flex:0 0 auto;}
+.ts-item.l1{font-weight:600;}
+.ts-item.l2{padding-left:1.4rem;font-size:clamp(.68rem,.78vw,.78rem);color:var(--ink-faint);}
+.ts-chap.on > .ts-item.l1,.ts-item.active{color:var(--main);border-left-color:var(--main);background:rgba(76,84,120,.07);}
+.ts-item.active{font-weight:600;}
+@media (min-width:1180px){
+  html.js .slide:not(.cover){padding-left:calc(clamp(22px,5vw,72px) + var(--tocw) + 26px);}
+}
+@media (max-width:1179px){html.js .toc-side{display:none;}}
+
+/* 深化页组件 */
+.ladder{display:grid;gap:clamp(8px,1.4vh,12px);}
+.ld-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,1.6vw,16px);align-items:baseline;
+  background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.ld-no{font-family:var(--serif-en);font-size:clamp(.68rem,.85vw,.8rem);letter-spacing:.16em;color:var(--main);white-space:nowrap;padding-top:.2rem;}
+.ld-row h4{margin:0 0 .1rem;font-size:clamp(.92rem,1.4vw + .8vh,1.05rem);}
+.ld-row p{margin:0;font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;}
+.lens{display:grid;gap:clamp(10px,1.6vh,14px);grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));}
+.ln{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.2vh,18px);box-shadow:var(--shadow-1);}
+.ln .who{font-family:var(--serif-en);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:.3rem;}
+.ln h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.ln p{margin:0;font-size:clamp(.75rem,.95vw + .68vh,.84rem);line-height:1.8;color:var(--ink-soft);}
+.ln .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:.35rem;vertical-align:0;}
+.cline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:clamp(8px,1.4vh,12px);}
+.cl-row{background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:var(--radius);padding:clamp(9px,1.7vh,14px);box-shadow:var(--shadow-1);}
+.cl-row .y{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--main);letter-spacing:.08em;display:block;margin-bottom:.2rem;}
+.cl-row h5{margin:0 0 .15rem;font-size:clamp(.86rem,1.3vw + .7vh,.98rem);}
+.cl-row p{margin:0;font-size:clamp(.7rem,.9vw + .64vh,.8rem);color:var(--ink-soft);line-height:1.7;}
+
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:80;}
+#brand{position:fixed;top:clamp(12px,2vh,20px);left:clamp(14px,2.4vw,26px);z-index:70;display:flex;align-items:center;gap:.55rem;
+  font-size:.78rem;letter-spacing:.16em;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--rule);
+  padding:.4rem .9rem;border-radius:999px;box-shadow:var(--shadow-1);max-width:min(46vw,420px);}
+#brand i{width:7px;height:7px;border-radius:50%;background:var(--main);flex:0 0 auto;}
+#brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#dots{position:fixed;right:clamp(10px,1.6vw,18px);top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:9px;padding:10px 6px;background:rgba(251,246,236,.82);border:1px solid var(--rule-soft);border-radius:999px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);}
+#dots button{width:8px;height:8px;border-radius:999px;border:1px solid var(--rule);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;position:relative;}
+#dots button:hover{background:var(--rule);}
+#dots button.active{background:var(--main);border-color:var(--main);height:20px;}
+#navbtns{position:fixed;right:clamp(10px,1.6vw,18px);bottom:clamp(12px,2.4vh,22px);z-index:70;display:flex;align-items:center;gap:.4rem;}
+#navbtns button{width:clamp(34px,4.4vh,42px);height:clamp(34px,4.4vh,42px);border-radius:50%;border:1px solid var(--rule);
+  background:var(--paper-2);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow-1);line-height:1;transition:all .18s ease;font-family:var(--serif);}
+#navbtns button:hover{background:var(--main);color:#fdf6ea;border-color:var(--main);}
+#counter{position:fixed;right:clamp(14px,2.6vw,30px);bottom:clamp(58px,8vh,72px);z-index:70;text-align:right;
+  font-family:var(--serif-en);font-size:clamp(.78rem,1.4vw,.95rem);letter-spacing:.18em;color:var(--ink-soft);background:rgba(251,246,236,.85);border:1px solid var(--rule-soft);border-radius:999px;padding:.35rem .95rem;box-shadow:var(--shadow-1);}
+#counter b{color:var(--main);font-weight:600;}
+#hint{position:fixed;left:clamp(14px,2.4vw,26px);bottom:clamp(12px,2.4vh,22px);z-index:70;font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);}
+#hint kbd{font-family:var(--serif-en);border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 .32rem;background:var(--paper-2);font-size:.66rem;}
+@media (max-width:720px){ #dots{display:none;} #brand{display:none;} #hint{display:none;} }
+
+@media (max-height:560px){
+  .slide{padding-top:clamp(26px,4vh,44px);padding-bottom:clamp(52px,10vh,72px);}
+  .s-head{margin-bottom:10px;}
+  #counter{bottom:46px;}
+}
+@media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto!important;animation:none!important;transition:none!important;} }
+
+@media print{
+  @page{margin:15mm;}
+  body{background:#fff!important;}
+  body::after{display:none!important;}
+  html.js body{height:auto;overflow:visible;}
+  html.js #deck{height:auto;overflow:visible;scroll-snap-type:none;}
+  html.js .slide{height:auto;min-height:0;}
+  .slide{break-after:page;border-bottom:none;padding:0 0 4mm;overflow:visible;}
+  .s-body{overflow:visible;justify-content:flex-start;}
+  .js-only{display:none!important;}
+  .cover{padding:0 0 6mm;}
+  .s-art,.cover .beam,.cover .scrim,.cover .vig,.cover-hint{display:none!important;}
+  .cover-inner{color:var(--ink);padding:0;margin:0;}
+  .cover .kicker,.cover-inner .kicker,.cover h1 small,.cover .byline,.cover .tagline,.cover .chip{color:var(--ink-soft);border-color:var(--rule);}
+  .cover h1{color:var(--ink);font-size:24pt;text-shadow:none;}
+  .cover .chip{background:transparent;}
+  .cover .chip.ink{background:var(--main);color:#fff;}
+  #progress,#dots,#tocSide,#navbtns,#counter,#brand,#hint{display:none!important;}
+  .card,.dcol,.fl-step,.ticks li,.who .w,.toc-tile,.ld-row,.ln,.cl-row,.cmp,.quiz li,.rebut .rd{box-shadow:none;break-inside:avoid;}
+  .s-head,.h2,h2,h3,h4,h5{break-after:avoid;}
+  table.tbl{min-width:0;font-size:9.5pt;}
+  .tbl th,.tbl td{padding:2mm 2.5mm;}
+  .twrap{overflow:visible;border:none;background:none;box-shadow:none;}
+  .grid,.duo,.flow,.ticks,.who,.ladder,.lens,.cline,.compare,.quiz,.rebut{display:block;}
+  .grid>*,.duo>*,.flow>*,.ticks>li,.who>*,.cols-2>*,.cols-3>*,.cols-4>*,.ld-row,.ln,.cl-row,.cmp,.quiz>li,.rebut .rd{margin:0 0 2.5mm;}
+  .quote-slide{text-align:left;padding:4mm 0;}
+  .quote-slide blockquote{max-width:none;font-size:14pt;}
+  .quote-src{text-align:left;}
+  .quote-src::before{margin:.8rem 0;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#666;word-break:break-all;}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div id="deck">
+
+  <!-- ========== P1 · 封面 ========== -->
+  <section class="slide cover" id="s-cover" aria-label="封面">
+    <div class="s-art"></div><div class="beam"></div><div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker">科普科学 · 计算机史 · 读书笔记</p>
+      <h1>计算机简史
+        <small>Computer: A History of the Information Machine · 第 3 版</small>
+      </h1>
+      <p class="byline">马丁·坎贝尔-凯利 等（计算机史学者 / 合著通史）</p>
+      <div class="divider"></div>
+      <p class="tagline">计算机不是某个天才一夜发明的电子盒子，而是一条延续两百年的「信息机器」脉络。</p>
+      <div class="cover-chips">
+        <span class="chip ink">通史通读</span><span class="chip">信息机器</span>
+        <span class="chip">计算史</span><span class="chip">技术与社会</span>
+      </div>
+    </div>
+    <div class="cover-hint"><i></i>滚动继续 · Scroll &nbsp;|&nbsp; 或按 ↓</div>
+  </section>
+
+  <!-- ========== P2 · 目录总览 ========== -->
+  <section class="slide" id="s-toc" aria-labelledby="htoc">
+    <div class="s-head">
+      <p class="kicker"><b>CONTENTS</b>&nbsp;目录总览</p>
+      <h2 id="htoc">这份笔记讲什么 <em>· 一键直达</em></h2>
+    </div>
+    <div class="s-body">
+      <p class="toc-intro">把「计算机」还原成「信息机器」的连续谱系。共 16 页，滚轮 / 方向键逐页翻看，点任一项可直接跳转。</p>
+      <div class="toc-grid">
+        <button class="toc-tile" data-go="#s-01"><span class="num">01</span><p class="t">书籍信息</p><p class="d">作者 · 领域 · 出版 · 核心命题</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-02"><span class="num">02</span><p class="t">一句话总览</p><p class="d">这本书在争论什么</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-03"><span class="num">03</span><p class="t">核心问题</p><p class="d">两种计算机史叙事对照</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-04"><span class="num">04</span><p class="t">关键概念 ①②③</p><p class="d">信息机器 / 人肉计算 / 制表机</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-05"><span class="num">05</span><p class="t">关键概念 ④⑤⑥</p><p class="d">通用机 / 微处理器 / 摩尔定律</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-06"><span class="num">06</span><p class="t">心智模型</p><p class="d">三个可长期使用的图像</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-07"><span class="num">07</span><p class="t">关键范式转折</p><p class="d">计算史换轨时刻</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-08"><span class="num">08</span><p class="t">发展时间线</p><p class="d">轴C · 纵向背景</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-09"><span class="num">09</span><p class="t">金句摘录</p><p class="d">原句待核</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-10"><span class="num">10</span><p class="t">本书主要概念解释</p><p class="d">关键术语拆解</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-11"><span class="num">11</span><p class="t">四种视角</p><p class="d">轴B · 视角矩阵</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-12"><span class="num">12</span><p class="t">未解之谜与前沿</p><p class="d">后摩尔 / 量子 / AI</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-13"><span class="num">13</span><p class="t">疑问清单</p><p class="d">想继续查的 5 问</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-14"><span class="num">14</span><p class="t">适合谁读</p><p class="d">阅读提醒</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-end"><span class="num">—</span><p class="t">结语</p><p class="d">一句话收束</p><span class="go">›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P3 · 书籍信息 ========== -->
+  <section class="slide" id="s-01" aria-labelledby="h01">
+    <div class="s-head">
+      <p class="kicker"><b>01</b>&nbsp;书籍信息</p>
+      <h2 id="h01">一部写给大众的计算机通史</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-indigo">作者</span><h4>坎贝尔-凯利 等</h4><p>计算机史 / 科技史学者合著（具体署名待核）。</p></div>
+        <div class="card"><span class="ribbon c-teal">领域</span><h4>计算机史</h4><p>科普向通史，不要求技术基础。</p></div>
+        <div class="card"><span class="ribbon c-ochre">出版</span><h4>第 3 版</h4><p>英文原版约 2013；中文版待核。</p></div>
+        <div class="card"><span class="ribbon c-moss">体裁</span><h4>科普 · 通史</h4><p>渐进演化叙事，轻伦理批判。</p></div>
+      </div>
+      <div class="note" style="margin-top:.9rem"><b>问题意识：</b>计算如何从少数人手中的专门技艺，变成渗透一切的基础设施？作者想反驳「计算机是某个天才某天突然发明的电子产品」这一常识叙事。</div>
+    </div>
+  </section>
+
+  <!-- ========== P4 · 一句话总览 ========== -->
+  <section class="slide quote-slide" id="s-02" aria-label="一句话总览">
+    <span class="q-mark"></span>
+    <blockquote>计算机的历史，是一部把人类的心智活动不断外包给机器的历史。</blockquote>
+    <p class="quote-src">一句话总览 · 我的提炼（原句待核）</p>
+  </section>
+
+  <!-- ========== P5 · 核心问题 ========== -->
+  <section class="slide" id="s-03" aria-labelledby="h03">
+    <div class="s-head">
+      <p class="kicker"><b>03</b>&nbsp;核心问题 · 计算机在回答什么</p>
+      <h2 id="h03">两种「计算机史」叙事</h2>
+    </div>
+    <div class="s-body">
+      <div class="duo">
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--burgundy)"></span><h4>A · 常识叙事</h4></div>
+          <ul><li><b>主角：</b>图灵、冯·诺依曼、乔布斯</li><li><b>情节：</b>某天「发明」了计算机</li><li><b>暗含：</b>技术是英雄意志的产物</li></ul></div>
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--teal)"></span><h4>B · 本书叙事</h4></div>
+          <ul><li><b>主角：</b>人肉计算员、统计局、企业、军方</li><li><b>情节：</b>需求一直存在，机器不断接力替代人</li><li><b>暗含：</b>技术 × 制度 × 商业共同演化</li></ul></div>
+      </div>
+      <div class="mine" style="margin-top:.8rem"><p class="m-h">我的理解</p><p>把「计算机」还原成「信息机器」，就能看懂它为何先服务统计局和银行，很久之后才进书房。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P6 · 关键概念(上) ========== -->
+  <section class="slide" id="s-04" aria-labelledby="h04">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;关键概念 · 先类比后严谨</p>
+      <h2 id="h04">概念 ①②③</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">①</span><p class="c-en">Information Machine</p><h4>信息机器</h4><p>把人的信息处理能力外化到装置上，如「文字→印刷机」。</p><p class="b">严谨：一切自动处理符号/数据的装置谱系。误解：只指电子计算机。</p></div>
+        <div class="card"><span class="ribbon c-teal">②</span><p class="c-en">Computer（职业义）</p><h4>人类计算机</h4><p>20 世纪前半叶，受雇做数值计算的「人」（多为女性）。</p><p class="b">误解：computer 自古指机器。</p></div>
+        <div class="card"><span class="ribbon c-acc">③</span><p class="c-en">Tabulating Machine</p><h4>制表机 / 穿孔卡片</h4><p>19 世纪人口普查自动化；IBM 前身的业务根基。</p><p class="b">误解：IBM 一开始就做通用计算机。</p></div>
+        <div class="card"><span class="ribbon c-indigo">提示</span><p class="c-en">Why it matters</p><h4>为什么先讲这三个</h4><p>它们共同说明：在「电子计算机」出现前，「计算」早已是产业与社会装置。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P7 · 关键概念(下) ========== -->
+  <section class="slide" id="s-05" aria-labelledby="h05">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;关键概念 · 先类比后严谨</p>
+      <h2 id="h05">概念 ④⑤⑥</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-moss">④</span><p class="c-en">General-purpose</p><h4>通用电子计算机</h4><p>瑞士军刀 vs 专用工具：一台机器能执行任意算法。</p><p class="b">误解：ENIAC 是「第一台计算机」（是最早通用电子数字机）。</p></div>
+        <div class="card"><span class="ribbon c-burgundy">⑤</span><p class="c-en">Microprocessor</p><h4>微处理器</h4><p>把整间机房缩进一枚芯片（Intel 4004, 1971）。</p><p class="b">误解：PC 革命只靠芯片——同样靠软件与生态。</p></div>
+        <div class="card"><span class="ribbon c-plum">⑥</span><p class="c-en">Moore's Law</p><h4>摩尔定律</h4><p>芯片晶体管数约每两年翻番的「经验规律」。</p><p class="b">误解：是物理定律（实为经济/工程趋势，近年放缓）。</p></div>
+        <div class="card"><span class="ribbon c-acc">提示</span><p class="c-en">Thread</p><h4>三者的关系</h4><p>④让机器「通用」，⑤让机器「个人化」，⑥让算力持续廉价——三者会师才有 PC 时代。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P8 · 心智模型 ========== -->
+  <section class="slide" id="s-06" aria-labelledby="h06">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;心智模型</p>
+      <h2 id="h06">三个可长期使用的图像</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-main">模型①</span><h4>连续谱，不是断点</h4><p>计算沿「人→机→电→硅」连续迁移，没有单一发明时刻。</p></div>
+        <div class="card"><span class="ribbon c-teal">模型②</span><h4>双重驱动</h4><p>技术可行性 × 组织需求共同决定走向，缺一不可。</p></div>
+        <div class="card"><span class="ribbon c-ochre">模型③</span><h4>平台层叠</h4><p>硬件→系统→软件→网络，每层重塑上一层的可能。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>怎么用：</b>看到「某某发明了计算机」，先问它替代了哪段前人工作；判断技术能否普及，先看有没有肯买单的刚性需求。</div>
+    </div>
+  </section>
+
+  <!-- ========== P9 · 范式转折 ========== -->
+  <section class="slide" id="s-07" aria-labelledby="h07">
+    <div class="s-head">
+      <p class="kicker"><b>07</b>&nbsp;关键范式转折</p>
+      <h2 id="h07">计算史的几个「换轨」时刻</h2>
+    </div>
+    <div class="s-body">
+      <div class="twrap">
+        <table class="tbl">
+          <tr><th>转折</th><th>发生了什么</th><th>为什么重要</th></tr>
+          <tr><td>1830s–40s</td><td>巴贝奇分析机 + 洛夫莱斯笔记</td><td>可编程机器思想原型（未建成）</td></tr>
+          <tr><td>1890</td><td>霍尔瑞斯制表机用于人口普查</td><td>数据处理商业化，IBM 雏形</td></tr>
+          <tr><td>1946</td><td>ENIAC 投入运行</td><td>第一台通用电子数字计算机</td></tr>
+          <tr><td>1947–53</td><td>晶体管 + 存储程序架构</td><td>电子机走向可靠、可量产</td></tr>
+          <tr><td>1971</td><td>Intel 4004 微处理器</td><td>计算从机房走向桌面</td></tr>
+          <tr><td>1990s–</td><td>互联网商业化 → 云 / 移动</td><td>机器互联成信息基础设施</td></tr>
+        </table>
+      </div>
+      <p class="table-hint">← 左右滑动查看 →</p>
+      <div class="note" style="margin-top:.6rem"><b>推进逻辑：</b>每次换轨都是上一阶段器件与需求积累到临界点的外溢。</div>
+    </div>
+  </section>
+
+  <!-- ========== P10 · 发展时间线（轴C 纵向背景） ========== -->
+  <section class="slide" id="s-08" aria-labelledby="h08">
+    <div class="s-head">
+      <p class="kicker"><b>08</b>&nbsp;轴C · 纵向背景 · 发展时间线</p>
+      <h2 id="h08">一条贯穿两个世纪的「信息机器」谱系</h2>
+    </div>
+    <div class="s-body">
+      <div class="cline">
+        <div class="cl-row"><span class="y">1830s</span><h5>分析机</h5><p>巴贝奇 / 洛夫莱斯：可编程思想原型。</p></div>
+        <div class="cl-row"><span class="y">1890</span><h5>制表机</h5><p>霍尔瑞斯：普查自动化，IBM 前身。</p></div>
+        <div class="cl-row"><span class="y">1946</span><h5>通用电子机</h5><p>ENIAC：计算速度数量级跃升。</p></div>
+        <div class="cl-row"><span class="y">1950s–60s</span><h5>大型机</h5><p>IBM 主机 + 分时，进入企业与科研。</p></div>
+        <div class="cl-row"><span class="y">1971</span><h5>微处理器</h5><p>4004：机房走向桌面。</p></div>
+        <div class="cl-row"><span class="y">1977–80s</span><h5>个人计算机</h5><p>PC + 软件产业：计算成为消费品。</p></div>
+        <div class="cl-row"><span class="y">1990s–</span><h5>网络时代</h5><p>互联网 / 云 / 移动：无处不在。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>纵向逻辑：</b>从「替人算数」到「心智的延伸」，每个节点都把上一节点的能力外推一层，并交给更广泛的用户。</div>
+    </div>
+  </section>
+
+  <!-- ========== P11 · 金句 ========== -->
+  <section class="slide quote-slide" id="s-09" aria-label="金句">
+    <span class="q-mark"></span>
+    <blockquote>个人计算机的来临，不是因为芯片突然变强，而是计算终于找到了「个人」这个用户。</blockquote>
+    <p class="quote-src">金句 · 平台层叠视角（书中大意转述，原句待核）</p>
+  </section>
+
+  <!-- ========== P12 · 本书主要概念解释 ========== -->
+  <section class="slide" id="s-10" aria-labelledby="hgloss">
+    <div class="s-head">
+      <p class="kicker"><b>10</b>&nbsp;本书主要概念解释 · Key Concepts</p>
+      <h2 id="hgloss">把书里反复出现的术语拆开讲</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">概念 ①</span><p class="c-en">Information Machine</p><h4>信息机器</h4><p>本书统摄概念：一切自动处理符号/数据的装置总称，强调连续性而非某次发明。</p></div>
+        <div class="card"><span class="ribbon c-teal">概念 ②</span><p class="c-en">Computer（职业义）</p><h4>人类计算机</h4><p>电子机普及前，受雇做数值计算的人；理解它才懂早期「编程」曾被视为文书工作。</p></div>
+        <div class="card"><span class="ribbon c-acc">概念 ③</span><p class="c-en">Stored-program</p><h4>存储程序架构</h4><p>指令与数据同放存储器、自行取指执行；让机器能跑任意算法，是「通用」关键。</p></div>
+        <div class="card"><span class="ribbon c-indigo">概念 ④</span><p class="c-en">Software Industry</p><h4>软件产业</h4><p>当计算机走向通用，「写程序」成为可独立售卖的商品；平台层叠上让生态爆发的那一层。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P13 · 四种视角（轴B 视角矩阵） ========== -->
+  <section class="slide" id="s-11" aria-labelledby="h11">
+    <div class="s-head">
+      <p class="kicker"><b>11</b>&nbsp;轴B · 视角矩阵</p>
+      <h2 id="h11">四种视角看信息革命</h2>
+    </div>
+    <div class="s-body">
+      <div class="lens">
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--burgundy)"></span>技术史视角</span><h4>器件与架构累积</h4><p>继电器→电子管→晶体管→芯片，加存储程序、总线、操作系统层层释放能力。</p></div>
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--teal)"></span>经济史视角</span><h4>一门降本增效的生意</h4><p>需求来自普查、账务、国防；IBM、微软的商业史才是主线之一。</p></div>
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--ochre)"></span>社会史视角</span><h4>从专家黑箱到日常</h4><p>重塑工作形态、隐私边界与数字鸿沟。</p></div>
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--indigo)"></span>批判/未来学视角</span><h4>本书没说完的部分</h4><p>偏渐进演化，对失控/伦理着墨少；今天 AI 正续写「信息机器」新章。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>我的理解：</b>四视角不是四选一——每次计算革命，都是技术、需求与资本三方在同一时刻会师。</div>
+    </div>
+  </section>
+
+  <!-- ========== P14 · 未解之谜与前沿 ========== -->
+  <section class="slide" id="s-12" aria-labelledby="h12">
+    <div class="s-head">
+      <p class="kicker"><b>12</b>&nbsp;未解之谜与前沿</p>
+      <h2 id="h12">这本书写到 2010 年代，后面发生了什么</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-indigo">前沿①</span><h4>后摩尔时代</h4><p>制程逼近物理极限，算力增长要靠新路径（新器件、异构、Chiplet）。</p></div>
+        <div class="card"><span class="ribbon c-teal">前沿②</span><h4>量子计算</h4><p>能否在部分问题绕开经典硅基瓶颈，仍处早期，路径未定。</p></div>
+        <div class="card"><span class="ribbon c-ochre">前沿③</span><h4>AI 作为信息机器</h4><p>大模型把「处理符号」升级为「生成与推断」，重写「会算」的定义。</p></div>
+        <div class="card"><span class="ribbon c-moss">前沿④</span><h4>算力集中与隐私</h4><p>算力与数据向少数平台集中，普惠承诺正在被检验。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P15 · 疑问清单 ========== -->
+  <section class="slide" id="s-13" aria-labelledby="h13">
+    <div class="s-head">
+      <p class="kicker"><b>13</b>&nbsp;激发的疑问清单</p>
+      <h2 id="h13">读完想继续查的 5 个问题</h2>
+    </div>
+    <div class="s-body">
+      <ul class="ticks">
+        <li><span class="i">01</span><p class="t">专用 vs 通用</p><p class="d">什么条件下「通用」才划算？为何有些时代走向专用机。</p></li>
+        <li><span class="i">02</span><p class="t">需求从哪来</p><p class="d">除普查与账务，还有哪些刚性需求悄悄塑造了计算机形态。</p></li>
+        <li><span class="i">03</span><p class="t">被隐去的角色</p><p class="d">早期计算员、程序员多为女性，贡献为何在英雄叙事里被抹去。</p></li>
+        <li><span class="i">04</span><p class="t">中国的位置</p><p class="d">同期中国计算探索（103 机、汉字处理）走怎样的并行路径。</p></li>
+        <li><span class="i">05</span><p class="t">AI 这一章</p><p class="d">大模型该放进「信息机器」谱系的哪一环？更像通用机还是新型专用机。</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== P16 · 适合谁读 ========== -->
+  <section class="slide" id="s-14" aria-labelledby="h14">
+    <div class="s-head">
+      <p class="kicker"><b>14</b>&nbsp;适合谁读</p>
+      <h2 id="h14">以及一点阅读提醒</h2>
+    </div>
+    <div class="s-body">
+      <div class="who">
+        <div class="w"><span class="emoji">💡</span><span class="nm">计算机 / 软件从业者</span><p>想搞懂自己用的东西从哪来、为何长这样。</p></div>
+        <div class="w"><span class="emoji">📚</span><span class="nm">科技史 / 通识爱好者</span><p>喜欢连续谱式讲法、不爱神化发明家。</p></div>
+        <div class="w"><span class="emoji">🧭</span><span class="nm">学生 / 产品人</span><p>建立「需求—技术—商业」三联思维。</p></div>
+        <div class="w"><span class="emoji">⚠️</span><span class="nm">想学编程的人</span><p>这是历史书不是教程，不会教你写代码。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>阅读提醒：</b>偏西方中心叙事，年份多为近似（个别待核）；对伦理、权力集中着墨少，建议搭配一本批判视角的科技评论对照读。</div>
+    </div>
+  </section>
+
+  <!-- ========== P17 · 结语 ========== -->
+  <section class="slide end" id="s-end" aria-label="结语">
+    <span class="end-ribbon">FIN · 阅毕</span>
+    <p class="big">读懂「信息机器」，才读懂我们身处的时代。</p>
+    <p>从人肉计算员到云端大模型，计算始终在把人的心智活动外包给装置——下一次换轨，也许就在你读的此刻。</p>
+  </section>
+
+</div><!-- /#deck -->
+
+<nav class="toc-side js-only" id="tocSide" aria-label="章节目录">
+  <p class="toc-side-title">CONTENTS · 目录</p>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-01"><span class="no">01</span>书籍信息</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-02"><span class="no">02</span>一句话总览</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-03"><span class="no">03</span>核心问题</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-04"><span class="no">04</span>关键概念
+    <a class="ts-item l2" data-go="#s-04">概念 ①②③</a>
+    <a class="ts-item l2" data-go="#s-05">概念 ④⑤⑥</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-06"><span class="no">05</span>心智模型</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-07"><span class="no">06</span>范式转折</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-08"><span class="no">07</span>发展时间线（轴C）</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-09"><span class="no">08</span>金句</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-10"><span class="no">09</span>概念解释</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-11"><span class="no">10</span>四种视角（轴B）</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-12"><span class="no">11</span>未解之谜</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-13"><span class="no">12</span>疑问清单</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-14"><span class="no">13</span>适合谁读</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-end"><span class="no">—</span>结语</a></div>
+</nav>
+
+<div id="progress" class="js-only" role="presentation"></div>
+<div id="brand" class="js-only"><i></i><span>计算机简史 · 读书笔记</span></div>
+<nav id="dots" class="js-only" aria-label="页码导航"></nav>
+<div id="counter" class="js-only"><b>1</b> / <span>1</span></div>
+<div id="navbtns" class="js-only">
+  <button id="prevBtn" aria-label="上一页">‹</button>
+  <button id="nextBtn" aria-label="下一页">›</button>
+</div>
+<p id="hint" class="js-only">滚轮 / <kbd>↑↓</kbd> / <kbd>空格</kbd> 翻页 · <kbd>Home</kbd> 回封面</p>
+
+<script>
+(function () {
+  'use strict';
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var prog = document.getElementById('progress');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = slides.length;
+  var idx = 0;
+  var H = deck.clientHeight || window.innerHeight;
+  var ticking = false;
+  var baseTitle = document.title;
+
+  function paint() {
+    var cur = Math.max(0, Math.min(total - 1, Math.round(deck.scrollTop / H)));
+    idx = cur;
+    var dots = dotsBox.children;
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === cur);
+      if (i === cur) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    }
+    counter.innerHTML = '<b>' + (cur + 1) + '</b> / ' + total;
+    prog.style.width = ((cur + 1) / total * 100) + '%';
+    document.title = baseTitle.replace(/^\d+ \/ \d+ · /, '');
+    document.title = (cur + 1) + ' / ' + total + ' · ' + document.title;
+    document.body.classList.toggle('on-cover', cur === 0);
+    var curId = slides[cur] ? slides[cur].id : '';
+    var chaps = document.querySelectorAll('.ts-chap');
+    for (var c = 0; c < chaps.length; c++) {
+      chaps[c].classList.toggle('on', !!chaps[c].querySelector('.ts-item[data-go="#' + curId + '"]'));
+    }
+    var tsItems = document.querySelectorAll('.ts-item');
+    for (var m = 0; m < tsItems.length; m++) {
+      tsItems[m].classList.toggle('active', tsItems[m].getAttribute('data-go') === '#' + curId);
+    }
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        H = deck.clientHeight || window.innerHeight;
+        paint();
+        ticking = false;
+      });
+    }
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    try { deck.scrollTo({ top: i * H, behavior: reduced ? 'auto' : 'smooth' }); } catch (__e) { try { deck.scrollTop = i * H; } catch (_) {} }
+  }
+  for (var i = 0; i < total; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', '第 ' + (n + 1) + ' 页');
+      b.addEventListener('click', function () { go(n); });
+      dotsBox.appendChild(b);
+    })(i);
+  }
+  document.getElementById('prevBtn').addEventListener('click', function () { go(idx - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { go(idx + 1); });
+  var tiles = document.querySelectorAll('[data-go]');
+  for (var t = 0; t < tiles.length; t++) {
+    (function (el) {
+      el.addEventListener('click', function () {
+        var target = document.querySelector(el.getAttribute('data-go'));
+        if (target) go(slides.indexOf(target));
+      });
+    })(tiles[t]);
+  }
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(idx + 1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+  });
+  deck.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  paint();
+})();
+</script>
+<script>
+/* __TOC_SMOOTH_SCROLL__ 跨浏览器页内锚点滚动（兼容 QQ 浏览器 file:// 下原生 hash 跳转失效） */
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+
+</body>
+</html>

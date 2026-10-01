@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  读书笔记 · PPT 翻页阅读页
+  书名：《人性的弱点》 作者：戴尔·卡耐基（Dale Carnegie）
+  主类：05 自我成长心理（子类「沟通 / 人际影响」）
+  书型：T6 工具/手册型（一套可复用的方法，模块几乎全是可执行页）
+  处方：书型 T6 · 主类 05 · 短处方（轴A 深度阶梯 + 轴B 视角矩阵）+ 轴E 自测
+        · 深化页在 P14–P17（轴E 自测 P14 / 轴A P15–P16 / 轴B P17）
+  主色：苔绿 #5c6b3c + 墨绿 #3c6b64
+  封面意象：清晨书桌 —— 摊开的笔记本 + 晨光 + 一盆绿植
+  分页预算：封面 1 + 目录 1 + 模块 15 + 深化 4 + 结语 1 = 20 页
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《人性的弱点》· PPT 阅读笔记</title>
+<meta name="description" content="《人性的弱点》PPT 翻页阅读笔记：方法卡、误区对照、21 天计划、自我测评，附深度阶梯与四视角矩阵。">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* 主色：05 自我成长心理 → 苔绿 + 墨绿 */
+  --main:#5c6b3c; --accent:#3c6b64;
+  --burgundy:#8a3a3a; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.9;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{ /* 纸纤维噪点 */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+/* ============ 无 JS 降级：页面退化为普通纵向文档 ============ */
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+.js-only{display:none;}
+html.js .js-only{display:block;}
+
+/* ==================== 幻灯容器 ==================== */
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(40px,5.4vh,64px) clamp(22px,5vw,72px) clamp(70px,9vh,96px);
+  overflow:hidden;isolation:isolate;
+  border-bottom:1px solid var(--rule);
+}
+/* 正文区：默认一屏放下；万一内容略高，此区可独立细滚，绝不裁切文字 */
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:thin;}
+.s-body > *:last-child{margin-bottom:.5rem;}
+
+/* ==================== 页头（kicker + 标题） ==================== */
+.s-head{flex:0 0 auto;margin-bottom:clamp(14px,2.4vh,26px);}
+.kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 .55rem;
+  font-family:var(--serif-en);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:34px;height:1px;background:var(--main);opacity:.6;}
+.kicker b{color:var(--main);font-weight:600;letter-spacing:.12em;text-transform:none;}
+.s-head h2{margin:0;font-size:clamp(1.5rem,3.2vw + 1.1vh,2.4rem);font-weight:600;line-height:1.3;letter-spacing:.03em;color:var(--ink);}
+.s-head h2 em{font-style:normal;color:var(--accent);}
+.s-sub{margin:.5rem 0 0;color:var(--ink-soft);font-size:clamp(.82rem,1vw + .9vh,.95rem);}
+
+/* ==================== 封面页 ==================== */
+.slide.cover{padding:0;border-bottom:none;}
+/* 封面主视觉：清晨书桌 —— 摊开的笔记本（奶油纸 + 横线）+ 晨光 + 左侧绿植 + 木纹桌面 */
+.s-art{position:absolute;inset:0;background-color:#231b12;
+  background-image:
+    repeating-linear-gradient(72deg, rgba(120,152,70,.95) 0 7px, rgba(52,82,48,.95) 7px 13px, rgba(34,56,38,.95) 13px 17px),
+    repeating-linear-gradient(to bottom, rgba(150,138,110,.5) 0 1px, rgba(0,0,0,0) 1px 21px),
+    linear-gradient(186deg,#efe7d3 0%,#ddd2b6 100%),
+    radial-gradient(52% 66% at 20% 4%, rgba(255,230,176,.46), rgba(255,230,176,0) 68%),
+    repeating-linear-gradient(92deg, rgba(255,224,170,.07) 0 2px, rgba(0,0,0,.20) 2px 7px, rgba(255,255,255,.03) 7px 16px, rgba(0,0,0,.24) 16px 19px),
+    linear-gradient(180deg,#3a2d1e,#1f170f);
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+  background-size:32% 58%, 50% 44%, 50% 44%, 100% 100%, 100% 100%, 100% 100%;
+  background-position:left 5% bottom 6%, right 7% bottom 9%, right 7% bottom 9%, left top, left top, left top;
+  filter:saturate(.92) blur(.35px);transform:scale(1.04);z-index:-3;}
+.cover .beam{position:absolute;inset:0;z-index:-2;mix-blend-mode:screen;
+  background:radial-gradient(58% 78% at 20% 6%,rgba(255,228,170,.32),transparent 62%),
+             radial-gradient(90% 70% at 84% 96%,rgba(206,226,168,.14),transparent 60%);}
+.cover .scrim{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(18,14,8,.96) 0%,rgba(22,17,10,.86) 30%,rgba(28,21,12,.60) 55%,rgba(34,26,15,.36) 76%,rgba(40,30,18,.50) 100%),
+             linear-gradient(to right,rgba(14,11,6,.72) 0%,rgba(14,11,6,.28) 55%,rgba(14,11,6,.62) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 220px rgba(0,0,0,.72);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;padding:clamp(48px,9vh,110px) clamp(22px,5vw,72px) clamp(46px,8vh,96px);color:#f6ecd9;}
+.cover .kicker{color:rgba(246,236,217,.7);justify-content:flex-start;}
+.cover .kicker::before{background:var(--accent);}
+.cover h1{font-size:clamp(1.9rem,6.2vw + 2.2vh,4.2rem);line-height:1.16;font-weight:600;margin:.6rem 0 0;letter-spacing:.05em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.cover h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.72rem,1.5vw + .6vh,1rem);letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:rgba(246,236,217,.72);margin-top:1.1rem;text-shadow:none;}
+.cover .byline{font-size:clamp(.92rem,1.8vw + 1vh,1.14rem);color:rgba(246,236,217,.9);margin:1rem 0 0;letter-spacing:.06em;}
+.cover .divider{width:82px;height:2px;margin:1.8rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(60,107,100,.15));}
+.cover .tagline{font-size:clamp(.92rem,1.8vw + 1vh,1.06rem);color:rgba(246,236,217,.84);max-width:46ch;margin:0;line-height:1.95;}
+.cover-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem;}
+.chip{font-size:.76rem;letter-spacing:.1em;padding:.34rem .82rem;border:1px solid rgba(246,236,217,.34);border-radius:999px;color:rgba(246,236,217,.88);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(60,107,100,.88);border-color:rgba(60,107,100,.95);color:#f4fbf7;}
+.cover-hint{position:absolute;left:0;right:0;bottom:clamp(12px,2.6vh,22px);z-index:4;display:flex;justify-content:center;gap:.6rem;align-items:center;
+  font-family:var(--serif-en);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,236,217,.6);}
+.cover-hint i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ==================== 目录总览页 ==================== */
+.toc-intro{margin:0 0 clamp(12px,2vh,20px);color:var(--ink-soft);font-size:clamp(.84rem,1vw + .9vh,.96rem);}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.toc-tile{position:relative;text-align:left;cursor:pointer;font-family:var(--serif);
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);
+  padding:clamp(10px,1.9vh,16px) clamp(12px,1.6vw,18px) clamp(10px,1.9vh,16px) clamp(40px,4vw,52px);
+  box-shadow:var(--shadow-1);color:var(--ink);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
+.toc-tile:hover{border-color:var(--main);transform:translateY(-2px);box-shadow:var(--shadow-2);}
+.toc-tile .num{position:absolute;left:clamp(10px,1.6vw,16px);top:50%;transform:translateY(-50%);
+  font-family:var(--serif-en);font-size:clamp(.8rem,1.6vw,1.05rem);color:var(--accent);font-weight:600;}
+.toc-tile .t{font-size:clamp(.95rem,1.6vw + .8vh,1.08rem);font-weight:600;margin:0 0 .15rem;letter-spacing:.03em;}
+.toc-tile .d{font-size:clamp(.72rem,.9vw + .7vh,.8rem);color:var(--ink-soft);line-height:1.55;margin:0;}
+.toc-tile .go{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--rule);font-size:1.05rem;transition:color .18s ease,transform .18s ease;}
+.toc-tile:hover .go{color:var(--main);transform:translate(3px,-50%);}
+
+/* ==================== 通用版式 ==================== */
+.lead{font-size:clamp(1.02rem,1.6vw + 1.3vh,1.24rem);color:var(--ink);line-height:1.95;margin:0 0 1rem;max-width:64ch;}
+.lead b,.tick b,.card b,.p b{color:var(--main);font-weight:600;}
+.muted{color:var(--ink-soft);}
+.small{font-size:clamp(.76rem,.95vw + .7vh,.85rem);line-height:1.75;color:var(--ink-soft);}
+p{margin:.35rem 0;}
+a{color:var(--main);}
+
+.grid{display:grid;gap:clamp(10px,1.8vh,16px);align-items:stretch;}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+
+.card{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(12px,2.4vh,20px) clamp(13px,1.8vw,20px);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:.3rem;}
+.card h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);line-height:1.5;letter-spacing:.02em;}
+.card .c-en{font-family:var(--serif-en);font-size:clamp(.62rem,.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 .1rem;}
+.card p{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;margin:.1rem 0;}
+.card .b{font-size:clamp(.7rem,.9vw + .65vh,.8rem);color:var(--ink-soft);border-top:1px dashed var(--rule-soft);padding-top:.5rem;margin-top:.35rem;line-height:1.7;}
+/* 关键概念卡 · 解释增强：一句话讲明白（高亮条）/ 举个例子 */
+.card .say{font-size:clamp(.76rem,.95vw + .7vh,.88rem);line-height:1.75;color:var(--ink);font-weight:600;
+  background:linear-gradient(90deg,rgba(60,107,100,.11),rgba(60,107,100,.02));border-left:2px solid var(--accent);
+  border-radius:0 2px 2px 0;padding:.4rem .6rem;margin:.15rem 0;}
+.card .eg{font-size:clamp(.74rem,.92vw + .68vh,.86rem);line-height:1.75;color:var(--ink-soft);margin:.1rem 0;}
+.card .eg b{color:var(--ink);font-weight:600;}
+.card strong{color:var(--main);}
+/* 书签色带：卡片右上角燕尾小标（用颜色类或 style 指定色） */
+.ribbon{position:absolute;top:0;right:clamp(10px,1.6vw,16px);
+  font-size:.62rem;letter-spacing:.14em;padding:.32rem .72rem .3rem;color:#fdf6ea;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);}
+.ribbon.c-main{background:var(--main);} .ribbon.c-acc{background:var(--accent);}
+.ribbon.c-teal{background:var(--teal);} .ribbon.c-indigo{background:var(--indigo);}
+.ribbon.c-plum{background:var(--plum);} .ribbon.c-moss{background:var(--moss);}
+
+/* 双栏对照（系统 1 / 系统 2、论点 vs 反方 等） */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(12px,2vh,18px);}
+.dcol{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.6vh,20px);box-shadow:var(--shadow-1);}
+.dcol .dh{display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem;}
+.dcol .dh .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+.dcol h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);}
+.dcol ul{margin:.2rem 0 0;padding:0;list-style:none;}
+.dcol li{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;padding:.24rem 0 .24rem 1.2rem;position:relative;color:var(--ink-soft);}
+.dcol li::before{content:"·";position:absolute;left:.2rem;color:var(--accent);font-weight:700;}
+.dcol li b{color:var(--ink);}
+
+/* 表格（宽表请用 .twrap 包裹，窄屏内可左右滑动） */
+.twrap{position:relative;overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);scrollbar-width:thin;}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:clamp(.76rem,.95vw + .7vh,.86rem);}
+.tbl th{background:color-mix(in srgb,var(--main) 9%,var(--paper-2));color:var(--ink);font-weight:600;text-align:left;
+  padding:clamp(.5rem,.8vh,.68rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule);white-space:nowrap;letter-spacing:.04em;}
+.tbl td{padding:clamp(.48rem,.75vh,.62rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-soft);line-height:1.65;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td b,.tbl td strong{color:var(--ink);}
+.tbl tr:nth-child(even) td{background:rgba(92,107,60,.03);}
+.table-hint{display:none;}
+@media (max-width:600px){.table-hint{display:block;text-align:right;font-size:.68rem;color:var(--ink-faint);letter-spacing:.08em;margin:.3rem 0 0;}}
+
+/* 金句整页 */
+.quote-slide{justify-content:center;text-align:center;padding:clamp(40px,8vh,80px) clamp(24px,8vw,120px);}
+.q-mark{font-family:var(--serif-en);font-size:clamp(2rem,6vw,4rem);color:var(--accent);line-height:.5;margin:0 0 1.2rem;display:block;}
+.quote-slide blockquote{margin:0;font-size:clamp(1.25rem,2.6vw + 2.2vh,2rem);line-height:1.9;letter-spacing:.04em;color:var(--ink);max-width:30ch;margin-inline:auto;text-wrap:balance;}
+.quote-slide blockquote::before{content:"“";}
+.quote-slide blockquote::after{content:"”";}
+.quote-src{margin-top:2rem;color:var(--ink-faint);font-size:clamp(.74rem,1vw + .7vh,.86rem);letter-spacing:.18em;}
+.quote-src::before{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:.9rem auto;}
+
+/* 流程/脉络：横向步骤链 */
+.flow{display:grid;gap:clamp(8px,1.4vh,12px);}
+.flow-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+.flow-5{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));}
+.fl-step{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.7vh,14px) clamp(10px,1.4vw,14px);box-shadow:var(--shadow-1);}
+.fl-step .n{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--accent);letter-spacing:.18em;display:block;margin-bottom:.15rem;}
+.fl-step h5{margin:0 0 .2rem;font-size:clamp(.88rem,1.4vw + .7vh,1rem);letter-spacing:.02em;}
+.fl-step p{margin:0;font-size:clamp(.72rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 「作者主张 / 我的理解」区分块 */
+.mine{background:color-mix(in srgb,var(--indigo) 8%,var(--paper-2));border:1px solid color-mix(in srgb,var(--indigo) 32%,var(--rule));border-left:3px solid var(--indigo);}
+.mine .m-h{display:flex;align-items:center;gap:.5rem;font-size:.76rem;letter-spacing:.14em;color:var(--indigo);margin:0 0 .3rem;}
+.mine .m-h::before{content:"◎";}
+.mine p{font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;color:var(--ink-soft);}
+.mine p b{color:var(--indigo);}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:.4rem 0;color:var(--ink-soft);font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;}
+.note b{color:var(--accent);}
+
+/* 行动清单 */
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.ticks li{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px) clamp(10px,1.9vh,15px) clamp(40px,4vw,46px);box-shadow:var(--shadow-1);}
+.ticks .i{position:absolute;left:clamp(9px,1.4vw,13px);top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;font-family:var(--serif-en);}
+.ticks .t{font-size:clamp(.92rem,1.5vw + .8vh,1.05rem);font-weight:600;margin:0 0 .1rem;color:var(--ink);}
+.ticks .t b{color:var(--main);}
+.ticks .d{font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;margin:0;}
+.ticks .d::before{content:"→ 做法：";color:var(--main);}
+
+/* 人群 / 标签分布 */
+.who{display:grid;gap:clamp(8px,1.4vh,12px);grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));}
+.who .w{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px);box-shadow:var(--shadow-1);}
+.who .w .emoji{font-size:1.1rem;margin-right:.4rem;color:var(--accent);}
+.who .w .nm{font-weight:600;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.who .w p{margin:.15rem 0 0;font-size:clamp(.73rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 结语页 */
+.end{justify-content:center;text-align:center;}
+.end .big{font-size:clamp(1.5rem,3.4vw + 2.4vh,2.6rem);font-weight:600;margin:1rem 0 0;}
+.end p{color:var(--ink-soft);max-width:44ch;margin:1rem auto 0;font-size:clamp(.9rem,1.2vw + 1vh,1.05rem);}
+.end-ribbon{display:inline-block;color:#fff;font-size:.74rem;letter-spacing:.3em;padding:.5rem 1.2rem .46rem;background:var(--main);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);}
+
+/* ==================== 左侧 sticky 目录 ==================== */
+:root{--tocw:min(212px,20vw);}
+.toc-side{position:fixed;left:clamp(8px,1.2vw,16px);top:50%;transform:translateY(-50%);z-index:60;
+  width:var(--tocw);max-height:min(66vh,560px);overflow-y:auto;scrollbar-width:thin;
+  background:rgba(251,246,236,.88);border:1px solid var(--rule-soft);border-radius:8px;
+  padding:12px 8px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);
+  font-size:clamp(.74rem,.85vw,.84rem);transition:opacity .28s ease,transform .28s ease;}
+body.on-cover .toc-side{opacity:0;transform:translate(calc(-1 * var(--tocw) / 4 - 10px),-50%);pointer-events:none;}
+.toc-side-title{margin:2px 6px 8px;font-family:var(--serif-en);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink-faint);display:flex;align-items:center;gap:.45rem;}
+.toc-side-title::before{content:"";width:16px;height:1px;background:var(--main);opacity:.55;}
+.ts-chap{margin:0 0 2px;}
+.ts-item{display:flex;align-items:baseline;gap:.45rem;text-decoration:none;color:var(--ink-soft);
+  padding:.22rem .5rem .22rem .7rem;border-left:2px solid transparent;border-radius:0 3px 3px 0;line-height:1.55;cursor:pointer;transition:all .15s ease;}
+.ts-item:hover{color:var(--main);background:rgba(92,107,60,.06);}
+.ts-item .no{font-family:var(--serif-en);font-size:.64rem;color:var(--ink-faint);letter-spacing:.05em;flex:0 0 auto;}
+.ts-item.l1{font-weight:600;}
+.ts-item.l2{padding-left:1.4rem;font-size:clamp(.68rem,.78vw,.78rem);color:var(--ink-faint);}
+.ts-chap.on > .ts-item.l1,.ts-item.active{color:var(--main);border-left-color:var(--main);background:rgba(92,107,60,.08);}
+.ts-item.active{font-weight:600;}
+/* 显示目录时正文左移避免遮挡（封面首页不位移） */
+@media (min-width:1180px){
+  html.js .slide:not(.cover){padding-left:calc(clamp(22px,5vw,72px) + var(--tocw) + 26px);}
+}
+@media (max-width:1179px){html.js .toc-side{display:none;}}
+
+/* ==================== 深化页组件（处方要求才用） ==================== */
+/* 轴A 深度阶梯 */
+.ladder{display:grid;gap:clamp(8px,1.4vh,12px);}
+.ld-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,1.6vw,16px);align-items:baseline;
+  background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.ld-no{font-family:var(--serif-en);font-size:clamp(.68rem,.85vw,.8rem);letter-spacing:.16em;color:var(--main);white-space:nowrap;padding-top:.2rem;}
+.ld-row h4{margin:0 0 .1rem;font-size:clamp(.92rem,1.4vw + .8vh,1.05rem);}
+.ld-row p{margin:0;font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;}
+.ld-row .q{display:block;color:var(--ink-faint);font-size:clamp(.68rem,.85vw + .5vh,.76rem);margin-top:.1rem;}
+/* 轴B 视角矩阵 */
+.lens{display:grid;gap:clamp(10px,1.6vh,14px);grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));}
+.ln{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.2vh,18px);box-shadow:var(--shadow-1);}
+.ln .who{font-family:var(--serif-en);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:.3rem;}
+.ln h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.ln p{margin:0;font-size:clamp(.75rem,.95vw + .68vh,.84rem);line-height:1.8;color:var(--ink-soft);}
+.ln .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:.35rem;vertical-align:0;}
+/* 轴C 纵向时间线 */
+.cline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:clamp(8px,1.4vh,12px);}
+.cl-row{background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:var(--radius);padding:clamp(9px,1.7vh,14px);box-shadow:var(--shadow-1);}
+.cl-row .y{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--main);letter-spacing:.08em;display:block;margin-bottom:.2rem;}
+.cl-row h5{margin:0 0 .15rem;font-size:clamp(.86rem,1.3vw + .7vh,.98rem);}
+.cl-row p{margin:0;font-size:clamp(.7rem,.9vw + .64vh,.8rem);color:var(--ink-soft);line-height:1.7;}
+/* 轴D 横向对照 */
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.cmp{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(10px,1.9vh,15px);box-shadow:var(--shadow-1);}
+.cmp h4{margin:0 0 .3rem;font-size:clamp(.92rem,1.4vw + .7vh,1.02rem);}
+.cmp p{margin:0;font-size:clamp(.74rem,.9vw + .66vh,.84rem);color:var(--ink-soft);line-height:1.75;}
+/* 轴E 自测 / 反读 / 概念徽标 */
+.quiz{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.quiz li{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.quiz .qno{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:.15rem;}
+.quiz p{margin:0;font-size:clamp(.78rem,1vw + .72vh,.88rem);color:var(--ink);line-height:1.8;}
+.quiz .blank{display:block;margin-top:.5rem;color:var(--ink-faint);font-size:clamp(.7rem,.9vw,.8rem);letter-spacing:.08em;}
+.rebut{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.rebut .rd{border-radius:var(--radius);padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);border:1px solid var(--rule);}
+.rebut .rd h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.rebut .rd p{margin:0;font-size:clamp(.74rem,.92vw + .66vh,.84rem);line-height:1.78;color:var(--ink-soft);}
+.rebut .rd.vs{background:color-mix(in srgb,var(--plum) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--plum) 30%,var(--rule));}
+.rebut .rd.back{background:color-mix(in srgb,var(--teal) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--teal) 30%,var(--rule));}
+.mk{display:inline-block;font-size:.62rem;letter-spacing:.08em;padding:.12rem .55rem;border-radius:999px;margin-right:.4rem;vertical-align:.12rem;}
+.mk.drv{background:var(--teal);color:#f2fbf8;}
+.mk.rej{background:var(--plum);color:#faf2f6;}
+.mk.rel{background:var(--accent);color:#fdf6ea;}
+
+/* ==================== 全局悬浮装饰 ==================== */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:80;}
+#brand{position:fixed;top:clamp(12px,2vh,20px);left:clamp(14px,2.4vw,26px);z-index:70;display:flex;align-items:center;gap:.55rem;
+  font-size:.78rem;letter-spacing:.16em;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--rule);
+  padding:.4rem .9rem;border-radius:999px;box-shadow:var(--shadow-1);max-width:min(46vw,420px);}
+#brand i{width:7px;height:7px;border-radius:50%;background:var(--main);flex:0 0 auto;}
+#brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#dots{position:fixed;right:clamp(10px,1.6vw,18px);top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:9px;padding:10px 6px;background:rgba(251,246,236,.82);border:1px solid var(--rule-soft);border-radius:999px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);}
+#dots button{width:8px;height:8px;border-radius:999px;border:1px solid var(--rule);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;position:relative;}
+#dots button:hover{background:var(--rule);}
+#dots button.active{background:var(--main);border-color:var(--main);height:20px;}
+#navbtns{position:fixed;right:clamp(10px,1.6vw,18px);bottom:clamp(12px,2.4vh,22px);z-index:70;display:flex;align-items:center;gap:.4rem;}
+#navbtns button{width:clamp(34px,4.4vh,42px);height:clamp(34px,4.4vh,42px);border-radius:50%;border:1px solid var(--rule);
+  background:var(--paper-2);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow-1);line-height:1;transition:all .18s ease;font-family:var(--serif);}
+#navbtns button:hover{background:var(--main);color:#fdf6ea;border-color:var(--main);}
+#counter{position:fixed;right:clamp(14px,2.6vw,30px);bottom:clamp(58px,8vh,72px);z-index:70;text-align:right;
+  font-family:var(--serif-en);font-size:clamp(.78rem,1.4vw,.95rem);letter-spacing:.18em;color:var(--ink-soft);background:rgba(251,246,236,.85);border:1px solid var(--rule-soft);border-radius:999px;padding:.35rem .95rem;box-shadow:var(--shadow-1);}
+#counter b{color:var(--main);font-weight:600;}
+#hint{position:fixed;left:clamp(14px,2.4vw,26px);bottom:clamp(12px,2.4vh,22px);z-index:70;font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);}
+#hint kbd{font-family:var(--serif-en);border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 .32rem;background:var(--paper-2);font-size:.66rem;}
+@media (max-width:720px){
+  #dots{display:none;}
+  #brand{display:none;}
+  #hint{display:none;}
+}
+
+/* 横屏矮屏：收紧纵向留白，保证内容一屏 */
+@media (max-height:560px){
+  .slide{padding-top:clamp(26px,4vh,44px);padding-bottom:clamp(52px,10vh,72px);}
+  .s-head{margin-bottom:10px;}
+  #counter{bottom:46px;}
+}
+
+/* 尊重减弱动效 */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;animation:none!important;transition:none!important;}
+}
+
+/* ==================== 打印 / 导出 PDF ==================== */
+@media print{
+  @page{margin:15mm;}
+  body{background:#fff!important;}
+  body::after{display:none!important;}
+  html.js body{height:auto;overflow:visible;}
+  html.js #deck{height:auto;overflow:visible;scroll-snap-type:none;}
+  html.js .slide{height:auto;min-height:0;}
+  .slide{break-after:page;border-bottom:none;padding:0 0 4mm;overflow:visible;}
+  .s-body{overflow:visible;justify-content:flex-start;}
+  .js-only{display:none!important;}
+  .cover{padding:0 0 6mm;}
+  .s-art,.cover .beam,.cover .scrim,.cover .vig,.cover-hint{display:none!important;}
+  .cover-inner{color:var(--ink);padding:0;margin:0;}
+  .cover .kicker,.cover-inner .kicker,.cover h1 small,.cover .byline,.cover .tagline,.cover .chip{color:var(--ink-soft);border-color:var(--rule);}
+  .cover h1{color:var(--ink);font-size:24pt;text-shadow:none;}
+  .cover .chip{background:transparent;}
+  .cover .chip.ink{background:var(--main);color:#fff;}
+  #progress,#dots,#tocSide,#navbtns,#counter,#brand,#hint{display:none!important;}
+  .card,.dcol,.fl-step,.ticks li,.who .w,.toc-tile,.ld-row,.ln,.cl-row,.cmp,.quiz li,.rebut .rd{box-shadow:none;break-inside:avoid;}
+  .s-head,.h2,h2,h3,h4,h5{break-after:avoid;}
+  table.tbl{min-width:0;font-size:9.5pt;}
+  .tbl th,.tbl td{padding:2mm 2.5mm;}
+  .twrap{overflow:visible;border:none;background:none;box-shadow:none;}
+  .grid,.duo,.flow,.ticks,.who,.ladder,.lens,.cline,.compare,.quiz,.rebut{display:block;}
+  .grid>*,.duo>*,.flow>*,.ticks>li,.who>*,.cols-2>*,.cols-3>*,.cols-4>*,.ld-row,.ln,.cl-row,.cmp,.quiz>li,.rebut .rd{margin:0 0 2.5mm;}
+  .quote-slide{text-align:left;padding:4mm 0;}
+  .quote-slide blockquote{max-width:none;font-size:14pt;}
+  .quote-src{text-align:left;}
+  .quote-src::before{margin:.8rem 0;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#666;word-break:break-all;}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div id="deck">
+
+  <!-- ========== P1 · 封面 ========== -->
+  <section class="slide cover" id="s-cover" aria-label="封面">
+    <div class="s-art"></div><div class="beam"></div><div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker">自我成长 · 人际沟通 · READING NOTES</p>
+      <h1>人性的弱点
+        <small>How to Win Friends and Influence People</small>
+      </h1>
+      <p class="byline">戴尔·卡耐基（美国 · 1888–1955 · 成人教育先驱）</p>
+      <div class="divider"></div>
+      <p class="tagline">把「让人愿意与你相处、愿意被你说服」拆成三十条能练的原则。</p>
+      <div class="cover-chips">
+        <span class="chip ink">人际沟通</span><span class="chip">影响力</span>
+        <span class="chip">真诚优先</span><span class="chip">1936 年经典</span>
+      </div>
+    </div>
+    <div class="cover-hint"><i></i>滚动继续 · Scroll &nbsp;|&nbsp; 或按 ↓</div>
+  </section>
+
+  <!-- ========== P2 · 目录总览 ========== -->
+  <section class="slide" id="s-toc" aria-labelledby="htoc">
+    <div class="s-head">
+      <p class="kicker"><b>CONTENTS</b>&nbsp;目录总览</p>
+      <h2 id="htoc">这份笔记讲什么 <em>· 一键直达</em></h2>
+    </div>
+    <div class="s-body">
+      <p class="toc-intro">共 20 页，滚轮 / 方向键逐页翻看，点击下方任一项可直接跳转。第 14–17 页是按「阅读处方」加的深化页。</p>
+      <div class="toc-grid">
+        <button class="toc-tile" data-go="#s-01"><span class="num">01</span><p class="t">书籍信息</p><p class="d">作者 · 领域 · 出版 · 它真正在回应什么</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-02"><span class="num">02</span><p class="t">一句话总览</p><p class="d">顺序错了：先照顾自尊，道理才进得去</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-03"><span class="num">03</span><p class="t">问题定义</p><p class="d">四种日常症状，看你中招没有</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-04"><span class="num">04</span><p class="t">底层机制</p><p class="d">批评型沟通 / 争论型沟通，为什么都失效</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-05"><span class="num">05</span><p class="t">核心方法卡片</p><p class="d">10 张可执行卡（4 页）</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-09"><span class="num">06</span><p class="t">误区对照表</p><p class="d">以为的 vs 实际上的（2 页）</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-11"><span class="num">07</span><p class="t">21 天实践</p><p class="d">每周只练一个方向</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-12"><span class="num">08</span><p class="t">自我测评 <em>轴E</em></p><p class="d">含 2 道必须动手的实操自测</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-13"><span class="num">09</span><p class="t">轴A · 深度阶梯</p><p class="d">把核心命题打穿五层（2 页）</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-15"><span class="num">10</span><p class="t">轴B · 视角矩阵</p><p class="d">作者 / 批判者 / 实践者 / 跨界者</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-16"><span class="num">11</span><p class="t">行动启发</p><p class="d">读完怎么用</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-17"><span class="num">12</span><p class="t">适合谁读</p><p class="d">以及，什么情况下先别读它</p><span class="go">›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P3 · 书籍信息 ========== -->
+  <section class="slide" id="s-01" aria-labelledby="h01">
+    <div class="s-head">
+      <p class="kicker"><b>01</b>&nbsp;书籍信息</p>
+      <h2 id="h01">一本 1936 年的经验总结，<em>为什么还在被读</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-moss">作者</span><h4>戴尔·卡耐基</h4><p>Dale Carnegie，美国作家与演讲培训师。属<b>经验派</b>，不是学院心理学派。</p></div>
+        <div class="card"><span class="ribbon c-teal">领域</span><h4>人际沟通 · 影响力</h4><p>怎么让人愿意合作、愿意听你说、愿意被你改变，而不激起对抗。</p></div>
+        <div class="card"><span class="ribbon c-acc">出版</span><h4>1936 年</h4><p>成书于美国大萧条后期。中文常见译名《人性的弱点》。</p></div>
+        <div class="card"><span class="ribbon c-indigo">体裁</span><h4>自我成长 · 方法手册</h4><p>四部分约三十条原则，每条配真实案例。读它的姿势是<b>照做</b>，不是读完。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>它真正在回应什么：</b>人不是逻辑机器，是被情感与自尊驱动的动物。书里每条原则都指向同一件事——<b>你想让人改变，先别伤他的自尊。</b>注意，这是<b>作者的判断</b>，不是被严格验证的定律（见 P15 边界层）。</div>
+    </div>
+  </section>
+
+  <!-- ========== P4 · 一句话总览 ========== -->
+  <section class="slide quote-slide" id="s-02" aria-label="一句话总览">
+    <span class="q-mark"></span>
+    <blockquote>人际关系的难题，多半不是道理没讲清，而是顺序错了——先照顾人的感受与自尊，道理才走得进去。</blockquote>
+    <p class="quote-src">一句话总览 · 我的提炼</p>
+  </section>
+
+  <!-- ========== P5 · 问题定义 ========== -->
+  <section class="slide" id="s-03" aria-labelledby="h03">
+    <div class="s-head">
+      <p class="kicker"><b>03</b>&nbsp;问题定义</p>
+      <h2 id="h03">你中招了吗 · <em>四种日常症状</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="twrap">
+        <table class="tbl">
+          <tr><th>症状</th><th>具体长什么样</th><th>背后被触发了什么</th></tr>
+          <tr><td>指出问题就翻脸</td><td>你只是提了个改进意见，对方脸色就变了</td><td>自尊被冒犯，防线先竖起来</td></tr>
+          <tr><td>说了很多没人听</td><td>你在会上讲得口干舌燥，散会后没人动</td><td>你说的是「我要什么」，不是「他能得到什么」</td></tr>
+          <tr><td>话越说越僵</td><td>本想商量，两句就变成对错之争</td><td>焦点从「一起解决」滑到「谁对谁错」</td></tr>
+          <tr><td>社交时插不上话</td><td>越想留下好印象，越不知道该说什么</td><td>注意力全在自己身上，没放到对方身上</td></tr>
+        </table>
+      </div>
+      <p class="table-hint">← 左右滑动查看 →</p>
+    </div>
+  </section>
+
+  <!-- ========== P6 · 底层机制 ========== -->
+  <section class="slide" id="s-04" aria-labelledby="h04">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;底层机制</p>
+      <h2 id="h04">为什么「我说的都对」，关系却<em>越处越僵</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="duo">
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--main)"></span><h4>批评型沟通 · 为何失效</h4></div>
+          <ul>
+            <li><b>触发防御：</b>被批评时，人先保护自尊，而不是反思对错。</li>
+            <li><b>对方忙着辩解：</b>力气花在「解释为什么不是我的错」上。</li>
+            <li><b>留下怨气：</b>当时低头，心里的账记着，下次更难合作。</li>
+            <li><b>典型错法：</b>「你怎么又拖」——从人身上开刀，不是从事上。</li>
+          </ul></div>
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--teal)"></span><h4>争论型沟通 · 为何失效</h4></div>
+          <ul>
+            <li><b>赢了道理输了人：</b>辩到对方哑口无言，他不改，只会更不服你。</li>
+            <li><b>立场公开化：</b>当众表了态就更难回头——回头等于承认自己蠢。</li>
+            <li><b>问题被掩盖：</b>焦点从「这事怎么办」滑向「谁更有理」。</li>
+            <li><b>典型错法：</b>「你根本不懂」——赢了口舌，堵死了路。</li>
+          </ul></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>底层判断：</b>人只为自己的理由行动 → 所以要「激起对方的渴望」，而不是讲你的道理；争论即使赢了，对方自尊受损 → 更不会改变立场。</div>
+    </div>
+  </section>
+
+  <!-- ========== P7 · 方法卡 1/4 ========== -->
+  <section class="slide" id="s-05" aria-labelledby="h05">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;核心方法卡片 · 第 1 页 / 共 4 页</p>
+      <h2 id="h05">先把每条讲成人话，再落到<em>今天就能做的一步</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-moss">方法 ①</span><p class="c-en">Don't Criticize</p><h4>不批评、不责怪、不抱怨</h4>
+          <p class="say">批评很少让人变好，只会让人立刻竖起盾牌、忙着辩解。</p>
+          <p class="eg"><b>例子：</b>「你怎么又拖」→ 对方解释一堆理由；「晚了三天，客户在等，能定个提前一天的节点吗」→ 回到事上。</p>
+          <p><b>今天做：</b>想指责前先停 10 秒，改成「事实 + 我的需要」。</p>
+          <p class="b"><strong>失败点：</strong>理解成「什么都不说」。不批评 ≠ 不反馈。</p></div>
+        <div class="card"><span class="ribbon c-teal">方法 ②</span><p class="c-en">Honest Appreciation</p><h4>真诚的赞赏，不是奉承</h4>
+          <p class="say">赞赏说的是对方真实做到的事，奉承说的是你希望对方帮你的事。</p>
+          <p class="eg"><b>例子：</b>「你上次把投诉整理成表，我直接拿去汇报了」是赞赏；「您真是业界最厉害的」是奉承。</p>
+          <p><b>今天做：</b>挑一个人，具体说出他上周做的一件好事。</p>
+          <p class="b"><strong>失败点：</strong>太笼统或带着目的，听起来就是拍马屁。</p></div>
+        <div class="card"><span class="ribbon c-acc">方法 ③</span><p class="c-en">Arouse an Eager Want</p><h4>激起对方的渴望</h4>
+          <p class="say">想让人做事，别说你要什么，先说他能得到什么。</p>
+          <p class="eg"><b>例子：</b>钓鱼要用鱼爱吃的蚯蚓，不是你爱吃的草莓奶油。想让孩子读书，先问他想不想自己搞定游戏攻略。</p>
+          <p><b>今天做：</b>把要拜托的事改写成「这对你意味着什么」再说出口。</p>
+          <p class="b"><strong>失败点：</strong>把「对方想要」当成你以为他想要的——要问，不要猜。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P8 · 方法卡 2/4 ========== -->
+  <section class="slide" id="s-06" aria-labelledby="h06">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;核心方法卡片 · 第 2 页 / 共 4 页</p>
+      <h2 id="h06">让人喜欢你：<em>记住、倾听、少说自己</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-indigo">方法 ④</span><p class="c-en">Remember Names</p><h4>记住并叫出对方的名字</h4>
+          <p class="say">对一个人来说，自己的名字是最顺耳的声音。</p>
+          <p class="eg"><b>例子：</b>会上被叫出名字，和全程被叫「那个谁」，感受完全不同。</p>
+          <p><b>今天做：</b>新认识的人，当场把名字和一个特征绑在一起记。</p>
+          <p class="b"><strong>失败点：</strong>乱叫昵称或叫错字，比不叫更尴尬。</p></div>
+        <div class="card"><span class="ribbon c-plum">方法 ⑤</span><p class="c-en">Be a Good Listener</p><h4>做一个真正在听的倾听者</h4>
+          <p class="say">让人把话说完、并让他觉得你真的在听，比你说得漂亮更能拉近关系。</p>
+          <p class="eg"><b>例子：</b>同事抱怨加班，你忍住不分析原因，只问「最让你受不了的是哪一点」，他反而说更多。</p>
+          <p><b>今天做：</b>先问一个开放问题，再用「你的意思是……吗」复述一遍，再回应自己。</p>
+          <p class="b"><strong>失败点：</strong>把「听」做成「沉默地等轮到我说话」。</p></div>
+        <div class="card"><span class="ribbon c-main">方法 ⑥</span><p class="c-en">Avoid Argument</p><h4>避免争论，你赢不了</h4>
+          <p class="say">就算你把对方辩倒了，他也只会更不服你。</p>
+          <p class="eg"><b>例子：</b>饭桌上把对方说到哑口无言，之后他半年不主动找你——赢了道理输了人。</p>
+          <p><b>今天做：</b>遇到分歧先说「这一点我可能没想全，你说说看」。</p>
+          <p class="b"><strong>失败点：</strong>做成「和稀泥」，该澄清的事反而不敢碰。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P9 · 方法卡 3/4 ========== -->
+  <section class="slide" id="s-07" aria-labelledby="h07">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;核心方法卡片 · 第 3 页 / 共 4 页</p>
+      <h2 id="h07">让人同意你：<em>别把他推到对立面</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-moss">方法 ⑦</span><p class="c-en">Get the Other Person Saying "Yes"</p><h4>让对方一开始就说「是」</h4>
+          <p class="say">先问对方会同意的几个问题，让他一路说「是」，后面再说你的主张。</p>
+          <p class="eg"><b>例子：</b>想换方案，先问「您最在意的是交付时间对吧？」「晚一天影响很大对吧？」两点都点头，再谈方案就顺了。</p>
+          <p><b>今天做：</b>说服前先想三个他一定会点头的小问题，从那里开口。</p>
+          <p class="b"><strong>失败点：</strong>为凑「是」问一堆无关问题，显得刻意、像话术。</p></div>
+        <div class="card"><span class="ribbon c-teal">方法 ⑧</span><p class="c-en">Let the Idea Be Theirs</p><h4>让对方觉得主意是他自己的</h4>
+          <p class="say">人会更愿意执行自己想出来的办法。</p>
+          <p class="eg"><b>例子：</b>想改流程别直接发通知，先问组员「现在最卡的是哪一步，你看怎么调？」他提的方案，他自己最愿意守。</p>
+          <p><b>今天做：</b>给建议时留一道口子，用「你觉得 A 还是 B 更合适？」把决定权交回去。</p>
+          <p class="b"><strong>失败点：</strong>假装请教却早定了答案，被看穿比直接命令还伤信任。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P10 · 方法卡 4/4 ========== -->
+  <section class="slide" id="s-08" aria-labelledby="h08">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;核心方法卡片 · 第 4 页 / 共 4 页</p>
+      <h2 id="h08">让人愿意改：<em>给足台阶和体面</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-acc">方法 ⑨</span><p class="c-en">See the Other Person's Point of View</p><h4>真诚地站在对方角度看问题</h4>
+          <p class="say">先说出对方的处境和顾虑，再讲你的想法。</p>
+          <p class="eg"><b>例子：</b>「我知道你这周已经排满了，还要插这件事确实为难」——这句话一出口，抗拒通常先小一半。</p>
+          <p><b>今天做：</b>提任何要求前，先用一句话替对方说出他的难处。</p>
+          <p class="b"><strong>失败点：</strong>嘴上说「我理解你」，紧接着就是「但是」，等于没理解。</p></div>
+        <div class="card"><span class="ribbon c-indigo">方法 ⑩</span><p class="c-en">Let the Person Save Face</p><h4>保住对方的面子</h4>
+          <p class="say">指出问题的时候，给对方留台阶，别把他说得一无是处。</p>
+          <p class="eg"><b>例子：</b>下属方案有错，会上说「这个方向对我有启发，有个数据我们一起看看」；而不是当众撕开。</p>
+          <p><b>今天做：</b>指出别人的错，先说自己的疏忽，再私下说问题。</p>
+          <p class="b"><strong>失败点：</strong>做成「回避问题」，该说的真话一句不说，反而拖大。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>十条串起来只有两句：</b>①<b>先给自尊</b>（不批评、赞赏、留面子）；②<b>把动机还给对方</b>（激起渴望、让他觉得主意是他自己的）。</div>
+    </div>
+  </section>
+
+  <!-- ========== P11 · 误区对照 1/2 ========== -->
+  <section class="slide" id="s-09" aria-labelledby="h09">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;误区对照表 · 第 1 页 / 共 2 页</p>
+      <h2 id="h09">你以为的 vs <em>实际上的</em>（上）</h2>
+    </div>
+    <div class="s-body">
+      <div class="twrap">
+        <table class="tbl">
+          <tr><th>你以为的</th><th>实际上的</th></tr>
+          <tr><td>批评能让人改正</td><td>批评先激起防御，对方忙着辩解，改不改是另一回事</td></tr>
+          <tr><td>赞赏＝奉承，说多了会飘</td><td>赞赏指向具体事实、不夹目的；奉承笼统、图回报</td></tr>
+          <tr><td>争赢道理＝说服成功</td><td>争赢伤自尊，对方嘴上服、心里更远</td></tr>
+          <tr><td>说服靠把逻辑讲清</td><td>人先被情绪与需求推动，逻辑是后面的台阶</td></tr>
+          <tr><td>倾听＝沉默等对方说完</td><td>倾听是主动问、复述、确认，让人感到被理解</td></tr>
+        </table>
+      </div>
+      <p class="table-hint">← 左右滑动查看 →</p>
+    </div>
+  </section>
+
+  <!-- ========== P12 · 误区对照 2/2 ========== -->
+  <section class="slide" id="s-10" aria-labelledby="h10">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;误区对照表 · 第 2 页 / 共 2 页</p>
+      <h2 id="h10">你以为的 vs <em>实际上的</em>（下）</h2>
+    </div>
+    <div class="s-body">
+      <div class="twrap">
+        <table class="tbl">
+          <tr><th>你以为的</th><th>实际上的</th></tr>
+          <tr><td>先认错＝示弱掉份</td><td>先认错反而解除对方武装，把主动权拿回来</td></tr>
+          <tr><td>让人做事靠命令和压力</td><td>人更愿意执行自己想通的方案，命令只买到表面服从</td></tr>
+          <tr><td>好关系靠一套话术</td><td>没有真诚兜底，技巧会变成操控；一旦被识破，信任崩得更彻底</td></tr>
+          <tr><td>这些方法是「管理别人」的</td><td>它们首先管的是自己：管住批评欲、管住表达欲</td></tr>
+        </table>
+      </div>
+      <p class="table-hint">← 左右滑动查看 →</p>
+      <div class="note" style="margin-top:.7rem"><b>最后两行最要紧：</b>把这本书当「操控工具箱」，学到的技巧反而会加速关系崩盘——操控一旦被识破，代价比笨拙的真诚大得多。</div>
+    </div>
+  </section>
+
+  <!-- ========== P13 · 21 天实践 ========== -->
+  <section class="slide" id="s-11" aria-labelledby="h11">
+    <div class="s-head">
+      <p class="kicker"><b>07</b>&nbsp;实践计划</p>
+      <h2 id="h11">21 天 · <em>每周只练一个方向</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="flow flow-4">
+        <div class="fl-step"><span class="n">WEEK 1 · 1–7 天</span><h5>管住嘴</h5><p>每天记一次「我本来想批评谁」，把那句话改成「事实 + 需求」说出去；再给一个人一句具体赞赏。</p></div>
+        <div class="fl-step"><span class="n">WEEK 2 · 8–14 天</span><h5>多听少说</h5><p>每天一次谈话先问后听、不打断；结束前用一句话复述对方观点，请他确认准不准。</p></div>
+        <div class="fl-step"><span class="n">WEEK 3 · 15–21 天</span><h5>不争 + 引导</h5><p>遇到分歧先找出「一处能认同的点」说出口，再谈差异；要说服人时先设计三个「是」的问题。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>最小可行版本：</b>时间不够就只做「<b>停 10 秒不批评</b>」。它见效最快，而且它一改，倾听、留面子、不争论都会自然跟着变好。</div>
+    </div>
+  </section>
+
+  <!-- ========== P14 · 自我测评（轴E） ========== -->
+  <section class="slide" id="s-12" aria-labelledby="h12">
+    <div class="s-head">
+      <p class="kicker"><b>08</b>&nbsp;自我测评 &nbsp;·&nbsp; <b>轴E · 自测</b></p>
+      <h2 id="h12">这些问题，<em>只靠复述答不出来</em></h2>
+    </div>
+    <div class="s-body">
+      <ul class="quiz">
+        <li><span class="qno">实操自测 ① · 必须动手</span><p>写下你最近一次想说却忍住没说的批评，把它改写成「事实 + 我的需要」这句话（不少于 20 字），明天真的说出去。</p><span class="blank">我的答案：＿＿＿＿＿＿＿＿＿＿</span></li>
+        <li><span class="qno">实操自测 ② · 必须动手</span><p>列出你要拜托的一个人的三个「是」问题（他一定点头的），写明你打算在什么场合开口。</p><span class="blank">我的答案：＿＿＿＿＿＿＿＿＿＿</span></li>
+        <li><span class="qno">概念自测 ①</span><p>「真诚的赞赏」和「奉承」的分界线在哪？说出一条能自我检查的标准。</p></li>
+        <li><span class="qno">概念自测 ②</span><p>上次你争赢了道理，后来对方的行为变了吗？为什么没变？</p></li>
+        <li><span class="qno">概念自测 ③</span><p>书里十条方法，哪一条你最容易「知道但做不到」？卡在哪一步？</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== P15 · 轴A 深度阶梯 ========== -->
+  <section class="slide" id="s-13" aria-labelledby="h13">
+    <div class="s-head">
+      <p class="kicker"><b>轴A · 深度阶梯</b>&nbsp;核心命题打穿五层（1/2）</p>
+      <h2 id="h13">「想让人改变，先别伤他的自尊」<em>——五层往下挖</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="ladder">
+        <div class="ld-row"><span class="ld-no">L1 表层</span><div><h4>主张清单</h4><p>不批评、真诚赞赏、激起渴望、记住名字、倾听、避免争论、让对方说「是」、给他面子……共约三十条。</p><span class="q">检查：每条都能在书里找到对应章节与案例。</span></div></div>
+        <div class="ld-row"><span class="ld-no">L2 结构层</span><div><h4>三十条其实只有两个动作</h4><p>①先给对方自尊（不批评 / 赞赏 / 留面子）；②把动机还给对方（激起渴望 / 让他觉得主意是他自己的）。其余都是这两个动作在不同场景的变体。</p><span class="q">检查：能否不看原书画出这张骨架图。</span></div></div>
+        <div class="ld-row"><span class="ld-no">L3 机理层</span><div><h4>为什么有效：因果链与三个隐藏前提</h4><p>因果链：批评 → 自尊受损 → 防御启动 → 辩解而非改变；被重视 → 放松 → 愿意合作。下一页专门拆这一层。</p><span class="q">检查：去掉任何一个前提，结论还成立吗？（下一页答）</span></div></div>
+        <div class="ld-row"><span class="ld-no">L4 边界层</span><div><h4>什么时候它不管用</h4><p>对方就是要占你便宜（善意被当软弱）；必须立刻制止的场合（来不及走流程）；结构性问题（不是沟通能解决的）。</p><span class="q">检查：作者承认的局限 vs 别人发现的局限，各写一条了吗？</span></div></div>
+        <div class="ld-row"><span class="ld-no">L5 本质层</span><div><h4>它真正回答的问题</h4><p>「人为什么愿意改变？」答案是：<b>人只为自己的理由改变</b>。换到工作、家庭、社会都成立——管理者给的激励、家长给的期待，只有变成当事人自己的理由，才会真的推动他。</p><span class="q">检查：换一个领域，能否复述这个洞见。</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P16 · 轴A · L3 机理层拆页 ========== -->
+  <section class="slide" id="s-14" aria-labelledby="h14">
+    <div class="s-head">
+      <p class="kicker"><b>轴A · L3 机理层</b>&nbsp;（2/5）</p>
+      <h2 id="h14">去掉这三个前提，<em>结论就不成立了</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-moss">前提 ①</span><h4>对方在乎你的评价</h4><p>「不批评」之所以有别于「不反馈」，前提是对方在意你怎么看他。若对方根本不在乎你的看法，温和与否都不起作用。</p></div>
+        <div class="card"><span class="ribbon c-teal">前提 ②</span><h4>对方不是恶意为之</h4><p>整套方法默认对方只是「没想到」，不是「故意坑你」。碰上后者，再用体谅换体谅，只会被反复占便宜。</p></div>
+        <div class="card"><span class="ribbon c-acc">前提 ③</span><h4>你有时间慢慢来</h4><p>「激起渴望」「让对方说『是』」都需要铺垫。紧急场合（安全事故、必须当场叫停）没有这个时间，此时直接指令优先。</p></div>
+      </div>
+      <div class="mine card" style="margin-top:.8rem;display:block">
+        <p class="m-h">我的理解</p>
+        <p>这三个前提说明：卡耐基给的不是「通用公式」，而是<b>「在关系还能修的前提下，最不容易踩雷的路径」</b>。判断前提是否成立，本身就是使用这套方法的第一步——这也是它比鸡汤难的地方。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P17 · 轴B 视角矩阵 ========== -->
+  <section class="slide" id="s-15" aria-labelledby="h15">
+    <div class="s-head">
+      <p class="kicker"><b>轴B · 视角矩阵</b>&nbsp;同一个命题，四个透镜</p>
+      <h2 id="h15">「先别伤自尊」<em>——四种人怎么看</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="lens">
+        <div class="ln"><span class="who">作者视角</span><h4>他在推动什么</h4><p>把成人培训班的经验整理成可复制的动作，反复强调「<b>真诚地关心他人</b>」——他要的是一种待人的底色，不是一套话术。他自己说：技巧若没有真诚，就什么都不是。</p></div>
+        <div class="ln"><span class="who">批判者视角</span><h4>最强的三条反驳</h4><p>① 这是把「善意」包装起来的<b>操纵术</b>；② 案例多为<b>幸存者偏差</b>＋1930 年代美国职场语境；③ 只教「怎么让人喜欢我」，回避了「<b>什么时候该说不</b>」。</p></div>
+        <div class="ln"><span class="who">实践者视角</span><h4>换到我的场景</h4><p>对上级：倾听 + 具体赞赏；对下属：留面子 + 给好名声；对家人：不批评 + 先说他的难处。<b>什么时候别用：</b>涉及原则底线、需要严肃问责、对方在故意利用你的善意。</p></div>
+        <div class="ln"><span class="who">跨界者视角</span><h4>换个学科看</h4><p>用<b>经济学</b>看，「激起渴望」本质是重构对方的激励结构——让做这件事对他自己划算；用<b>社会资本</b>看，「保住面子」是在维护对方在群体中的位置，而位置一旦受损，合作的成本会长期上升。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P18 · 行动启发 ========== -->
+  <section class="slide" id="s-16" aria-labelledby="h16">
+    <div class="s-head">
+      <p class="kicker"><b>11</b>&nbsp;行动启发</p>
+      <h2 id="h16">读完怎么用 · <em>四条今天就能起手</em></h2>
+    </div>
+    <div class="s-body">
+      <ul class="ticks">
+        <li><span class="i">01</span><p class="t">装一个「<b>停 10 秒</b>」的闸</p><p class="d">想批评或反驳之前，先在心里数 10 秒，把那句话改写成「事实 + 我的需要」。一天只要求一次。</p></li>
+        <li><span class="i">02</span><p class="t">每天给一句<b>具体</b>的赞赏</p><p class="d">必须具体到「哪件事、带来什么影响」，不许出现「你真好」这类笼统词。</p></li>
+        <li><span class="i">03</span><p class="t">把「你听我说」换成「<b>你怎么看</b>」</p><p class="d">一次谈话里，先问一个问题，然后用「你的意思是……吗」复述一遍，再讲自己的观点。</p></li>
+        <li><span class="i">04</span><p class="t">要说服人前，<b>先写三个「是」</b></p><p class="d">在纸上写出对方一定会点头的三个问题，从那里开口；写不出来，说明你还没站在他的角度。</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== P19 · 适合谁读 ========== -->
+  <section class="slide" id="s-17" aria-labelledby="h17">
+    <div class="s-head">
+      <p class="kicker"><b>12</b>&nbsp;适合谁读</p>
+      <h2 id="h17">以及，<em>什么情况下先别读它</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="who">
+        <div class="w"><span class="emoji">◆</span><span class="nm">天天要跟人打交道的人</span><p>销售、管理、客服、教师、家长——每一条都能立刻用上，反馈来得快。<b>强烈推荐</b>。</p></div>
+        <div class="w"><span class="emoji">◇</span><span class="nm">总把话说僵的人</span><p>明明是好意，说出来就变味；越想解释越紧张。这本书给的是「换一种说法」的具体做法。<b>值得一读</b>。</p></div>
+        <div class="w"><span class="emoji">◇</span><span class="nm">想提升影响力的人</span><p>适合想要「让人愿意跟我合作」的人；若目标是「让人怕我」「快速压服」，它帮不上忙，也不是它的意图。<b>按需选读</b>。</p></div>
+        <div class="w"><span class="emoji">◆</span><span class="nm">把它当「操控术」的人</span><p>书里反复强调「真诚」，只取技巧、丢掉真诚就变成操纵；被看穿的操纵，代价远高于笨拙的坦诚。<b>谨慎对待</b>。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>两点提醒：</b>① 成书于 1936 年，案例多为美国商业与男性职场语境，带时代局限，读时自行折算。② 本书是人际沟通读物，<b>不能替代专业心理或医学诊疗</b>；若处于长期情绪困扰、创伤或人际暴力中，请优先寻求专业帮助。<b>门槛极低，但读一遍没用，做三周才有用。</b></div>
+    </div>
+  </section>
+
+  <!-- ========== P20 · 结语 ========== -->
+  <section class="slide end" id="s-end" aria-label="结语">
+    <span class="end-ribbon">FIN · 阅毕</span>
+    <p class="big">人只为自己的理由改变——所以先给自尊，再给理由。</p>
+    <p>三十条原则里，真正要练的其实只有一件：把临场那半秒钟的反应，从「反驳」改成「先听懂他」。</p>
+  </section>
+
+</div><!-- /#deck -->
+
+<!-- ============ 左侧 sticky 目录 ============ -->
+<nav class="toc-side js-only" id="tocSide" aria-label="章节目录">
+  <p class="toc-side-title">CONTENTS · 目录</p>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-01"><span class="no">01</span>书籍信息</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-02"><span class="no">02</span>一句话总览</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-03"><span class="no">03</span>问题定义</a>
+    <a class="ts-item l2" data-go="#s-03">四种日常症状</a>
+    <a class="ts-item l2" data-go="#s-04">底层机制</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-05"><span class="no">04</span>核心方法卡</a>
+    <a class="ts-item l2" data-go="#s-05">卡 ①②③ 不批评 / 赞赏 / 渴望</a>
+    <a class="ts-item l2" data-go="#s-06">卡 ④⑤⑥ 名字 / 倾听 / 不争论</a>
+    <a class="ts-item l2" data-go="#s-07">卡 ⑦⑧ 说「是」/ 他的主意</a>
+    <a class="ts-item l2" data-go="#s-08">卡 ⑨⑩ 换位 / 留面子</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-09"><span class="no">05</span>误区对照表</a>
+    <a class="ts-item l2" data-go="#s-09">上</a>
+    <a class="ts-item l2" data-go="#s-10">下</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-11"><span class="no">06</span>21 天实践</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-12"><span class="no">07</span>自我测评（轴E）</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-13"><span class="no">08</span>轴A · 深度阶梯</a>
+    <a class="ts-item l2" data-go="#s-13">五层总览</a>
+    <a class="ts-item l2" data-go="#s-14">L3 机理层</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-15"><span class="no">09</span>轴B · 视角矩阵</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-16"><span class="no">10</span>行动启发</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-17"><span class="no">11</span>适合谁读</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-end"><span class="no">—</span>结语</a></div>
+</nav>
+
+<!-- ============ 全局翻页控件 ============ -->
+<div id="progress" class="js-only" role="presentation"></div>
+<div id="brand" class="js-only"><i></i><span>人性的弱点</span></div>
+<nav id="dots" class="js-only" aria-label="页码导航"></nav>
+<div id="counter" class="js-only"><b>1</b> / <span>1</span></div>
+<div id="navbtns" class="js-only">
+  <button id="prevBtn" aria-label="上一页">‹</button>
+  <button id="nextBtn" aria-label="下一页">›</button>
+</div>
+<p id="hint" class="js-only">滚轮 / <kbd>↑↓</kbd> / <kbd>空格</kbd> 翻页 · <kbd>Home</kbd> 回封面</p>
+
+<script>
+(function () {
+  'use strict';
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var prog = document.getElementById('progress');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = slides.length;
+  var idx = 0;
+  var H = deck.clientHeight || window.innerHeight;
+  var ticking = false;
+  var baseTitle = document.title;
+
+  /* 页码计数 / 进度条 / 圆点高亮 */
+  function paint() {
+    var cur = Math.max(0, Math.min(total - 1, Math.round(deck.scrollTop / H)));
+    idx = cur;
+    var dots = dotsBox.children;
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === cur);
+      if (i === cur) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    }
+    counter.innerHTML = '<b>' + (cur + 1) + '</b> / ' + total;
+    prog.style.width = ((cur + 1) / total * 100) + '%';
+    document.title = baseTitle.replace(/^\d+ \/ \d+ · /, '');
+    document.title = (cur + 1) + ' / ' + total + ' · ' + document.title;
+    /* 左侧 sticky 目录：首页（封面）隐藏 + 高亮当前 slide 所在模块与条目 */
+    document.body.classList.toggle('on-cover', cur === 0);
+    var curId = slides[cur] ? slides[cur].id : '';
+    var chaps = document.querySelectorAll('.ts-chap');
+    for (var c = 0; c < chaps.length; c++) {
+      chaps[c].classList.toggle('on', !!chaps[c].querySelector('.ts-item[data-go="#' + curId + '"]'));
+    }
+    var tsItems = document.querySelectorAll('.ts-item');
+    for (var m = 0; m < tsItems.length; m++) {
+      tsItems[m].classList.toggle('active', tsItems[m].getAttribute('data-go') === '#' + curId);
+    }
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        H = deck.clientHeight || window.innerHeight;
+        paint();
+        ticking = false;
+      });
+    }
+  }
+
+  /* 跳页 */
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    try { deck.scrollTo({ top: i * H, behavior: reduced ? 'auto' : 'smooth' }); }
+    catch (__e) { try { deck.scrollTop = i * H; } catch (_) {} }
+  }
+
+  /* 右侧圆点 */
+  for (var i = 0; i < total; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', '第 ' + (n + 1) + ' 页');
+      b.addEventListener('click', function () { go(n); });
+      dotsBox.appendChild(b);
+    })(i);
+  }
+
+  /* 上一页 / 下一页按钮 */
+  document.getElementById('prevBtn').addEventListener('click', function () { go(idx - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { go(idx + 1); });
+
+  /* 目录总览 tile：data-go → 跳页 */
+  var tiles = document.querySelectorAll('[data-go]');
+  for (var t = 0; t < tiles.length; t++) {
+    (function (el) {
+      el.addEventListener('click', function () {
+        var target = document.querySelector(el.getAttribute('data-go'));
+        if (target) go(slides.indexOf(target));
+      });
+    })(tiles[t]);
+  }
+
+  /* 键盘：方向键 / PageUp / PageDown / 空格 / Home / End */
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(idx + 1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+  });
+
+  deck.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  paint();
+})();
+</script>
+<script>
+/* __TOC_SMOOTH_SCROLL__ 跨浏览器页内锚点滚动（兼容 QQ 浏览器 file:// 下原生 hash 跳转失效；deck 无 # 锚点，此处为无害空操作，仅保持模板统一） */
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+</body>
+</html>

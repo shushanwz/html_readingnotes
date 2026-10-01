@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  读书笔记 · PPT 翻页阅读页（reading-notes-pptpage skill）
+  主类：01 人文社科 · 社会学诊断
+  处方：T1 理论建构 · 01 人文社科 · 短 · 轴A 深度阶梯 + 轴B 视角矩阵
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《工作、消费主义和新穷人》· PPT 阅读笔记</title>
+<meta name="description" content="鲍曼《工作、消费主义和新穷人》读书笔记（普通版 + PPT 翻页版）：生产者社会到消费者社会的转型、工作伦理的发明、新穷人与福利国家衰败">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  --main:#8a3a3a; --accent:#a9762a;
+  --burgundy:#8a3a3a; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.9;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+/* 无 JS 降级 */
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+.js-only{display:none;}
+html.js .js-only{display:block;}
+
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(40px,5.4vh,64px) clamp(22px,5vw,72px) clamp(70px,9vh,96px);
+  overflow:hidden;isolation:isolate;
+  border-bottom:1px solid var(--rule);
+}
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:thin;}
+.s-body > *:last-child{margin-bottom:.5rem;}
+
+.s-head{flex:0 0 auto;margin-bottom:clamp(14px,2.4vh,26px);}
+.kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 .55rem;
+  font-family:var(--serif-en);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:34px;height:1px;background:var(--main);opacity:.6;}
+.kicker b{color:var(--main);font-weight:600;letter-spacing:.12em;text-transform:none;}
+.s-head h2{margin:0;font-size:clamp(1.5rem,3.2vw + 1.1vh,2.4rem);font-weight:600;line-height:1.3;letter-spacing:.03em;color:var(--ink);}
+.s-head h2 em{font-style:normal;color:var(--accent);}
+.s-sub{margin:.5rem 0 0;color:var(--ink-soft);font-size:clamp(.82rem,1vw + .9vh,.95rem);}
+
+/* 封面 */
+.slide.cover{padding:0;border-bottom:none;}
+.s-art{position:absolute;inset:0;background-color:#2a1f16;
+  background-image:
+    repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0) 214px,rgba(24,16,10,.92) 214px,rgba(24,16,10,.92) 222px,rgba(0,0,0,.55) 222px,rgba(0,0,0,.55) 240px,rgba(0,0,0,0) 240px,rgba(0,0,0,0) 256px),
+    repeating-linear-gradient(90deg,#6d2f2c 0 26px,#2f4a44 26px 27px,#8a6a32 27px 49px,#2f3d5e 49px 50px,#4a3b2c 50px 74px,#7a4a2c 74px 75px,#3f5540 75px 103px,#5a2733 103px 104px,#6b5a33 104px 130px,#2c3a52 130px 131px,#7d3a2e 131px 159px,#4d5a35 159px 160px,#5c3f52 160px 188px,#8a7238 188px 189px,#33413f 189px 214px),
+    repeating-linear-gradient(90deg,rgba(255,235,190,.10) 0 2px,rgba(0,0,0,.30) 2px 6px,rgba(255,255,255,.04) 6px 14px,rgba(0,0,0,.34) 14px 17px),
+    repeating-linear-gradient(to bottom,rgba(255,222,170,.13) 0 3px,rgba(0,0,0,0) 3px 9px,rgba(0,0,0,.22) 9px 12px,rgba(0,0,0,0) 12px 22px,rgba(255,235,200,.07) 22px 24px,rgba(0,0,0,0) 24px 34px),
+    linear-gradient(180deg,#3a2a1c,#241a11);
+  filter:saturate(.88) blur(.4px);transform:scale(1.04);z-index:-3;}
+.cover .beam{position:absolute;inset:0;z-index:-2;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 18% 8%,rgba(255,226,168,.30),transparent 62%),
+             radial-gradient(90% 70% at 82% 96%,rgba(255,206,140,.16),transparent 60%);}
+.cover .scrim{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(20,14,9,.96) 0%,rgba(24,17,11,.86) 30%,rgba(30,21,13,.60) 55%,rgba(38,27,17,.36) 76%,rgba(44,32,20,.50) 100%),
+             linear-gradient(to right,rgba(16,11,7,.72) 0%,rgba(16,11,7,.28) 55%,rgba(16,11,7,.62) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 220px rgba(0,0,0,.72);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;padding:clamp(48px,9vh,110px) clamp(22px,5vw,72px) clamp(46px,8vh,96px);color:#f6ecd9;}
+.cover .kicker{color:rgba(246,236,217,.7);justify-content:flex-start;}
+.cover .kicker::before{background:var(--accent);}
+.cover h1{font-size:clamp(1.9rem,6.2vw + 2.2vh,4.2rem);line-height:1.16;font-weight:600;margin:.6rem 0 0;letter-spacing:.05em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.cover h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.72rem,1.5vw + .6vh,1rem);letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:rgba(246,236,217,.72);margin-top:1.1rem;text-shadow:none;}
+.cover .byline{font-size:clamp(.92rem,1.8vw + 1vh,1.14rem);color:rgba(246,236,217,.9);margin:1rem 0 0;letter-spacing:.06em;}
+.cover .divider{width:82px;height:2px;margin:1.8rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(169,118,42,.15));}
+.cover .tagline{font-size:clamp(.92rem,1.8vw + 1vh,1.06rem);color:rgba(246,236,217,.84);max-width:46ch;margin:0;line-height:1.95;}
+.cover-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem;}
+.chip{font-size:.76rem;letter-spacing:.1em;padding:.34rem .82rem;border:1px solid rgba(246,236,217,.34);border-radius:999px;color:rgba(246,236,217,.88);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(169,118,42,.88);border-color:rgba(169,118,42,.95);color:#fff8ec;}
+.cover-hint{position:absolute;left:0;right:0;bottom:clamp(12px,2.6vh,22px);z-index:4;display:flex;justify-content:center;gap:.6rem;align-items:center;
+  font-family:var(--serif-en);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,236,217,.6);}
+.cover-hint i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+.toc-intro{margin:0 0 clamp(12px,2vh,20px);color:var(--ink-soft);font-size:clamp(.84rem,1vw + .9vh,.96rem);}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.toc-tile{position:relative;text-align:left;cursor:pointer;font-family:var(--serif);
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);
+  padding:clamp(10px,1.9vh,16px) clamp(12px,1.6vw,18px) clamp(10px,1.9vh,16px) clamp(40px,4vw,52px);
+  box-shadow:var(--shadow-1);color:var(--ink);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
+.toc-tile:hover{border-color:var(--main);transform:translateY(-2px);box-shadow:var(--shadow-2);}
+.toc-tile .num{position:absolute;left:clamp(10px,1.6vw,16px);top:50%;transform:translateY(-50%);
+  font-family:var(--serif-en);font-size:clamp(.8rem,1.6vw,1.05rem);color:var(--accent);font-weight:600;}
+.toc-tile .t{font-size:clamp(.95rem,1.6vw + .8vh,1.08rem);font-weight:600;margin:0 0 .15rem;letter-spacing:.03em;}
+.toc-tile .d{font-size:clamp(.72rem,.9vw + .7vh,.8rem);color:var(--ink-soft);line-height:1.55;margin:0;}
+.toc-tile .go{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--rule);font-size:1.05rem;transition:color .18s ease,transform .18s ease;}
+.toc-tile:hover .go{color:var(--main);transform:translate(3px,-50%);}
+
+.lead{font-size:clamp(1.02rem,1.6vw + 1.3vh,1.24rem);color:var(--ink);line-height:1.95;margin:0 0 1rem;max-width:64ch;}
+.lead b,.tick b,.card b,.p b{color:var(--main);font-weight:600;}
+.muted{color:var(--ink-soft);}
+.small{font-size:clamp(.76rem,.95vw + .7vh,.85rem);line-height:1.75;color:var(--ink-soft);}
+p{margin:.35rem 0;}
+a{color:var(--main);}
+
+.grid{display:grid;gap:clamp(10px,1.8vh,16px);align-items:stretch;}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+
+.card{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(12px,2.4vh,20px) clamp(13px,1.8vw,20px);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:.3rem;}
+.card h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);line-height:1.5;letter-spacing:.02em;}
+.card .c-en{font-family:var(--serif-en);font-size:clamp(.62rem,.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 .1rem;}
+.card p{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;margin:.1rem 0;}
+.card .b{font-size:clamp(.7rem,.9vw + .65vh,.8rem);color:var(--ink-soft);border-top:1px dashed var(--rule-soft);padding-top:.5rem;margin-top:.35rem;line-height:1.7;}
+.card strong{color:var(--main);}
+.ribbon{position:absolute;top:0;right:clamp(10px,1.6vw,16px);
+  font-size:.62rem;letter-spacing:.14em;padding:.32rem .72rem .3rem;color:#fdf6ea;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);}
+.ribbon.c-main{background:var(--main);} .ribbon.c-acc{background:var(--accent);}
+.ribbon.c-teal{background:var(--teal);} .ribbon.c-indigo{background:var(--indigo);}
+.ribbon.c-plum{background:var(--plum);} .ribbon.c-moss{background:var(--moss);}
+
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(12px,2vh,18px);}
+.dcol{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.6vh,20px);box-shadow:var(--shadow-1);}
+.dcol .dh{display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem;}
+.dcol .dh .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+.dcol h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);}
+.dcol ul{margin:.2rem 0 0;padding:0;list-style:none;}
+.dcol li{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;padding:.24rem 0 .24rem 1.2rem;position:relative;color:var(--ink-soft);}
+.dcol li::before{content:"·";position:absolute;left:.2rem;color:var(--accent);font-weight:700;}
+.dcol li b{color:var(--ink);}
+
+.twrap{position:relative;overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);scrollbar-width:thin;}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:clamp(.76rem,.95vw + .7vh,.86rem);}
+.tbl th{background:color-mix(in srgb,var(--main) 9%,var(--paper-2));color:var(--ink);font-weight:600;text-align:left;
+  padding:clamp(.5rem,.8vh,.68rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule);white-space:nowrap;letter-spacing:.04em;}
+.tbl td{padding:clamp(.48rem,.75vh,.62rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-soft);line-height:1.65;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td b,.tbl td strong{color:var(--ink);}
+.tbl tr:nth-child(even) td{background:rgba(138,58,58,.02);}
+.table-hint{display:none;}
+@media (max-width:600px){.table-hint{display:block;text-align:right;font-size:.68rem;color:var(--ink-faint);letter-spacing:.08em;margin:.3rem 0 0;}}
+
+.quote-slide{justify-content:center;text-align:center;padding:clamp(40px,8vh,80px) clamp(24px,8vw,120px);}
+.q-mark{font-family:var(--serif-en);font-size:clamp(2rem,6vw,4rem);color:var(--accent);line-height:.5;margin:0 0 1.2rem;display:block;}
+.quote-slide blockquote{margin:0;font-size:clamp(1.25rem,2.6vw + 2.2vh,2rem);line-height:1.9;letter-spacing:.04em;color:var(--ink);max-width:30ch;margin-inline:auto;text-wrap:balance;}
+.quote-slide blockquote::before{content:"“";}
+.quote-slide blockquote::after{content:"”";}
+.quote-src{margin-top:2rem;color:var(--ink-faint);font-size:clamp(.74rem,1vw + .7vh,.86rem);letter-spacing:.18em;}
+.quote-src::before{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:.9rem auto;}
+
+.flow{display:grid;gap:clamp(8px,1.4vh,12px);}
+.flow-5{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));}
+.fl-step{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.7vh,14px) clamp(10px,1.4vw,14px);box-shadow:var(--shadow-1);}
+.fl-step .n{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--accent);letter-spacing:.18em;display:block;margin-bottom:.15rem;}
+.fl-step h5{margin:0 0 .2rem;font-size:clamp(.88rem,1.4vw + .7vh,1rem);letter-spacing:.02em;}
+.fl-step p{margin:0;font-size:clamp(.72rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+.mine{background:color-mix(in srgb,var(--indigo) 8%,var(--paper-2));border:1px solid color-mix(in srgb,var(--indigo) 32%,var(--rule));border-left:3px solid var(--indigo);}
+.mine .m-h{display:flex;align-items:center;gap:.5rem;font-size:.76rem;letter-spacing:.14em;color:var(--indigo);margin:0 0 .3rem;}
+.mine .m-h::before{content:"◎";}
+.mine p{font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;color:var(--ink-soft);}
+.mine p b{color:var(--indigo);}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:.4rem 0;color:var(--ink-soft);font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;}
+.note b{color:var(--accent);}
+
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.ticks li{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px) clamp(10px,1.9vh,15px) clamp(40px,4vw,46px);box-shadow:var(--shadow-1);}
+.ticks .i{position:absolute;left:clamp(9px,1.4vw,13px);top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;font-family:var(--serif-en);}
+.ticks .t{font-size:clamp(.92rem,1.5vw + .8vh,1.05rem);font-weight:600;margin:0 0 .1rem;color:var(--ink);}
+.ticks .t b{color:var(--main);}
+.ticks .d{font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;margin:0;}
+.ticks .d::before{content:"→ 做法：";color:var(--main);}
+
+.who{display:grid;gap:clamp(8px,1.4vh,12px);grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));}
+.who .w{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px);box-shadow:var(--shadow-1);}
+.who .w .nm{font-weight:600;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.who .w .tag{display:inline-block;font-size:.66rem;letter-spacing:.14em;padding:.16rem .5rem;border-radius:999px;margin-bottom:.5rem;border:1px solid currentColor;}
+.who .w p{margin:.15rem 0 0;font-size:clamp(.73rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+.end{justify-content:center;text-align:center;}
+.end .big{font-size:clamp(1.5rem,3.4vw + 2.4vh,2.6rem);font-weight:600;margin:1rem 0 0;}
+.end p{color:var(--ink-soft);max-width:44ch;margin:1rem auto 0;font-size:clamp(.9rem,1.2vw + 1vh,1.05rem);}
+.end-ribbon{display:inline-block;color:#fff;font-size:.74rem;letter-spacing:.3em;padding:.5rem 1.2rem .46rem;background:var(--main);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);}
+
+:root{--tocw:min(212px,20vw);}
+.toc-side{position:fixed;left:clamp(8px,1.2vw,16px);top:50%;transform:translateY(-50%);z-index:60;
+  width:var(--tocw);max-height:min(66vh,560px);overflow-y:auto;scrollbar-width:thin;
+  background:rgba(251,246,236,.88);border:1px solid var(--rule-soft);border-radius:8px;
+  padding:12px 8px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);
+  font-size:clamp(.74rem,.85vw,.84rem);transition:opacity .28s ease,transform .28s ease;}
+body.on-cover .toc-side{opacity:0;transform:translate(calc(-1 * var(--tocw) / 4 - 10px),-50%);pointer-events:none;}
+.toc-side-title{margin:2px 6px 8px;font-family:var(--serif-en);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink-faint);display:flex;align-items:center;gap:.45rem;}
+.toc-side-title::before{content:"";width:16px;height:1px;background:var(--main);opacity:.55;}
+.ts-chap{margin:0 0 2px;}
+.ts-item{display:flex;align-items:baseline;gap:.45rem;text-decoration:none;color:var(--ink-soft);
+  padding:.22rem .5rem .22rem .7rem;border-left:2px solid transparent;border-radius:0 3px 3px 0;line-height:1.55;cursor:pointer;transition:all .15s ease;}
+.ts-item:hover{color:var(--main);background:rgba(138,58,58,.05);}
+.ts-item .no{font-family:var(--serif-en);font-size:.64rem;color:var(--ink-faint);letter-spacing:.05em;flex:0 0 auto;}
+.ts-chap.on > .ts-item.l1,.ts-item.active{color:var(--main);border-left-color:var(--main);background:rgba(138,58,58,.07);}
+.ts-item.active{font-weight:600;}
+@media (min-width:1180px){
+  html.js .slide:not(.cover){padding-left:calc(clamp(22px,5vw,72px) + var(--tocw) + 26px);}
+}
+@media (max-width:1179px){html.js .toc-side{display:none;}}
+
+/* 深化页组件 */
+.ladder{display:grid;gap:clamp(8px,1.4vh,12px);}
+.ld-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,1.6vw,16px);align-items:baseline;
+  background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.ld-no{font-family:var(--serif-en);font-size:clamp(.68rem,.85vw,.8rem);letter-spacing:.16em;color:var(--main);white-space:nowrap;padding-top:.2rem;}
+.ld-row h4{margin:0 0 .1rem;font-size:clamp(.92rem,1.4vw + .8vh,1.05rem);}
+.ld-row p{margin:0;font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;}
+.ld-row .q{display:block;color:var(--ink-faint);font-size:clamp(.68rem,.85vw + .5vh,.76rem);margin-top:.1rem;}
+.lens{display:grid;gap:clamp(10px,1.6vh,14px);grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));}
+.ln{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.2vh,18px);box-shadow:var(--shadow-1);}
+.ln .who{font-family:var(--serif-en);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:.3rem;}
+.ln h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.ln p{margin:0;font-size:clamp(.75rem,.95vw + .68vh,.84rem);line-height:1.8;color:var(--ink-soft);}
+.ln .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:.35rem;vertical-align:0;}
+
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:80;}
+#brand{position:fixed;top:clamp(12px,2vh,20px);left:clamp(14px,2.4vw,26px);z-index:70;display:flex;align-items:center;gap:.55rem;
+  font-size:.78rem;letter-spacing:.16em;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--rule);
+  padding:.4rem .9rem;border-radius:999px;box-shadow:var(--shadow-1);max-width:min(46vw,420px);}
+#brand i{width:7px;height:7px;border-radius:50%;background:var(--main);flex:0 0 auto;}
+#brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#dots{position:fixed;right:clamp(10px,1.6vw,18px);top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:9px;padding:10px 6px;background:rgba(251,246,236,.82);border:1px solid var(--rule-soft);border-radius:999px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);}
+#dots button{width:8px;height:8px;border-radius:999px;border:1px solid var(--rule);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;position:relative;}
+#dots button:hover{background:var(--rule);}
+#dots button.active{background:var(--main);border-color:var(--main);height:20px;}
+#navbtns{position:fixed;right:clamp(10px,1.6vw,18px);bottom:clamp(12px,2.4vh,22px);z-index:70;display:flex;align-items:center;gap:.4rem;}
+#navbtns button{width:clamp(34px,4.4vh,42px);height:clamp(34px,4.4vh,42px);border-radius:50%;border:1px solid var(--rule);
+  background:var(--paper-2);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow-1);line-height:1;transition:all .18s ease;font-family:var(--serif);}
+#navbtns button:hover{background:var(--main);color:#fdf6ea;border-color:var(--main);}
+#counter{position:fixed;right:clamp(14px,2.6vw,30px);bottom:clamp(58px,8vh,72px);z-index:70;text-align:right;
+  font-family:var(--serif-en);font-size:clamp(.78rem,1.4vw,.95rem);letter-spacing:.18em;color:var(--ink-soft);background:rgba(251,246,236,.85);border:1px solid var(--rule-soft);border-radius:999px;padding:.35rem .95rem;box-shadow:var(--shadow-1);}
+#counter b{color:var(--main);font-weight:600;}
+#hint{position:fixed;left:clamp(14px,2.4vw,26px);bottom:clamp(12px,2.4vh,22px);z-index:70;font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);}
+#hint kbd{font-family:var(--serif-en);border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 .32rem;background:var(--paper-2);font-size:.66rem;}
+@media (max-width:720px){ #dots{display:none;} #brand{display:none;} #hint{display:none;} }
+
+@media (max-height:560px){ .slide{padding-top:clamp(26px,4vh,44px);padding-bottom:clamp(52px,10vh,72px);} .s-head{margin-bottom:10px;} #counter{bottom:46px;} }
+@media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto!important;animation:none!important;transition:none!important;} }
+
+@media print{
+  @page{margin:15mm;}
+  body{background:#fff!important;}
+  body::after{display:none!important;}
+  html.js body{height:auto;overflow:visible;}
+  html.js #deck{height:auto;overflow:visible;scroll-snap-type:none;}
+  html.js .slide{height:auto;min-height:0;}
+  .slide{break-after:page;border-bottom:none;padding:0 0 4mm;overflow:visible;}
+  .s-body{overflow:visible;justify-content:flex-start;}
+  .js-only{display:none!important;}
+  .cover{padding:0 0 6mm;}
+  .s-art,.cover .beam,.cover .scrim,.cover .vig,.cover-hint{display:none!important;}
+  .cover-inner{color:var(--ink);padding:0;margin:0;}
+  .cover .kicker,.cover-inner .kicker,.cover h1 small,.cover .byline,.cover .tagline,.cover .chip{color:var(--ink-soft);border-color:var(--rule);}
+  .cover h1{color:var(--ink);font-size:24pt;text-shadow:none;}
+  .cover .chip{background:transparent;}
+  .cover .chip.ink{background:var(--main);color:#fff;}
+  #progress,#dots,#tocSide,#navbtns,#counter,#brand,#hint{display:none!important;}
+  .card,.dcol,.fl-step,.ticks li,.who .w,.toc-tile,.ld-row,.ln{box-shadow:none;break-inside:avoid;}
+  .s-head,h2,h3,h4,h5{break-after:avoid;}
+  table.tbl{min-width:0;font-size:9.5pt;}
+  .tbl th,.tbl td{padding:2mm 2.5mm;}
+  .twrap{overflow:visible;border:none;background:none;box-shadow:none;}
+  .grid,.duo,.flow,.ticks,.who,.ladder,.lens{display:block;}
+  .grid>*,.duo>*,.flow>*,.ticks>li,.who>*,.cols-2>*,.cols-3>*,.cols-4>*,.ld-row,.ln{margin:0 0 2.5mm;}
+  .quote-slide{text-align:left;padding:4mm 0;}
+  .quote-slide blockquote{max-width:none;font-size:14pt;}
+  .quote-src{text-align:left;}
+  .quote-src::before{margin:.8rem 0;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#666;word-break:break-all;}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div id="deck">
+
+  <!-- P1 · 封面 -->
+  <section class="slide cover" id="s-cover" aria-label="封面">
+    <div class="s-art"></div><div class="beam"></div><div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker">社会学 · 后现代批判 · READING NOTES</p>
+      <h1>工作、消费主义和新穷人
+        <small>Work, Consumerism and the New Poor</small>
+      </h1>
+      <p class="byline">齐格蒙特·鲍曼（Zygmunt Bauman，1925–2017）</p>
+      <div class="divider"></div>
+      <p class="tagline">从生产者社会到消费者社会，穷人的身份被重新发明——这不是穷人的错，是秩序变了。</p>
+      <div class="cover-chips">
+        <span class="chip ink">工作伦理</span><span class="chip">消费社会</span>
+        <span class="chip">新穷人</span><span class="chip">福利国家</span>
+      </div>
+    </div>
+    <div class="cover-hint"><i></i>滚动继续 · Scroll &nbsp;|&nbsp; 或按 ↓</div>
+  </section>
+
+  <!-- P2 · 目录总览 -->
+  <section class="slide" id="s-toc" aria-labelledby="htoc">
+    <div class="s-head">
+      <p class="kicker"><b>CONTENTS</b>&nbsp;目录总览</p>
+      <h2 id="htoc">这份笔记讲什么 <em>· 一键直达</em></h2>
+    </div>
+    <div class="s-body">
+      <p class="toc-intro">共 18 页。滚轮 / 方向键逐页翻看，点击下方任一项可直接跳转。处方：T1 理论建构 · 短 · 轴A 深度阶梯 + 轴B 视角矩阵。</p>
+      <div class="toc-grid">
+        <button class="toc-tile" data-go="#s-01"><span class="num">01</span><p class="t">书籍信息</p><p class="d">作者 · 领域 · 出版 · 问题意识</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-02"><span class="num">02</span><p class="t">一句话总览</p><p class="d">这本书在争论什么</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-03"><span class="num">03</span><p class="t">核心框架</p><p class="d">生产者社会 vs 消费者社会</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-05"><span class="num">04</span><p class="t">关键论点</p><p class="d">工作伦理 · 新穷人 · 过剩</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-08"><span class="num">05</span><p class="t">论证脉络</p><p class="d">六章如何推进</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-09"><span class="num">06</span><p class="t">轴A·深度阶梯</p><p class="d">贫穷含义的变迁 L1–L5</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-10"><span class="num">07</span><p class="t">轴B·视角矩阵</p><p class="d">作者 / 批判者 / 实践者 / 跨界</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-11"><span class="num">08</span><p class="t">金句 · 批判 · 启发</p><p class="d">摘录 / 争议 / 适合谁读</p><span class="go">›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- P3 · 书籍信息 -->
+  <section class="slide" id="s-01" aria-labelledby="h01">
+    <div class="s-head">
+      <p class="kicker"><b>01</b>&nbsp;书籍信息</p>
+      <h2 id="h01">一部社会学诊断小册子</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-main">作者</span><h4>齐格蒙特·鲍曼</h4><p>Zygmunt Bauman（1925–2017），波兰裔英国社会学家，利兹大学终身教授。</p></div>
+        <div class="card"><span class="ribbon c-acc">领域</span><h4>社会学 / 后现代批判</h4><p>与《现代性与大屠杀》《流动的现代性》同谱系。</p></div>
+        <div class="card"><span class="ribbon c-teal">出版</span><h4>郭楠 译 · 2021</h4><p>上海社科院（燧石文库）；另有 2010 仇子明、李兰译本。约 172 页。</p></div>
+        <div class="card"><span class="ribbon c-indigo">结构</span><h4>3 部分 · 6 章</h4><p>工作伦理的发明与转向 / 福利国家与新穷人 / 全球化与前景。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>问题意识：</b>把「工作即正义」这枚道德螺丝钉拧松——它如何被发明来驯化劳动力，又如何沦为消费社会审判穷人的借口。</div>
+    </div>
+  </section>
+
+  <!-- P4 · 一句话总览 -->
+  <section class="slide quote-slide" id="s-02" aria-label="一句话总览">
+    <span class="q-mark"></span>
+    <blockquote>「贫穷」不是固定的东西，而是我们这些不穷的人，按自身形象定义出来的标签。</blockquote>
+    <p class="quote-src">一句话总览 · 我的提炼</p>
+  </section>
+
+  <!-- P5 · 核心框架 双栏 -->
+  <section class="slide" id="s-03" aria-labelledby="h03">
+    <div class="s-head">
+      <p class="kicker"><b>03</b>&nbsp;核心框架 · 两种社会</p>
+      <h2 id="h03">生产者社会 <em>vs</em> 消费者社会</h2>
+    </div>
+    <div class="s-body">
+      <div class="duo">
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--main)"></span><h4>生产者社会</h4></div>
+          <ul><li><b>轴心：</b>工作、生产、专业技能</li><li><b>穷人：</b>「失业者」——脱离劳动力市场</li><li><b>道德：</b>工作伦理＝正义，不工作＝罪恶</li><li><b>拯救：</b>给工作、让人工作即消除贫穷</li></ul></div>
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--teal)"></span><h4>消费者社会</h4></div>
+          <ul><li><b>轴心：</b>消费选择、欲望、身份审美</li><li><b>穷人：</b>「有缺陷的消费者」——买不起的人</li><li><b>道德：</b>消费美学＝自由与身份</li><li><b>拯救：</b>无路——既不靠工作、也不靠消费可救回</li></ul></div>
+      </div>
+      <div class="mine" style="margin-top:.8rem"><p class="m-h">我的理解</p><p>转型的关键在「劳动力从稀缺变过剩」：当社会不再需要大量人力，穷人从「资产」变成「负债」，工作伦理这把武器便调转枪口审判穷人。</p></div>
+    </div>
+  </section>
+
+  <!-- P6 · 细粒度对照表 -->
+  <section class="slide" id="s-04" aria-labelledby="h04">
+    <div class="s-head">
+      <p class="kicker"><b>03</b>&nbsp;核心框架 · 维度对照</p>
+      <h2 id="h04">五维对照表</h2>
+    </div>
+    <div class="s-body">
+      <div class="twrap">
+        <table class="tbl">
+          <tr><th>维度</th><th>生产者社会</th><th>消费者社会</th></tr>
+          <tr><td>社会整合</td><td>工厂纪律、职业生涯、阶级</td><td>消费选择、身份审美、圈层谈资</td></tr>
+          <tr><td>贫穷标志</td><td>失去工作（失业）</td><td>失去消费能力</td></tr>
+          <tr><td>工作的意义</td><td>尊严、道德、救赎的必经路</td><td>只是插曲；使命感工作成精英特权</td></tr>
+          <tr><td>穷人的「用处」</td><td>劳动力后备军（资产）</td><td>多余人口（负债）</td></tr>
+          <tr><td>国家职能</td><td>社会国家（福利保障）</td><td>安全国家（把穷人当治安问题）</td></tr>
+        </table>
+      </div>
+      <p class="table-hint">← 左右滑动查看 →</p>
+    </div>
+  </section>
+
+  <!-- P7 · 论点① -->
+  <section class="slide" id="s-05" aria-labelledby="h05">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;关键论点 · 其一</p>
+      <h2 id="h05">工作伦理是被「发明」的道德戒律</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">论点 ①</span><h4>它并非天然道德</h4>
+          <p><strong>依据：</strong>工业革命需把厌恶工厂纪律的工匠、游民驯化成稳定劳动力，「工作即正义，不工作是一种罪恶」被提升为社会十诫。</p>
+          <p><strong>例子：</strong>济贫院恐怖、仅够活到「第二个工作日黎明」的低薪、无处不在的监视——才是驱人进工厂的真正动力。</p>
+          <p class="b"><strong>边界：</strong>对早期移民工人，工作从一开始就是「换取独立」的手段，而非价值本身。</p></div>
+        <div class="card"><span class="ribbon c-acc">一句话</span><h4>祛魅的锋利处</h4>
+          <p>鲍曼把看似天经地义的「勤劳＝美德」，还原成一套<b>为统治服务的纪律工具</b>。</p>
+          <p>这意味着：当我们用「懒」「不努力」审判穷人时，其实是在重复两百年前为工厂制度辩护的话术。</p>
+          <p class="b"><strong>边界：</strong>工作伦理也曾真实整合社会、给人尊严——它不是纯粹的骗局，而是「一石二鸟」的历史装置。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- P8 · 论点② 新穷人 -->
+  <section class="slide" id="s-06" aria-labelledby="h06">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;关键论点 · 其二</p>
+      <h2 id="h06">新穷人 = 有缺陷的消费者</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-teal">定义</span><h4>Flawed Consumer</h4>
+          <p><strong>依据：</strong>消费者社会用「消费能力规范」取代「就业规范」。</p>
+          <p><strong>表现：</strong>今天的穷人首先被定义为「不消费的人」——没履行最重要的社会责任：积极有效地购买。</p>
+          <p class="b"><strong>边界：</strong>有批评说这仍是「旧瓶装新酒」，本质还是没钱，只是把支出窘迫摆上台面。</p></div>
+        <div class="card"><span class="ribbon c-indigo">更深的痛</span><h4>不只是没钱</h4>
+          <p>鲍曼强调：贫穷同时是<b>心理折磨与社会压迫</b>——穷人活在为富裕消费者设计的社会里，却买不起、挑不了。</p>
+          <p>结果是羞耻、不合群、被排除在「正常生活」之外。他们不是大观园里的刘姥姥，而是被挡在门外的被弃者。</p>
+          <p class="b"><strong>边界：</strong>「失去位置」比「失去收入」更根本——穷人失去了社会功能，也就失去了被赋予道德义务的资格。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- P9 · 论点③ 过剩与污名 -->
+  <section class="slide" id="s-07" aria-labelledby="h07">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;关键论点 · 其三</p>
+      <h2 id="h07">从「失业」到「过剩」· 底层阶级的污名</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-moss">范式转移</span><h4>失业 → 过剩</h4>
+          <p><strong>依据：</strong>技术进步以替代人力为标准。「失业」还暗示有望回归生产者行列，「过剩」则是去往废品站的单程票。</p>
+          <p><strong>例子：</strong>对大公司而言「进步首先意味着裁员」；多余的人「不是质量缺陷，而是需求消失」。</p>
+          <p class="b"><strong>边界：</strong>过剩是结构性的——源于社会不再需要这些人，而非个人不努力。</p></div>
+        <div class="card"><span class="ribbon c-plum">污名化</span><h4>Underclass</h4>
+          <p><strong>依据：</strong>「底层阶级」一词把穷人建构为「无用且危险」的形象，贫穷被说成个人选择、甚至是一种罪行。</p>
+          <p><strong>后果：</strong>福利削减与监狱人口上升同步；当穷人由社会问题变为刑法问题，便成了消费社会的「头号内部公敌」。</p>
+          <p class="b"><strong>边界：</strong>这是西方发达资本主义的经验强度，其他国家需对照本地实际。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- P10 · 论证脉络 -->
+  <section class="slide" id="s-08" aria-labelledby="h08">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;论证脉络 · 六章推进</p>
+      <h2 id="h08">从秩序的诞生到秩序的弃民</h2>
+    </div>
+    <div class="s-body">
+      <div class="flow flow-5">
+        <div class="fl-step"><span class="n">STEP 01</span><h5>发明工作伦理</h5><p>为驯化劳动力而被创造（CH.1）。</p></div>
+        <div class="fl-step"><span class="n">STEP 02</span><h5>生产者社会</h5><p>失业＝贫穷；工作是尊严与救赎（CH.1–2）。</p></div>
+        <div class="fl-step"><span class="n">STEP 03</span><h5>转向消费美学</h5><p>社会轴心从生产转为消费与身份（CH.2）。</p></div>
+        <div class="fl-step"><span class="n">STEP 04</span><h5>生产新穷人</h5><p>福利退潮、工作伦理审判、底层阶级污名（CH.3–4）。</p></div>
+        <div class="fl-step"><span class="n">STEP 05</span><h5>全球化与前景</h5><p>过剩人口、安全国家；追问「生活道德」（CH.5–6）。</p></div>
+      </div>
+      <p class="note" style="margin-top:.8rem"><b>推进逻辑：</b>先祛魅（工作伦理本是工具）→ 展示转型让工具失效并反噬穷人 → 拉到全球与未来。穷人失去的不是收入，而是「位置」与「道德义务」。</p>
+    </div>
+  </section>
+
+  <!-- P11 · 轴A 深度阶梯 -->
+  <section class="slide" id="s-09" aria-labelledby="h09">
+    <div class="s-head">
+      <p class="kicker"><b>轴A · 深度阶梯</b>&nbsp;核心命题：贫穷含义的变迁</p>
+      <h2 id="h09">把一句话打穿五层</h2>
+    </div>
+    <div class="s-body">
+      <div class="ladder">
+        <div class="ld-row"><span class="ld-no">L1 表层</span><div><h4>主张清单</h4><p>贫穷含义随社会形态而变：生产者社会＝失业；消费者社会＝有缺陷的消费者。</p><span class="q">问：每条主张都能在目录里找到出处吗？</span></div></div>
+        <div class="ld-row"><span class="ld-no">L2 结构</span><div><h4>框架如何搭</h4><p>「生产者社会↔消费者社会」双轴，串起工作伦理、福利国家、底层阶级、全球化四条线索。</p><span class="q">问：不看原文，我能画出它的骨架图吗？</span></div></div>
+        <div class="ld-row"><span class="ld-no">L3 机理</span><div><h4>为什么成立</h4><p>隐藏前提：社会整合方式变了（从缺劳动力到劳动力过剩），所以穷人从「资产」变「负债」。</p><span class="q">问：去掉这个前提，结论还成立吗？</span></div></div>
+        <div class="ld-row"><span class="ld-no">L4 边界</span><div><h4>何时失效</h4><p>作者自承：出路「生活道德」空泛。他人补充：割裂消费与生产、漠视穷人能动性、样本限于西方。</p><span class="q">问：作者承认的局限 vs 别人发现的局限，各写了一条吗？</span></div></div>
+        <div class="ld-row"><span class="ld-no">L5 本质</span><div><h4>真正在回答什么</h4><p>在「制度 / 系统」层面：一种秩序如何重新定义「谁是我们、谁是他们」，并借此卸下对弱者的义务。</p><span class="q">问：换一个领域（工作/关系/社会）能复述这洞见吗？</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- P12 · 轴B 视角矩阵 -->
+  <section class="slide" id="s-10" aria-labelledby="h10">
+    <div class="s-head">
+      <p class="kicker"><b>轴B · 视角矩阵</b>&nbsp;同一个命题，四种口吻</p>
+      <h2 id="h10">谁在说、为谁说、怎么反、怎么用</h2>
+    </div>
+    <div class="s-body">
+      <div class="lens">
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--main)"></span>作者视角</span><h4>鲍曼要什么</h4><p>揭示贫穷是被社会秩序「建构」的标签，呼吁以「生活道德」取代工作伦理与消费美学。</p></div>
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--plum)"></span>批判者视角</span><h4>反对者怎么说</h4><p>指责他割裂消费与生产、解放路径乌托邦、漠视穷人能动性、样本局限于西方发达资本主义。</p></div>
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--teal)"></span>实践者视角</span><h4>换成「我的场景」</h4><p>识破「消费＝身份」的诱饵；别用工作伦理审判自己；保留一段不被算法占据的「发呆权」。</p></div>
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--accent)"></span>跨界者视角</span><h4>用经济学重看</h4><p>从激励结构看：当资本全球流动、劳动力被锁在民族国家，福利退潮与「安全国家」是理性算计，而非偶然。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- P13 · 金句页 1 -->
+  <section class="slide quote-slide" id="s-11" aria-label="金句一">
+    <span class="q-mark"></span>
+    <blockquote>工作即正义，不工作是一种罪恶。</blockquote>
+    <p class="quote-src">工作伦理的核心戒律 · 约 P3</p>
+  </section>
+
+  <!-- P14 · 金句页 2 -->
+  <section class="slide quote-slide" id="s-12" aria-label="金句二">
+    <span class="q-mark"></span>
+    <blockquote>今天的穷人是「不消费的人」，而非「失业者」。他们首先被定义为有缺陷的消费者。</blockquote>
+    <p class="quote-src">第四章 · 约 P154</p>
+  </section>
+
+  <!-- P15 · 批判与争议 -->
+  <section class="slide" id="s-13" aria-labelledby="h13">
+    <div class="s-head">
+      <p class="kicker"><b>07</b>&nbsp;批判与争议</p>
+      <h2 id="h13">有锋芒的书，也有盲区</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-plum">争议一</span><h4>割裂消费与生产</h4><p>把二元对立推得太绝对；现实中生产仍在继续，消费里也有真实的精神满足。批判有「走极端」倾向。</p><div class="mine" style="margin-top:.4rem"><p class="m-h">我的理解</p><p>二元是手术刀，不是世界地图；最有力的是揭示「贫穷含义的变迁」。</p></div></div>
+        <div class="card"><span class="ribbon c-teal">争议二</span><h4>出路偏乌托邦</h4><p>「生活道德」缺乏具体现实路径，且把穷人写得太被动，多少漠视其能动性。</p><div class="mine" style="margin-top:.4rem"><p class="m-h">我的理解</p><p>当「问题清单」用很稳，当「行动纲领」用会失望。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- P16 · 现实启发 -->
+  <section class="slide" id="s-14" aria-labelledby="h14">
+    <div class="s-head">
+      <p class="kicker"><b>08</b>&nbsp;现实启发 · 结合自我提升</p>
+      <h2 id="h14">把默认叙事从自己身上摘下来</h2>
+    </div>
+    <div class="s-body">
+      <ul class="ticks">
+        <li><span class="i">01</span><p class="t"><b>识破「消费＝身份」的诱饵</b></p><p class="d">为「别人都在换、我不换就掉队」焦虑时，先问：这是我的需要，还是被制造的不满足？</p></li>
+        <li><span class="i">02</span><p class="t"><b>别用工作伦理审判自己或他人</b></p><p class="d">把自我价值从「产出/消费」里拆出一块，留给关系、好奇、创造这些不被计价的部分。</p></li>
+        <li><span class="i">03</span><p class="t"><b>保住「发呆权」</b></p><p class="d">每周留一段不看手机、不购物的空白——消费社会最怕你满足于已有、思考「我真的需要吗」。</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- P17 · 适合谁读 -->
+  <section class="slide" id="s-15" aria-labelledby="h15">
+    <div class="s-head">
+      <p class="kicker"><b>09</b>&nbsp;适合谁读</p>
+      <h2 id="h15">薄薄一本，思想密度极高</h2>
+    </div>
+    <div class="s-body">
+      <div class="who">
+        <div class="w"><span class="tag" style="color:var(--main)">强烈推荐</span><p class="nm">关心社会不公的人</p><p>想理解「为何穷人不被同情、福利为何退潮」的读者，会得到清晰框架。</p></div>
+        <div class="w"><span class="tag" style="color:var(--teal)">推荐</span><p class="nm">社会学入门者</p><p>概念少、语言晓畅，是进入鲍曼与后现代批判的极佳入口。</p></div>
+        <div class="w"><span class="tag" style="color:var(--accent)">推荐</span><p class="nm">被消费叙事裹挟的年轻人</p><p>对「身份＝消费能力」的剖析，能帮你从种草文里稍微抽身。</p></div>
+        <div class="w"><span class="tag" style="color:var(--indigo)">谨慎</span><p class="nm">要实操脱贫指南的人</p><p>这不是工具书，不提供步骤，只给视角不给方案。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- P18 · 结语 -->
+  <section class="slide end" id="s-end" aria-label="结语">
+    <span class="end-ribbon">FIN · 阅毕</span>
+    <p class="big">穷人将永远与我们同在，但贫穷的含义，取决于与他们同在的「我们」。</p>
+    <p>把这句话记住，是读完这本书最小的、也最重要的收获。</p>
+  </section>
+
+</div><!-- /#deck -->
+
+<nav class="toc-side js-only" id="tocSide" aria-label="章节目录">
+  <p class="toc-side-title">CONTENTS · 目录</p>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-01"><span class="no">01</span>书籍信息</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-02"><span class="no">02</span>一句话总览</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-03"><span class="no">03</span>核心框架</a>
+    <a class="ts-item l2" data-go="#s-03">双栏对照</a>
+    <a class="ts-item l2" data-go="#s-04">五维对照表</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-05"><span class="no">04</span>关键论点</a>
+    <a class="ts-item l2" data-go="#s-05">工作伦理的发明</a>
+    <a class="ts-item l2" data-go="#s-06">新穷人</a>
+    <a class="ts-item l2" data-go="#s-07">过剩与污名</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-08"><span class="no">05</span>论证脉络</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-09"><span class="no">06</span>轴A·深度阶梯</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-10"><span class="no">07</span>轴B·视角矩阵</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-11"><span class="no">08</span>金句·批判·启发</a>
+    <a class="ts-item l2" data-go="#s-11">金句</a>
+    <a class="ts-item l2" data-go="#s-13">批判与争议</a>
+    <a class="ts-item l2" data-go="#s-14">现实启发</a>
+    <a class="ts-item l2" data-go="#s-15">适合谁读</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-end"><span class="no">—</span>结语</a></div>
+</nav>
+
+<div id="progress" class="js-only" role="presentation"></div>
+<div id="brand" class="js-only"><i></i><span>工作、消费主义和新穷人</span></div>
+<nav id="dots" class="js-only" aria-label="页码导航"></nav>
+<div id="counter" class="js-only"><b>1</b> / <span>1</span></div>
+<div id="navbtns" class="js-only">
+  <button id="prevBtn" aria-label="上一页">‹</button>
+  <button id="nextBtn" aria-label="下一页">›</button>
+</div>
+<p id="hint" class="js-only">滚轮 / <kbd>↑↓</kbd> / <kbd>空格</kbd> 翻页 · <kbd>Home</kbd> 回封面</p>
+
+<script>
+(function () {
+  'use strict';
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var prog = document.getElementById('progress');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = slides.length;
+  var idx = 0;
+  var H = deck.clientHeight || window.innerHeight;
+  var ticking = false;
+  var baseTitle = document.title;
+
+  function paint() {
+    var cur = Math.max(0, Math.min(total - 1, Math.round(deck.scrollTop / H)));
+    idx = cur;
+    var dots = dotsBox.children;
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === cur);
+      if (i === cur) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    }
+    counter.innerHTML = '<b>' + (cur + 1) + '</b> / ' + total;
+    prog.style.width = ((cur + 1) / total * 100) + '%';
+    document.title = baseTitle.replace(/^\d+ \/ \d+ · /, '');
+    document.title = (cur + 1) + ' / ' + total + ' · ' + document.title;
+    document.body.classList.toggle('on-cover', cur === 0);
+    var curId = slides[cur] ? slides[cur].id : '';
+    var chaps = document.querySelectorAll('.ts-chap');
+    for (var c = 0; c < chaps.length; c++) {
+      chaps[c].classList.toggle('on', !!chaps[c].querySelector('.ts-item[data-go="#' + curId + '"]'));
+    }
+    var tsItems = document.querySelectorAll('.ts-item');
+    for (var m = 0; m < tsItems.length; m++) {
+      tsItems[m].classList.toggle('active', tsItems[m].getAttribute('data-go') === '#' + curId);
+    }
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        H = deck.clientHeight || window.innerHeight;
+        paint();
+        ticking = false;
+      });
+    }
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    try { deck.scrollTo({ top: i * H, behavior: reduced ? 'auto' : 'smooth' }); } catch (__e) { try { deck.scrollTop = i * H; } catch (_) {} }
+  }
+  for (var i = 0; i < total; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', '第 ' + (n + 1) + ' 页');
+      b.addEventListener('click', function () { go(n); });
+      dotsBox.appendChild(b);
+    })(i);
+  }
+  document.getElementById('prevBtn').addEventListener('click', function () { go(idx - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { go(idx + 1); });
+  var tiles = document.querySelectorAll('[data-go]');
+  for (var t = 0; t < tiles.length; t++) {
+    (function (el) {
+      el.addEventListener('click', function () {
+        var target = document.querySelector(el.getAttribute('data-go'));
+        if (target) go(slides.indexOf(target));
+      });
+    })(tiles[t]);
+  }
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(idx + 1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+  });
+  deck.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  paint();
+})();
+</script>
+<script>
+/* __TOC_SMOOTH_SCROLL__ 跨浏览器页内锚点滚动（兼容 QQ 浏览器 file:// 下原生 hash 跳转失效） */
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+
+</body>
+</html>

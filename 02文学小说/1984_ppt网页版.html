@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  读书笔记 · PPT 翻页阅读页骨架（reading-notes-pptpage skill）
+  ------------------------------------------------------------
+  书名：1984（Nineteen Eighty-Four）· 乔治·奥威尔
+  类型：02 文学小说 · 反乌托邦政治寓言
+  处方：书型 T7 叙事/文学型（兼 T5 论战气质）· 主类 02 · 短处方 + 轴E 反读
+        轴A（主题意象 × 叙事手法递进）：L1 表层情节 → L2 结构手法 → L3 作者意图 → L4 文本肌理
+        轴B（文学替代视角）：作者 / 叙事者 / 人物 / 读者 四视角
+        轴E（反读页）：对《1984》的最强反驳 vs 作者能否接住
+        深化页在 P11–P13；总页数 19（封面 1 + 目录 1 + 模块 16 + 结语 1）
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《1984》· PPT 阅读笔记</title>
+<meta name="description" content="《1984》PPT 翻页阅读笔记：极权、语言与自由的反乌托邦寓言，含深度阶梯与视角矩阵。">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* 主色：02 文学小说 → 紫褐 + 靛蓝 */
+  --main:#6e4a68; --accent:#4c5478;
+  --burgundy:#8a3a3a; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.9;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{ /* 纸纤维噪点 */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+/* ============ 无 JS 降级：页面退化为普通纵向文档 ============ */
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+.js-only{display:none;}
+html.js .js-only{display:block;}
+
+/* ==================== 幻灯容器 ==================== */
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(40px,5.4vh,64px) clamp(22px,5vw,72px) clamp(70px,9vh,96px);
+  overflow:hidden;isolation:isolate;
+  border-bottom:1px solid var(--rule);
+}
+/* 正文区：默认一屏放下；万一内容略高，此区可独立细滚，绝不裁切文字 */
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:thin;}
+.s-body > *:last-child{margin-bottom:.5rem;}
+
+/* ==================== 页头（kicker + 标题） ==================== */
+.s-head{flex:0 0 auto;margin-bottom:clamp(14px,2.4vh,26px);}
+.kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 .55rem;
+  font-family:var(--serif-en);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:34px;height:1px;background:var(--main);opacity:.6;}
+.kicker b{color:var(--main);font-weight:600;letter-spacing:.12em;text-transform:none;}
+.s-head h2{margin:0;font-size:clamp(1.5rem,3.2vw + 1.1vh,2.4rem);font-weight:600;line-height:1.3;letter-spacing:.03em;color:var(--ink);}
+.s-head h2 em{font-style:normal;color:var(--accent);}
+.s-sub{margin:.5rem 0 0;color:var(--ink-soft);font-size:clamp(.82rem,1vw + .9vh,.95rem);}
+
+/* ==================== 封面页 ==================== */
+.slide.cover{padding:0;border-bottom:none;}
+/* 02 文学小说 · 1984：冷灰蓝的监视屏墙（电幕意象） */
+.s-art{position:absolute;inset:0;background-color:#101318;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(120,140,150,.05) 0 3px, rgba(0,0,0,.35) 3px 6px, rgba(90,110,120,.03) 6px 40px, rgba(0,0,0,.50) 40px 43px),
+    repeating-linear-gradient(0deg, rgba(150,170,180,.045) 0 2px, rgba(0,0,0,.30) 2px 5px, rgba(100,120,130,.02) 5px 34px, rgba(0,0,0,.55) 34px 37px),
+    radial-gradient(45% 40% at 70% 22%, rgba(120,170,180,.28), transparent 60%),
+    radial-gradient(30% 30% at 22% 78%, rgba(160,90,90,.20), transparent 62%),
+    linear-gradient(180deg,#1a1f26,#0b0d11);
+  filter:saturate(.85) blur(.4px);transform:scale(1.04);z-index:-3;}
+.cover .beam{position:absolute;inset:0;z-index:-2;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 18% 8%,rgba(178,214,224,.22),transparent 62%),
+             radial-gradient(90% 70% at 82% 96%,rgba(255,206,140,.10),transparent 60%);}
+.cover .scrim{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(16,18,22,.96) 0%,rgba(20,23,28,.88) 30%,rgba(26,30,36,.62) 55%,rgba(32,37,44,.38) 76%,rgba(38,44,52,.52) 100%),
+             linear-gradient(to right,rgba(12,14,18,.74) 0%,rgba(12,14,18,.30) 55%,rgba(12,14,18,.64) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 220px rgba(0,0,0,.72);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;padding:clamp(48px,9vh,110px) clamp(22px,5vw,72px) clamp(46px,8vh,96px);color:#f2f0ea;}
+.cover .kicker{color:rgba(242,240,234,.7);justify-content:flex-start;}
+.cover .kicker::before{background:var(--accent);}
+.cover h1{font-size:clamp(1.9rem,6.2vw + 2.2vh,4.2rem);line-height:1.16;font-weight:600;margin:.6rem 0 0;letter-spacing:.05em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.cover h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.72rem,1.5vw + .6vh,1rem);letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:rgba(242,240,234,.72);margin-top:1.1rem;text-shadow:none;}
+.cover .byline{font-size:clamp(.92rem,1.8vw + 1vh,1.14rem);color:rgba(242,240,234,.9);margin:1rem 0 0;letter-spacing:.06em;}
+.cover .divider{width:82px;height:2px;margin:1.8rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(76,84,120,.15));}
+.cover .tagline{font-size:clamp(.92rem,1.8vw + 1vh,1.06rem);color:rgba(242,240,234,.84);max-width:46ch;margin:0;line-height:1.95;}
+.cover-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem;}
+.chip{font-size:.76rem;letter-spacing:.1em;padding:.34rem .82rem;border:1px solid rgba(242,240,234,.34);border-radius:999px;color:rgba(242,240,234,.88);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(76,84,120,.88);border-color:rgba(76,84,120,.95);color:#fff8ec;}
+.cover-hint{position:absolute;left:0;right:0;bottom:clamp(12px,2.6vh,22px);z-index:4;display:flex;justify-content:center;gap:.6rem;align-items:center;
+  font-family:var(--serif-en);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(242,240,234,.6);}
+.cover-hint i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ==================== 目录总览页 ==================== */
+.toc-intro{margin:0 0 clamp(12px,2vh,20px);color:var(--ink-soft);font-size:clamp(.84rem,1vw + .9vh,.96rem);}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.toc-tile{position:relative;text-align:left;cursor:pointer;font-family:var(--serif);
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);
+  padding:clamp(10px,1.9vh,16px) clamp(12px,1.6vw,18px) clamp(10px,1.9vh,16px) clamp(40px,4vw,52px);
+  box-shadow:var(--shadow-1);color:var(--ink);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
+.toc-tile:hover{border-color:var(--main);transform:translateY(-2px);box-shadow:var(--shadow-2);}
+.toc-tile .num{position:absolute;left:clamp(10px,1.6vw,16px);top:50%;transform:translateY(-50%);
+  font-family:var(--serif-en);font-size:clamp(.8rem,1.6vw,1.05rem);color:var(--accent);font-weight:600;}
+.toc-tile .t{font-size:clamp(.95rem,1.6vw + .8vh,1.08rem);font-weight:600;margin:0 0 .15rem;letter-spacing:.03em;}
+.toc-tile .d{font-size:clamp(.72rem,.9vw + .7vh,.8rem);color:var(--ink-soft);line-height:1.55;margin:0;}
+.toc-tile .go{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--rule);font-size:1.05rem;transition:color .18s ease,transform .18s ease;}
+.toc-tile:hover .go{color:var(--main);transform:translate(3px,-50%);}
+
+/* ==================== 通用版式 ==================== */
+.lead{font-size:clamp(1.02rem,1.6vw + 1.3vh,1.24rem);color:var(--ink);line-height:1.95;margin:0 0 1rem;max-width:64ch;}
+.lead b,.tick b,.card b,.p b{color:var(--main);font-weight:600;}
+.muted{color:var(--ink-soft);}
+.small{font-size:clamp(.76rem,.95vw + .7vh,.85rem);line-height:1.75;color:var(--ink-soft);}
+p{margin:.35rem 0;}
+a{color:var(--main);}
+
+.grid{display:grid;gap:clamp(10px,1.8vh,16px);align-items:stretch;}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+
+.card{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(12px,2.4vh,20px) clamp(13px,1.8vw,20px);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:.3rem;}
+.card h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);line-height:1.5;letter-spacing:.02em;}
+.card .c-en{font-family:var(--serif-en);font-size:clamp(.62rem,.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 .1rem;}
+.card p{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;margin:.1rem 0;}
+.card .b{font-size:clamp(.7rem,.9vw + .65vh,.8rem);color:var(--ink-soft);border-top:1px dashed var(--rule-soft);padding-top:.5rem;margin-top:.35rem;line-height:1.7;}
+/* 关键概念卡 · 解释增强：一句话讲明白（高亮条）/ 举个例子 */
+.card .say{font-size:clamp(.76rem,.95vw + .7vh,.88rem);line-height:1.75;color:var(--ink);font-weight:600;
+  background:linear-gradient(90deg,rgba(76,84,120,.12),rgba(76,84,120,.02));border-left:2px solid var(--accent);
+  border-radius:0 2px 2px 0;padding:.4rem .6rem;margin:.15rem 0;}
+.card .eg{font-size:clamp(.74rem,.92vw + .68vh,.86rem);line-height:1.75;color:var(--ink-soft);margin:.1rem 0;}
+.card .eg b{color:var(--ink);font-weight:600;}
+.card strong{color:var(--main);}
+/* 书签色带：卡片右上角燕尾小标 */
+.ribbon{position:absolute;top:0;right:clamp(10px,1.6vw,16px);
+  font-size:.62rem;letter-spacing:.14em;padding:.32rem .72rem .3rem;color:#fdf6ea;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);}
+.ribbon.c-main{background:var(--main);} .ribbon.c-acc{background:var(--accent);}
+.ribbon.c-teal{background:var(--teal);} .ribbon.c-indigo{background:var(--indigo);}
+.ribbon.c-plum{background:var(--plum);} .ribbon.c-moss{background:var(--moss);}
+
+/* 双栏对照 */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(12px,2vh,18px);}
+.dcol{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.6vh,20px);box-shadow:var(--shadow-1);}
+.dcol .dh{display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem;}
+.dcol .dh .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+.dcol h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);}
+.dcol ul{margin:.2rem 0 0;padding:0;list-style:none;}
+.dcol li{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;padding:.24rem 0 .24rem 1.2rem;position:relative;color:var(--ink-soft);}
+.dcol li::before{content:"·";position:absolute;left:.2rem;color:var(--accent);font-weight:700;}
+.dcol li b{color:var(--ink);}
+
+/* 表格 */
+.twrap{position:relative;overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);scrollbar-width:thin;}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:clamp(.76rem,.95vw + .7vh,.86rem);}
+.tbl th{background:color-mix(in srgb,var(--main) 9%,var(--paper-2));color:var(--ink);font-weight:600;text-align:left;
+  padding:clamp(.5rem,.8vh,.68rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule);white-space:nowrap;letter-spacing:.04em;}
+.tbl td{padding:clamp(.48rem,.75vh,.62rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-soft);line-height:1.65;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td b,.tbl td strong{color:var(--ink);}
+.tbl tr:nth-child(even) td{background:rgba(110,74,104,.02);}
+.table-hint{display:none;}
+@media (max-width:600px){.table-hint{display:block;text-align:right;font-size:.68rem;color:var(--ink-faint);letter-spacing:.08em;margin:.3rem 0 0;}}
+
+/* 金句整页 */
+.quote-slide{justify-content:center;text-align:center;padding:clamp(40px,8vh,80px) clamp(24px,8vw,120px);}
+.q-mark{font-family:var(--serif-en);font-size:clamp(2rem,6vw,4rem);color:var(--accent);line-height:.5;margin:0 0 1.2rem;display:block;}
+.quote-slide blockquote{margin:0;font-size:clamp(1.25rem,2.6vw + 2.2vh,2rem);line-height:1.9;letter-spacing:.04em;color:var(--ink);max-width:30ch;margin-inline:auto;text-wrap:balance;}
+.quote-slide blockquote::before{content:"“";}
+.quote-slide blockquote::after{content:"”";}
+.quote-src{margin-top:2rem;color:var(--ink-faint);font-size:clamp(.74rem,1vw + .7vh,.86rem);letter-spacing:.18em;}
+.quote-src::before{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:.9rem auto;}
+
+/* 流程/脉络：横向步骤链 */
+.flow{display:grid;gap:clamp(8px,1.4vh,12px);}
+.flow-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+.flow-5{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));}
+.fl-step{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.7vh,14px) clamp(10px,1.4vw,14px);box-shadow:var(--shadow-1);}
+.fl-step .n{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--accent);letter-spacing:.18em;display:block;margin-bottom:.15rem;}
+.fl-step h5{margin:0 0 .2rem;font-size:clamp(.88rem,1.4vw + .7vh,1rem);letter-spacing:.02em;}
+.fl-step p{margin:0;font-size:clamp(.72rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 「作者主张 / 我的理解」区分块 */
+.mine{background:color-mix(in srgb,var(--indigo) 8%,var(--paper-2));border:1px solid color-mix(in srgb,var(--indigo) 32%,var(--rule));border-left:3px solid var(--indigo);}
+.mine .m-h{display:flex;align-items:center;gap:.5rem;font-size:.76rem;letter-spacing:.14em;color:var(--indigo);margin:0 0 .3rem;}
+.mine .m-h::before{content:"◎";}
+.mine p{font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;color:var(--ink-soft);}
+.mine p b{color:var(--indigo);}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:.4rem 0;color:var(--ink-soft);font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;}
+.note b{color:var(--accent);}
+
+/* 行动清单 */
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.ticks li{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px) clamp(10px,1.9vh,15px) clamp(40px,4vw,46px);box-shadow:var(--shadow-1);}
+.ticks .i{position:absolute;left:clamp(9px,1.4vw,13px);top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;font-family:var(--serif-en);}
+.ticks .t{font-size:clamp(.92rem,1.5vw + .8vh,1.05rem);font-weight:600;margin:0 0 .1rem;color:var(--ink);}
+.ticks .t b{color:var(--main);}
+.ticks .d{font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;margin:0;}
+.ticks .d::before{content:"→ 做法：";color:var(--main);}
+
+/* 人群 / 标签分布 */
+.who{display:grid;gap:clamp(8px,1.4vh,12px);grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));}
+.who .w{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px);box-shadow:var(--shadow-1);}
+.who .w .emoji{font-size:1.1rem;margin-right:.4rem;}
+.who .w .nm{font-weight:600;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.who .w p{margin:.15rem 0 0;font-size:clamp(.73rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 结语页 */
+.end{justify-content:center;text-align:center;}
+.end .big{font-size:clamp(1.5rem,3.4vw + 2.4vh,2.6rem);font-weight:600;margin:1rem 0 0;}
+.end p{color:var(--ink-soft);max-width:44ch;margin:1rem auto 0;font-size:clamp(.9rem,1.2vw + 1vh,1.05rem);}
+.end-ribbon{display:inline-block;color:#fff;font-size:.74rem;letter-spacing:.3em;padding:.5rem 1.2rem .46rem;background:var(--main);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);}
+
+/* ==================== 左侧 sticky 目录 ==================== */
+:root{--tocw:min(212px,20vw);}
+.toc-side{position:fixed;left:clamp(8px,1.2vw,16px);top:50%;transform:translateY(-50%);z-index:60;
+  width:var(--tocw);max-height:min(66vh,560px);overflow-y:auto;scrollbar-width:thin;
+  background:rgba(251,246,236,.88);border:1px solid var(--rule-soft);border-radius:8px;
+  padding:12px 8px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);
+  font-size:clamp(.74rem,.85vw,.84rem);transition:opacity .28s ease,transform .28s ease;}
+body.on-cover .toc-side{opacity:0;transform:translate(calc(-1 * var(--tocw) / 4 - 10px),-50%);pointer-events:none;}
+.toc-side-title{margin:2px 6px 8px;font-family:var(--serif-en);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink-faint);display:flex;align-items:center;gap:.45rem;}
+.toc-side-title::before{content:"";width:16px;height:1px;background:var(--main);opacity:.55;}
+.ts-chap{margin:0 0 2px;}
+.ts-item{display:flex;align-items:baseline;gap:.45rem;text-decoration:none;color:var(--ink-soft);
+  padding:.22rem .5rem .22rem .7rem;border-left:2px solid transparent;border-radius:0 3px 3px 0;line-height:1.55;cursor:pointer;transition:all .15s ease;}
+.ts-item:hover{color:var(--main);background:rgba(110,74,104,.05);}
+.ts-item .no{font-family:var(--serif-en);font-size:.64rem;color:var(--ink-faint);letter-spacing:.05em;flex:0 0 auto;}
+.ts-item.l1{font-weight:600;}
+.ts-item.l2{padding-left:1.4rem;font-size:clamp(.68rem,.78vw,.78rem);color:var(--ink-faint);}
+.ts-chap.on > .ts-item.l1,.ts-item.active{color:var(--main);border-left-color:var(--main);background:rgba(110,74,104,.07);}
+.ts-item.active{font-weight:600;}
+@media (min-width:1180px){
+  html.js .slide:not(.cover){padding-left:calc(clamp(22px,5vw,72px) + var(--tocw) + 26px);}
+}
+@media (max-width:1179px){html.js .toc-side{display:none;}}
+
+/* ==================== 深化页组件（处方要求才用） ==================== */
+/* 轴A 深度阶梯 */
+.ladder{display:grid;gap:clamp(8px,1.4vh,12px);}
+.ld-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,1.6vw,16px);align-items:baseline;
+  background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.ld-no{font-family:var(--serif-en);font-size:clamp(.68rem,.85vw,.8rem);letter-spacing:.16em;color:var(--main);white-space:nowrap;padding-top:.2rem;}
+.ld-row h4{margin:0 0 .1rem;font-size:clamp(.92rem,1.4vw + .8vh,1.05rem);}
+.ld-row p{margin:0;font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;}
+.ld-row .q{display:block;color:var(--ink-faint);font-size:clamp(.68rem,.85vw + .5vh,.76rem);margin-top:.1rem;}
+/* 轴B 视角矩阵 */
+.lens{display:grid;gap:clamp(10px,1.6vh,14px);grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));}
+.ln{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.2vh,18px);box-shadow:var(--shadow-1);}
+.ln .who{font-family:var(--serif-en);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:.3rem;}
+.ln h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.ln p{margin:0;font-size:clamp(.75rem,.95vw + .68vh,.84rem);line-height:1.8;color:var(--ink-soft);}
+.ln .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:.35rem;vertical-align:0;}
+/* 轴C 纵向时间线 */
+.cline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:clamp(8px,1.4vh,12px);}
+.cl-row{background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:var(--radius);padding:clamp(9px,1.7vh,14px);box-shadow:var(--shadow-1);}
+.cl-row .y{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--main);letter-spacing:.08em;display:block;margin-bottom:.2rem;}
+.cl-row h5{margin:0 0 .15rem;font-size:clamp(.86rem,1.3vw + .7vh,.98rem);}
+.cl-row p{margin:0;font-size:clamp(.7rem,.9vw + .64vh,.8rem);color:var(--ink-soft);line-height:1.7;}
+/* 轴D 横向对照 */
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.cmp{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(10px,1.9vh,15px);box-shadow:var(--shadow-1);}
+.cmp h4{margin:0 0 .3rem;font-size:clamp(.92rem,1.4vw + .7vh,1.02rem);}
+.cmp p{margin:0;font-size:clamp(.74rem,.9vw + .66vh,.84rem);color:var(--ink-soft);line-height:1.75;}
+/* 轴E 自测 / 反读 / 概念徽标 */
+.quiz{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.quiz li{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.quiz .qno{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:.15rem;}
+.quiz p{margin:0;font-size:clamp(.78rem,1vw + .72vh,.88rem);color:var(--ink);line-height:1.8;}
+.quiz .blank{display:block;margin-top:.5rem;color:var(--ink-faint);font-size:clamp(.7rem,.9vw,.8rem);letter-spacing:.08em;}
+.rebut{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.rebut .rd{border-radius:var(--radius);padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);border:1px solid var(--rule);}
+.rebut .rd h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.rebut .rd p{margin:0;font-size:clamp(.74rem,.92vw + .66vh,.84rem);line-height:1.78;color:var(--ink-soft);}
+.rebut .rd.vs{background:color-mix(in srgb,var(--plum) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--plum) 30%,var(--rule));}
+.rebut .rd.back{background:color-mix(in srgb,var(--teal) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--teal) 30%,var(--rule));}
+.mk{display:inline-block;font-size:.62rem;letter-spacing:.08em;padding:.12rem .55rem;border-radius:999px;margin-right:.4rem;vertical-align:.12rem;}
+.mk.drv{background:var(--teal);color:#f2fbf8;}
+.mk.rej{background:var(--plum);color:#faf2f6;}
+.mk.rel{background:var(--accent);color:#fdf6ea;}
+
+/* ==================== 全局悬浮装饰 ==================== */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:80;}
+#brand{position:fixed;top:clamp(12px,2vh,20px);left:clamp(14px,2.4vw,26px);z-index:70;display:flex;align-items:center;gap:.55rem;
+  font-size:.78rem;letter-spacing:.16em;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--rule);
+  padding:.4rem .9rem;border-radius:999px;box-shadow:var(--shadow-1);max-width:min(46vw,420px);}
+#brand i{width:7px;height:7px;border-radius:50%;background:var(--main);flex:0 0 auto;}
+#brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#dots{position:fixed;right:clamp(10px,1.6vw,18px);top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:9px;padding:10px 6px;background:rgba(251,246,236,.82);border:1px solid var(--rule-soft);border-radius:999px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);}
+#dots button{width:8px;height:8px;border-radius:999px;border:1px solid var(--rule);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;position:relative;}
+#dots button:hover{background:var(--rule);}
+#dots button.active{background:var(--main);border-color:var(--main);height:20px;}
+#navbtns{position:fixed;right:clamp(10px,1.6vw,18px);bottom:clamp(12px,2.4vh,22px);z-index:70;display:flex;align-items:center;gap:.4rem;}
+#navbtns button{width:clamp(34px,4.4vh,42px);height:clamp(34px,4.4vh,42px);border-radius:50%;border:1px solid var(--rule);
+  background:var(--paper-2);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow-1);line-height:1;transition:all .18s ease;font-family:var(--serif);}
+#navbtns button:hover{background:var(--main);color:#fdf6ea;border-color:var(--main);}
+#counter{position:fixed;right:clamp(14px,2.6vw,30px);bottom:clamp(58px,8vh,72px);z-index:70;text-align:right;
+  font-family:var(--serif-en);font-size:clamp(.78rem,1.4vw,.95rem);letter-spacing:.18em;color:var(--ink-soft);background:rgba(251,246,236,.85);border:1px solid var(--rule-soft);border-radius:999px;padding:.35rem .95rem;box-shadow:var(--shadow-1);}
+#counter b{color:var(--main);font-weight:600;}
+#hint{position:fixed;left:clamp(14px,2.4vw,26px);bottom:clamp(12px,2.4vh,22px);z-index:70;font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);}
+#hint kbd{font-family:var(--serif-en);border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 .32rem;background:var(--paper-2);font-size:.66rem;}
+@media (max-width:720px){
+  #dots{display:none;}
+  #brand{display:none;}
+  #hint{display:none;}
+}
+
+/* 横屏矮屏：收紧纵向留白，保证内容一屏 */
+@media (max-height:560px){
+  .slide{padding-top:clamp(26px,4vh,44px);padding-bottom:clamp(52px,10vh,72px);}
+  .s-head{margin-bottom:10px;}
+  #counter{bottom:46px;}
+}
+
+/* 尊重减弱动效 */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;animation:none!important;transition:none!important;}
+}
+
+/* ==================== 打印 / 导出 PDF ==================== */
+@media print{
+  @page{margin:15mm;}
+  body{background:#fff!important;}
+  body::after{display:none!important;}
+  html.js body{height:auto;overflow:visible;}
+  html.js #deck{height:auto;overflow:visible;scroll-snap-type:none;}
+  html.js .slide{height:auto;min-height:0;}
+  .slide{break-after:page;border-bottom:none;padding:0 0 4mm;overflow:visible;}
+  .s-body{overflow:visible;justify-content:flex-start;}
+  .js-only{display:none!important;}
+  .cover{padding:0 0 6mm;}
+  .s-art,.cover .beam,.cover .scrim,.cover .vig,.cover-hint{display:none!important;}
+  .cover-inner{color:var(--ink);padding:0;margin:0;}
+  .cover .kicker,.cover-inner .kicker,.cover h1 small,.cover .byline,.cover .tagline,.cover .chip{color:var(--ink-soft);border-color:var(--rule);}
+  .cover h1{color:var(--ink);font-size:24pt;text-shadow:none;}
+  .cover .chip{background:transparent;}
+  .cover .chip.ink{background:var(--main);color:#fff;}
+  #progress,#dots,#tocSide,#navbtns,#counter,#brand,#hint{display:none!important;}
+  .card,.dcol,.fl-step,.ticks li,.who .w,.toc-tile,.ld-row,.ln,.cl-row,.cmp,.quiz li,.rebut .rd{box-shadow:none;break-inside:avoid;}
+  .s-head,.h2,h2,h3,h4,h5{break-after:avoid;}
+  table.tbl{min-width:0;font-size:9.5pt;}
+  .tbl th,.tbl td{padding:2mm 2.5mm;}
+  .twrap{overflow:visible;border:none;background:none;box-shadow:none;}
+  .grid,.duo,.flow,.ticks,.who,.ladder,.lens,.cline,.compare,.quiz,.rebut{display:block;}
+  .grid>*,.duo>*,.flow>*,.ticks>li,.who>*,.cols-2>*,.cols-3>*,.cols-4>*,.ld-row,.ln,.cl-row,.cmp,.quiz>li,.rebut .rd{margin:0 0 2.5mm;}
+  .quote-slide{text-align:left;padding:4mm 0;}
+  .quote-slide blockquote{max-width:none;font-size:14pt;}
+  .quote-src{text-align:left;}
+  .quote-src::before{margin:.8rem 0;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#666;word-break:break-all;}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div id="deck">
+
+  <!-- ========== P1 · 封面 ========== -->
+  <section class="slide cover" id="s-cover" aria-label="封面">
+    <div class="s-art"></div><div class="beam"></div><div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker">文学小说 · 反乌托邦政治寓言 · READING NOTES</p>
+      <h1>1984
+        <small>Nineteen Eighty-Four</small>
+      </h1>
+      <p class="byline">乔治·奥威尔（George Orwell）· 英国作家、记者（1903–1950）</p>
+      <div class="divider"></div>
+      <p class="tagline">当语言被删、记忆被改、思想被监视——人还剩下什么可以守住。</p>
+      <div class="cover-chips">
+        <span class="chip ink">反乌托邦</span><span class="chip">政治寓言</span>
+        <span class="chip">极权与自由</span><span class="chip">语言即权力</span>
+      </div>
+    </div>
+    <div class="cover-hint"><i></i>滚动继续 · Scroll &nbsp;|&nbsp; 或按 ↓</div>
+  </section>
+
+  <!-- ========== P2 · 目录总览 ========== -->
+  <section class="slide" id="s-toc" aria-labelledby="htoc">
+    <div class="s-head">
+      <p class="kicker"><b>CONTENTS</b>&nbsp;目录总览</p>
+      <h2 id="htoc">这份笔记讲什么 <em>· 一键直达</em></h2>
+    </div>
+    <div class="s-body">
+      <p class="toc-intro">共 19 页，滚轮 / 方向键逐页翻看，点击下方任一项可直接跳转。第 07–09 项是处方深化页，比常规模块多问一层。</p>
+      <div class="toc-grid">
+        <button class="toc-tile" data-go="#s-01"><span class="num">01</span><p class="t">书籍信息</p><p class="d">作者 · 出版 · 体裁 · 译本 · 问题意识</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-02"><span class="num">02</span><p class="t">一句话总览</p><p class="d">这本书在争论什么</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-03"><span class="num">03</span><p class="t">故事梗概</p><p class="d">世界观与开端（不剧透）</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-04"><span class="num">04</span><p class="t">人物关系图</p><p class="d">温斯顿 / 茱莉亚 / 奥勃良 · 老大哥 / 赛姆 / 查林顿</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-06"><span class="num">05</span><p class="t">主题与意象</p><p class="d">监视 · 语言 · 记忆 · 双重思想 · 爱情 · 自由</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-08"><span class="num">06</span><p class="t">叙事与手法</p><p class="d">三部分结构 · 书中书 · 限知视角</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-09"><span class="num">07</span><p class="t">深化 · 深度阶梯</p><p class="d">轴A：情节 → 手法 → 意图 → 肌理</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-10"><span class="num">08</span><p class="t">深化 · 视角矩阵</p><p class="d">轴B：作者 / 叙事者 / 人物 / 读者</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-11"><span class="num">09</span><p class="t">深化 · 反读页</p><p class="d">轴E：最强反驳 vs 能否接住</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-12"><span class="num">10</span><p class="t">金句</p><p class="d">口号与温斯顿的原话</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-14"><span class="num">11</span><p class="t">我的感受与联想</p><p class="d">情绪曲线 · 与《美丽新世界》对照</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-15"><span class="num">12</span><p class="t">延伸阅读 · 适合谁读</p><p class="d">同主题书目 · 阅读状态建议</p><span class="go">›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P3 · 书籍信息 ========== -->
+  <section class="slide" id="s-01" aria-labelledby="h01">
+    <div class="s-head">
+      <p class="kicker"><b>01</b>&nbsp;书籍信息</p>
+      <h2 id="h01">一本当作「警告」来写的小说</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-plum">作者</span><h4>乔治·奥威尔</h4><p>本名 Eric Arthur Blair（1903–1950），英国作家、记者；参加过西班牙内战，一生反极权。</p></div>
+        <div class="card"><span class="ribbon c-indigo">出版</span><h4>1949 · 英国</h4><p>1946–1948 年写于苏格兰朱拉岛，作者病中完成；二战记忆与冷战序幕是底色。</p></div>
+        <div class="card"><span class="ribbon c-teal">体裁</span><h4>反乌托邦政治寓言</h4><p>Dystopian Political Fiction，与《我们》《美丽新世界》常并称反乌托邦代表作。</p></div>
+        <div class="card"><span class="ribbon c-acc">中译</span><h4>董乐山 译本</h4><p>流传最广的中文经典译本；另有其他译本，出版社与年份以手中本为准（待核）。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>问题意识：</b>奥威尔要回应的不是某一个国家，而是——极权（斯大林主义与纳粹）如何靠语言、宣传与恐怖，把「事实」和「思考」本身变成可被操控制造的东西。</div>
+    </div>
+  </section>
+
+  <!-- ========== P4 · 一句话总览 ========== -->
+  <section class="slide quote-slide" id="s-02" aria-label="一句话总览">
+    <span class="q-mark"></span>
+    <blockquote>在一个连词都被替你删好了的世界里，温斯顿仍然想证明：二加二等于四。</blockquote>
+    <p class="quote-src">一句话总览 · 我的提炼</p>
+  </section>
+
+  <!-- ========== P5 · 故事梗概 · 世界观与开端 ========== -->
+  <section class="slide" id="s-03" aria-labelledby="h03">
+    <div class="s-head">
+      <p class="kicker"><b>03</b>&nbsp;故事梗概</p>
+      <h2 id="h03">世界观与开端 <em>· 不含关键转折</em></h2>
+      <p class="s-sub">大洋国第一空降场：一个连念头都要报备的地方。</p>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-main">舞台</span><h4>大洋国（Oceania）</h4><p>党（英社 Ingsoc）以「老大哥」（Big Brother）为象征，用电幕（telescreen）日夜监视。</p></div>
+        <div class="card"><span class="ribbon c-indigo">主角</span><h4>温斯顿·史密斯</h4><p>真理部记录司的外围党员，职责是改写旧报纸；却偷偷买本子写日记。</p></div>
+        <div class="card"><span class="ribbon c-teal">禁忌</span><h4>思想罪</h4><p>不必有行动，光是「想」就已犯罪；新话（Newspeak）逐年删词，让异端无词可表达。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>三句口号：</b>战争即和平 · 自由即奴役 · 无知即力量——党把每个词都焊在了它的反面。完整情节（含关键转折）见文字版笔记的折叠区。</div>
+    </div>
+  </section>
+
+  <!-- ========== P6 · 人物关系图 1/2 ========== -->
+  <section class="slide" id="s-04" aria-labelledby="h04">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;人物关系图</p>
+      <h2 id="h04">三副反叛者的面孔 <em>· 第 1 页 / 共 2 页</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-plum">主角</span><h4>温斯顿·史密斯</h4><p class="c-en">Winston Smith</p><p>真理部小职员，相信「记忆」与「私人判断」是人最后的阵地。</p><p class="b">反抗的不是政策，而是「你连想什么都不许自己定」。</p></div>
+        <div class="card"><span class="ribbon c-indigo">女主角</span><h4>茱莉亚</h4><p class="c-en">Julia</p><p>小说部年轻女工，反叛不为理念，而为「活着要有点快乐」。</p><p class="b">与温斯顿互为镜像：一个为真理反抗，一个为生命反抗。</p></div>
+        <div class="card"><span class="ribbon c-plum">审判者</span><h4>奥勃良</h4><p class="c-en">O'Brien</p><p>内党核心成员，温斯顿幻想中的「兄弟会」引路人。</p><p class="b">最可怕之处：能理解你的反抗，再亲手把它拆掉。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P7 · 人物关系图 2/2 ========== -->
+  <section class="slide" id="s-05" aria-labelledby="h05">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;人物关系图</p>
+      <h2 id="h05">权力的象征与执行者 <em>· 第 2 页 / 共 2 页</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-acc">象征</span><h4>老大哥</h4><p class="c-en">Big Brother</p><p>画像与电幕无处不在，却没有对话、没有行动。</p><p class="b">权力的完美形象：不需要是真的，只需被相信。</p></div>
+        <div class="card"><span class="ribbon c-moss">学者</span><h4>赛姆</h4><p class="c-en">Syme</p><p>研究部学者，新话词典编纂者，对「删词」兴奋到近乎天真。</p><p class="b">为权力磨刀的知识分子，第一个被刀削掉。</p></div>
+        <div class="card"><span class="ribbon c-indigo">暗桩</span><h4>查林顿先生</h4><p class="c-en">Mr. Charrington</p><p>出租旧房间的和气老店主，实为思想警察（Thinkpol）。</p><p class="b">最日常的善意，也可能是一副收网的网。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P8 · 主题与意象 1/2 ========== -->
+  <section class="slide" id="s-06" aria-labelledby="h06">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;主题与意象</p>
+      <h2 id="h06">监视 · 语言 · 记忆 <em>· 第 1 页 / 共 2 页</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-plum">THEME 01</span><h4>极权监视</h4><p class="c-en">Surveillance</p><p class="say">监视真正的用处，是让你先在心里把自己管住。</p><p class="eg"><b>例子：</b>电幕无法关闭，只能调小；直升机低飞，思想警察夜访。</p></div>
+        <div class="card"><span class="ribbon c-indigo">THEME 02</span><h4>语言即权力</h4><p class="c-en">Newspeak</p><p class="say">删掉一个词，就是在某种思想的门前上锁。</p><p class="eg"><b>例子：</b>新话逐年删词，目标是让「自由」「正义」彻底消失。</p></div>
+        <div class="card"><span class="ribbon c-plum">THEME 03</span><h4>真相与记忆</h4><p class="c-en">Memory & Truth</p><p class="say">反抗需要坐标，坐标一旦被抹，反抗就无处落脚。</p><p class="eg"><b>例子：</b>温斯顿的工作就是改写旧报纸，让党「永远正确」。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P9 · 主题与意象 2/2 ========== -->
+  <section class="slide" id="s-07" aria-labelledby="h07">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;主题与意象</p>
+      <h2 id="h07">双重思想 · 爱情 · 自由 <em>· 第 2 页 / 共 2 页</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-indigo">THEME 04</span><h4>双重思想</h4><p class="c-en">Doublethink</p><p class="say">不是撒谎，而是能同时真心相信两个相反的答案。</p><p class="eg"><b>例子：</b>党要求党员真正相信「二加二等于五」。</p></div>
+        <div class="card"><span class="ribbon c-plum">THEME 05</span><h4>爱情与抵抗</h4><p class="c-en">Love as Resistance</p><p class="say">在集体吞没个人的世界里，爱本身就是一种政治行为。</p><p class="eg"><b>例子：</b>温斯顿与茱莉亚在旧城小屋相会，把它当作私生活的据点。</p></div>
+        <div class="card"><span class="ribbon c-indigo">THEME 06</span><h4>自由的定义</h4><p class="c-en">Freedom</p><p class="say">把自由降到一个最小、可检验的尺度：允许你说出最朴素的实话。</p><p class="eg"><b>例子：</b>「自由就是可以说二加二等于四。」</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P10 · 叙事与手法 ========== -->
+  <section class="slide" id="s-08" aria-labelledby="h08">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;叙事与手法</p>
+      <h2 id="h08">结构安排与语言策略</h2>
+    </div>
+    <div class="s-body">
+      <div class="duo">
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--plum)"></span><h4>三部分结构 + 书中书</h4></div>
+          <ul>
+            <li><b>第一部：</b>压抑的日常与偷写日记</li>
+            <li><b>第二部：</b>爱情与短暂的反抗</li>
+            <li><b>第三部：</b>被捕、拷问与改造</li>
+            <li><b>书中书：</b>嵌入《寡头政治集体主义的理论与实践》，把机制讲成一本书</li>
+            <li><b>附录：</b>〈新话的原则〉用学术口吻写成，暗示故事「已成历史」</li>
+          </ul>
+        </div>
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--indigo)"></span><h4>第三人称限知 + 冷峻反讽</h4></div>
+          <ul>
+            <li><b>视角：</b>严格贴着温斯顿内心，读者与他一起被囚</li>
+            <li><b>语言：</b>白描、冷静，越恐怖的细节写得越平</li>
+            <li><b>自造术语：</b>新话 / 双重思想 / 思想罪，术语本身在演示语言武器化</li>
+            <li><b>反讽：</b>三句口号把「战争 / 自由 / 无知」与反面焊死</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P11 · 深化 · 轴A 深度阶梯 ========== -->
+  <section class="slide" id="s-09" aria-labelledby="h09">
+    <div class="s-head">
+      <p class="kicker"><b>07</b>&nbsp;深化 · <b>轴A 深度阶梯</b></p>
+      <h2 id="h09">从情节打到文本肌理</h2>
+      <p class="s-sub">只对全书的「核心命题」打穿四层，不逐个小点铺开。</p>
+    </div>
+    <div class="s-body">
+      <div class="ladder">
+        <div class="ld-row"><span class="ld-no">L1 表层</span><div><h4>情节说了什么</h4><p>温斯顿偷写日记 → 与茱莉亚相爱 → 被捕、关进 101 房间 → 崩溃并「爱上老大哥」。</p><span class="q">自查：每条情节读者都能在书里找到对应章节吗？</span></div></div>
+        <div class="ld-row"><span class="ld-no">L2 结构</span><div><h4>手法怎么搭</h4><p>三部分对称的「堕落—反抗—改造」+ 中间「书中书」+ 末尾学术附录，让小说同时是一份「反乌托邦档案」。</p><span class="q">自查：不看原文，我能画出它的骨架吗？</span></div></div>
+        <div class="ld-row"><span class="ld-no">L3 机理</span><div><h4>为什么成立</h4><p>前提是：权力不受约束 + 语言可被系统性腐蚀。两者叠加，就能把「事实」变成可生产的商品——极权靠恐惧与双重思想维持，而非靠共识。</p><span class="q">自查：拿掉「语言可被腐蚀」这个前提，结论还成立吗？</span></div></div>
+        <div class="ld-row"><span class="ld-no">L4 肌理</span><div><h4>它真正在说什么</h4><p>冷峻白描 + 自造政治术语，本身就是一次演示：语言如何被组织成武器。换到任何领域（职场话术、媒体叙事）都能复述这个洞见。</p><span class="q">自查：这一层能否迁移到工作 / 关系 / 社会三个场景？</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P12 · 深化 · 轴B 视角矩阵 ========== -->
+  <section class="slide" id="s-10" aria-labelledby="h10">
+    <div class="s-head">
+      <p class="kicker"><b>08</b>&nbsp;深化 · <b>轴B 视角矩阵</b></p>
+      <h2 id="h10">四种视角，四种「这故事意味着什么」</h2>
+    </div>
+    <div class="s-body">
+      <div class="lens">
+        <div class="ln"><span class="who">作者视角</span><h4>他为什么要写</h4><p>奥威尔把它当作一份反极权的证词，回应他亲历的西班牙内战与二战宣传（原话大意，待核）。</p></div>
+        <div class="ln"><span class="who">叙事者视角</span><h4>镜头站在哪</h4><p>第三人称限知把读者锁进温斯顿脑子里——我们往往比他更早感到不祥，却同样无力阻止。</p></div>
+        <div class="ln"><span class="who">人物视角</span><h4>他们要什么</h4><p>温斯顿要「保住作为人」：守住私人记忆与判断；茱莉亚只要「活着的感觉」。诉求不同，结局一样。</p></div>
+        <div class="ln"><span class="who">读者视角</span><h4>今天怎么读</h4><p>合上书要问：我们手里有没有「电幕」的翻版——算法、数据、话术，正替我们决定看到什么。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P13 · 深化 · 轴E 反读 ========== -->
+  <section class="slide" id="s-11" aria-labelledby="h11">
+    <div class="s-head">
+      <p class="kicker"><b>09</b>&nbsp;深化 · <b>轴E 反读页</b></p>
+      <h2 id="h11">先替反对者说话，再回看作者接不接得住</h2>
+    </div>
+    <div class="s-body">
+      <div class="rebut">
+        <div class="rd vs"><h4>反对者的三条最强反驳</h4>
+          <p>① 全知监视代价极高、效率有限，党不可能真的「什么都看得到」；② 人性不会如此顺从，历史上的极权最终都崩了；③ 它更像寓言而非预言，把复杂政治简化成了善恶。</p></div>
+        <div class="rd back"><h4>作者能接住吗</h4>
+          <p>能接住大半，但方向要看清：1984 的价值不在「精确预测」，而在设定「最坏情形」逼人设防。书中党恰恰承认自己靠恐惧与双重思想勉强维持，并不稳定——这本身就是崩溃的伏笔，也回应了反驳②。</p></div>
+      </div>
+      <p class="note" style="margin-top:.8rem"><b>我的判断：</b>它的软肋在「简化」——但作为警告（而不是社会模型），简化正是它锋利的地方。</p>
+    </div>
+  </section>
+
+  <!-- ========== P14 · 金句 1 ========== -->
+  <section class="slide quote-slide" id="s-12" aria-label="金句一">
+    <span class="q-mark"></span>
+    <blockquote>战争即和平，自由即奴役，无知即力量。</blockquote>
+    <p class="quote-src">党 · 三句口号（书中反复出现，待核章节）</p>
+  </section>
+
+  <!-- ========== P15 · 金句 2 ========== -->
+  <section class="slide quote-slide" id="s-13" aria-label="金句二">
+    <span class="q-mark"></span>
+    <blockquote>自由就是可以说二加二等于四。若此得到允许，其余一切便随之而来。</blockquote>
+    <p class="quote-src">温斯顿 · 第一部末（大致位置，待核）</p>
+  </section>
+
+  <!-- ========== P16 · 我的感受与联想 ========== -->
+  <section class="slide" id="s-14" aria-labelledby="h14">
+    <div class="s-head">
+      <p class="kicker"><b>11</b>&nbsp;我的感受与联想</p>
+      <h2 id="h14">读它最难受的地方</h2>
+    </div>
+    <div class="s-body">
+      <p class="lead">不是酷刑，而是「记忆可以被改写」——它意味着反抗失去了坐标系：你恨的东西，明天可能被说成你一直拥护的。</p>
+      <div class="mine"><p class="m-h">我的理解</p><p>第二部那段旧城小屋的爱情，是全书写得最暖的地方，也正因为暖，才衬出第三部的冷。从书里带走的不是恐惧，而是一个问题：<b>我每天相信的信息，是谁替我删选过的？</b></p></div>
+      <p class="note" style="margin-top:.8rem"><b>对照阅读：</b>它与《美丽新世界》构成两极——一本用「痛苦」统治，一本用「快乐」统治；而《我们》是它们共同的前身。</p>
+    </div>
+  </section>
+
+  <!-- ========== P17 · 延伸阅读 ========== -->
+  <section class="slide" id="s-15" aria-labelledby="h15">
+    <div class="s-head">
+      <p class="kicker"><b>12</b>&nbsp;延伸阅读</p>
+      <h2 id="h15">顺藤摸下去 <em>· 五本</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-plum">同作者</span><h4>《动物农场》</h4><p>用一场农场政变讲同一件事，篇幅短、寓言性强，是《1984》的预演。</p></div>
+        <div class="card"><span class="ribbon c-indigo">同主题</span><h4>《美丽新世界》</h4><p>赫胥黎。另一种极权：不靠恐怖，靠享乐与基因分级让人自愿服从。</p></div>
+        <div class="card"><span class="ribbon c-plum">同母题</span><h4>《我们》</h4><p>扎米亚京。反乌托邦先声，用「玻璃城」写整齐划一的幸福（待核其影响关系）。</p></div>
+        <div class="card"><span class="ribbon c-teal">理论支点</span><h4>《论自由》</h4><p>密尔。讲思想自由为何必须先有表达自由——本书的政治哲学底座。</p></div>
+        <div class="card"><span class="ribbon c-acc">延续讨论</span><h4>《娱乐至死》</h4><p>波兹曼。承接奥威尔与赫胥黎之争，追问媒介如何悄悄改造思考。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P18 · 适合谁读 ========== -->
+  <section class="slide" id="s-16" aria-labelledby="h16">
+    <div class="s-head">
+      <p class="kicker"><b>13</b>&nbsp;适合谁读</p>
+      <h2 id="h16">以及什么状态下读最好</h2>
+    </div>
+    <div class="s-body">
+      <div class="who">
+        <div class="w"><span class="emoji">◉</span><span class="nm">关注公共议题者</span><p>它给的不是立场，而是一套识别「话术如何运作」的眼力。</p></div>
+        <div class="w"><span class="emoji">✎</span><span class="nm">写作者 / 媒体人</span><p>读它会对「用词」格外警惕——语言既是工具，也可能是武器。</p></div>
+        <div class="w"><span class="emoji">◈</span><span class="nm">想懂「语言塑造思想」的人</span><p>新话与双重思想是极好的思考样本，比抽象论述更有冲击力。</p></div>
+        <div class="w"><span class="emoji">☾</span><span class="nm">耐得住沉重的人</span><p>前半压抑、后半残酷，适合能连续读完并愿停下来想的时候。</p></div>
+      </div>
+      <p class="note" style="margin-top:.8rem"><b>提醒：</b>内容压抑、结尾灰暗，不宜当轻松消遣；青少年建议高中以上并配导读，可先读《动物农场》过渡。</p>
+    </div>
+  </section>
+
+  <!-- ========== P19 · 结语 ========== -->
+  <section class="slide end" id="s-end" aria-label="结语">
+    <span class="end-ribbon">FIN · 阅毕</span>
+    <p class="big">二加二等于四。</p>
+    <p>读《1984》不为恐惧，而为记住：能自由说出这句话，从来不是理所当然。</p>
+  </section>
+
+</div><!-- /#deck -->
+
+<!-- ============ 左侧 sticky 目录 ============ -->
+<nav class="toc-side js-only" id="tocSide" aria-label="章节目录">
+  <p class="toc-side-title">CONTENTS · 目录</p>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-01"><span class="no">01</span>书籍信息</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-02"><span class="no">02</span>一句话总览</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-03"><span class="no">03</span>故事梗概</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-04"><span class="no">04</span>人物关系图</a>
+    <a class="ts-item l2" data-go="#s-05">权力的象征与执行者</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-06"><span class="no">05</span>主题与意象</a>
+    <a class="ts-item l2" data-go="#s-07">双重思想 · 爱情 · 自由</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-08"><span class="no">06</span>叙事与手法</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-09"><span class="no">07</span>深化 · 深度阶梯</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-10"><span class="no">08</span>深化 · 视角矩阵</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-11"><span class="no">09</span>深化 · 反读页</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-12"><span class="no">10</span>金句</a>
+    <a class="ts-item l2" data-go="#s-13">自由就是可以说二加二等于四</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-14"><span class="no">11</span>我的感受与联想</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-15"><span class="no">12</span>延伸阅读</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-16"><span class="no">13</span>适合谁读</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-end"><span class="no">—</span>结语</a></div>
+</nav>
+
+<!-- ============ 全局翻页控件 ============ -->
+<div id="progress" class="js-only" role="presentation"></div>
+<div id="brand" class="js-only"><i></i><span>1984 · 奥威尔</span></div>
+<nav id="dots" class="js-only" aria-label="页码导航"></nav>
+<div id="counter" class="js-only"><b>1</b> / <span>1</span></div>
+<div id="navbtns" class="js-only">
+  <button id="prevBtn" aria-label="上一页">‹</button>
+  <button id="nextBtn" aria-label="下一页">›</button>
+</div>
+<p id="hint" class="js-only">滚轮 / <kbd>↑↓</kbd> / <kbd>空格</kbd> 翻页 · <kbd>Home</kbd> 回封面</p>
+
+<script>
+(function () {
+  'use strict';
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var prog = document.getElementById('progress');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = slides.length;
+  var idx = 0;
+  var H = deck.clientHeight || window.innerHeight;
+  var ticking = false;
+  var baseTitle = document.title;
+
+  /* 页码计数 / 进度条 / 圆点高亮 */
+  function paint() {
+    var cur = Math.max(0, Math.min(total - 1, Math.round(deck.scrollTop / H)));
+    idx = cur;
+    var dots = dotsBox.children;
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === cur);
+      if (i === cur) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    }
+    counter.innerHTML = '<b>' + (cur + 1) + '</b> / ' + total;
+    prog.style.width = ((cur + 1) / total * 100) + '%';
+    document.title = baseTitle.replace(/^\d+ \/ \d+ · /, '');
+    document.title = (cur + 1) + ' / ' + total + ' · ' + document.title;
+    /* 左侧 sticky 目录：首页（封面）隐藏 + 高亮当前 slide 所在模块与条目 */
+    document.body.classList.toggle('on-cover', cur === 0);
+    var curId = slides[cur] ? slides[cur].id : '';
+    var chaps = document.querySelectorAll('.ts-chap');
+    for (var c = 0; c < chaps.length; c++) {
+      chaps[c].classList.toggle('on', !!chaps[c].querySelector('.ts-item[data-go="#' + curId + '"]'));
+    }
+    var tsItems = document.querySelectorAll('.ts-item');
+    for (var m = 0; m < tsItems.length; m++) {
+      tsItems[m].classList.toggle('active', tsItems[m].getAttribute('data-go') === '#' + curId);
+    }
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        H = deck.clientHeight || window.innerHeight;
+        paint();
+        ticking = false;
+      });
+    }
+  }
+
+  /* 跳页 */
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    try { deck.scrollTo({ top: i * H, behavior: reduced ? 'auto' : 'smooth' }); }
+    catch (__e) { try { deck.scrollTop = i * H; } catch (_) {} }
+  }
+
+  /* 右侧圆点 */
+  for (var i = 0; i < total; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', '第 ' + (n + 1) + ' 页');
+      b.addEventListener('click', function () { go(n); });
+      dotsBox.appendChild(b);
+    })(i);
+  }
+
+  /* 上一页 / 下一页按钮 */
+  document.getElementById('prevBtn').addEventListener('click', function () { go(idx - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { go(idx + 1); });
+
+  /* 目录总览 tile / 侧栏：data-go → 跳页 */
+  var tiles = document.querySelectorAll('[data-go]');
+  for (var t = 0; t < tiles.length; t++) {
+    (function (el) {
+      el.addEventListener('click', function () {
+        var target = document.querySelector(el.getAttribute('data-go'));
+        if (target) go(slides.indexOf(target));
+      });
+    })(tiles[t]);
+  }
+
+  /* 键盘：方向键 / PageUp / PageDown / 空格 / Home / End */
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(idx + 1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+  });
+
+  deck.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  paint();
+})();
+</script>
+<script>
+/* __TOC_SMOOTH_SCROLL__ 跨浏览器页内锚点滚动（兼容 QQ 浏览器 file:// 下原生 hash 跳转失效；deck 无 # 锚点，此处为无害空操作，仅保持模板统一） */
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  《穷查理宝典：查理·芒格的智慧箴言录》· PPT 翻页式精读笔记
+  ------------------------------------------------------------
+  判定链：主类 04 经管商业（投资 · 决策）→ 书型 T1 理论建构型（提出"多元思维模型格栅"这一框架，
+          含 T3 人物成分：芒格生平与演讲场合）→ 阅读目标：精读（用户指定）
+  处方：书型 T1（+T3 成分）· 主类 04 经管商业 · 中处方 + 轴E 自测 ·
+        轴A 深度阶梯（P8–P11）+ 轴B 视角矩阵（P16）+ 轴C 纵向背景（P5）+ 轴E 自测（P24）
+  分页预算（共 25 页）：
+        封面 P1 · 目录 P2 · 书籍信息 P3 · 一句话总览 P4 · 轴C 纵向背景 P5 ·
+        核心模型 P6–P7 · 轴A 深度阶梯 P8–P11（L1–L5）· 关键概念卡 P12–P14 ·
+        案例清单 P15 · 轴B 视角矩阵 P16 · 行动清单 P17 · 失效边界 P18 ·
+        金句 P19–P21 · 30 天计划 P22 · 适合谁读 P23 · 轴E 自测 P24 · 结语 P25
+  体例：书中主张与作者原话 vs 「我的理解 / 我的用法」以 .mine 块显式区分；
+        年份、金额、原话存疑处一律标（待核）；本笔记不构成投资建议。
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《穷查理宝典》· PPT 精读笔记</title>
+<meta name="description" content="查理·芒格《穷查理宝典》翻页式精读笔记：多元思维模型格栅、逆向思维、能力圈、人类误判心理学 25 种倾向。">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* 主色：04 经管商业 = 墨绿 + 靛蓝 */
+  --main:#2c5a52; --accent:#4c5478;
+  --burgundy:#8a3a3a; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.9;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{ /* 纸纤维噪点 */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+/* ============ 无 JS 降级：页面退化为普通纵向文档 ============ */
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+.js-only{display:none;}
+html.js .js-only{display:block;}
+
+/* ==================== 幻灯容器 ==================== */
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(40px,5.4vh,64px) clamp(22px,5vw,72px) clamp(70px,9vh,96px);
+  overflow:hidden;isolation:isolate;
+  border-bottom:1px solid var(--rule);
+}
+/* 正文区：默认一屏放下；万一内容略高，此区可独立细滚，绝不裁切文字 */
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:thin;}
+.s-body > *:last-child{margin-bottom:.5rem;}
+
+/* ==================== 页头（kicker + 标题） ==================== */
+.s-head{flex:0 0 auto;margin-bottom:clamp(14px,2.4vh,26px);}
+.kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 .55rem;
+  font-family:var(--serif-en);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:34px;height:1px;background:var(--main);opacity:.6;}
+.kicker b{color:var(--main);font-weight:600;letter-spacing:.12em;text-transform:none;}
+.s-head h2{margin:0;font-size:clamp(1.5rem,3.2vw + 1.1vh,2.4rem);font-weight:600;line-height:1.3;letter-spacing:.03em;color:var(--ink);}
+.s-head h2 em{font-style:normal;color:var(--accent);}
+.s-sub{margin:.5rem 0 0;color:var(--ink-soft);font-size:clamp(.82rem,1vw + .9vh,.95rem);}
+
+/* ==================== 封面页 ==================== */
+.slide.cover{padding:0;border-bottom:none;}
+/* 封面主视觉：橡木书房里的旧书架 · 纯 CSS 绘制（墨绿 / 靛蓝 / 赭石书脊 + 横板阴影 + 暖光） */
+.s-art{position:absolute;inset:0;background-color:#1c2b28;
+  background-image:
+    repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 150px,rgba(10,18,16,.88) 150px 158px,rgba(255,238,205,.10) 158px 161px,rgba(0,0,0,.46) 161px 178px,rgba(0,0,0,0) 178px 202px),
+    repeating-linear-gradient(90deg,#25463f 0 22px,#1b2c3f 22px 23px,#2f4a45 23px 41px,#7a5a2c 41px 42px,#3c5a52 42px 66px,#26405c 66px 67px,#5d4a2a 67px 88px,#22392f 88px 89px,#4a3a26 89px 112px,#1e3346 112px 113px,#2b5049 113px 138px,#6b4b28 138px 139px,#3a2f22 139px 160px),
+    repeating-linear-gradient(90deg,rgba(255,240,210,.10) 0 2px,rgba(0,0,0,.32) 2px 5px,rgba(255,255,255,.03) 5px 11px,rgba(0,0,0,.30) 11px 14px),
+    radial-gradient(70% 90% at 20% 6%,rgba(255,228,170,.16),transparent 62%),
+    linear-gradient(180deg,#24352f,#131c1a);
+  filter:saturate(.9) blur(.3px);transform:scale(1.04);z-index:-3;}
+.cover .beam{position:absolute;inset:0;z-index:-2;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 18% 8%,rgba(255,226,168,.30),transparent 62%),
+             radial-gradient(90% 70% at 82% 96%,rgba(255,206,140,.16),transparent 60%);}
+.cover .scrim{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(20,14,9,.96) 0%,rgba(24,17,11,.86) 30%,rgba(30,21,13,.60) 55%,rgba(38,27,17,.36) 76%,rgba(44,32,20,.50) 100%),
+             linear-gradient(to right,rgba(16,11,7,.72) 0%,rgba(16,11,7,.28) 55%,rgba(16,11,7,.62) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 220px rgba(0,0,0,.72);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;padding:clamp(48px,9vh,110px) clamp(22px,5vw,72px) clamp(46px,8vh,96px);color:#f6ecd9;}
+.cover .kicker{color:rgba(246,236,217,.7);justify-content:flex-start;}
+.cover .kicker::before{background:var(--accent);}
+.cover h1{font-size:clamp(1.9rem,6.2vw + 2.2vh,4.2rem);line-height:1.16;font-weight:600;margin:.6rem 0 0;letter-spacing:.05em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.cover h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.72rem,1.5vw + .6vh,1rem);letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:rgba(246,236,217,.72);margin-top:1.1rem;text-shadow:none;}
+.cover .byline{font-size:clamp(.92rem,1.8vw + 1vh,1.14rem);color:rgba(246,236,217,.9);margin:1rem 0 0;letter-spacing:.06em;}
+.cover .divider{width:82px;height:2px;margin:1.8rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(169,118,42,.15));}
+.cover .tagline{font-size:clamp(.92rem,1.8vw + 1vh,1.06rem);color:rgba(246,236,217,.84);max-width:46ch;margin:0;line-height:1.95;}
+.cover-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem;}
+.chip{font-size:.76rem;letter-spacing:.1em;padding:.34rem .82rem;border:1px solid rgba(246,236,217,.34);border-radius:999px;color:rgba(246,236,217,.88);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(169,118,42,.88);border-color:rgba(169,118,42,.95);color:#fff8ec;}
+.cover-hint{position:absolute;left:0;right:0;bottom:clamp(12px,2.6vh,22px);z-index:4;display:flex;justify-content:center;gap:.6rem;align-items:center;
+  font-family:var(--serif-en);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,236,217,.6);}
+.cover-hint i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ==================== 目录总览页 ==================== */
+.toc-intro{margin:0 0 clamp(12px,2vh,20px);color:var(--ink-soft);font-size:clamp(.84rem,1vw + .9vh,.96rem);}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.toc-tile{position:relative;text-align:left;cursor:pointer;font-family:var(--serif);
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);
+  padding:clamp(10px,1.9vh,16px) clamp(12px,1.6vw,18px) clamp(10px,1.9vh,16px) clamp(40px,4vw,52px);
+  box-shadow:var(--shadow-1);color:var(--ink);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
+.toc-tile:hover{border-color:var(--main);transform:translateY(-2px);box-shadow:var(--shadow-2);}
+.toc-tile .num{position:absolute;left:clamp(10px,1.6vw,16px);top:50%;transform:translateY(-50%);
+  font-family:var(--serif-en);font-size:clamp(.8rem,1.6vw,1.05rem);color:var(--accent);font-weight:600;}
+.toc-tile .t{font-size:clamp(.95rem,1.6vw + .8vh,1.08rem);font-weight:600;margin:0 0 .15rem;letter-spacing:.03em;}
+.toc-tile .d{font-size:clamp(.72rem,.9vw + .7vh,.8rem);color:var(--ink-soft);line-height:1.55;margin:0;}
+.toc-tile .go{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--rule);font-size:1.05rem;transition:color .18s ease,transform .18s ease;}
+.toc-tile:hover .go{color:var(--main);transform:translate(3px,-50%);}
+
+/* ==================== 通用版式 ==================== */
+.lead{font-size:clamp(1.02rem,1.6vw + 1.3vh,1.24rem);color:var(--ink);line-height:1.95;margin:0 0 1rem;max-width:64ch;}
+.lead b,.tick b,.card b,.p b{color:var(--main);font-weight:600;}
+.muted{color:var(--ink-soft);}
+.small{font-size:clamp(.76rem,.95vw + .7vh,.85rem);line-height:1.75;color:var(--ink-soft);}
+p{margin:.35rem 0;}
+a{color:var(--main);}
+
+.grid{display:grid;gap:clamp(10px,1.8vh,16px);align-items:stretch;}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+
+.card{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(12px,2.4vh,20px) clamp(13px,1.8vw,20px);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:.3rem;}
+.card h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);line-height:1.5;letter-spacing:.02em;}
+.card .c-en{font-family:var(--serif-en);font-size:clamp(.62rem,.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 .1rem;}
+.card p{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;margin:.1rem 0;}
+.card .b{font-size:clamp(.7rem,.9vw + .65vh,.8rem);color:var(--ink-soft);border-top:1px dashed var(--rule-soft);padding-top:.5rem;margin-top:.35rem;line-height:1.7;}
+.card strong{color:var(--main);}
+/* 书签色带：卡片右上角燕尾小标（用颜色类或 style 指定色） */
+.ribbon{position:absolute;top:0;right:clamp(10px,1.6vw,16px);
+  font-size:.62rem;letter-spacing:.14em;padding:.32rem .72rem .3rem;color:#fdf6ea;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);}
+.ribbon.c-main{background:var(--main);} .ribbon.c-acc{background:var(--accent);}
+.ribbon.c-teal{background:var(--teal);} .ribbon.c-indigo{background:var(--indigo);}
+.ribbon.c-plum{background:var(--plum);} .ribbon.c-moss{background:var(--moss);}
+
+/* 双栏对照（系统 1 / 系统 2、论点 vs 反方 等） */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(12px,2vh,18px);}
+.dcol{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.6vh,20px);box-shadow:var(--shadow-1);}
+.dcol .dh{display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem;}
+.dcol .dh .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+.dcol h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);}
+.dcol ul{margin:.2rem 0 0;padding:0;list-style:none;}
+.dcol li{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;padding:.24rem 0 .24rem 1.2rem;position:relative;color:var(--ink-soft);}
+.dcol li::before{content:"·";position:absolute;left:.2rem;color:var(--accent);font-weight:700;}
+.dcol li b{color:var(--ink);}
+
+/* 表格（宽表请用 .twrap 包裹，窄屏内可左右滑动） */
+.twrap{position:relative;overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);scrollbar-width:thin;}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:clamp(.76rem,.95vw + .7vh,.86rem);}
+.tbl th{background:color-mix(in srgb,var(--main) 9%,var(--paper-2));color:var(--ink);font-weight:600;text-align:left;
+  padding:clamp(.5rem,.8vh,.68rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule);white-space:nowrap;letter-spacing:.04em;}
+.tbl td{padding:clamp(.48rem,.75vh,.62rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-soft);line-height:1.65;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td b,.tbl td strong{color:var(--ink);}
+.tbl tr:nth-child(even) td{background:rgba(138,58,58,.02);}
+.table-hint{display:none;}
+@media (max-width:600px){.table-hint{display:block;text-align:right;font-size:.68rem;color:var(--ink-faint);letter-spacing:.08em;margin:.3rem 0 0;}}
+
+/* 金句整页 */
+.quote-slide{justify-content:center;text-align:center;padding:clamp(40px,8vh,80px) clamp(24px,8vw,120px);}
+.q-mark{font-family:var(--serif-en);font-size:clamp(2rem,6vw,4rem);color:var(--accent);line-height:.5;margin:0 0 1.2rem;display:block;}
+.quote-slide blockquote{margin:0;font-size:clamp(1.25rem,2.6vw + 2.2vh,2rem);line-height:1.9;letter-spacing:.04em;color:var(--ink);max-width:30ch;margin-inline:auto;text-wrap:balance;}
+.quote-slide blockquote::before{content:"“";}
+.quote-slide blockquote::after{content:"”";}
+.quote-src{margin-top:2rem;color:var(--ink-faint);font-size:clamp(.74rem,1vw + .7vh,.86rem);letter-spacing:.18em;}
+.quote-src::before{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:.9rem auto;}
+
+/* 流程/脉络：横向步骤链 */
+.flow{display:grid;gap:clamp(8px,1.4vh,12px);}
+.flow-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+.flow-5{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));}
+.fl-step{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.7vh,14px) clamp(10px,1.4vw,14px);box-shadow:var(--shadow-1);}
+.fl-step .n{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--accent);letter-spacing:.18em;display:block;margin-bottom:.15rem;}
+.fl-step h5{margin:0 0 .2rem;font-size:clamp(.88rem,1.4vw + .7vh,1rem);letter-spacing:.02em;}
+.fl-step p{margin:0;font-size:clamp(.72rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 「作者主张 / 我的理解」区分块 */
+.mine{background:color-mix(in srgb,var(--indigo) 8%,var(--paper-2));border:1px solid color-mix(in srgb,var(--indigo) 32%,var(--rule));border-left:3px solid var(--indigo);}
+.mine .m-h{display:flex;align-items:center;gap:.5rem;font-size:.76rem;letter-spacing:.14em;color:var(--indigo);margin:0 0 .3rem;}
+.mine .m-h::before{content:"◎";}
+.mine p{font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;color:var(--ink-soft);}
+.mine p b{color:var(--indigo);}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:.4rem 0;color:var(--ink-soft);font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;}
+.note b{color:var(--accent);}
+
+/* 行动清单 */
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.ticks li{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px) clamp(10px,1.9vh,15px) clamp(40px,4vw,46px);box-shadow:var(--shadow-1);}
+.ticks .i{position:absolute;left:clamp(9px,1.4vw,13px);top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;font-family:var(--serif-en);}
+.ticks .t{font-size:clamp(.92rem,1.5vw + .8vh,1.05rem);font-weight:600;margin:0 0 .1rem;color:var(--ink);}
+.ticks .t b{color:var(--main);}
+.ticks .d{font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;margin:0;}
+.ticks .d::before{content:"→ 做法：";color:var(--main);}
+
+/* 人群 / 标签分布 */
+.who{display:grid;gap:clamp(8px,1.4vh,12px);grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));}
+.who .w{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px);box-shadow:var(--shadow-1);}
+.who .w .emoji{font-size:1.1rem;margin-right:.4rem;}
+.who .w .nm{font-weight:600;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.who .w p{margin:.15rem 0 0;font-size:clamp(.73rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 结语页 */
+.end{justify-content:center;text-align:center;}
+.end .big{font-size:clamp(1.5rem,3.4vw + 2.4vh,2.6rem);font-weight:600;margin:1rem 0 0;}
+.end p{color:var(--ink-soft);max-width:44ch;margin:1rem auto 0;font-size:clamp(.9rem,1.2vw + 1vh,1.05rem);}
+.end-ribbon{display:inline-block;color:#fff;font-size:.74rem;letter-spacing:.3em;padding:.5rem 1.2rem .46rem;background:var(--main);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);}
+
+/* ==================== 左侧 sticky 目录 ==================== */
+:root{--tocw:min(212px,20vw);}
+.toc-side{position:fixed;left:clamp(8px,1.2vw,16px);top:50%;transform:translateY(-50%);z-index:60;
+  width:var(--tocw);max-height:min(66vh,560px);overflow-y:auto;scrollbar-width:thin;
+  background:rgba(251,246,236,.88);border:1px solid var(--rule-soft);border-radius:8px;
+  padding:12px 8px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);
+  font-size:clamp(.74rem,.85vw,.84rem);transition:opacity .28s ease,transform .28s ease;}
+body.on-cover .toc-side{opacity:0;transform:translate(calc(-1 * var(--tocw) / 4 - 10px),-50%);pointer-events:none;}
+.toc-side-title{margin:2px 6px 8px;font-family:var(--serif-en);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink-faint);display:flex;align-items:center;gap:.45rem;}
+.toc-side-title::before{content:"";width:16px;height:1px;background:var(--main);opacity:.55;}
+.ts-chap{margin:0 0 2px;}
+.ts-item{display:flex;align-items:baseline;gap:.45rem;text-decoration:none;color:var(--ink-soft);
+  padding:.22rem .5rem .22rem .7rem;border-left:2px solid transparent;border-radius:0 3px 3px 0;line-height:1.55;cursor:pointer;transition:all .15s ease;}
+.ts-item:hover{color:var(--main);background:rgba(138,58,58,.05);}
+.ts-item .no{font-family:var(--serif-en);font-size:.64rem;color:var(--ink-faint);letter-spacing:.05em;flex:0 0 auto;}
+.ts-item.l1{font-weight:600;}
+.ts-item.l2{padding-left:1.4rem;font-size:clamp(.68rem,.78vw,.78rem);color:var(--ink-faint);}
+.ts-chap.on > .ts-item.l1,.ts-item.active{color:var(--main);border-left-color:var(--main);background:rgba(138,58,58,.07);}
+.ts-item.active{font-weight:600;}
+/* 显示目录时正文左移避免遮挡（封面首页不位移） */
+@media (min-width:1180px){
+  html.js .slide:not(.cover){padding-left:calc(clamp(22px,5vw,72px) + var(--tocw) + 26px);}
+}
+@media (max-width:1179px){html.js .toc-side{display:none;}}
+
+/* ==================== 深化页组件（处方要求才用） ==================== */
+/* 轴A 深度阶梯 */
+.ladder{display:grid;gap:clamp(8px,1.4vh,12px);}
+.ld-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,1.6vw,16px);align-items:baseline;
+  background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.ld-no{font-family:var(--serif-en);font-size:clamp(.68rem,.85vw,.8rem);letter-spacing:.16em;color:var(--main);white-space:nowrap;padding-top:.2rem;}
+.ld-row h4{margin:0 0 .1rem;font-size:clamp(.92rem,1.4vw + .8vh,1.05rem);}
+.ld-row p{margin:0;font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;}
+.ld-row .q{display:block;color:var(--ink-faint);font-size:clamp(.68rem,.85vw + .5vh,.76rem);margin-top:.1rem;}
+/* 轴B 视角矩阵 */
+.lens{display:grid;gap:clamp(10px,1.6vh,14px);grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));}
+.ln{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.2vh,18px);box-shadow:var(--shadow-1);}
+.ln .who{font-family:var(--serif-en);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:.3rem;}
+.ln h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.ln p{margin:0;font-size:clamp(.75rem,.95vw + .68vh,.84rem);line-height:1.8;color:var(--ink-soft);}
+.ln .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:.35rem;vertical-align:0;}
+/* 轴C 纵向时间线 */
+.cline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:clamp(8px,1.4vh,12px);}
+.cl-row{background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:var(--radius);padding:clamp(9px,1.7vh,14px);box-shadow:var(--shadow-1);}
+.cl-row .y{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--main);letter-spacing:.08em;display:block;margin-bottom:.2rem;}
+.cl-row h5{margin:0 0 .15rem;font-size:clamp(.86rem,1.3vw + .7vh,.98rem);}
+.cl-row p{margin:0;font-size:clamp(.7rem,.9vw + .64vh,.8rem);color:var(--ink-soft);line-height:1.7;}
+/* 轴D 横向对照 */
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.cmp{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(10px,1.9vh,15px);box-shadow:var(--shadow-1);}
+.cmp h4{margin:0 0 .3rem;font-size:clamp(.92rem,1.4vw + .7vh,1.02rem);}
+.cmp p{margin:0;font-size:clamp(.74rem,.9vw + .66vh,.84rem);color:var(--ink-soft);line-height:1.75;}
+/* 轴E 自测 / 反读 / 概念徽标 */
+.quiz{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.quiz li{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.quiz .qno{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:.15rem;}
+.quiz p{margin:0;font-size:clamp(.78rem,1vw + .72vh,.88rem);color:var(--ink);line-height:1.8;}
+.quiz .blank{display:block;margin-top:.5rem;color:var(--ink-faint);font-size:clamp(.7rem,.9vw,.8rem);letter-spacing:.08em;}
+.rebut{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.rebut .rd{border-radius:var(--radius);padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);border:1px solid var(--rule);}
+.rebut .rd h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.rebut .rd p{margin:0;font-size:clamp(.74rem,.92vw + .66vh,.84rem);line-height:1.78;color:var(--ink-soft);}
+.rebut .rd.vs{background:color-mix(in srgb,var(--plum) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--plum) 30%,var(--rule));}
+.rebut .rd.back{background:color-mix(in srgb,var(--teal) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--teal) 30%,var(--rule));}
+.mk{display:inline-block;font-size:.62rem;letter-spacing:.08em;padding:.12rem .55rem;border-radius:999px;margin-right:.4rem;vertical-align:.12rem;}
+.mk.drv{background:var(--teal);color:#f2fbf8;}
+.mk.rej{background:var(--plum);color:#faf2f6;}
+.mk.rel{background:var(--accent);color:#fdf6ea;}
+
+/* ==================== 全局悬浮装饰 ==================== */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:80;}
+#brand{position:fixed;top:clamp(12px,2vh,20px);left:clamp(14px,2.4vw,26px);z-index:70;display:flex;align-items:center;gap:.55rem;
+  font-size:.78rem;letter-spacing:.16em;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--rule);
+  padding:.4rem .9rem;border-radius:999px;box-shadow:var(--shadow-1);max-width:min(46vw,420px);}
+#brand i{width:7px;height:7px;border-radius:50%;background:var(--main);flex:0 0 auto;}
+#brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#dots{position:fixed;right:clamp(10px,1.6vw,18px);top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:9px;padding:10px 6px;background:rgba(251,246,236,.82);border:1px solid var(--rule-soft);border-radius:999px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);}
+#dots button{width:8px;height:8px;border-radius:999px;border:1px solid var(--rule);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;position:relative;}
+#dots button:hover{background:var(--rule);}
+#dots button.active{background:var(--main);border-color:var(--main);height:20px;}
+#navbtns{position:fixed;right:clamp(10px,1.6vw,18px);bottom:clamp(12px,2.4vh,22px);z-index:70;display:flex;align-items:center;gap:.4rem;}
+#navbtns button{width:clamp(34px,4.4vh,42px);height:clamp(34px,4.4vh,42px);border-radius:50%;border:1px solid var(--rule);
+  background:var(--paper-2);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow-1);line-height:1;transition:all .18s ease;font-family:var(--serif);}
+#navbtns button:hover{background:var(--main);color:#fdf6ea;border-color:var(--main);}
+#counter{position:fixed;right:clamp(14px,2.6vw,30px);bottom:clamp(58px,8vh,72px);z-index:70;text-align:right;
+  font-family:var(--serif-en);font-size:clamp(.78rem,1.4vw,.95rem);letter-spacing:.18em;color:var(--ink-soft);background:rgba(251,246,236,.85);border:1px solid var(--rule-soft);border-radius:999px;padding:.35rem .95rem;box-shadow:var(--shadow-1);}
+#counter b{color:var(--main);font-weight:600;}
+#hint{position:fixed;left:clamp(14px,2.4vw,26px);bottom:clamp(12px,2.4vh,22px);z-index:70;font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);}
+#hint kbd{font-family:var(--serif-en);border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 .32rem;background:var(--paper-2);font-size:.66rem;}
+@media (max-width:720px){
+  #dots{display:none;}
+  #brand{display:none;}
+  #hint{display:none;}
+}
+
+/* 横屏矮屏：收紧纵向留白，保证内容一屏 */
+@media (max-height:560px){
+  .slide{padding-top:clamp(26px,4vh,44px);padding-bottom:clamp(52px,10vh,72px);}
+  .s-head{margin-bottom:10px;}
+  #counter{bottom:46px;}
+}
+
+/* 尊重减弱动效 */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;animation:none!important;transition:none!important;}
+}
+
+/* ==================== 打印 / 导出 PDF ==================== */
+@media print{
+  @page{margin:15mm;}
+  body{background:#fff!important;}
+  body::after{display:none!important;}
+  html.js body{height:auto;overflow:visible;}
+  html.js #deck{height:auto;overflow:visible;scroll-snap-type:none;}
+  html.js .slide{height:auto;min-height:0;}
+  .slide{break-after:page;border-bottom:none;padding:0 0 4mm;overflow:visible;}
+  .s-body{overflow:visible;justify-content:flex-start;}
+  .js-only{display:none!important;}
+  .cover{padding:0 0 6mm;}
+  .s-art,.cover .beam,.cover .scrim,.cover .vig,.cover-hint{display:none!important;}
+  .cover-inner{color:var(--ink);padding:0;margin:0;}
+  .cover .kicker,.cover-inner .kicker,.cover h1 small,.cover .byline,.cover .tagline,.cover .chip{color:var(--ink-soft);border-color:var(--rule);}
+  .cover h1{color:var(--ink);font-size:24pt;text-shadow:none;}
+  .cover .chip{background:transparent;}
+  .cover .chip.ink{background:var(--main);color:#fff;}
+  #progress,#dots,#tocSide,#navbtns,#counter,#brand,#hint{display:none!important;}
+  .card,.dcol,.fl-step,.ticks li,.who .w,.toc-tile,.ld-row,.ln,.cl-row,.cmp,.quiz li,.rebut .rd{box-shadow:none;break-inside:avoid;}
+  .s-head,.h2,h2,h3,h4,h5{break-after:avoid;}
+  table.tbl{min-width:0;font-size:9.5pt;}
+  .tbl th,.tbl td{padding:2mm 2.5mm;}
+  .twrap{overflow:visible;border:none;background:none;box-shadow:none;}
+  .grid,.duo,.flow,.ticks,.who,.ladder,.lens,.cline,.compare,.quiz,.rebut{display:block;}
+  .grid>*,.duo>*,.flow>*,.ticks>li,.who>*,.cols-2>*,.cols-3>*,.cols-4>*,.ld-row,.ln,.cl-row,.cmp,.quiz>li,.rebut .rd{margin:0 0 2.5mm;}
+  .quote-slide{text-align:left;padding:4mm 0;}
+  .quote-slide blockquote{max-width:none;font-size:14pt;}
+  .quote-src{text-align:left;}
+  .quote-src::before{margin:.8rem 0;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#666;word-break:break-all;}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div id="deck">
+
+  <!-- ========== P1 · 封面 ========== -->
+  <section class="slide cover" id="s-cover" aria-label="封面">
+    <div class="s-art"></div><div class="beam"></div><div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker">经管 · 投资与决策 · 精读笔记</p>
+      <h1>穷查理宝典
+        <small>Poor Charlie&#39;s Almanack · The Wit &amp; Wisdom of Charles T. Munger</small>
+      </h1>
+      <p class="byline">查理·芒格（Charles T. Munger，1924–2023）著 · 彼得·考夫曼（Peter D. Kaufman）编</p>
+      <div class="divider"></div>
+      <p class="tagline">它回答的不是「怎么变富」，而是：在运气占比很大、人又极擅长自欺的世界里，怎样把「少犯蠢」做成一种可以长期重复的能力。</p>
+      <div class="cover-chips">
+        <span class="chip ink">多元思维模型</span><span class="chip">逆向思维</span>
+        <span class="chip">能力圈</span><span class="chip">人类误判心理学</span>
+        <span class="chip">坐等投资法</span>
+      </div>
+    </div>
+    <div class="cover-hint"><i></i>滚动继续 · Scroll &nbsp;|&nbsp; 或按 ↓</div>
+  </section>
+
+  <!-- ========== P2 · 目录总览 ========== -->
+  <section class="slide" id="s-toc" aria-labelledby="htoc">
+    <div class="s-head">
+      <p class="kicker"><b>CONTENTS</b>&nbsp;目录总览</p>
+      <h2 id="htoc">这份笔记怎么读 <em>· 一键直达</em></h2>
+    </div>
+    <div class="s-body">
+      <p class="toc-intro">共 25 页。前 5 页交代这本书的来历与主张，P6–P11 把「多元思维模型」这一个核心命题纵向打穿五层，P12–P18 落到概念、案例、视角与行动，最后 P22–P24 是落地计划与自测。滚轮 / 方向键逐页翻看，点任一项直接跳转。</p>
+      <div class="toc-grid">
+        <button class="toc-tile" data-go="#s-01"><span class="num">01</span><p class="t">书籍信息</p><p class="d">作者与成书 · 它在回应谁、反驳谁</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-02"><span class="num">02</span><p class="t">一句话总览</p><p class="d">这本书在争论什么</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-03"><span class="num">03</span><p class="t">纵向背景（轴C）</p><p class="d">从富兰克林到芒格 · 思想谱系与生平</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-04"><span class="num">04</span><p class="t">核心模型</p><p class="d">格栅 / 逆向思维 / 能力圈 + 适用边界</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-06"><span class="num">05</span><p class="t">深度阶梯（轴A）</p><p class="d">L1 表层 → L5 本质层，打穿一个命题</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-10"><span class="num">06</span><p class="t">关键概念卡</p><p class="d">六个最可迁移的概念 · 含误判清单</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-13"><span class="num">07</span><p class="t">案例清单</p><p class="d">六笔投资，都标了年份与结果</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-14"><span class="num">08</span><p class="t">视角矩阵（轴B）</p><p class="d">作者 / 批判者 / 实践者 / 跨界者</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-15"><span class="num">09</span><p class="t">行动清单</p><p class="d">个人 / 团队 / 组织三层</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-16"><span class="num">10</span><p class="t">失效边界</p><p class="d">这套方法什么时候不管用</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-17"><span class="num">11</span><p class="t">金句三则</p><p class="d">铁锤人 · 反过来想 · 配得上它</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-20"><span class="num">12</span><p class="t">30 天落地计划</p><p class="d">按周拆解，每周有验收标准</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-21"><span class="num">13</span><p class="t">适合谁读</p><p class="d">含阅读门槛与建议读法</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-22"><span class="num">14</span><p class="t">自测（轴E）</p><p class="d">四道只靠复述答不出的问题</p><span class="go">›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P3 · 01 书籍信息 ========== -->
+  <section class="slide" id="s-01" aria-labelledby="h01">
+    <div class="s-head">
+      <p class="kicker"><b>01</b>&nbsp;书籍信息</p>
+      <h2 id="h01">这不是一本著作，是一份被整理出来的<em>判断力档案</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-main">作者</span><h4>查理·芒格</h4>
+          <p class="c-en">Charles T. Munger</p>
+          <p>1924 年生于美国奥马哈，哈佛法学院毕业，律师出身，1978 年起任伯克希尔·哈撒韦副董事长，2023 年去世，享年 99 岁（年份待核细节以权威传记为准）。</p></div>
+        <div class="card"><span class="ribbon c-acc">编者</span><h4>彼得·考夫曼</h4>
+          <p class="c-en">Peter D. Kaufman</p>
+          <p>把芒格三十年间的讲稿、文章与箴言编成一册，并补入芒格传略与家族照片。英文版 2005 年首版，后有增订版；中文版由中信出版社引进（具体版次与译者以手头版本为准）。</p></div>
+        <div class="card"><span class="ribbon c-teal">领域</span><h4>投资 · 决策 · 心理学</h4>
+          <p>横跨价值投资、商业判断与认知心理学。主文是十一篇讲稿，其中第二讲（普世智慧）与第十一讲（人类误判心理学）是全书骨架。</p></div>
+        <div class="card"><span class="ribbon c-indigo">体裁</span><h4>演讲与箴言汇编</h4>
+          <p>不是系统专著：观点复现、例子重叠、结构跳跃。读它要自己搭骨架——这份笔记就是在做这件事。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>问题意识（他在回应谁）：</b>一是<b>学科越分越细的学术界</b>——只在本学科内部训练出来的人，会拿一把锤子对付整个世界；二是<b>把人当理性人、把市场当有效的学院金融学</b>；三是投资界「为了忙碌而忙碌」的行动崇拜。书名直接致敬富兰克林的《穷查理年鉴》：他要的是世俗常识，不是理论优雅。</div>
+    </div>
+  </section>
+
+  <!-- ========== P4 · 02 一句话总览 ========== -->
+  <section class="slide quote-slide" id="s-02" aria-label="一句话总览">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>用跨学科的常识搭一张格栅，反过来排掉愚蠢，在能力圈里耐心等那几个稀有的好机会，然后重仓、然后坐着不动。</blockquote>
+    <p class="quote-src">一句话总览 · 我的提炼（非书中原话）</p>
+  </section>
+
+  <!-- ========== P5 · 轴C 纵向背景 ========== -->
+  <section class="slide" id="s-03" aria-labelledby="h03">
+    <div class="s-head">
+      <p class="kicker"><b>轴C</b>&nbsp;纵向背景 · 谱系与生平</p>
+      <h2 id="h03">这条线从富兰克林开始 <em>· 六个人生节点</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="cline">
+        <div class="cl-row"><span class="y">1732–1758</span><h5>富兰克林《穷查理年鉴》</h5><p>书名所自。世俗箴言传统：勤俭、常识、自省，不谈形而上，只谈过日子与做人。</p></div>
+        <div class="cl-row"><span class="y">1924</span><h5>芒格生于奥马哈</h5><p>少年时在巴菲特家的杂货店打过工——两人同城，却要等到三十多年后才相识。</p></div>
+        <div class="cl-row"><span class="y">1948</span><h5>哈佛法学院毕业</h5><p>数学与物理的底子 + 法律训练，后来他一再强调「硬科学的思维模型比商学院的更好用」。</p></div>
+        <div class="cl-row"><span class="y">1959</span><h5>与巴菲特相识</h5><p>此后从律师转向投资，两人形成「一个找好生意、一个纠偏」的分工。</p></div>
+        <div class="cl-row"><span class="y">1994 / 1995</span><h5>两场演讲奠定全书</h5><p>南加州大学商学院讲「普世智慧」（格栅），哈佛讲「人类误判心理学」（25 种倾向）——都是讲稿，不是论文。</p></div>
+        <div class="cl-row"><span class="y">2005 → 2023</span><h5>成书与去世</h5><p>考夫曼把讲稿编成书；芒格活到 99 岁，去世前仍在股东会与年会上讲话。今天是「芒格式箴言」被引用最多、也最容易被鸡汤化的时期。</p></div>
+      </div>
+      <div class="mine" style="margin-top:.8rem"><p class="m-h">我的理解</p>
+        <p>把这条线摆出来，是为了给后面所有主张加一条<b>时间约束</b>：芒格的方法成型于 1950–1990 年代的美国——制造业与消费品牌为主、利率长期下行、伯克希尔握有低成本长期资金。换一个市场与资金结构，结论未必原样成立（见 P18 失效边界）。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P6 · 04 核心模型（1/2） ========== -->
+  <section class="slide" id="s-04" aria-labelledby="h04">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;核心模型（1/2）· 多元思维模型格栅</p>
+      <h2 id="h04">铁锤人 <em>vs</em> 格栅持有者</h2>
+    </div>
+    <div class="s-body">
+      <div class="duo">
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--plum)"></span><h4>铁锤人 · 单一学科思维</h4></div>
+          <ul>
+            <li><b>做法：</b>只用本专业那套工具，遇到所有问题都套同一把锤子。</li>
+            <li><b>症状：</b>解不了的问题被归为「不属于我的领域」；现实被剪裁成工具能处理的形状。</li>
+            <li><b>例子（书中一路点名）：</b>只懂财务的模型投资人给品牌溢价判死刑；只懂工程的人低估激励与组织的作用。</li>
+          </ul></div>
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--teal)"></span><h4>格栅 · Latticework of Mental Models</h4></div>
+          <ul>
+            <li><b>做法：</b>掌握少数几个大学科的「大道理」，让它们在实际问题上一同起作用。</li>
+            <li><b>常用模型：</b>数学的复利与排列组合、会计的复式记账与报表约束、物理的临界质量与平衡、生物学的进化论、心理学的 25 种误判倾向。</li>
+            <li><b>纪律：</b>不需要懂所有学科，只需要懂那几十个真正有解释力的模型，并知道它们会怎样互相叠加。</li>
+          </ul></div>
+      </div>
+      <div class="mine" style="margin-top:.8rem"><p class="m-h">我的理解</p>
+        <p>格栅的价值不在「知道很多」，而在<b>独立模型的交叉验证</b>。单个模型几乎总能事后套上去；当两个互相独立、失败方式不同的模型同时指向同一结论时，可信度才真的上升。<b>边界：</b>模型只学到名词层面时，格栅反而提供了一块「用术语包装直觉」的遮羞布。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P7 · 04 核心模型（2/2） ========== -->
+  <section class="slide" id="s-05" aria-labelledby="h05">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;核心模型（2/2）· 逆向思维与能力圈</p>
+      <h2 id="h05">先排掉愚蠢，<em>再谈聪明</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">模型 B</span><h4>逆向思维 · Inversion</h4>
+          <p class="c-en">Invert, Always Invert</p>
+          <p><strong>主张：</strong>许多难题正面解不开，反过来解就开了。芒格常引的一句话是「我只想知道我会死在哪里，这样我就永远不去那儿」（他称引自数学家雅各比，具体出处待核）。</p>
+          <p><strong>用法：</strong>把问题倒过来问——「怎样一定会把这笔投资 / 这段关系 / 这个产品做砸？」列十条，逐条设防线。</p>
+          <p class="b"><strong>边界：</strong>逆向只能<u>排掉愚蠢</u>，不能<u>保证卓越</u>。它是下限工具，不是上限工具。</p></div>
+        <div class="card"><span class="ribbon c-teal">模型 C</span><h4>能力圈 + 坐等投资法</h4>
+          <p class="c-en">Circle of Competence · Sit on Your Ass</p>
+          <p><strong>主张：</strong>圈有多大不重要，知道圈的边界在哪才重要；真正的好机会稀少，认出来之后要下重注，其余时间什么都不做。</p>
+          <p><strong>用法：</strong>用机会成本而不是「有没有赚头」来判断；每笔出手都在消耗一生的决策配额。</p>
+          <p class="b"><strong>边界：</strong>在结构性变化快的领域，能力圈会<u>悄悄过期</u>——必须定期重画，而不是一次划定终身使用。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>三个模型的装配关系：</b>格栅负责<b>看清楚</b>（多模型交叉验证），逆向负责<b>排雷</b>（先问怎么死），能力圈 + 坐等负责<b>只在值得的地方出手</b>。缺任何一个，另外两个都会变形。</div>
+    </div>
+  </section>
+
+  <!-- ========== P8 · 轴A 深度阶梯总览 ========== -->
+  <section class="slide" id="s-06" aria-labelledby="h06">
+    <div class="s-head">
+      <p class="kicker"><b>轴A</b>&nbsp;深度阶梯 · L1–L5 总览</p>
+      <h2 id="h06">把「多元思维模型」<em>打穿五层</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="ladder">
+        <div class="ld-row"><span class="ld-no">L1</span><div>
+          <h4>表层 · 他在说什么</h4>
+          <p>掌握多个学科的大道理 → 用逆向思维排雷 → 只在能力圈内出手 → 机会来时下重注 → 其余时间坐着不动。</p>
+          <span class="q">自检：每一条主张，能否在目录里找到对应的讲稿？</span></div></div>
+        <div class="ld-row"><span class="ld-no">L2</span><div>
+          <h4>结构层 · 骨架怎么搭</h4>
+          <p>心理学（误判倾向）是地基 → 格栅是骨架 → 逆向 + 清单是校验器 → 能力圈是边界 → 机会成本与集中是执行 → 坐等是纪律。</p>
+          <span class="q">自检：能否不看原文画出它的骨架？</span></div></div>
+        <div class="ld-row"><span class="ld-no">L3</span><div>
+          <h4>机理层 · 为什么成立</h4>
+          <p>真实因果不按学科边界分布；认知偏误不只单独出现，还会同向叠加；结果常由少数变量支配。</p>
+          <span class="q">自检：去掉任一条隐藏前提，结论还成立吗？→ 见 P9</span></div></div>
+        <div class="ld-row"><span class="ld-no">L4</span><div>
+          <h4>边界层 · 何时失效</h4>
+          <p>浅模型自信使用、快速变化的领域、集中加杠杆、幸存者偏差与时代红利。</p>
+          <span class="q">自检：作者自认的局限 vs 外界批评，各写一条了吗？→ 见 P10</span></div></div>
+        <div class="ld-row"><span class="ld-no">L5</span><div>
+          <h4>本质层 · 它真正在回答什么</h4>
+          <p>在一个运气占比很高、而人天生擅长自我欺骗的世界里，一个智力普通的人如何提高「少犯蠢」的概率。</p>
+          <span class="q">自检：换一个领域还能复述这个洞见吗？→ 见 P11</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P9 · 轴A · L3 机理层 ========== -->
+  <section class="slide" id="s-07" aria-labelledby="h07">
+    <div class="s-head">
+      <p class="kicker"><b>轴A</b>&nbsp;L3 机理层（3/5）</p>
+      <h2 id="h07">三条机理 + <em>三条隐藏前提</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-main">机理 ①</span><h4>因果不按学科分布</h4>
+          <p>现实问题不会先问「这是经济学还是心理学」再来发生。学科边界是大学的行政安排，不是世界的因果结构。所以单一模型必然在关键处漏掉一整类原因。</p></div>
+        <div class="card"><span class="ribbon c-plum">机理 ②</span><h4>偏误会叠加（Lollapalooza）</h4>
+          <p>多种心理倾向同向作用时，结果不是相加而是爆炸：嫉妒 + 社会认同 + 过度乐观 = 泡沫；竞争 + 被剥夺感 = 拍卖天价。这是芒格对「1+1=2」式直觉最直接的修正。</p></div>
+        <div class="card"><span class="ribbon c-moss">机理 ③</span><h4>结果由少数变量支配</h4>
+          <p>好机会稀少、回报分布长尾，所以「判断得少而准」优于「行动得多而杂」。这也是他敢说「一年只需要几个好主意」的根据。</p></div>
+      </div>
+      <div class="mine" style="margin-top:.8rem"><p class="m-h">我的理解 · 隐藏前提（抽掉任一条，结论就塌）</p>
+        <p><b>前提一：</b>世界可以被少数稳健模型很好地近似——否则格栅只是又一层简化。<b>前提二：</b>决策者能诚实判断自己是否真的懂——而「不懂装懂」恰是芒格自己列的误判倾向之一，两条主张在这里互相拉扯。<b>前提三：</b>决策的反馈周期足够长、可归因——在高频、噪声大的场景里，「少而重」学不到东西。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P10 · 轴A · L4 边界层 ========== -->
+  <section class="slide" id="s-08" aria-labelledby="h08">
+    <div class="s-head">
+      <p class="kicker"><b>轴A</b>&nbsp;L4 边界层（4/5）</p>
+      <h2 id="h08">作者自认的局限 <em>vs</em> 外界最有力的批评</h2>
+    </div>
+    <div class="s-body">
+      <div class="rebut">
+        <div class="rd back"><h4>作者自认的局限</h4>
+          <p>芒格反复说他<b>没有一套可以传授给所有人的简单系统</b>，有的只是「一套避开愚蠢的习惯」；也承认自己挑的生意「必须简单到我能懂」，这本身就是一种自我设限——他主动放弃了半导体、软件等一整片回报最丰厚的领域。</p></div>
+        <div class="rd vs"><h4>批评一 · 不可证伪</h4>
+          <p>「多元思维模型」没有操作化定义，也没有权重：事后看，哪一个模型都能解释结果。这让它极易滑向<b>叙事谬误</b>——用漂亮的多学科语言给直觉做包装。</p></div>
+        <div class="rd vs"><h4>批评二 · 能力与运气分不开</h4>
+          <p>伯克希尔的长期超额收益里，有多少来自<b>低成本长期资金（保险浮存金）、杠杆、以及 1950 年代以来美股的长牛</b>，学界至今争论不休。有效市场派会说：样本量只有一个，且是被幸存下来的那一个。</p></div>
+        <div class="rd back"><h4>我的落点</h4>
+          <p>把芒格当<b>认知卫生手册</b>读，收益极高且几乎无风险；把他当<b>可复制的致富配方</b>读，就会忽略资金结构、时代与市场这三件事——它们不在他的方法里，但在他的结果里。</p></div>
+      </div>
+      <p class="note" style="margin-top:.8rem"><b>提示：</b>芒格本人对这类批评的态度，多半是「我不在乎它是不是科学，我只知道它有用」——这是实用主义立场，不是学术论证，读的时候要清楚自己买的是哪一种。</p>
+    </div>
+  </section>
+
+  <!-- ========== P11 · 轴A · L5 本质层 ========== -->
+  <section class="slide" id="s-09" aria-labelledby="h09">
+    <div class="s-head">
+      <p class="kicker"><b>轴A</b>&nbsp;L5 本质层（5/5）</p>
+      <h2 id="h09">换三个领域，<em>还是同一个洞见</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-main">个人</span><h4>认知卫生</h4>
+          <p>不追求更聪明，追求更少自欺：把判断写下来、把动机摊开、把反对意见制度化。刷牙式的日常动作，而不是顿悟。</p></div>
+        <div class="card"><span class="ribbon c-indigo">制度</span><h4>检查清单</h4>
+          <p>医学与航空早已把「人会犯错」写进流程，用清单对抗记忆与压力。芒格的 25 条倾向，本质是给投资决策做的一份术前清单。</p></div>
+        <div class="card"><span class="ribbon c-teal">系统</span><h4>负反馈与冗余</h4>
+          <p>格栅是冗余校验；坐等是负反馈（不轻易放大扰动）。而 Lollapalooza 提醒我们：系统里还存在正反馈，一旦叠加就会失控——这正是要提前设熔断的理由。</p></div>
+      </div>
+      <div class="mine" style="margin-top:.8rem"><p class="m-h">我的理解 · 一句话本质</p>
+        <p><b>它真正回答的问题不是「怎样做对」，而是「在无法保证做对的前提下，怎样长期不做蠢事」。</b>换成做产品同样成立：与其问「怎么让用户爱上它」，不如先列一份「怎样把这个产品做死」的清单，然后一条条划掉。这一层可以脱离投资语境独立使用——这才是它值得精读的理由。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P12 · 06 关键概念卡（1/3） ========== -->
+  <section class="slide" id="s-10" aria-labelledby="h10">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;关键概念卡（1/3）</p>
+      <h2 id="h10">三个最可迁移的概念</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-plum">概念 ①</span><h4>铁锤人倾向</h4>
+          <p class="c-en">Man-with-a-Hammer Tendency</p>
+          <p><strong>定义：</strong>手握单一专业的人，把一切问题都看成该专业的问题。</p>
+          <p><strong>案例：</strong>只用财务模型给品牌溢价判死刑；只用技术视角低估激励与组织。芒格的原话是「在手里拿着铁锤的人看来，整个世界就像一颗钉子」。</p>
+          <p class="b"><strong>我怎么用：</strong>得到任何结论后先问一句——我用的是第几种工具？换一个学科，这个结论会不会被推翻？</p></div>
+        <div class="card"><span class="ribbon c-main">概念 ②</span><h4>能力圈</h4>
+          <p class="c-en">Circle of Competence</p>
+          <p><strong>定义：</strong>圈的大小不重要，知道自己不知道什么才重要。</p>
+          <p><strong>案例：</strong>芒格长期不碰看不懂的科技股；但后来也在中概股上栽过（见 P15 案例清单最后一栏）——能力圈是会被自己悄悄扩大的。</p>
+          <p class="b"><strong>我怎么用：</strong>写一份「我们不做哪三类事」，每季度复盘一次越界案例。</p></div>
+        <div class="card"><span class="ribbon c-teal">概念 ③</span><h4>逆向思维</h4>
+          <p class="c-en">Inversion</p>
+          <p><strong>定义：</strong>正面难解的问题，反过来问常常迎刃而解。</p>
+          <p><strong>案例：</strong>芒格研究「怎样让一家公司彻底毁掉」，倒推出好生意的反面清单（高杠杆、单一客户、技术被替代、管理层不诚信）。</p>
+          <p class="b"><strong>我怎么用：</strong>重大决策动笔前，先写十条「怎样把这件事做砸」，逐条配一条防线。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P13 · 06 关键概念卡（2/3） ========== -->
+  <section class="slide" id="s-11" aria-labelledby="h11">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;关键概念卡（2/3）</p>
+      <h2 id="h11">三个关于<em>出手与不出手</em>的概念</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-moss">概念 ④</span><h4>Lollapalooza 效应</h4>
+          <p class="c-en">Lollapalooza Effect</p>
+          <p><strong>定义：</strong>多个心理或结构因素同向叠加，产生非线性的极端结果——不是相加，是相乘。</p>
+          <p><strong>案例：</strong>牛市里的社会认同 + 嫉妒 + 过度乐观叠成泡沫；拍卖场上竞争心理与被剥夺感把价格推到荒谬。</p>
+          <p class="b"><strong>我怎么用：</strong>看到「所有人都说好」时，先去数有几个因素在叠加；识别出来就先离场，再分析。</p></div>
+        <div class="card"><span class="ribbon c-indigo">概念 ⑤</span><h4>坐等投资法</h4>
+          <p class="c-en">Sit on Your Ass Investing</p>
+          <p><strong>定义：</strong>好机会稀少，出手要重，其余时间什么都不做。「坐着不动」是一种需要纪律的能力，不是偷懒。</p>
+          <p><strong>案例：</strong>伯克希尔对少数几个标的长期重仓，多年零操作（具体持仓与操作次数以年报为准）。</p>
+          <p class="b"><strong>我怎么用：</strong>给「不下手」设制度性奖励——把拒绝的数量与质量也纳入复盘。</p></div>
+        <div class="card"><span class="ribbon c-acc">概念 ⑥</span><h4>打孔卡 / 决策配额</h4>
+          <p class="c-en">20-Slot Punch Card</p>
+          <p><strong>定义：</strong>一生的好决策有次数上限，每次出手都在消耗配额——所以比较基准是机会成本，不是「这笔赚不赚」。</p>
+          <p><strong>案例：</strong>「一生只需要二十个好主意」的说法在巴菲特与芒格处都反复出现（具体首出场合待核）。</p>
+          <p class="b"><strong>我怎么用：</strong>每个决策都问一句：这一笔，值得用掉几个孔？</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P14 · 06 误判心理学精选表 ========== -->
+  <section class="slide" id="s-12" aria-labelledby="h12">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;关键概念卡（3/3）· 人类误判心理学</p>
+      <h2 id="h12">25 种倾向里，<em>最该先记住的 8 种</em></h2>
+      <p class="s-sub">出自第十一讲《人类误判心理学》（1995 年演讲整理，25 种倾向为芒格的归纳，非学术量表）</p>
+    </div>
+    <div class="s-body">
+      <div class="twrap">
+        <table class="tbl">
+          <tr><th>倾向</th><th>一句话</th><th>常见表现</th><th>我的防线</th></tr>
+          <tr><td><b>激励与惩罚超级反应</b></td><td>人会为激励做出蠢事，也会为激励自欺</td><td>拿提成的销售为烂产品背书；基金经理为管理费追热点</td><td>看任何建议，先问「他靠什么赚钱」</td></tr>
+          <tr><td><b>喜好 / 热爱倾向</b></td><td>喜欢一个人，就偏爱他的观点与产品</td><td>为喜欢的创始人放宽尽调标准</td><td>把「我喜欢这个人」单独列为一条风险</td></tr>
+          <tr><td><b>避免不一致倾向</b></td><td>一旦公开表态，就很难改口</td><td>套牢后不断找理由补仓，越补越坚定</td><td>预先写下退出条件，条件到了只执行不辩论</td></tr>
+          <tr><td><b>社会认同倾向</b></td><td>人多即正确</td><td>牛市末尾的集体加仓；会议室里的沉默螺旋</td><td>用数据定仓位，不用共识定仓位</td></tr>
+          <tr><td><b>被剥夺超级反应</b></td><td>失去比从未得到更痛</td><td>为「回本」死守烂资产；为一点小便宜争到底</td><td>用机会成本替代沉没成本：这笔钱现在还能买什么</td></tr>
+          <tr><td><b>对比错误反应</b></td><td>判断靠参照系，而非绝对值</td><td>看到「打八折」就觉得便宜；看 K 线高低点定价值</td><td>一律回到绝对估值与绝对标准</td></tr>
+          <tr><td><b>压力影响倾向</b></td><td>轻度压力提效，重度压力让人简化到崩溃</td><td>危机中仓促贱卖；恐慌时的从众决策</td><td>重大决策不在高压时段做，设 24 小时冷静期</td></tr>
+          <tr><td><b>Lollapalooza 叠加</b></td><td>多个倾向同向作用，产生非线性后果</td><td>泡沫、拍卖天价、群体性狂热与踩踏</td><td>先数有几个因素在叠加；识别即离场，事后再分析</td></tr>
+        </table>
+      </div>
+      <p class="table-hint">← 左右滑动查看 →</p>
+      <p class="small" style="margin:.5rem 0 0">用法建议：把这张表打印出来，在做投资、录用、合作三类决策前逐项过一遍。它不能替你做决定，但能有效拦住「明显的蠢」。</p>
+    </div>
+  </section>
+
+  <!-- ========== P15 · 07 案例清单 ========== -->
+  <section class="slide" id="s-13" aria-labelledby="h13">
+    <div class="s-head">
+      <p class="kicker"><b>07</b>&nbsp;案例清单</p>
+      <h2 id="h13">六笔账，<em>都标了年份</em></h2>
+      <p class="s-sub">经管类的硬要求：案例必须带年份与行业，别把旧结论当今天的方法</p>
+    </div>
+    <div class="s-body">
+      <div class="twrap">
+        <table class="tbl">
+          <tr><th>公司</th><th>行业</th><th>年份</th><th>情境</th><th>做法</th><th>结果 / 教训</th></tr>
+          <tr><td><b>喜诗糖果</b></td><td>糖果零售</td><td>1972</td><td>家族愿出让，账面净资产小、售价看似偏贵</td><td>芒格力主为「好生意」付溢价，而非只买便宜资产</td><td>用极少资本长期产出现金，成为后续收购的弹药；也改变了巴菲特的买法（具体金额待核）</td></tr>
+          <tr><td><b>美国运通</b></td><td>金融 / 支付</td><td>1964</td><td>色拉油骗贷丑闻，股价重挫、信任崩塌</td><td>实地观察餐馆与持卡人行为，判断品牌信任未受损</td><td>危机后大幅修复；逆向投资的经典范例</td></tr>
+          <tr><td><b>可口可乐</b></td><td>软饮料</td><td>1988–1989</td><td>股灾后估值回落，品牌与渠道全球化扩张</td><td>长期重仓持有，不因短期波动而动仓</td><td>伯克希尔标志性持仓，长期复利的样板</td></tr>
+          <tr><td><b>所罗门兄弟</b></td><td>投行</td><td>1991</td><td>国债投标违规，公司濒临信任崩塌</td><td>芒格与巴菲特介入整改、赴国会作证</td><td>公司存活，但声誉与精力的代价极大；芒格事后反思名声不该搭在烂生意上（原话待核）</td></tr>
+          <tr><td><b>好市多</b></td><td>会员制零售</td><td>1990 年代起</td><td>低毛利、高周转、会员制的另类零售</td><td>芒格长期任董事，坚守低价与员工待遇（任职年份待核）</td><td>长期复利的商业范例，也是他「好生意」定义的最佳注脚</td></tr>
+          <tr><td><b>阿里巴巴</b></td><td>中概互联网</td><td>2021–2022</td><td>股价持续回落，判断「零售 + 科技」被低估</td><td>Daily Journal 集中持有并动用杠杆</td><td>大幅回撤后减仓，芒格承认这是严重误判——<b>全书最好的一课：能力圈被自己悄悄扩大时的代价</b>（原话与金额待核）</td></tr>
+        </table>
+      </div>
+      <p class="table-hint">← 左右滑动查看 →</p>
+    </div>
+  </section>
+
+  <!-- ========== P16 · 轴B 视角矩阵 ========== -->
+  <section class="slide" id="s-14" aria-labelledby="h14">
+    <div class="s-head">
+      <p class="kicker"><b>轴B</b>&nbsp;视角矩阵 · 四个角度看同一主张</p>
+      <h2 id="h14">「多元思维模型格栅」<em>被四种人怎么看</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="lens">
+        <div class="ln"><span class="who">Author · 作者视角</span><h4><span class="dot" style="background:var(--main)"></span>芒格本人</h4>
+          <p>学院把知识切成互不来往的院系，批量生产铁锤人。他要的不是理论优雅，而是能在真实决策里用的少数几个大道理——「普世智慧」是拿来用的，不是拿来发表的。</p></div>
+        <div class="ln"><span class="who">Critic · 批判者视角</span><h4><span class="dot" style="background:var(--plum)"></span>最强三条反驳</h4>
+          <p>① 没有操作化定义与权重，事后全能解释，等于不可证伪；② 样本只有一个，且是幸存下来的那个——杠杆、浮存金与美股长牛的贡献说不清；③ 25 条倾向没有量化，无法接受统计检验。</p></div>
+        <div class="ln"><span class="who">Practitioner · 实践者视角</span><h4><span class="dot" style="background:var(--teal)"></span>我自己的场景</h4>
+          <p>用得上：重大决策前的清单与逆向提问。用不上：日常琐事与快节奏执行，逐条过清单只会拖慢。<b>最小可行版只有两步</b>——先写下反向问题，再过 8 条高频倾向。</p></div>
+        <div class="ln"><span class="who">Cross-domain · 跨界者视角</span><h4><span class="dot" style="background:var(--accent)"></span>进化生物学透镜</h4>
+          <p>那 25 条倾向不是「缺陷清单」，而是<b>祖先环境里有效的启发式</b>：跟随群体能活命，损失厌恶能保命，服从权威省脑子。问题出在现代环境与它们错配——所以对抗偏误不能靠意志，只能靠流程。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>四种视角的落点彼此不同：</b>作者要可用性，批判者要可证伪性，实践者要最小可执行版，跨界者要机制解释。四张卡若观点雷同，视角矩阵就白做了。</div>
+    </div>
+  </section>
+
+  <!-- ========== P17 · 09 行动清单 ========== -->
+  <section class="slide" id="s-15" aria-labelledby="h15">
+    <div class="s-head">
+      <p class="kicker"><b>09</b>&nbsp;行动清单</p>
+      <h2 id="h15">个人 / 团队 / 组织，<em>三层各落到动作</em></h2>
+    </div>
+    <div class="s-body">
+      <ul class="ticks">
+        <li><span class="i">01</span><p class="t">【个人 · 建模】每周一小时跨学科阅读</p><p class="d">周日固定 60 分钟，硬科学与心理学各读一点，产出 1 张模型卡，只写三行：模型名 / 适用条件 / 失效信号。</p></li>
+        <li><span class="i">02</span><p class="t">【个人 · 逆向】重大决策先写「做砸清单」</p><p class="d">动笔前先列 10 条「怎样把这件事搞砸」，每条配一条防线，写完再谈方案。</p></li>
+        <li><span class="i">03</span><p class="t">【个人 · 体检】8 条高频倾向逐项打勾</p><p class="d">用本笔记 P14 那张表，在投资、录用、合作三类决策前过一遍，把命中的倾向写进决策记录。</p></li>
+        <li><span class="i">04</span><p class="t">【团队 · 划圈】公开能力圈边界</p><p class="d">团队文档首页写明「我们不做哪三类事」，每季度复盘一次越界案例与代价。</p></li>
+        <li><span class="i">05</span><p class="t">【组织 · 坐等】给「不下手」设制度性奖励</p><p class="d">把年度出手上限写进投委会纪律，考核里加一项「拒绝的质量」，避免为忙碌而行动。</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== P18 · 10 反例与失效场景 ========== -->
+  <section class="slide" id="s-16" aria-labelledby="h16">
+    <div class="s-head">
+      <p class="kicker"><b>10</b>&nbsp;反例与失效场景</p>
+      <h2 id="h16">这套方法<em>不管用</em>的五种情况</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-plum">失效 ①</span><h4>高速变化、范式频繁更替的领域</h4><p>能力圈还没建成就被推翻，此时的「耐心等待」不是纪律，是错过。芒格自己长期回避科技股，代价与收益都写在历史里。</p></div>
+        <div class="card"><span class="ribbon c-plum">失效 ②</span><h4>模型学得浅却自信使用</h4><p>格栅会退化成「用专业词汇包装事后解释」。判断标准很简单：你能说出这个模型的<u>失效条件</u>吗？说不出，它就还不是你的模型。</p></div>
+        <div class="card"><span class="ribbon c-main">失效 ③</span><h4>集中 + 杠杆</h4><p>「少而重」在判断正确时放大收益，在判断错误时没有缓冲。芒格本人在 Daily Journal 的阿里巴巴持仓上承认误判（2021–2022，原话与金额待核）——这条是全书最有说服力的一课。</p></div>
+        <div class="card"><span class="ribbon c-acc">失效 ④</span><h4>把「避免愚蠢」当全部策略</h4><p>它能减少灾难，但不保证抓住非线性机会；在赢家通吃的市场里，一个只防守的组合可能长期落后于基准。</p></div>
+        <div class="card"><span class="ribbon c-teal">失效 ⑤</span><h4>幸存者偏差与资金结构</h4><p>伯克希尔的方法配的是低成本、超长期的保险浮存金，落在 1950 年代后的美国市场。换一种资金期限与市场环境，「坐着不动」可能只是被动挨打。</p></div>
+        <div class="card"><span class="ribbon c-indigo">最小提醒</span><h4>一句话总结适用边界</h4><p><strong>适用：</strong>低频、可归因、反馈周期长的重大决策。<strong>慎用：</strong>高频、噪声大、需要快速迭代的场景——那里该用的是小步试错与统计，不是格栅与坐等。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P19 · 11 金句一 ========== -->
+  <section class="slide quote-slide" id="s-17" aria-label="金句一">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>在手里拿着铁锤的人看来，整个世界就像一颗钉子。</blockquote>
+    <p class="quote-src">《穷查理宝典》· 论铁锤人倾向（中译常见译法，原句为 To a man with a hammer, everything looks like a nail）</p>
+  </section>
+
+  <!-- ========== P20 · 11 金句二 ========== -->
+  <section class="slide quote-slide" id="s-18" aria-label="金句二">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>我只想知道我会死在哪里，这样我就永远不去那个地方。</blockquote>
+    <p class="quote-src">芒格常引此句谈逆向思维（称引自数学家雅各比 · 具体出处待核）</p>
+  </section>
+
+  <!-- ========== P21 · 11 金句三 ========== -->
+  <section class="slide quote-slide" id="s-19" aria-label="金句三">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>要得到你想要的某样东西，最可靠的办法是让你自己配得上它。</blockquote>
+    <p class="quote-src">芒格谈普世智慧时的名句（演讲场合待核）</p>
+  </section>
+
+  <!-- ========== P22 · 12 30 天落地计划 ========== -->
+  <section class="slide" id="s-20" aria-labelledby="h20">
+    <div class="s-head">
+      <p class="kicker"><b>12</b>&nbsp;30 天落地计划</p>
+      <h2 id="h20">四周，<em>每周一个可验收的动作</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="twrap">
+        <table class="tbl">
+          <tr><th>周次</th><th>主题</th><th>动作</th><th>验收标准</th></tr>
+          <tr><td><b>第 1 周</b></td><td>建模起步</td><td>精读第十一讲《人类误判心理学》，从 25 条里挑出与自己最相关的 8 条</td><td>一页 A4 清单，贴在每天看得见的地方</td></tr>
+          <tr><td><b>第 2 周</b></td><td>逆向练习</td><td>挑当前最重要的一个决策，先写「怎样把它做砸」10 条，再逐条设防线</td><td>10 条反面清单 + 10 条防线，交给一位会抬杠的朋友过目</td></tr>
+          <tr><td><b>第 3 周</b></td><td>能力圈盘点</td><td>列出过去 10 个好决策与 10 个坏决策，判断它们分别落在圈内还是圈外</td><td>圈内 / 圈外两张表，并写下一条「以后不碰」的规则</td></tr>
+          <tr><td><b>第 4 周</b></td><td>格栅与纪律</td><td>建 12 张跨学科模型卡；同时给自己定一条年度出手纪律</td><td>卡片库建档 + 一句能背下来的纪律，年底复盘是否守住</td></tr>
+        </table>
+      </div>
+      <p class="table-hint">← 左右滑动查看 →</p>
+      <p class="small" style="margin:.5rem 0 0"><b>最小可行版（没时间时只做这个）：</b>第一周那张 8 条清单。做重大决定前花 3 分钟过一遍，就已经拿到这套方法的大部分收益。</p>
+    </div>
+  </section>
+
+  <!-- ========== P23 · 13 适合谁读 ========== -->
+  <section class="slide" id="s-21" aria-labelledby="h21">
+    <div class="s-head">
+      <p class="kicker"><b>13</b>&nbsp;适合谁读</p>
+      <h2 id="h21">四个人群，<em>两种别来的理由</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="who">
+        <div class="w"><p class="nm">长期投资者</p><p>能直接对上号：能力圈、机会成本、坐等。读的时候记得把「资金期限」这个变量一起代入。</p></div>
+        <div class="w"><p class="nm">决策密集的从业者</p><p>创业者、投研、产品、医生、法官——凡是要低频下重注、且反馈滞后的岗位，清单与逆向思维都直接可用。</p></div>
+        <div class="w"><p class="nm">想补常识的学生 / 职场人</p><p>当作「判断力通识」读：重点在第二讲与第十一讲，不必啃完十一篇讲稿。</p></div>
+        <div class="w"><p class="nm">不适合：找公式的人</p><p>想要可回测的交易系统、或「照做就能富」的配方——这本书给的是习惯与敬畏，不是步骤。</p></div>
+      </div>
+      <div class="grid cols-2" style="margin-top:.8rem">
+        <div class="card"><span class="ribbon c-main">阅读门槛</span><h4>中高</h4><p>涉及会计、法律、心理学，还夹杂物理与生物的类比；书里大量美国人物与典故。第十一讲最硬，也最值。</p></div>
+        <div class="card"><span class="ribbon c-teal">建议读法</span><h4>别从第一页硬啃</h4><p>① 第二讲「普世智慧」→ ② 第十一讲「误判心理学」→ ③ 芒格传略 → ④ 其余演讲按需挑读。箴言部分适合随手翻，不适合连读。</p></div>
+      </div>
+      <p class="small" style="margin:.6rem 0 0">提醒：这是投资与决策类笔记，<b>不构成任何投资建议</b>；书中涉及年份、金额与原话处已尽量标注（待核），引用前请以原书与你自己的核实为准。</p>
+    </div>
+  </section>
+
+  <!-- ========== P24 · 轴E 自测 ========== -->
+  <section class="slide" id="s-22" aria-labelledby="h22">
+    <div class="s-head">
+      <p class="kicker"><b>轴E</b>&nbsp;自测 · 把概念翻译成取舍</p>
+      <h2 id="h22">四道只靠复述<em>答不出</em>的题</h2>
+    </div>
+    <div class="s-body">
+      <ul class="quiz">
+        <li><span class="qno">Q1 · 能力圈</span>
+          <p>说出你能力圈的边界，并举一个你因为越界而付出过代价的具体例子。<b>举不出「越界的代价」，说明你画的不是能力圈，只是自我描述。</b></p>
+          <span class="blank">我的答案：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</span></li>
+        <li><span class="qno">Q2 · 逆向思维</span>
+          <p>举一个你用逆向思维成功躲开的具体错误；再举一个你明知该反过来想、却没做到的场合，并指出当时是哪一条心理倾向在起作用。</p>
+          <span class="blank">我的答案：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</span></li>
+        <li><span class="qno">Q3 · 格栅</span>
+          <p>用你本专业之外的一个学科模型，解释你正在做的这件事成败的关键。说不出来，说明格栅还没搭起来，只是词汇量变多了。</p>
+          <span class="blank">我的答案：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</span></li>
+        <li><span class="qno">Q4 · 少而重</span>
+          <p>列出过去三年最好的三个决定，并估算它们占你全部决定数量的比例。如果这个比例高得离谱，你其实一直在「多而轻」。</p>
+          <span class="blank">我的答案：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== P25 · 结语 ========== -->
+  <section class="slide end" id="s-end" aria-label="结语">
+    <span class="end-ribbon">FIN · 阅毕</span>
+    <p class="big">不是变聪明，是少犯蠢；<br>不是做更多，是等更久。</p>
+    <p>芒格那套东西之所以难学，不是因为复杂，而是因为它几乎不给人即时的快感——它要求你在别人忙碌时坐着，在别人狂热时离开，在别人确信时承认自己不知道。</p>
+    <p class="small" style="margin-top:1.2rem">本笔记中「我的理解 / 我怎么用」以 ◎ 标记，与书中主张分开；未经核实处标注（待核）。不构成投资建议。</p>
+  </section>
+
+</div><!-- /#deck -->
+
+<!-- ============ 左侧 sticky 目录 ============ -->
+<nav class="toc-side js-only" id="tocSide" aria-label="章节目录">
+  <p class="toc-side-title">CONTENTS · 目录</p>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-01"><span class="no">01</span>书籍信息</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-02"><span class="no">02</span>一句话总览</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-03"><span class="no">03</span>纵向背景（轴C）</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-04"><span class="no">04</span>核心模型</a>
+    <a class="ts-item l2" data-go="#s-04">格栅 vs 铁锤人</a>
+    <a class="ts-item l2" data-go="#s-05">逆向思维与能力圈</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-06"><span class="no">05</span>深度阶梯（轴A）</a>
+    <a class="ts-item l2" data-go="#s-06">L1–L5 总览</a>
+    <a class="ts-item l2" data-go="#s-07">L3 机理层</a>
+    <a class="ts-item l2" data-go="#s-08">L4 边界层</a>
+    <a class="ts-item l2" data-go="#s-09">L5 本质层</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-10"><span class="no">06</span>关键概念卡</a>
+    <a class="ts-item l2" data-go="#s-10">概念卡 1/3</a>
+    <a class="ts-item l2" data-go="#s-11">概念卡 2/3</a>
+    <a class="ts-item l2" data-go="#s-12">误判心理学 8 条</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-13"><span class="no">07</span>案例清单</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-14"><span class="no">08</span>视角矩阵（轴B）</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-15"><span class="no">09</span>行动清单</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-16"><span class="no">10</span>失效边界</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-17"><span class="no">11</span>金句三则</a>
+    <a class="ts-item l2" data-go="#s-17">铁锤人</a>
+    <a class="ts-item l2" data-go="#s-18">反过来想</a>
+    <a class="ts-item l2" data-go="#s-19">配得上它</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-20"><span class="no">12</span>30 天计划</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-21"><span class="no">13</span>适合谁读</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-22"><span class="no">14</span>自测（轴E）</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-end"><span class="no">—</span>结语</a></div>
+</nav>
+
+<!-- ============ 全局翻页控件 ============ -->
+<div id="progress" class="js-only" role="presentation"></div>
+<div id="brand" class="js-only"><i></i><span>穷查理宝典 · 精读笔记</span></div>
+<nav id="dots" class="js-only" aria-label="页码导航"></nav>
+<div id="counter" class="js-only"><b>1</b> / <span>1</span></div>
+<div id="navbtns" class="js-only">
+  <button id="prevBtn" aria-label="上一页">‹</button>
+  <button id="nextBtn" aria-label="下一页">›</button>
+</div>
+<p id="hint" class="js-only">滚轮 / <kbd>↑↓</kbd> / <kbd>空格</kbd> 翻页 · <kbd>Home</kbd> 回封面</p>
+
+<script>
+(function () {
+  'use strict';
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var prog = document.getElementById('progress');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = slides.length;
+  var idx = 0;
+  var H = deck.clientHeight || window.innerHeight;
+  var ticking = false;
+  var baseTitle = document.title;
+
+  /* 页码计数 / 进度条 / 圆点高亮 */
+  function paint() {
+    var cur = Math.max(0, Math.min(total - 1, Math.round(deck.scrollTop / H)));
+    idx = cur;
+    var dots = dotsBox.children;
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === cur);
+      if (i === cur) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    }
+    counter.innerHTML = '<b>' + (cur + 1) + '</b> / ' + total;
+    prog.style.width = ((cur + 1) / total * 100) + '%';
+    document.title = baseTitle.replace(/^\d+ \/ \d+ · /, '');
+    document.title = (cur + 1) + ' / ' + total + ' · ' + document.title;
+    /* 左侧 sticky 目录：首页（封面）隐藏 + 高亮当前 slide 所在模块与条目 */
+    document.body.classList.toggle('on-cover', cur === 0);
+    var curId = slides[cur] ? slides[cur].id : '';
+    var chaps = document.querySelectorAll('.ts-chap');
+    for (var c = 0; c < chaps.length; c++) {
+      chaps[c].classList.toggle('on', !!chaps[c].querySelector('.ts-item[data-go="#' + curId + '"]'));
+    }
+    var tsItems = document.querySelectorAll('.ts-item');
+    for (var m = 0; m < tsItems.length; m++) {
+      tsItems[m].classList.toggle('active', tsItems[m].getAttribute('data-go') === '#' + curId);
+    }
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        H = deck.clientHeight || window.innerHeight;
+        paint();
+        ticking = false;
+      });
+    }
+  }
+
+  /* 跳页 */
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    try { deck.scrollTo({ top: i * H, behavior: reduced ? 'auto' : 'smooth' }); } catch (__e) { try { deck.scrollTop = i * H; } catch (_) {} }
+  }
+
+  /* 右侧圆点 */
+  for (var i = 0; i < total; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', '第 ' + (n + 1) + ' 页');
+      b.addEventListener('click', function () { go(n); });
+      dotsBox.appendChild(b);
+    })(i);
+  }
+
+  /* 上一页 / 下一页按钮 */
+  document.getElementById('prevBtn').addEventListener('click', function () { go(idx - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { go(idx + 1); });
+
+  /* 目录总览 tile：data-go → 跳页 */
+  var tiles = document.querySelectorAll('[data-go]');
+  for (var t = 0; t < tiles.length; t++) {
+    (function (el) {
+      el.addEventListener('click', function () {
+        var target = document.querySelector(el.getAttribute('data-go'));
+        if (target) go(slides.indexOf(target));
+      });
+    })(tiles[t]);
+  }
+
+  /* 键盘：方向键 / PageUp / PageDown / 空格 / Home / End */
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(idx + 1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+  });
+
+  deck.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  paint();
+})();
+</script>
+<script>
+/* __TOC_SMOOTH_SCROLL__ 跨浏览器页内锚点滚动（兼容 QQ 浏览器 file:// 下原生 hash 跳转失效） */
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  读书笔记网页 · 普通纵向版
+  书名：《国画》  作者：王跃文  主类：02 文学小说
+  ------------------------------------------------------------
+  书籍：1999 年首发于《当代》，同年 5 月人民文学出版社出版单行本
+  主色：紫褐 #6e4a68 + 靛蓝 #4c5478
+  Hero 意象：水墨远山 + 淡月 + 雨丝（纯 CSS + SVG data-uri 绘制）
+  专属要求落实：剧透内容全部收进 <details> 折叠区（#s3b），
+                并在折叠区旁注明"打印前请先展开"
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《国画》读书笔记 · 王跃文</title>
+<meta name="description" content="以一幅画开局的官场长卷：朱怀镜的仕途、李明溪的疯、曾俚的撤稿，以及一个读书人怎样把自己一步步交出去。">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* 主色：02 文学小说 —— 紫褐 + 靛蓝 */
+  --main:#6e4a68; --accent:#4c5478;
+  --burgundy:#8a3a3a; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+  --toc-w:224px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  background-attachment:fixed;
+  color:var(--ink);font-family:var(--serif);
+  font-size:17px;line-height:1.95;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:70;transition:width .1s linear;}
+
+/* ==================== Hero ==================== */
+/* Hero 主视觉：水墨远山 + 淡月 + 雨丝。纯 CSS 渐变 + 内联 SVG data-uri 绘制，
+   未引用任何外部图片，也未调用图片生成工具。 */
+.hero{position:relative;min-height:clamp(460px,70vh,720px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--rule);isolation:isolate;}
+.shelf{
+  position:absolute;inset:0;background-color:#1d1a22;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='900' viewBox='0 0 1400 900' preserveAspectRatio='xMidYMax slice'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='rgb(30,27,36)'/%3E%3Cstop offset='1' stop-color='rgb(84,78,100)'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='rgb(21,19,26)'/%3E%3Cstop offset='1' stop-color='rgb(58,54,74)'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='rgb(14,13,18)'/%3E%3Cstop offset='1' stop-color='rgb(40,37,50)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='1010' cy='235' r='106' fill='rgb(234,225,206)' opacity='.12'/%3E%3Cpath d='M0 620 L170 445 L300 555 L450 355 L590 540 L720 425 L900 605 L1060 455 L1250 625 L1400 505 L1400 900 L0 900 Z' fill='url(%23a)' opacity='.78'/%3E%3Cpath d='M0 715 L190 585 L340 675 L520 520 L700 665 L880 565 L1080 710 L1260 615 L1400 695 L1400 900 L0 900 Z' fill='url(%23b)' opacity='.92'/%3E%3Cpath d='M0 820 L160 750 L330 805 L520 725 L720 800 L930 735 L1140 815 L1330 760 L1400 790 L1400 900 L0 900 Z' fill='url(%23c)'/%3E%3C/svg%3E"),
+    radial-gradient(58% 42% at 66% 26%, rgba(214,206,196,.13), transparent 70%),
+    radial-gradient(44% 34% at 22% 40%, rgba(120,140,168,.14), transparent 72%),
+    repeating-linear-gradient(94deg, rgba(255,255,255,.05) 0 1px, rgba(0,0,0,0) 1px 7px),
+    repeating-linear-gradient(to bottom, rgba(255,246,230,.035) 0 2px, rgba(0,0,0,0) 2px 6px),
+    linear-gradient(180deg,#2b2530,#17141a);
+  background-size:cover,auto,auto,auto,auto,auto;
+  background-position:center bottom,center,center,center,center,center;
+  filter:saturate(.9) blur(.3px);
+  transform:scale(1.04);
+}
+.hero .beam{position:absolute;inset:0;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 18% 8%,rgba(255,226,168,.30),transparent 62%),
+             radial-gradient(90% 70% at 82% 96%,rgba(255,206,140,.16),transparent 60%);}
+.hero .scrim{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(20,14,9,.95) 0%,rgba(24,17,11,.86) 26%,rgba(30,21,13,.60) 52%,rgba(38,27,17,.34) 74%,rgba(44,32,20,.44) 100%),
+             linear-gradient(to right,rgba(16,11,7,.72) 0%,rgba(16,11,7,.28) 52%,rgba(16,11,7,.60) 100%);}
+.hero .vig{position:absolute;inset:0;box-shadow:inset 0 0 200px rgba(0,0,0,.72);}
+.hero-inner{position:relative;z-index:3;width:100%;max-width:1120px;margin:0 auto;padding:clamp(40px,8vh,84px) clamp(20px,5vw,40px) clamp(38px,6vh,64px);color:#f6ecd9;}
+.hero .kicker{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.36em;text-transform:uppercase;color:rgba(246,236,217,.72);margin:0 0 1.3rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;}
+.hero .kicker i{width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block;}
+.hero h1{font-size:clamp(2.1rem,7.2vw,4.3rem);line-height:1.14;font-weight:600;margin:0;letter-spacing:.06em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.hero h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.74rem,2vw,1.02rem);letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:rgba(246,236,217,.74);margin-top:1.05rem;text-shadow:none;}
+.hero .byline{font-size:clamp(.95rem,2.4vw,1.12rem);color:rgba(246,236,217,.9);margin:.9rem 0 0;letter-spacing:.06em;}
+.hero .divider{width:82px;height:2px;margin:1.7rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(76,84,120,.15));}
+.hero .tagline{font-size:clamp(.95rem,2.3vw,1.08rem);color:rgba(246,236,217,.82);max-width:44ch;margin:0;line-height:1.9;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.9rem;}
+.chip{font-size:.78rem;letter-spacing:.1em;padding:.34rem .8rem;border:1px solid rgba(246,236,217,.34);border-radius:999px;color:rgba(246,236,217,.88);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(110,74,104,.85);border-color:rgba(110,74,104,.9);color:#fff8ec;}
+
+/* ==================== 布局 + 目录 ==================== */
+.layout{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,40px);position:relative;z-index:2;
+  display:grid;grid-template-columns:var(--toc-w) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;}
+.toc{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;padding:26px 0 40px;border-right:1px solid var(--rule-soft);scrollbar-width:thin;}
+.toc h5{font-family:var(--serif-en);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 1rem;font-weight:400;}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t;}
+.toc > ol > li{counter-increment:t;margin-bottom:.15rem;}
+.toc a{display:block;text-decoration:none;border:none;color:var(--ink-soft);font-size:.86rem;line-height:1.6;padding:.34rem .6rem .34rem 1.5rem;position:relative;border-left:2px solid transparent;transition:all .18s ease;}
+.toc > ol > li > a::before{content:counter(t,decimal-leading-zero);position:absolute;left:.1rem;top:.42rem;font-family:var(--serif-en);font-size:.66rem;color:var(--ink-faint);letter-spacing:.04em;}
+.toc a:hover{color:var(--main);}
+.toc a.active{color:var(--main);border-left-color:var(--main);background:rgba(138,58,58,.06);font-weight:600;}
+.toc .sub{list-style:none;margin:.1rem 0 .5rem;padding:0 0 0 1.5rem;}
+.toc .sub a{font-size:.79rem;padding:.2rem .5rem;color:var(--ink-faint);border-left:1px solid var(--rule);}
+.toc .sub a.active{color:var(--accent);border-left-color:var(--accent);background:rgba(76,84,120,.07);font-weight:400;}
+.toc-foot{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--rule-soft);font-size:.74rem;color:var(--ink-faint);line-height:1.7;}
+#tocBtn{position:fixed;right:16px;bottom:20px;z-index:65;display:none;align-items:center;gap:.4rem;
+  font-family:var(--serif);font-size:.86rem;letter-spacing:.1em;padding:.6rem 1rem;
+  background:var(--paper-2);color:var(--ink);border:1px solid var(--rule);border-radius:999px;
+  box-shadow:0 4px 18px rgba(80,64,40,.18);cursor:pointer;}
+#tocBack{position:fixed;inset:0;z-index:63;background:rgba(40,32,22,.42);opacity:0;pointer-events:none;transition:opacity .22s ease;}
+@media (max-width:999px){
+  .layout{grid-template-columns:minmax(0,1fr);}
+  .toc{position:fixed;top:0;right:0;z-index:64;height:100%;width:min(78vw,300px);max-height:none;
+    background:var(--paper-2);border-left:1px solid var(--rule);border-right:none;padding:26px 20px 40px;
+    box-shadow:-8px 0 30px rgba(60,48,30,.18);transform:translateX(102%);transition:transform .28s cubic-bezier(.22,.61,.36,1);}
+  body.toc-open .toc{transform:none;}
+  body.toc-open #tocBack{opacity:1;pointer-events:auto;}
+  #tocBtn{display:inline-flex;}
+}
+
+/* ==================== 正文排版 ==================== */
+.content{min-width:0;max-width:820px;}
+section{padding:clamp(48px,7vw,84px) 0;scroll-margin-top:24px;}
+section + section{border-top:1px solid var(--rule-soft);}
+.eyebrow{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .8rem;display:flex;align-items:center;gap:.7rem;}
+.eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--rule),transparent);}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:600;margin:0 0 .5rem;letter-spacing:.05em;line-height:1.4;}
+.kicker{font-family:var(--serif-en);font-style:italic;color:var(--ink-faint);font-size:.9rem;margin:0 0 2.2rem;letter-spacing:.04em;}
+h3{font-size:1.06rem;font-weight:600;margin:2.4rem 0 .9rem;letter-spacing:.05em;scroll-margin-top:24px;padding-left:.7rem;border-left:3px solid var(--accent);}
+h3:first-of-type{margin-top:1.8rem;}
+p{color:var(--ink-soft);}
+strong{color:var(--ink);}
+
+/* 书签色带（卡片右上角） */
+.ribbon{position:absolute;top:-1px;right:24px;width:30px;height:52px;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);box-shadow:0 3px 8px rgba(70,52,30,.24);z-index:2;}
+.ribbon::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.34),rgba(255,255,255,0) 34%,rgba(0,0,0,.22));}
+.r-burgundy{background:linear-gradient(180deg,#9c4545,#7c2f2f);}
+.r-teal{background:linear-gradient(180deg,#48786f,#335c56);}
+.r-ochre{background:linear-gradient(180deg,#c08a35,#9c6a1f);}
+.r-indigo{background:linear-gradient(180deg,#5b6389,#414868);}
+.r-plum{background:linear-gradient(180deg,#7e5678,#5f3d5a);}
+.r-moss{background:linear-gradient(180deg,#6b7c46,#4f5d31);}
+
+/* 元信息卡片网格 */
+.card{position:relative;background:linear-gradient(180deg,var(--paper-2),#f7f0e3);border:1px solid var(--rule);border-radius:var(--radius);padding:28px 24px 24px;box-shadow:var(--shadow-1);}
+.card .label{font-family:var(--serif-en);font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .7rem;}
+.card .value{font-size:1.05rem;font-weight:600;margin:0 0 .5rem;line-height:1.6;letter-spacing:.03em;color:var(--ink);}
+.card .note{font-size:.88rem;color:var(--ink-soft);margin:0;line-height:1.85;}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:2rem;}
+.card.span2{grid-column:span 2;}
+@media (max-width:600px){.card.span2{grid-column:span 1;}}
+
+/* 一句话总览 / 引言块 */
+.overview blockquote{margin:0;padding:1.6rem 0 .2rem;font-size:clamp(1.14rem,3.1vw,1.55rem);line-height:2;letter-spacing:.03em;color:var(--ink);}
+.overview .sub{margin-top:1.4rem;font-size:.96rem;color:var(--ink-soft);max-width:62ch;}
+.mark{background:linear-gradient(180deg,transparent 62%,rgba(110,74,104,.20) 62%);padding:0 .1em;}
+
+/* 双栏对照 + 表格 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:2rem;}
+@media (max-width:820px){.duo{grid-template-columns:1fr;}}
+.sys{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:32px 26px 26px;box-shadow:var(--shadow-1);overflow:hidden;}
+.sys::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;}
+.sys1::before{background:linear-gradient(90deg,var(--plum),#a47b9e);}
+.sys2::before{background:linear-gradient(90deg,var(--indigo),#8089b4);}
+.sys .no{font-family:var(--serif-en);font-size:3.2rem;line-height:1;font-weight:700;margin:0;}
+.sys1 .no{color:var(--plum);} .sys2 .no{color:var(--indigo);}
+.sys h4{margin:0 0 .2rem;font-size:1.1rem;letter-spacing:.08em;color:var(--ink);}
+.sys .en{font-family:var(--serif-en);font-style:italic;color:var(--ink-faint);font-size:.82rem;margin:0 0 1.2rem;}
+.sys ul{margin:0;padding:0;list-style:none;}
+.sys li{padding:.66rem 0 .66rem 1.3rem;border-top:1px dashed var(--rule);position:relative;font-size:.92rem;line-height:1.85;color:var(--ink-soft);}
+.sys li::before{content:"";position:absolute;left:0;top:1.25rem;width:6px;height:6px;transform:rotate(45deg);}
+.sys1 li::before{background:var(--plum);} .sys2 li::before{background:var(--indigo);}
+.sys li b{color:var(--ink);font-weight:600;}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);margin-top:22px;}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:.9rem;}
+thead th{background:linear-gradient(180deg,#efe6d5,#e8ddc8);color:var(--ink);font-weight:600;letter-spacing:.1em;padding:13px 15px;text-align:left;border-bottom:1px solid var(--rule);font-size:.82rem;white-space:nowrap;}
+tbody td{padding:12px 15px;border-bottom:1px solid var(--rule-soft);vertical-align:top;line-height:1.8;color:var(--ink-soft);}
+tbody tr:last-child td{border-bottom:none;}
+tbody td:first-child{font-weight:600;color:var(--ink);white-space:nowrap;background:rgba(255,255,255,.34);}
+tbody tr:nth-child(even){background:rgba(255,255,255,.24);}
+.hint{display:none;font-size:.75rem;color:var(--ink-faint);margin:.55rem 0 0;text-align:right;font-style:italic;}
+@media (max-width:600px){.hint{display:block;}}
+.bridge{margin-top:22px;padding:18px 22px;border-left:3px solid var(--accent);background:linear-gradient(90deg,rgba(76,84,120,.09),rgba(76,84,120,.02));border-radius:0 var(--radius) var(--radius) 0;font-size:.93rem;color:var(--ink-soft);}
+.bridge b{color:var(--ink);}
+
+/* 论点 / 概念卡片网格 */
+.args{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:18px;margin-top:2rem;}
+.arg{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:30px 22px 22px;box-shadow:var(--shadow-1);transition:transform .28s ease,box-shadow .28s ease;}
+.arg:hover{transform:translateY(-3px);box-shadow:var(--shadow-2);}
+.arg .idx{font-family:var(--serif-en);font-size:.69rem;letter-spacing:.24em;color:var(--ink-faint);margin:0 0 .45rem;}
+.arg h4{margin:0 0 .2rem;font-size:1.05rem;font-weight:600;letter-spacing:.06em;line-height:1.6;color:var(--ink);}
+.arg .en{font-family:var(--serif-en);font-style:italic;font-size:.78rem;color:var(--ink-faint);margin:0 0 .9rem;}
+.arg dl{margin:0;}
+.arg dt{font-size:.75rem;letter-spacing:.14em;color:var(--main);margin:.7rem 0 .15rem;font-weight:600;}
+.arg dd{margin:0;font-size:.89rem;line-height:1.82;color:var(--ink-soft);}
+.arg dd b{color:var(--ink);}
+
+/* 脉络 / 流程节点（5 列自适应） */
+.flow{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:2.4rem;}
+.flow::before{content:"";position:absolute;top:22px;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,var(--rule) 8%,var(--rule) 92%,transparent);}
+.node{position:relative;z-index:1;}
+.node .no{width:44px;height:44px;border-radius:50%;background:var(--paper);border:1px solid var(--rule);display:grid;place-items:center;font-family:var(--serif-en);font-size:.9rem;font-weight:700;color:var(--ink);margin:0 auto 1rem;box-shadow:0 0 0 6px var(--paper);}
+.node .no.i{color:var(--burgundy);} .node .no.ii{color:var(--ochre);} .node .no.iii{color:var(--moss);}
+.node .no.iv{color:var(--teal);} .node .no.v{color:var(--indigo);}
+.node h5{margin:0 0 .3rem;font-size:.94rem;font-weight:600;letter-spacing:.05em;line-height:1.55;text-align:center;color:var(--ink);}
+.node .ch{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);text-align:center;margin:0 0 .85rem;}
+.node ul{margin:0;padding:.8rem 0 0;list-style:none;border-top:1px solid var(--rule-soft);}
+.node li{font-size:.83rem;line-height:1.72;color:var(--ink-soft);padding:.34rem 0 .34rem .9rem;position:relative;}
+.node li::before{content:"";position:absolute;left:0;top:.88rem;width:4px;height:1px;background:var(--ink-faint);}
+@media (max-width:1000px){.flow{grid-template-columns:repeat(2,1fr);gap:26px 18px;}.flow::before{display:none;}}
+@media (max-width:600px){.flow{grid-template-columns:1fr;gap:22px;}.node{padding-left:58px;}.node .no{position:absolute;left:0;top:0;margin:0;}.node h5,.node .ch{text-align:left;}}
+.arc{margin-top:26px;padding:18px 22px;border:1px solid var(--rule);border-radius:var(--radius);background:rgba(255,255,255,.42);font-size:.92rem;color:var(--ink-soft);}
+.arc b{color:var(--ink);}
+
+/* 金句 */
+.quotes{margin-top:2rem;display:grid;gap:18px;}
+.q{position:relative;background:linear-gradient(180deg,var(--paper-2),#f8f1e4);border:1px solid var(--rule);border-radius:var(--radius);padding:28px 28px 24px 32px;box-shadow:var(--shadow-1);}
+.q::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--ochre),rgba(169,118,42,.25));}
+.q p{font-size:clamp(1.0rem,2.5vw,1.2rem);line-height:2.05;letter-spacing:.03em;margin:0;color:var(--ink);}
+.q .src{margin:.85rem 0 0;font-family:var(--serif-en);font-style:italic;font-size:.78rem;color:var(--ink-faint);letter-spacing:.06em;}
+.q:nth-child(2)::before{background:linear-gradient(180deg,var(--plum),rgba(110,74,104,.25));}
+.q:nth-child(3)::before{background:linear-gradient(180deg,var(--indigo),rgba(76,84,120,.25));}
+.q:nth-child(4)::before{background:linear-gradient(180deg,var(--burgundy),rgba(138,58,58,.25));}
+.q:nth-child(5)::before{background:linear-gradient(180deg,var(--teal),rgba(60,107,100,.25));}
+
+/* 批判 / 争议块 */
+.crit{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:24px 24px 20px;margin:1.1rem 0;box-shadow:var(--shadow-1);}
+.crit h4{margin:0 0 .5rem;font-size:1rem;font-weight:600;letter-spacing:.05em;color:var(--ink);}
+.crit p{margin:0 0 .7rem;font-size:.91rem;line-height:1.85;}
+.crit p:last-child{margin-bottom:0;}
+.crit .mine{font-size:.87rem;color:var(--ink-soft);background:rgba(76,84,120,.07);border-left:2px solid var(--indigo);padding:.65rem .85rem;margin-top:.8rem;line-height:1.8;}
+.crit .mine b{color:var(--indigo);}
+.tagline-mini{display:inline-block;font-size:.7rem;letter-spacing:.14em;padding:.2rem .55rem;border-radius:999px;margin-bottom:.6rem;border:1px solid currentColor;}
+.t-red{color:var(--burgundy);} .t-teal{color:var(--teal);} .t-ochre{color:var(--ochre);}
+.t-indigo{color:var(--indigo);} .t-moss{color:var(--moss);} .t-plum{color:var(--plum);}
+
+/* 行动项 */
+.acts{margin-top:2rem;display:grid;gap:14px;}
+.act{display:grid;grid-template-columns:52px 1fr;gap:6px;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-1);align-items:start;}
+.act .n{font-family:var(--serif-en);font-size:1.5rem;font-weight:700;line-height:1.15;color:var(--accent);opacity:.75;}
+.act h4{margin:0 0 .3rem;font-size:1rem;font-weight:600;letter-spacing:.05em;color:var(--ink);}
+.act p{margin:0;font-size:.91rem;line-height:1.85;}
+.act .how{display:block;margin-top:.5rem;font-size:.85rem;color:var(--main);letter-spacing:.03em;}
+@media (max-width:600px){.act{grid-template-columns:1fr;gap:2px;padding:16px;}.act .n{font-size:1.15rem;}}
+
+/* 适合谁读 */
+.who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:2rem;}
+.who{border:1px solid var(--rule);border-radius:var(--radius);padding:20px;background:var(--paper-2);box-shadow:var(--shadow-1);}
+.who .tag{display:inline-block;font-size:.7rem;letter-spacing:.16em;padding:.22rem .58rem;border-radius:999px;margin-bottom:.8rem;border:1px solid currentColor;}
+.who h4{margin:0 0 .4rem;font-size:.97rem;font-weight:600;letter-spacing:.05em;color:var(--ink);}
+.who p{margin:0;font-size:.87rem;line-height:1.8;}
+.caution{margin-top:22px;padding:16px 20px;border:1px dashed var(--rule);border-radius:var(--radius);background:rgba(138,58,58,.05);font-size:.9rem;color:var(--ink-soft);}
+.caution b{color:var(--burgundy);}
+
+footer{border-top:1px solid var(--rule);padding:40px 0 60px;text-align:center;color:var(--ink-faint);font-size:.82rem;position:relative;z-index:2;}
+footer .fl{font-family:var(--serif-en);letter-spacing:.5em;margin-bottom:.9rem;}
+
+/* 入场动画 + 降级 */
+.reveal-ready .reveal{opacity:0;transform:translateY(16px);}
+.reveal{transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);}
+.reveal.in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}html{scroll-behavior:auto;}.reveal-ready .reveal{opacity:1;transform:none;}}
+@media (max-width:480px){
+  body{font-size:16px;line-height:1.9;}
+  .card,.arg,.sys{padding-left:20px;padding-right:20px;}
+  .q{padding:22px 18px 20px 26px;}
+  .hero{min-height:52vh;}
+}
+
+/* ==================== 类型定制组件（02 文学小说） ====================
+   剧透折叠区：本类的专属要求是"剧透必须收进默认收起的折叠区"，
+   骨架未提供该组件，故新增以下规则（不修改任何既有规则）。 */
+.fold{margin-top:1.8rem;border:1px dashed var(--rule);border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(110,74,104,.05),rgba(110,74,104,.02));padding:0 22px;}
+.fold > summary{cursor:pointer;padding:17px 0;font-size:.95rem;font-weight:600;letter-spacing:.06em;
+  color:var(--plum);list-style:none;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
+.fold > summary::-webkit-details-marker{display:none;}
+.fold > summary::before{content:"▸";font-family:var(--serif-en);color:var(--plum);
+  transition:transform .22s ease;display:inline-block;}
+.fold[open] > summary::before{transform:rotate(90deg);}
+.fold > summary::after{content:"含剧透 · 点击展开";margin-left:auto;font-size:.74rem;font-weight:400;
+  letter-spacing:.12em;color:var(--ink-faint);font-family:var(--serif);}
+.fold[open] > summary{border-bottom:1px solid var(--rule-soft);}
+.fold .fold-body{padding:20px 0 24px;}
+.fold .fold-body p:first-child{margin-top:0;}
+.foldnote{margin-top:1rem;font-size:.8rem;line-height:1.75;color:var(--plum);letter-spacing:.02em;}
+.foldnote b{color:var(--main);}
+
+/* ==================== 打印 / 导出 PDF（勿删） ==================== */
+@media print{
+  @page{margin:15mm;}
+  #progress,.toc,#tocBtn,#tocBack{display:none !important;}
+  body::after{display:none !important;}
+  html,body{background:#fff !important;background-image:none !important;color:#000;font-size:10.5pt;line-height:1.6;letter-spacing:0;}
+  .layout{display:block !important;max-width:none;padding:0;}
+  .content{max-width:none;}
+  *{box-shadow:none !important;text-shadow:none !important;}
+  .reveal,.reveal-ready .reveal{opacity:1 !important;transform:none !important;}
+  .hero{min-height:0 !important;display:block !important;border-bottom:1px solid #666 !important;page-break-inside:avoid;}
+  .hero .shelf,.hero .beam,.hero .scrim,.hero .vig{display:none !important;}
+  .hero-inner{padding:0 0 4mm !important;color:#000 !important;max-width:none;}
+  .hero .kicker{color:#444 !important;font-size:8pt;letter-spacing:.12em;margin-bottom:2mm;}
+  .hero h1{font-size:20pt !important;color:#000 !important;letter-spacing:.02em;}
+  .hero h1 small{font-size:9pt !important;color:#444 !important;letter-spacing:.1em;margin-top:1mm;}
+  .hero .byline,.hero .tagline{font-size:10pt !important;color:#222 !important;}
+  .hero .divider{margin:2mm 0;}
+  .hero-chips{margin-top:2mm;}
+  .chip{border:1px solid #888 !important;color:#000 !important;background:none !important;font-size:8pt;}
+  section{padding:5mm 0 !important;border-top:1px solid #ccc !important;}
+  section:first-of-type{border-top:none !important;}
+  h2{font-size:14pt !important;break-after:avoid;page-break-after:avoid;}
+  h3{font-size:11.5pt !important;margin:4mm 0 2mm;break-after:avoid;page-break-after:avoid;}
+  h4,h5{break-after:avoid;page-break-after:avoid;}
+  .card,.arg,.sys,.q,.act,.who,.crit,.arc,.bridge,.node,.fold{break-inside:avoid;page-break-inside:avoid;background:#fff !important;border:1px solid #ccc !important;border-radius:2px;}
+  .fold{padding:0 4mm;}
+  .meta-grid,.args,.duo,.who-grid,.quotes{display:block !important;}
+  .meta-grid>*,.args>*,.duo>*,.who-grid>*,.quotes>*{margin-bottom:3mm;}
+  .tscroll{overflow:visible !important;border:1px solid #ccc !important;box-shadow:none !important;}
+  table{min-width:0 !important;width:100% !important;}
+  thead th{background:#f0f0f0 !important;color:#000 !important;font-size:9pt;}
+  tbody td{font-size:9pt;border-bottom:1px solid #e0e0e0 !important;background:none !important;}
+  tr{break-inside:avoid;page-break-inside:avoid;}
+  .ribbon{display:none !important;}
+  a{color:#000 !important;border:none !important;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#444;}
+  footer{border-top:1px solid #ccc !important;padding-top:4mm;font-size:8pt;color:#444 !important;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ==================== HERO ==================== -->
+<header class="hero">
+  <div class="shelf" aria-hidden="true"></div>
+  <div class="beam" aria-hidden="true"></div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="vig" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="kicker">读书笔记 <i></i> 02 文学小说 · 长篇小说 <i></i> No.09</p>
+    <h1>国画
+      <small>Chinese Painting</small>
+    </h1>
+    <p class="byline">王跃文 &nbsp;·&nbsp; 湖南溆浦人 &nbsp;·&nbsp; 1999 年首发于《当代》</p>
+    <div class="divider"></div>
+    <p class="tagline">以画为引，写官场全貌；以人入画，画一个读书人的精神下坠。</p>
+    <div class="hero-chips">
+      <span class="chip ink">阅读场景 · 自我提升（默认）</span>
+      <span class="chip">官场题材</span>
+      <span class="chip">1999 初版</span>
+      <span class="chip">反讽 · 冷眼旁观</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- ==================== 目录 ==================== -->
+  <aside class="toc" id="toc">
+    <h5>Contents</h5>
+    <ol>
+      <li><a href="#s1">书籍信息</a></li>
+      <li><a href="#s2">一句话总览</a></li>
+      <li>
+        <a href="#s3">故事梗概</a>
+        <ul class="sub">
+          <li><a href="#s3a">不含剧透的梗概</a></li>
+          <li><a href="#s3b">完整情节线（剧透）</a></li>
+        </ul>
+      </li>
+      <li><a href="#s4">人物关系图</a></li>
+      <li><a href="#s5">主题与意象</a></li>
+      <li><a href="#s6">叙事与手法</a></li>
+      <li><a href="#s7">金句与片段</a></li>
+      <li><a href="#s8">我的感受与联想</a></li>
+      <li><a href="#s9">延伸阅读</a></li>
+      <li><a href="#s10">适合谁读</a></li>
+    </ol>
+    <p class="toc-foot">按「02 文学小说」模板生成<br>10 个模块 · 含剧透折叠区</p>
+  </aside>
+
+  <div class="content">
+
+<!-- ==================== 01 书籍信息 ==================== -->
+<section id="s1">
+  <p class="eyebrow reveal">01 &nbsp;/&nbsp; Book Info</p>
+  <h2 class="reveal">书籍信息</h2>
+  <p class="kicker reveal">1999 年的一部长篇，二十多年后读仍不显旧</p>
+
+  <div class="meta-grid">
+    <div class="card reveal">
+      <span class="ribbon r-plum"></span>
+      <p class="label">Author</p>
+      <p class="value">王跃文</p>
+      <p class="note">湖南溆浦人。写这部小说时，他的本职是湖南省人民政府办公厅的机关公务员——书里的机关味道不是采风采来的，是坐班坐出来的。后专事小说创作，另著有《梅次故事》《大清相国》《苍黄》等。</p>
+    </div>
+    <div class="card reveal">
+      <span class="ribbon r-indigo"></span>
+      <p class="label">First Published</p>
+      <p class="value">1999 年</p>
+      <p class="note">首发于《当代》1999 年第 1—2 期（另有资料记为 1999 年第 12 期，<strong>待核</strong>），同年 5 月由人民文学出版社出版单行本。</p>
+    </div>
+    <div class="card reveal">
+      <span class="ribbon r-ochre"></span>
+      <p class="label">Genre</p>
+      <p class="value">长篇小说 · 官场题材</p>
+      <p class="note">约 52 万字。作者本人不认「官场小说」这个标签，他说自己写的是人——这个说法本身也是理解这本书的一把钥匙。</p>
+    </div>
+    <div class="card reveal">
+      <span class="ribbon r-teal"></span>
+      <p class="label">Editions</p>
+      <p class="value">初版 / 修订本多种</p>
+      <p class="note">除 1999 年初版外，另有 2010 年百花洲文艺出版社「最新修订版」、2012 年湖南文艺出版社版等。作者称修订系重新编辑、校正错误、补充完善情节，<strong>不同版本的文本有出入，引用前请对版本</strong>。</p>
+    </div>
+    <div class="card span2 reveal">
+      <span class="ribbon r-moss"></span>
+      <p class="label">Core Question</p>
+      <p class="value">一个读过书、心里还存着是非的人，是怎么一步步把自己交出去的？</p>
+      <p class="note">全书以朱怀镜的宦海沉浮为线索，重心却不在「升官秘笈」，而在这条路上他的价值观如何被现实逻辑一寸寸替换。编辑推荐语把他的堕落路径概括为「权力和金钱对精神价值的败坏，在权力重压下人性的异化」。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 02 一句话总览 ==================== -->
+<section id="s2" class="overview">
+  <p class="eyebrow reveal">02 &nbsp;/&nbsp; In One Line</p>
+  <h2 class="reveal">一句话总览</h2>
+  <blockquote class="reveal">这不是一本教人怎么当官的书，而是一幅用权力泼墨、以人性勾勒的长卷——<span class="mark">看一个读书人怎样把自己画进去，再也走不出来</span>。</blockquote>
+  <p class="sub reveal">书名里的「国画（Chinese painting）」是一语双关：既指推动情节的那几幅真画——李明溪的画被当成敲门砖，一幅幅送上去、卖出去、换回来；也指整幅世相图，官场、商界、情场、江湖，笔墨游走之间什么颜色都有，唯独留白处最冷。因此读它的正确姿势不是追情节，而是看「一个人在什么条件下会改变自己的标准」，以及他改完之后靠什么说服自己。</p>
+</section>
+
+<!-- ==================== 03 故事梗概 ==================== -->
+<section id="s3">
+  <p class="eyebrow reveal">03 &nbsp;/&nbsp; The Short Version</p>
+  <h2 class="reveal">故事梗概</h2>
+  <p class="kicker reveal">先给不剧透的版本，完整情节线收在折叠区里</p>
+
+  <h3 id="s3a" class="reveal">不含剧透的梗概</h3>
+  <p class="reveal">朱怀镜在乌县做了十年官，从副县长的任上调到荆都市政府办公厅，干了三年还只是个副处长。妻子的单位不如意，他连替妻子换个工作都办不到；小舅子进城打工被人围打，他连给亲人讨个说法的底气都没有。就在这一年，同事托他去向朋友、美院教师李明溪讨一幅画——这幅原本只为应酬的国画，成了他在荆都官场的敲门砖，也把他推向了另一个自己。</p>
+  <p class="reveal">小说没有悬疑线，也不靠反转。它跟着朱怀镜走饭局、走家宴、走视察，看一张脸如何把另一张脸换掉；同时写他身边那几个还没换掉脸的人——画家李明溪、记者曾俚、老画家卜未之——他们的结局，才是这本书真正的重量。</p>
+
+  <details class="fold reveal" id="s3b">
+    <summary>完整情节线</summary>
+    <div class="fold-body">
+      <p><strong>起点与转机。</strong>朱怀镜在乌县工作十年后，由副县长任上调入荆都市政府办公厅。他本不愿外调，只因有人给他看相，说他离土离乡会更有出息。可三年过去仍是副处长，妻子香妹的单位也不如意。转机来自处长刘仲夏迁新居，托他向美院教师李明溪求一幅画；这幅画被市政府副秘书长柳子风看中，柳一高兴，要为李明溪办个人画展。画、酒、人情，从此串成他的仕途。</p>
+      <p><strong>攀附与升迁。</strong>乌县县委书记张天奇想见皮副市长，朱怀镜通过皮副市长的秘书方明远牵线，在龙兴大酒店设宴，也在此结识酒店副总梅玉琴。此后他送画、送钱、送人：皮副市长次子皮勇赴美留学，他送去二万元；张天奇推行「信息员」制度，把县里年轻女孩送到领导家做服务员，小马、小伍分别进了皮家与柳家，柳子风后来还收小伍作女儿。派出所所长宋达清引荐「神功大师」袁小奇，袁在麻将桌上附耳说「市长近日有喜，喜从天降」；几天后，原市长赴广西考察时飞机失事遇难，皮副市长继任市长。朱怀镜升任财贸处处长。</p>
+      <p><strong>画的下落。</strong>荆都市商品交易会期间，李明溪与吴居一先生合作的《寒林图》被日本商人出价 28 万元，他仍不肯脱手。柳子风想要，朱怀镜去说，李明溪爽快地送了他——他却没送去柳家：一抬头看见皮市长办公室的灯还亮着，就把画送给了皮市长。此后李明溪总作噩梦，常把「疯」字挂在别人嘴边，终于被送进疯人院，又从那里跑掉了。</p>
+      <p><strong>另一条线上的代价。</strong>乌县为迎接市长视察，把街头的乞丐清理后用车送往外地，车中途翻下悬崖，四十二名流浪者与两名副局长、司机遇难。记者曾俚要报道，县里以安排他弟弟的工作为交换条件；曾母为此服毒自杀，抢救及时。曾俚看在老母与老同学的面子上撤回了稿子。朱怀镜从乌县回来，「以往的成就感、优越感此时已荡然无存」（据百科梗概）。</p>
+      <p><strong>棋局的翻转。</strong>皮杰移民出国，带走四千余万元，检察院立案调查；龙兴大酒店总经理雷拂尘被收审；梅玉琴因收下二十万被收审。皮市长转任政协主席。市纪检委找朱怀镜谈话，摆出一叠照片，他无话可说；随后病了、被安排去中央党校学习半年，回来后分管机关工会与离退休工作。</p>
+      <p><strong>最后一张牌。</strong>朱怀镜去找新任荆南市委书记张天奇，摊出当年替龙文保管的那本账——上面记着张天奇经手的一百三十五万。张天奇的态度立刻变了。次年二月，朱怀镜被安排到梅次地区任地委副书记。临行前他与梅玉琴见了一面，玉琴请他去看看那座「且坐亭」；他单独去了，却怎么也找不到原先的谷口，只看见一张「像李明溪」的陌生面孔，一时不知自己身在何处。</p>
+
+      <div class="tscroll">
+        <table>
+          <thead><tr><th>阶段</th><th>关键事件</th><th>换来的东西与付出的代价</th></tr></thead>
+          <tbody>
+            <tr><td>副处长三年</td><td>妻子工作不顺；小舅子四毛在酒店被保安围打，他只能靠假称与市长交好来施压</td><td>第一次真切尝到「无权之苦」——权力的分量由此变得具体</td></tr>
+            <tr><td>一幅画</td><td>替处长向李明溪求画，画被柳子风看中，进而为李明溪办画展</td><td>拿到入场券；同时把朋友的作品变成了自己的敲门砖</td></tr>
+            <tr><td>送钱送人</td><td>皮勇留学送二万；「信息员」小马、小伍进领导家；袁小奇经他引荐上位</td><td>靠山建立；他成了那张网上的活扣，也成了别人手上的一根线</td></tr>
+            <tr><td>处长与交易会</td><td>《寒林图》本要给柳子风，他转身送给了皮市长</td><td>他在两种靠山之间做了选择，也在朋友与权力之间做了选择</td></tr>
+            <tr><td>乌县翻车案</td><td>四十二人遇难，曾俚被压稿，曾母服毒</td><td>他看见现实的硬边，「成就感、优越感荡然无存」</td></tr>
+            <tr><td>皮家塌台</td><td>皮杰携款出走、玉琴被收审、皮市长转任政协主席，他本人被谈话、赋闲</td><td>站队的代价连本带利结清——树倒猢狲散</td></tr>
+            <tr><td>梅次副书记</td><td>以龙文的账本为筹码找张天奇摊牌</td><td>离开荆都时他说自己「好卑鄙」，但命令还是下来了</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">← 左右滑动查看完整表格 →</p>
+    </div>
+  </details>
+  <p class="foldnote reveal"><b>打印提示：</b>折叠区内的内容默认收起，导出 PDF 之前请先展开（打印样式不会自动展开折叠区）。</p>
+</section>
+
+<!-- ==================== 04 人物关系图 ==================== -->
+<section id="s4">
+  <p class="eyebrow reveal">04 &nbsp;/&nbsp; Dramatis Personae</p>
+  <h2 class="reveal">人物关系图</h2>
+  <p class="kicker reveal">一张网上的十个人：谁在拉网，谁被网住，谁干脆站在网外</p>
+  <div class="args">
+    <article class="arg reveal">
+      <span class="ribbon r-plum"></span>
+      <p class="idx">NO. 01</p>
+      <h4>朱怀镜</h4>
+      <p class="en">the Lens</p>
+      <dl>
+        <dt>身份</dt><dd>乌县副县长 → 荆都市政府办公厅副处长 → 财贸处处长 → 财政厅副厅长 → 赋闲 → 梅次地区地委副书记</dd>
+        <dt>性格核心</dt><dd>有读书人的理性与是非感，也有一份对「体面」的强烈渴求。他的悲剧不是被动堕落，而是主动迎合之后，用理性替自己写辩护词。</dd>
+        <dt>与主角的关系</dt><dd>他本人。全书几乎都透过他的眼睛看出去，读者看到的一切都先经过这面镜子。</dd>
+        <dt>我的判词</dt><dd>他不是坏人，他是把自己一点点交出去的人。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-indigo"></span>
+      <p class="idx">NO. 02</p>
+      <h4>李明溪</h4>
+      <p class="en">the Painter</p>
+      <dl>
+        <dt>身份</dt><dd>美术学院教师，国画家，朱怀镜最重要的朋友</dd>
+        <dt>性格核心</dt><dd>狂放、不合时宜、真。开篇他看球赛时突然大笑不止，朱怀镜以为他疯了——这个玩笑式的误会一直持续到全书结尾。</dd>
+        <dt>与主角的关系</dt><dd>净友。朱怀镜由他拿到仕途入场券，他因朱怀镜的画展得到名利，也更无所适从。</dd>
+        <dt>我的判词</dt><dd>整本书里唯一没有被画进去的人，所以他疯了。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-burgundy"></span>
+      <p class="idx">NO. 03</p>
+      <h4>曾俚</h4>
+      <p class="en">the Journalist</p>
+      <dl>
+        <dt>身份</dt><dd>记者，朱怀镜在乌县的同学</dd>
+        <dt>性格核心</dt><dd>理想主义、愤世嫉俗，想「做无愧于良心的事、说无愧于良心的话」。</dd>
+        <dt>与主角的关系</dt><dd>旧友，也是全书最锋利的那面镜子——他最终撤回了自己的稿子。</dd>
+        <dt>我的判词</dt><dd>他想守住的那条线，是用母亲的命换着才留住的；留住了，人也就散了。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-ochre"></span>
+      <p class="idx">NO. 04</p>
+      <h4>梅玉琴</h4>
+      <p class="en">the Affair</p>
+      <dl>
+        <dt>身份</dt><dd>龙兴大酒店副总 → 总经理</dd>
+        <dt>性格核心</dt><dd>才貌双全，感情无依。与朱怀镜的关系说不清是慰藉还是交易，两个人都不肯先松手。</dd>
+        <dt>与主角的关系</dt><dd>情人。她的结局是全书最干脆的一记收束：收下二十万，被收审。</dd>
+        <dt>我的判词</dt><dd>她收下那笔钱的时候，就已经把结局一起收下了。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-teal"></span>
+      <p class="idx">NO. 05</p>
+      <h4>卜未之</h4>
+      <p class="en">the Clear-Eyed</p>
+      <dl>
+        <dt>身份</dt><dd>老画家，朱怀镜的忘年交</dd>
+        <dt>性格核心</dt><dd>超然物外，看事情比谁都透，也比谁都少掺和。</dd>
+        <dt>与主角的关系</dt><dd>朋友，属于「纯粹意义上的朋友」那一类——朱怀镜自己数得清，也就这么几个人。</dd>
+        <dt>我的判词</dt><dd>局里唯一清醒的人，代价是他什么也改变不了。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-moss"></span>
+      <p class="idx">NO. 06</p>
+      <h4>皮德求</h4>
+      <p class="en">the Patron</p>
+      <dl>
+        <dt>身份</dt><dd>荆都市副市长 → 市长 → 市政协主席（另有资料写作「皮德球」，<strong>待核</strong>）</dd>
+        <dt>性格核心</dt><dd>城府深藏不露，欣赏风雅，也信一点说不清的东西——袁小奇之流能进门，靠的正是这一层。</dd>
+        <dt>与主角的关系</dt><dd>靠山。朱怀镜为他儿子送行、给他送画、深夜在他办公室救人一命，一路扶摇。</dd>
+        <dt>我的判词</dt><dd>他在位时是个生态圈；他转任政协主席，圈里的物种立刻退化、变种、迁徙、绝迹。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-plum"></span>
+      <p class="idx">NO. 07</p>
+      <h4>张天奇</h4>
+      <p class="en">the Operator</p>
+      <dl>
+        <dt>身份</dt><dd>乌县县委书记 → 若有地区地委书记 → 荆南市委书记</dd>
+        <dt>性格核心</dt><dd>圆滑世故，擅用场面语言：一次会议他能数出三个「好」。</dd>
+        <dt>与主角的关系</dt><dd>旧关系、旧把柄。朱怀镜对他有恩，他对朱怀镜有账——一百三十五万的账。</dd>
+        <dt>我的判词</dt><dd>他最后拉了朱怀镜一把，不是良心发作，是因为他自己也需要有人拉。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-indigo"></span>
+      <p class="idx">NO. 08</p>
+      <h4>柳子风</h4>
+      <p class="en">the Connoisseur</p>
+      <dl>
+        <dt>身份</dt><dd>市政府副秘书长</dd>
+        <dt>性格核心</dt><dd>附庸风雅、道貌岸然。爱画，更爱「爱画」这个名声。</dd>
+        <dt>与主角的关系</dt><dd>半程靠山。李明溪的画展、小伍的去处，都经过他的手。</dd>
+        <dt>我的判词</dt><dd>他不贪，他只是把风雅也当成了权力的一部分。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-ochre"></span>
+      <p class="idx">NO. 09</p>
+      <h4>陈香妹</h4>
+      <p class="en">the Wife</p>
+      <dl>
+        <dt>身份</dt><dd>朱怀镜的妻子</dd>
+        <dt>性格核心</dt><dd>在书里几乎从不争吵，只是越来越沉默。工作不顺、弟弟被打、丈夫心不在家，她都受着。</dd>
+        <dt>与主角的关系</dt><dd>家人。她是他良心账本上一直没有结清的那一栏。</dd>
+        <dt>我的判词</dt><dd>她最后要的只是一个了断——不要理由，也不要解释。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-burgundy"></span>
+      <p class="idx">NO. 10</p>
+      <h4>袁小奇</h4>
+      <p class="en">the Mountebank</p>
+      <dl>
+        <dt>身份</dt><dd>自称「神功大师」的江湖人物</dd>
+        <dt>性格核心</dt><dd>精准地把「本事」包装成「能量」，再卖给需要它的人。</dd>
+        <dt>与主角的关系</dt><dd>被朱怀镜引荐给皮副市长，一路做到市政协委员、常委。</dd>
+        <dt>我的判词</dt><dd>所有人都知道他是假的，所有人都愿意帮他维护这个假。</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ==================== 05 主题与意象 ==================== -->
+<section id="s5">
+  <p class="eyebrow reveal">05 &nbsp;/&nbsp; Themes &amp; Images</p>
+  <h2 class="reveal">主题与意象</h2>
+  <p class="kicker reveal">两条主线主题，四组反复出现的意象</p>
+
+  <div class="duo">
+    <div class="sys sys1 reveal">
+      <span class="ribbon r-plum"></span>
+      <p class="no">1</p>
+      <h4>精神价值的败坏</h4>
+      <p class="en">the corruption of value</p>
+      <ul>
+        <li><b>主张来源</b>：编辑推荐语把它概括为「揭示了权力和金钱对精神价值的败坏，在权力重压下人性的异化」。</li>
+        <li><b>文本证据</b>：一幅画先被当成礼物，再被当成投资，最后被当成筹码；能卖 28 万的《寒林图》，最终的用处是敲开一间办公室的门。</li>
+        <li><b>具体机制</b>：书里写得很实在——「你拿了他一万块，就成了他对你有恩了；你拿了他八万块，就是你对他有恩了」。人情账的方向随金额翻转，良心也就跟着翻转。</li>
+        <li><b>边界</b>：作者没有把皮德求写成纯粹的恶人，也没有把朱怀镜写成纯粹的受害者。人物的灰色与「环境使然」同时成立，这正是它比一般批判小说耐读的地方。</li>
+      </ul>
+    </div>
+    <div class="sys sys2 reveal">
+      <span class="ribbon r-indigo"></span>
+      <p class="no">2</p>
+      <h4>知识分子的困境</h4>
+      <p class="en">the intellectual's dead end</p>
+      <ul>
+        <li><b>主张来源</b>：编辑推荐语称它「有一种『国镜』的真实力量」，常与《儒林外史》对读——都是把一个读书人群体摆在一起照。</li>
+        <li><b>文本证据</b>：李明溪疯了、曾俚撤稿、卜未之退场，三个人的结局互为注脚：清醒的人要么消失，要么被迫闭嘴。</li>
+        <li><b>最痛的一笔</b>：撤稿不是因为报道不真，而是因为交换条件成立——一个弟弟的工作，一位母亲的一条命。</li>
+        <li><b>边界</b>：有论者认为书中知识分子话语带有从「人文精神」讨论生硬借用的痕迹，理想人物略显概念化。这个批评不算苛刻，读的时候可以留意。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tscroll reveal">
+    <table>
+      <thead><tr><th>意象</th><th>在书中的位置</th><th>我读到的意思</th></tr></thead>
+      <tbody>
+        <tr><td>画 · 国画</td><td>贯穿全书：从处长索画，到画展、交易会，直到结尾</td><td>既是情节发动机，也是整本书的隐喻。画是风雅之物，却被当成货币使用——这正是「败坏」最优雅的形态。</td></tr>
+        <tr><td>且坐亭</td><td>朱怀镜与梅玉琴、李明溪、曾俚郊游时发现的一座石亭，亭上刻着「且坐亭」三字</td><td>全书唯一一个「坐一会儿」的地方。此后三人皆噩梦，结尾朱怀镜独自重访却找不到原先的谷口——那个能让人坐一坐的出口，消失了。</td></tr>
+        <tr><td>生态圈</td><td>书中议论：「围绕权力人物，都会形成一个生态圈，衍生各类物种……」</td><td>把权力结构写成生态环境：不是坏人做了坏事，而是一个圈子里各物种各就其位，圈没了就各自退化、变种、迁徙、绝迹。</td></tr>
+        <tr><td>那张陌生的脸</td><td>结尾。他在且坐亭附近看见一个人，觉得像李明溪，走近却是一张陌生的脸</td><td>最狠的一笔。失踪的朋友回不来了，而「像他」的人到处都是；认不出来，说明认人的那个自己也变了。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">← 左右滑动查看完整表格 →</p>
+
+  <div class="bridge reveal"><b>另外一条暗线</b>：全书的结构本身就是一幅画——留白（negative space）很多。作者不把话说满，也不替人物下判断；真正重要的东西，往往写在吃饭、敬酒、握手的间隙里。</div>
+</section>
+
+<!-- ==================== 06 叙事与手法 ==================== -->
+<section id="s6">
+  <p class="eyebrow reveal">06 &nbsp;/&nbsp; Narrative &amp; Craft</p>
+  <h2 class="reveal">叙事与手法</h2>
+  <p class="kicker reveal">它好在「冷眼旁观」——这句评语是理解全书的钥匙</p>
+  <div class="args">
+    <article class="arg reveal">
+      <span class="ribbon r-plum"></span>
+      <p class="idx">NO. 01</p>
+      <h4>贴着人物写，但不下判断</h4>
+      <p class="en">cold-eyed point of view</p>
+      <dl>
+        <dt>是什么</dt><dd>第三人称，几乎全程贴着朱怀镜的视角与心理写，但叙述者始终不站出来谴责谁、也不宽恕谁。评论者说它「好就好在它的冷眼旁观」。</dd>
+        <dt>效果</dt><dd>读者没有道德安全区——你跟着他的眼睛看，也就会跟着他想。等到他替自己找理由的时候，你会发现自己也差点被说服。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-indigo"></span>
+      <p class="idx">NO. 02</p>
+      <h4>世相图式结构</h4>
+      <p class="en">a scroll, not a ladder</p>
+      <dl>
+        <dt>是什么</dt><dd>推动情节的是一幕幕饭局、家宴、视察、画展，而不是清晰的章节台阶。出版方把它形容为「将一块老怀表冷静地，一点点地拆开，让你看其中的每一个零件」。</dd>
+        <dt>效果</dt><dd>读起来像在展开一幅卷轴：细节极密，情节推进反而不急。代价是节奏偏慢，习惯强驱动的读者前一百页可能会觉得闷。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-teal"></span>
+      <p class="idx">NO. 03</p>
+      <h4>多种话语的并置</h4>
+      <p class="en">voices in collision</p>
+      <dl>
+        <dt>是什么</dt><dd>官方话语、官场社交语、商业用语、江湖话、知识分子话语在书里同台。据论者藏策在《〈国画〉的话语分析》中的分析，这些「声音」多音共鸣，正是小说的颠覆性所在。</dd>
+        <dt>最典型的一处</dt><dd>把词典里的褒义词放在官场语境里重新定价：朴实变成死板，老实变成愚蠢，谦虚变成无能——褒义与贬义的距离，被一句话抹平了。</dd>
+      </dl>
+    </article>
+    <article class="arg reveal">
+      <span class="ribbon r-ochre"></span>
+      <p class="idx">NO. 04</p>
+      <h4>姓名与细节的埋线</h4>
+      <p class="en">names as undertow</p>
+      <dl>
+        <dt>是什么</dt><dd>论者注意到书中名字有讲究：乌县（乌／污）的书记叫张天奇（欺天），为皮市长备宴的餐厅经理叫郝迟（好吃）等。</dd>
+        <dt>我的观察</dt><dd>「怀镜」二字恐怕是全书的点题：他是一面镜子，读者所见多从这面镜子照出；也正因为是镜子而不是璧玉，他才能留在场里——能反光，才进得了那间屋子。（此说部分引自论者解读，采信前请对版本与原文。）</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- ==================== 07 金句与片段 ==================== -->
+<section id="s7">
+  <p class="eyebrow reveal">07 &nbsp;/&nbsp; Lines &amp; Passages</p>
+  <h2 class="reveal">金句与片段</h2>
+  <p class="kicker reveal">引文以公开摘录与论著引用为准，仅一处页码可考</p>
+  <div class="quotes">
+    <blockquote class="q reveal"><p>朴实就是死板，老实就是愚蠢，谦虚就是无能，圆滑就是成熟，虚伪就是老成。</p><p class="src">— 全书性议论，第 405 页（页码据藏策《〈国画〉的话语分析》引用）</p></blockquote>
+    <blockquote class="q reveal"><p>有时候最大的法不是宪法，而是看法。</p><p class="src">— 流传甚广的一句，出处章节待核</p></blockquote>
+    <blockquote class="q reveal"><p>投靠是背叛的开始！</p><p class="src">— 朱怀镜夜里在车上忽然想起的一句，他记不清是名人警句还是自己的灵感</p></blockquote>
+    <blockquote class="q reveal"><p>围绕权力人物，都会形成一个生态圈，衍生各类物种。权力人物一旦失势，生态圈就不复存在了，那些赖以生存的物种就会退化、变种、迁徙、绝迹。其实也没有必要描述得这么复杂，老话一句就够了：树倒猢狲散。</p><p class="src">— 书中议论，出处章节待核</p></blockquote>
+    <blockquote class="q reveal"><p>平生只堪壁上观，千秋不老画中人。</p><p class="src">— 书中句子，出处章节待核</p></blockquote>
+  </div>
+
+  <h3 class="reveal">一段值得抄下来的开头</h3>
+  <p class="reveal">「画家李明溪看球赛的时候突然大笑起来，怎么也止不住。朱怀镜以为他疯了。平时李明溪在朱怀镜眼里跟疯子也没什么两样。」（出版方公布的精彩书摘）——全书开头就埋好了结局：这笑声后来真的成了「疯」，而全书里唯一没被时代画进去的人，恰恰是那个最像疯子的人。</p>
+
+  <h3 class="reveal">作者自己的话</h3>
+  <p class="reveal">王跃文在本书后记里写：「我原本是一个理想主义者，可现实逐渐让我明白，理想主义是最容易滑向颓废主义的……我既不想颓废，也不愿麻木，就只有批判。」（转引自藏策论文）他也常说，自己写的不是什么官场小说，写的是人——读者不妨把这两句话放在一起读：所谓「批判」，批判的对象其实是人在现实逻辑面前的顺从。</p>
+</section>
+
+<!-- ==================== 08 我的感受与联想 ==================== -->
+<section id="s8">
+  <p class="eyebrow reveal">08 &nbsp;/&nbsp; Reader's Notes</p>
+  <h2 class="reveal">我的感受与联想</h2>
+  <p class="kicker reveal">以下全部是读者解读，与作者主张无关</p>
+
+  <div class="crit reveal">
+    <span class="tagline-mini t-plum">情绪线</span>
+    <h4>前半程发闷，后半程发凉</h4>
+    <p>小说前三分之一几乎没有「大事」，全是饭局和来回周旋，容易读得有点不耐烦。真正让人坐直的是中途开始：你忽然发现这个人的标准线已经悄悄往后挪了好几格，而他每次挪动都有一整套说得通的理由。</p>
+    <div class="mine"><b>我的理解：</b>这本书的恐怖感不来自腐败本身，而来自「合理性」。朱怀镜每一次妥协都是当时情境下最体面的选择；把它们串起来，就是一个人的整体换脸。所以读完不是愤怒，是凉——因为你会发现自己在生活里也做过同样的小选择。</div>
+  </div>
+
+  <div class="crit reveal">
+    <span class="tagline-mini t-indigo">对读</span>
+    <h4>和《沧浪之水》《儒林外史》放在一起</h4>
+    <p>出版方把《国画》和《儒林外史》对读，说两者都刻画了一个真实官场里「大大小小无数官员那种矛盾、扭曲、彷徨而无地自由的人格心理行为」，而《国画》没有前者的片断与油滑，因此有一种「国镜」的力量。同题材的《沧浪之水》（阎真）则更偏内心独白与价值观辩论。</p>
+    <div class="mine"><b>我的理解：</b>《国画》的长处在于「不给答案」——它不写一个清官逆流而上，也不写一个坏人终得报应；它只写系统怎么运转，以及一个人在系统里怎么运转自己。用这种方式写现实，比愤怒更难，也更持久。</div>
+  </div>
+
+  <div class="crit reveal">
+    <span class="tagline-mini t-red">一个提醒</span>
+    <h4>被当成「职场入门教材」这件事，本身值得警惕</h4>
+    <p>资料显示，确有不少初入官场、职场的年轻人拿这部书当入门教材（出版方语）。作者本人则明确不认同「官场小说」这个标签，强调他写的是人。</p>
+    <div class="mine"><b>我的理解：</b>把这本书读成操作手册，是把它从悲剧读成了攻略，等于替它最想批评的东西做广告。它更适合当一面镜子照自己：如果你在某一个饭局上，忽然觉得书里那些话「说得挺对」，那一刻才值得停下来想一想。</div>
+  </div>
+</section>
+
+<!-- ==================== 09 延伸阅读 ==================== -->
+<section id="s9">
+  <p class="eyebrow reveal">09 &nbsp;/&nbsp; Further Reading</p>
+  <h2 class="reveal">延伸阅读</h2>
+  <p class="kicker reveal">同一母题的五本书，从续写到古典对读</p>
+  <div class="tscroll reveal">
+    <table>
+      <thead><tr><th>书</th><th>作者</th><th>一句推荐理由</th></tr></thead>
+      <tbody>
+        <tr><td>梅次故事</td><td>王跃文</td><td>朱怀镜故事的延续（他正是被安排到「梅次地区」任职）。想看他出走荆都之后的境况，读这本。<strong>情节细节待核。</strong></td></tr>
+        <tr><td>大清相国</td><td>王跃文</td><td>作者笔下另一种可能：清代名臣陈廷敬式的清官。与《国画》对照，能看到作者心里那个「理想官员」长什么样。</td></tr>
+        <tr><td>沧浪之水</td><td>阎真</td><td>同样是读书人在体制内被现实重塑的故事，但更偏向独白与价值观辩论，可与《国画》互为另一种写法。</td></tr>
+        <tr><td>儒林外史</td><td>吴敬梓</td><td>出版方自己拿它来对读：同样是给一群读书人画像，同样不靠情节，靠一个个场景堆出荒谬感。</td></tr>
+        <tr><td>二号首长</td><td>黄晓阳</td><td>更晚近的官场小说样本，秘书视角、节奏更快。读它能直观看到这一类写作在二十年间如何变化。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">← 左右滑动查看完整表格 →</p>
+</section>
+
+<!-- ==================== 10 适合谁读 ==================== -->
+<section id="s10">
+  <p class="eyebrow reveal">10 &nbsp;/&nbsp; Who Should Read</p>
+  <h2 class="reveal">适合谁读</h2>
+  <p class="kicker reveal">推荐度与阅读门槛</p>
+  <div class="who-grid">
+    <div class="who reveal">
+      <span class="tag t-plum">强烈推荐</span>
+      <h4>想理解组织运行逻辑的人</h4>
+      <p>它不教方法，但它把「关系网如何运作、一个人如何被评估、权力为什么能折算成人情」写成了可观察的细节。比任何职场方法论都更接近现场的湿度。</p>
+    </div>
+    <div class="who reveal">
+      <span class="tag t-indigo">强烈推荐</span>
+      <h4>喜欢冷静克制叙事的文学读者</h4>
+      <p>没有金句堆砌，没有抒情段落，叙述者始终退在人后面。这种「冷眼旁观」在中文当代长篇里并不常见，值得专门去体会。</p>
+    </div>
+    <div class="who reveal">
+      <span class="tag t-ochre">可以读</span>
+      <h4>正在两难里的体制内读者</h4>
+      <p>它写的就是这种两难，而且不提供答案。如果读的时候觉得「太真实了」，那大概正是读它的意义所在。</p>
+    </div>
+    <div class="who reveal">
+      <span class="tag t-red">不建议</span>
+      <h4>想找爽文或励志书的人</h4>
+      <p>全书没有一个让人痛快的人物：好人要么疯、要么走、要么闭嘴，主角的翻身靠的是一本账。要励志，别看这本。</p>
+    </div>
+  </div>
+  <div class="caution reveal"><b>阅读门槛与提醒：</b>页面未指定阅读场景，本页按默认「自我提升」组织，因此「我的感受与联想」一节偏向现实对照而非文学赏析。书中大量细节依赖 1990 年代中后期的中国语境（分房、征用土地、交易会等），需要一点背景知识才能读出讽刺的层次；另因不同版本作者有修订，引文与页码请以你手上的版本为准。最后：把这本书当「操作手册」读，会严重偏离它的本意。</div>
+</section>
+
+  </div><!-- /content -->
+</div><!-- /layout -->
+
+<button id="tocBtn" hidden aria-label="打开目录">☰ 目录</button>
+<div id="tocBack"></div>
+
+<footer>
+  <p class="fl">❧</p>
+  <p>国画 读书笔记 &nbsp;·&nbsp; 王跃文，<em>Chinese Painting</em> (1999)</p>
+  <p style="margin-top:.4rem;">按「02 文学小说」模板生成 &nbsp;·&nbsp; 文中标「我的理解」「我的判词」处为读者解读，不代表作者主张；引文以公开摘录与论著引用为准，页码与版本待核</p>
+</footer>
+
+<script>
+(function(){
+  /* ---------- 阅读进度条 ---------- */
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0) + '%';
+  }
+
+  /* ---------- 移动端目录抽屉 ---------- */
+  var toc = document.getElementById('toc');
+  var btn = document.getElementById('tocBtn');
+  var back = document.getElementById('tocBack');
+  if (btn) {
+    btn.removeAttribute('hidden');
+    function close(){ document.body.classList.remove('toc-open'); }
+    btn.addEventListener('click', function(){ document.body.classList.toggle('toc-open'); });
+    back.addEventListener('click', close);
+    toc.addEventListener('click', function(e){ if (e.target.tagName === 'A') close(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  }
+
+  /* ---------- 当前章节高亮 ---------- */
+  var links = [].slice.call(toc.querySelectorAll('a[href^="#"]'));
+  var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); })
+                     .filter(function(el){ return !!el; });
+  function setActive(id){
+    links.forEach(function(a){
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', on);
+      if (on){
+        var sub = a.parentElement.parentElement;
+        if (sub && sub.classList.contains('sub')){
+          var parentA = sub.previousElementSibling;
+          if (parentA && parentA.tagName === 'A') parentA.classList.add('active');
+        }
+      }
+    });
+  }
+  function pickByPos(){
+    var top = -1, pick = null;
+    targets.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top <= 120 && r.top > top){ top = r.top; pick = el.id; }
+    });
+    if (pick) setActive(pick);
+  }
+  if ('IntersectionObserver' in window){
+    var seen = {};
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ seen[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+      var best = null, bestRatio = 0;
+      Object.keys(seen).forEach(function(id){ if (seen[id] > bestRatio){ bestRatio = seen[id]; best = id; } });
+      if (best){ setActive(best); return; }
+      pickByPos();
+    }, {rootMargin:'-10% 0px -55% 0px', threshold:[0, .15, .4, .75, 1]});
+    targets.forEach(function(el){ io.observe(el); });
+  } else {
+    window.addEventListener('scroll', pickByPos, {passive:true});
+  }
+
+  /* ---------- 剧透折叠区：展开时进入可视区（可选体验优化） ---------- */
+  var fold = document.getElementById('s3b');
+  if (fold) {
+    fold.addEventListener('toggle', function(){
+      if (fold.open) fold.classList.add('in');
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ---------- 入场动画 ---------- */
+  var items = [].slice.call(document.querySelectorAll('.reveal'));
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  document.documentElement.classList.add('reveal-ready');
+  var io2 = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io2.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+  items.forEach(function(el, i){
+    el.style.transitionDelay = (Math.min(i % 5, 4) * 60) + 'ms';
+    io2.observe(el);
+  });
+})();
+</script>
+
+<script>
+/* __TOC_SMOOTH_SCROLL__ 跨浏览器页内锚点滚动（兼容 QQ 浏览器 file:// 下原生 hash 跳转失效） */
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+
+</body>
+</html>
