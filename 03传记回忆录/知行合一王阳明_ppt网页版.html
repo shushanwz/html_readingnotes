@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  读书笔记 · PPT 翻页阅读页
+  ------------------------------------------------------------
+  书名：《知行合一王阳明》（度阴山 著 · 江苏凤凰文艺出版社 2021 单行本）
+  主类：03 传记回忆录（赭石 #a9762a + 苔绿 #6b8a3c）
+  处方：书型 T3 人物/传记 · 主类 03 传记回忆录 · 短 · 轴B+轴C（T3 以轴C替换轴A）
+        深化页在 P6（轴C 人生时间线 · .cline）、P12（轴B 视角矩阵 · .lens）
+  页数：17 页（封面 1 + 目录总览 1 + 内容 14 + 结语 1）；关键概念卡 8 张（不单设概念解释页）
+  封面视觉：明代书院墨迹 + 竹影（纯 CSS 多层渐变，无外部资源）
+  提醒：本书是通俗演绎、以讲故事为主，不是学术考证；涉及史实细节以
+        《明史》《王阳明年谱》《传习录》原文为准，页面内已就三处争议两说并陈。
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《知行合一王阳明》· PPT 阅读笔记</title>
+<meta name="description" content="度阴山《知行合一王阳明》PPT 翻页读书笔记">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* 03 传记回忆录：赭石 + 苔绿 */
+  --main:#a9762a; --accent:#6b8a3c;
+  --burgundy:#8a3a3a; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#6b8a3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.9;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{ /* 纸纤维噪点 */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+/* ============ 无 JS 降级：页面退化为普通纵向文档 ============ */
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+.js-only{display:none;}
+html.js .js-only{display:block;}
+
+/* ==================== 幻灯容器 ==================== */
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(40px,5.4vh,64px) clamp(22px,5vw,72px) clamp(70px,9vh,96px);
+  overflow:hidden;isolation:isolate;
+  border-bottom:1px solid var(--rule);
+}
+/* 正文区：默认一屏放下；万一内容略高，此区可独立细滚，绝不裁切文字 */
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:thin;}
+.s-body > *:last-child{margin-bottom:.5rem;}
+
+/* ==================== 页头（kicker + 标题） ==================== */
+.s-head{flex:0 0 auto;margin-bottom:clamp(14px,2.4vh,26px);}
+.kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 .55rem;
+  font-family:var(--serif-en);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:34px;height:1px;background:var(--main);opacity:.6;}
+.kicker b{color:var(--main);font-weight:600;letter-spacing:.12em;text-transform:none;}
+.s-head h2{margin:0;font-size:clamp(1.5rem,3.2vw + 1.1vh,2.4rem);font-weight:600;line-height:1.3;letter-spacing:.03em;color:var(--ink);}
+.s-head h2 em{font-style:normal;color:var(--accent);}
+.s-sub{margin:.5rem 0 0;color:var(--ink-soft);font-size:clamp(.82rem,1vw + .9vh,.95rem);}
+
+/* ==================== 封面页 ==================== */
+.slide.cover{padding:0;border-bottom:none;}
+/* 封面主视觉：明代书院墨迹 + 竹影（赭石墙 / 苔绿竹影 / 墨晕 / 宣纸竖纹） */
+.s-art{position:absolute;inset:0;background-color:#443219;
+  background-image:
+    repeating-linear-gradient(88deg, rgba(131,166,76,.34) 0 7px, rgba(0,0,0,0) 7px 46px, rgba(74,100,44,.24) 46px 54px, rgba(0,0,0,0) 54px 104px),
+    repeating-linear-gradient(91.5deg, rgba(99,130,58,.18) 0 4px, rgba(0,0,0,0) 4px 31px, rgba(58,80,36,.14) 31px 36px, rgba(0,0,0,0) 36px 74px),
+    repeating-linear-gradient(1.6deg, rgba(10,8,3,.36) 0 2px, rgba(0,0,0,0) 2px 54px),
+    repeating-linear-gradient(118deg, rgba(92,120,54,.16) 0 3px, rgba(0,0,0,0) 3px 23px, rgba(0,0,0,0) 23px 44px),
+    radial-gradient(46% 40% at 22% 20%, rgba(228,186,106,.32), transparent 66%),
+    radial-gradient(62% 48% at 86% 88%, rgba(162,128,72,.20), transparent 62%),
+    repeating-linear-gradient(90deg, rgba(255,226,170,.055) 0 1px, rgba(0,0,0,0) 1px 50px),
+    linear-gradient(180deg,#513e23,#261b0e);
+  filter:saturate(1.12) blur(.35px);transform:scale(1.04);z-index:-3;}
+.cover .beam{position:absolute;inset:0;z-index:-2;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 18% 8%,rgba(255,226,168,.30),transparent 62%),
+             radial-gradient(90% 70% at 82% 96%,rgba(255,206,140,.16),transparent 60%);}
+.cover .scrim{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(20,14,9,.96) 0%,rgba(24,17,11,.86) 30%,rgba(30,21,13,.60) 55%,rgba(38,27,17,.36) 76%,rgba(44,32,20,.50) 100%),
+             linear-gradient(to right,rgba(16,11,7,.72) 0%,rgba(16,11,7,.28) 55%,rgba(16,11,7,.62) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 220px rgba(0,0,0,.72);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;padding:clamp(48px,9vh,110px) clamp(22px,5vw,72px) clamp(46px,8vh,96px);color:#f6ecd9;}
+.cover .kicker{color:rgba(246,236,217,.7);justify-content:flex-start;}
+.cover .kicker::before{background:var(--accent);}
+.cover h1{font-size:clamp(1.9rem,6.2vw + 2.2vh,4.2rem);line-height:1.16;font-weight:600;margin:.6rem 0 0;letter-spacing:.05em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.cover h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.72rem,1.5vw + .6vh,1rem);letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:rgba(246,236,217,.72);margin-top:1.1rem;text-shadow:none;}
+.cover .byline{font-size:clamp(.92rem,1.8vw + 1vh,1.14rem);color:rgba(246,236,217,.9);margin:1rem 0 0;letter-spacing:.06em;}
+.cover .divider{width:82px;height:2px;margin:1.8rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(107,138,60,.15));}
+.cover .tagline{font-size:clamp(.92rem,1.8vw + 1vh,1.06rem);color:rgba(246,236,217,.84);max-width:46ch;margin:0;line-height:1.95;}
+.cover-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem;}
+.chip{font-size:.76rem;letter-spacing:.1em;padding:.34rem .82rem;border:1px solid rgba(246,236,217,.34);border-radius:999px;color:rgba(246,236,217,.88);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(169,118,42,.88);border-color:rgba(169,118,42,.95);color:#fff8ec;}
+.cover-hint{position:absolute;left:0;right:0;bottom:clamp(12px,2.6vh,22px);z-index:4;display:flex;justify-content:center;gap:.6rem;align-items:center;
+  font-family:var(--serif-en);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,236,217,.6);}
+.cover-hint i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ==================== 目录总览页 ==================== */
+.toc-intro{margin:0 0 clamp(12px,2vh,20px);color:var(--ink-soft);font-size:clamp(.84rem,1vw + .9vh,.96rem);}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.toc-tile{position:relative;text-align:left;cursor:pointer;font-family:var(--serif);
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);
+  padding:clamp(10px,1.9vh,16px) clamp(12px,1.6vw,18px) clamp(10px,1.9vh,16px) clamp(40px,4vw,52px);
+  box-shadow:var(--shadow-1);color:var(--ink);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
+.toc-tile:hover{border-color:var(--main);transform:translateY(-2px);box-shadow:var(--shadow-2);}
+.toc-tile .num{position:absolute;left:clamp(10px,1.6vw,16px);top:50%;transform:translateY(-50%);
+  font-family:var(--serif-en);font-size:clamp(.8rem,1.6vw,1.05rem);color:var(--accent);font-weight:600;}
+.toc-tile .t{font-size:clamp(.95rem,1.6vw + .8vh,1.08rem);font-weight:600;margin:0 0 .15rem;letter-spacing:.03em;}
+.toc-tile .d{font-size:clamp(.72rem,.9vw + .7vh,.8rem);color:var(--ink-soft);line-height:1.55;margin:0;}
+.toc-tile .go{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--rule);font-size:1.05rem;transition:color .18s ease,transform .18s ease;}
+.toc-tile:hover .go{color:var(--main);transform:translate(3px,-50%);}
+
+/* ==================== 通用版式 ==================== */
+.lead{font-size:clamp(1.02rem,1.6vw + 1.3vh,1.24rem);color:var(--ink);line-height:1.95;margin:0 0 1rem;max-width:64ch;}
+.lead b,.tick b,.card b,.p b{color:var(--main);font-weight:600;}
+.muted{color:var(--ink-soft);}
+.small{font-size:clamp(.76rem,.95vw + .7vh,.85rem);line-height:1.75;color:var(--ink-soft);}
+p{margin:.35rem 0;}
+a{color:var(--main);}
+
+.grid{display:grid;gap:clamp(10px,1.8vh,16px);align-items:stretch;}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+
+.card{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(12px,2.4vh,20px) clamp(13px,1.8vw,20px);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:.3rem;}
+.card h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);line-height:1.5;letter-spacing:.02em;}
+.card .c-en{font-family:var(--serif-en);font-size:clamp(.62rem,.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 .1rem;}
+.card p{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;margin:.1rem 0;}
+.card .b{font-size:clamp(.7rem,.9vw + .65vh,.8rem);color:var(--ink-soft);border-top:1px dashed var(--rule-soft);padding-top:.5rem;margin-top:.35rem;line-height:1.7;}
+/* 关键概念卡 · 解释增强：一句话讲明白（高亮条）/ 举个例子 */
+.card .say{font-size:clamp(.76rem,.95vw + .7vh,.88rem);line-height:1.75;color:var(--ink);font-weight:600;
+  background:linear-gradient(90deg,rgba(169,118,42,.11),rgba(169,118,42,.02));border-left:2px solid var(--accent);
+  border-radius:0 2px 2px 0;padding:.4rem .6rem;margin:.15rem 0;}
+.card .eg{font-size:clamp(.74rem,.92vw + .68vh,.86rem);line-height:1.75;color:var(--ink-soft);margin:.1rem 0;}
+.card .eg b{color:var(--ink);font-weight:600;}
+.card strong{color:var(--main);}
+/* 书签色带：卡片右上角燕尾小标（用颜色类或 style 指定色） */
+.ribbon{position:absolute;top:0;right:clamp(10px,1.6vw,16px);
+  font-size:.62rem;letter-spacing:.14em;padding:.32rem .72rem .3rem;color:#fdf6ea;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);}
+.ribbon.c-main{background:var(--main);} .ribbon.c-acc{background:var(--accent);}
+.ribbon.c-teal{background:var(--teal);} .ribbon.c-indigo{background:var(--indigo);}
+.ribbon.c-plum{background:var(--plum);} .ribbon.c-moss{background:var(--moss);}
+
+/* 双栏对照（系统 1 / 系统 2、论点 vs 反方 等） */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(12px,2vh,18px);}
+.dcol{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.6vh,20px);box-shadow:var(--shadow-1);}
+.dcol .dh{display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem;}
+.dcol .dh .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+.dcol h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);}
+.dcol ul{margin:.2rem 0 0;padding:0;list-style:none;}
+.dcol li{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;padding:.24rem 0 .24rem 1.2rem;position:relative;color:var(--ink-soft);}
+.dcol li::before{content:"·";position:absolute;left:.2rem;color:var(--accent);font-weight:700;}
+.dcol li b{color:var(--ink);}
+
+/* 表格（宽表请用 .twrap 包裹，窄屏内可左右滑动） */
+.twrap{position:relative;overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);scrollbar-width:thin;}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:clamp(.76rem,.95vw + .7vh,.86rem);}
+.tbl th{background:color-mix(in srgb,var(--main) 9%,var(--paper-2));color:var(--ink);font-weight:600;text-align:left;
+  padding:clamp(.5rem,.8vh,.68rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule);white-space:nowrap;letter-spacing:.04em;}
+.tbl td{padding:clamp(.48rem,.75vh,.62rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-soft);line-height:1.65;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td b,.tbl td strong{color:var(--ink);}
+.tbl tr:nth-child(even) td{background:rgba(169,118,42,.02);}
+.table-hint{display:none;}
+@media (max-width:600px){.table-hint{display:block;text-align:right;font-size:.68rem;color:var(--ink-faint);letter-spacing:.08em;margin:.3rem 0 0;}}
+
+/* 金句整页 */
+.quote-slide{justify-content:center;text-align:center;padding:clamp(40px,8vh,80px) clamp(24px,8vw,120px);}
+.q-mark{font-family:var(--serif-en);font-size:clamp(2rem,6vw,4rem);color:var(--accent);line-height:.5;margin:0 0 1.2rem;display:block;}
+.quote-slide blockquote{margin:0;font-size:clamp(1.25rem,2.6vw + 2.2vh,2rem);line-height:1.9;letter-spacing:.04em;color:var(--ink);max-width:30ch;margin-inline:auto;text-wrap:balance;}
+.quote-slide blockquote::before{content:"“";}
+.quote-slide blockquote::after{content:"”";}
+.quote-src{margin-top:2rem;color:var(--ink-faint);font-size:clamp(.74rem,1vw + .7vh,.86rem);letter-spacing:.18em;}
+.quote-src::before{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:.9rem auto;}
+
+/* 流程/脉络：横向步骤链 */
+.flow{display:grid;gap:clamp(8px,1.4vh,12px);}
+.flow-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+.flow-5{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));}
+.fl-step{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.7vh,14px) clamp(10px,1.4vw,14px);box-shadow:var(--shadow-1);}
+.fl-step .n{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--accent);letter-spacing:.18em;display:block;margin-bottom:.15rem;}
+.fl-step h5{margin:0 0 .2rem;font-size:clamp(.88rem,1.4vw + .7vh,1rem);letter-spacing:.02em;}
+.fl-step p{margin:0;font-size:clamp(.72rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 「作者主张 / 我的理解」区分块 */
+.mine{background:color-mix(in srgb,var(--indigo) 8%,var(--paper-2));border:1px solid color-mix(in srgb,var(--indigo) 32%,var(--rule));border-left:3px solid var(--indigo);}
+.mine .m-h{display:flex;align-items:center;gap:.5rem;font-size:.76rem;letter-spacing:.14em;color:var(--indigo);margin:0 0 .3rem;}
+.mine .m-h::before{content:"◎";}
+.mine p{font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;color:var(--ink-soft);}
+.mine p b{color:var(--indigo);}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:.4rem 0;color:var(--ink-soft);font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;}
+.note b{color:var(--accent);}
+
+/* 行动清单 */
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.ticks li{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px) clamp(10px,1.9vh,15px) clamp(40px,4vw,46px);box-shadow:var(--shadow-1);}
+.ticks .i{position:absolute;left:clamp(9px,1.4vw,13px);top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;font-family:var(--serif-en);}
+.ticks .t{font-size:clamp(.92rem,1.5vw + .8vh,1.05rem);font-weight:600;margin:0 0 .1rem;color:var(--ink);}
+.ticks .t b{color:var(--main);}
+.ticks .d{font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;margin:0;}
+.ticks .d::before{content:"→ 做法：";color:var(--main);}
+
+/* 人群 / 标签分布 */
+.who{display:grid;gap:clamp(8px,1.4vh,12px);grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));}
+.who .w{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px);box-shadow:var(--shadow-1);}
+.who .w .emoji{font-size:1.1rem;margin-right:.4rem;}
+.who .w .nm{font-weight:600;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.who .w p{margin:.15rem 0 0;font-size:clamp(.73rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 结语页 */
+.end{justify-content:center;text-align:center;}
+.end .big{font-size:clamp(1.5rem,3.4vw + 2.4vh,2.6rem);font-weight:600;margin:1rem 0 0;}
+.end p{color:var(--ink-soft);max-width:46ch;margin:1rem auto 0;font-size:clamp(.9rem,1.2vw + 1vh,1.05rem);}
+.end-ribbon{display:inline-block;color:#fff;font-size:.74rem;letter-spacing:.3em;padding:.5rem 1.2rem .46rem;background:var(--main);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);}
+
+/* ==================== 左侧 sticky 目录 ==================== */
+:root{--tocw:min(212px,20vw);}
+.toc-side{position:fixed;left:clamp(8px,1.2vw,16px);top:50%;transform:translateY(-50%);z-index:60;
+  width:var(--tocw);max-height:min(66vh,560px);overflow-y:auto;scrollbar-width:thin;
+  background:rgba(251,246,236,.88);border:1px solid var(--rule-soft);border-radius:8px;
+  padding:12px 8px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);
+  font-size:clamp(.74rem,.85vw,.84rem);transition:opacity .28s ease,transform .28s ease;}
+body.on-cover .toc-side{opacity:0;transform:translate(calc(-1 * var(--tocw) / 4 - 10px),-50%);pointer-events:none;}
+.toc-side-title{margin:2px 6px 8px;font-family:var(--serif-en);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink-faint);display:flex;align-items:center;gap:.45rem;}
+.toc-side-title::before{content:"";width:16px;height:1px;background:var(--main);opacity:.55;}
+.ts-chap{margin:0 0 2px;}
+.ts-item{display:flex;align-items:baseline;gap:.45rem;text-decoration:none;color:var(--ink-soft);
+  padding:.22rem .5rem .22rem .7rem;border-left:2px solid transparent;border-radius:0 3px 3px 0;line-height:1.55;cursor:pointer;transition:all .15s ease;}
+.ts-item:hover{color:var(--main);background:rgba(169,118,42,.05);}
+.ts-item .no{font-family:var(--serif-en);font-size:.64rem;color:var(--ink-faint);letter-spacing:.05em;flex:0 0 auto;}
+.ts-item.l1{font-weight:600;}
+.ts-item.l2{padding-left:1.4rem;font-size:clamp(.68rem,.78vw,.78rem);color:var(--ink-faint);}
+.ts-chap.on > .ts-item.l1,.ts-item.active{color:var(--main);border-left-color:var(--main);background:rgba(169,118,42,.07);}
+.ts-item.active{font-weight:600;}
+/* 显示目录时正文左移避免遮挡（封面首页不位移） */
+@media (min-width:1180px){
+  html.js .slide:not(.cover){padding-left:calc(clamp(22px,5vw,72px) + var(--tocw) + 26px);}
+}
+@media (max-width:1179px){html.js .toc-side{display:none;}}
+
+/* ==================== 深化页组件（处方要求才用） ==================== */
+/* 轴A 深度阶梯 */
+.ladder{display:grid;gap:clamp(8px,1.4vh,12px);}
+.ld-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,1.6vw,16px);align-items:baseline;
+  background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.ld-no{font-family:var(--serif-en);font-size:clamp(.68rem,.85vw,.8rem);letter-spacing:.16em;color:var(--main);white-space:nowrap;padding-top:.2rem;}
+.ld-row h4{margin:0 0 .1rem;font-size:clamp(.92rem,1.4vw + .8vh,1.05rem);}
+.ld-row p{margin:0;font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;}
+.ld-row .q{display:block;color:var(--ink-faint);font-size:clamp(.68rem,.85vw + .5vh,.76rem);margin-top:.1rem;}
+/* 轴B 视角矩阵 */
+.lens{display:grid;gap:clamp(10px,1.6vh,14px);grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));}
+.ln{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.2vh,18px);box-shadow:var(--shadow-1);}
+.ln .who{font-family:var(--serif-en);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:.3rem;}
+.ln h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.ln p{margin:0;font-size:clamp(.75rem,.95vw + .68vh,.84rem);line-height:1.8;color:var(--ink-soft);}
+.ln .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:.35rem;vertical-align:0;}
+/* 轴C 纵向时间线 */
+.cline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:clamp(8px,1.4vh,12px);}
+.cl-row{background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:var(--radius);padding:clamp(9px,1.7vh,14px);box-shadow:var(--shadow-1);}
+.cl-row .y{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--main);letter-spacing:.08em;display:block;margin-bottom:.2rem;}
+.cl-row h5{margin:0 0 .15rem;font-size:clamp(.86rem,1.3vw + .7vh,.98rem);}
+.cl-row p{margin:0;font-size:clamp(.7rem,.9vw + .64vh,.8rem);color:var(--ink-soft);line-height:1.7;}
+/* 轴D 横向对照 */
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.cmp{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(10px,1.9vh,15px);box-shadow:var(--shadow-1);}
+.cmp h4{margin:0 0 .3rem;font-size:clamp(.92rem,1.4vw + .7vh,1.02rem);}
+.cmp p{margin:0;font-size:clamp(.74rem,.9vw + .66vh,.84rem);color:var(--ink-soft);line-height:1.75;}
+/* 轴E 自测 / 反读 / 概念徽标 */
+.quiz{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.quiz li{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.quiz .qno{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:.15rem;}
+.quiz p{margin:0;font-size:clamp(.78rem,1vw + .72vh,.88rem);color:var(--ink);line-height:1.8;}
+.quiz .blank{display:block;margin-top:.5rem;color:var(--ink-faint);font-size:clamp(.7rem,.9vw,.8rem);letter-spacing:.08em;}
+.rebut{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.rebut .rd{border-radius:var(--radius);padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);border:1px solid var(--rule);}
+.rebut .rd h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.rebut .rd p{margin:0;font-size:clamp(.74rem,.92vw + .66vh,.84rem);line-height:1.78;color:var(--ink-soft);}
+.rebut .rd.vs{background:color-mix(in srgb,var(--plum) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--plum) 30%,var(--rule));}
+.rebut .rd.back{background:color-mix(in srgb,var(--teal) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--teal) 30%,var(--rule));}
+.mk{display:inline-block;font-size:.62rem;letter-spacing:.08em;padding:.12rem .55rem;border-radius:999px;margin-right:.4rem;vertical-align:.12rem;}
+.mk.drv{background:var(--teal);color:#f2fbf8;}
+.mk.rej{background:var(--plum);color:#faf2f6;}
+.mk.rel{background:var(--accent);color:#fdf6ea;}
+
+/* ==================== 全局悬浮装饰 ==================== */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:80;}
+#brand{position:fixed;top:clamp(12px,2vh,20px);left:clamp(14px,2.4vw,26px);z-index:70;display:flex;align-items:center;gap:.55rem;
+  font-size:.78rem;letter-spacing:.16em;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--rule);
+  padding:.4rem .9rem;border-radius:999px;box-shadow:var(--shadow-1);max-width:min(46vw,420px);}
+#brand i{width:7px;height:7px;border-radius:50%;background:var(--main);flex:0 0 auto;}
+#brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#dots{position:fixed;right:clamp(10px,1.6vw,18px);top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:9px;padding:10px 6px;background:rgba(251,246,236,.82);border:1px solid var(--rule-soft);border-radius:999px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);}
+#dots button{width:8px;height:8px;border-radius:999px;border:1px solid var(--rule);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;position:relative;}
+#dots button:hover{background:var(--rule);}
+#dots button.active{background:var(--main);border-color:var(--main);height:20px;}
+#navbtns{position:fixed;right:clamp(10px,1.6vw,18px);bottom:clamp(12px,2.4vh,22px);z-index:70;display:flex;align-items:center;gap:.4rem;}
+#navbtns button{width:clamp(34px,4.4vh,42px);height:clamp(34px,4.4vh,42px);border-radius:50%;border:1px solid var(--rule);
+  background:var(--paper-2);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow-1);line-height:1;transition:all .18s ease;font-family:var(--serif);}
+#navbtns button:hover{background:var(--main);color:#fdf6ea;border-color:var(--main);}
+#counter{position:fixed;right:clamp(14px,2.6vw,30px);bottom:clamp(58px,8vh,72px);z-index:70;text-align:right;
+  font-family:var(--serif-en);font-size:clamp(.78rem,1.4vw,.95rem);letter-spacing:.18em;color:var(--ink-soft);background:rgba(251,246,236,.85);border:1px solid var(--rule-soft);border-radius:999px;padding:.35rem .95rem;box-shadow:var(--shadow-1);}
+#counter b{color:var(--main);font-weight:600;}
+#hint{position:fixed;left:clamp(14px,2.4vw,26px);bottom:clamp(12px,2.4vh,22px);z-index:70;font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);}
+#hint kbd{font-family:var(--serif-en);border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 .32rem;background:var(--paper-2);font-size:.66rem;}
+@media (max-width:720px){
+  #dots{display:none;}
+  #brand{display:none;}
+  #hint{display:none;}
+}
+
+/* 横屏矮屏：收紧纵向留白，保证内容一屏 */
+@media (max-height:560px){
+  .slide{padding-top:clamp(26px,4vh,44px);padding-bottom:clamp(52px,10vh,72px);}
+  .s-head{margin-bottom:10px;}
+  #counter{bottom:46px;}
+}
+
+/* 尊重减弱动效 */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;animation:none!important;transition:none!important;}
+}
+
+/* ==================== 打印 / 导出 PDF ==================== */
+@media print{
+  @page{margin:15mm;}
+  body{background:#fff!important;}
+  body::after{display:none!important;}
+  html.js body{height:auto;overflow:visible;}
+  html.js #deck{height:auto;overflow:visible;scroll-snap-type:none;}
+  html.js .slide{height:auto;min-height:0;}
+  .slide{break-after:page;border-bottom:none;padding:0 0 4mm;overflow:visible;}
+  .s-body{overflow:visible;justify-content:flex-start;}
+  .js-only{display:none!important;}
+  .cover{padding:0 0 6mm;}
+  .s-art,.cover .beam,.cover .scrim,.cover .vig,.cover-hint{display:none!important;}
+  .cover-inner{color:var(--ink);padding:0;margin:0;}
+  .cover .kicker,.cover-inner .kicker,.cover h1 small,.cover .byline,.cover .tagline,.cover .chip{color:var(--ink-soft);border-color:var(--rule);}
+  .cover h1{color:var(--ink);font-size:24pt;text-shadow:none;}
+  .cover .chip{background:transparent;}
+  .cover .chip.ink{background:var(--main);color:#fff;}
+  #progress,#dots,#tocSide,#navbtns,#counter,#brand,#hint{display:none!important;}
+  .card,.dcol,.fl-step,.ticks li,.who .w,.toc-tile,.ld-row,.ln,.cl-row,.cmp,.quiz li,.rebut .rd{box-shadow:none;break-inside:avoid;}
+  .s-head,.h2,h2,h3,h4,h5{break-after:avoid;}
+  table.tbl{min-width:0;font-size:9.5pt;}
+  .tbl th,.tbl td{padding:2mm 2.5mm;}
+  .twrap{overflow:visible;border:none;background:none;box-shadow:none;}
+  .grid,.duo,.flow,.ticks,.who,.ladder,.lens,.cline,.compare,.quiz,.rebut{display:block;}
+  .grid>*,.duo>*,.flow>*,.ticks>li,.who>*,.cols-2>*,.cols-3>*,.cols-4>*,.ld-row,.ln,.cl-row,.cmp,.quiz>li,.rebut .rd{margin:0 0 2.5mm;}
+  .quote-slide{text-align:left;padding:4mm 0;}
+  .quote-slide blockquote{max-width:none;font-size:14pt;}
+  .quote-src{text-align:left;}
+  .quote-src::before{margin:.8rem 0;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#666;word-break:break-all;}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div id="deck">
+
+  <!-- ========== P1 · 封面 ========== -->
+  <section class="slide cover" id="s-cover" aria-label="封面">
+    <div class="s-art"></div><div class="beam"></div><div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker">传记 · 回忆录 · READING NOTES</p>
+      <h1>知行合一王阳明
+        <small>Wang Yangming, 1472&mdash;1529</small>
+      </h1>
+      <p class="byline">度阴山 著 &nbsp;·&nbsp; 江苏凤凰文艺出版社 2021 年单行本</p>
+      <div class="divider"></div>
+      <p class="tagline">一个被贬到绝境的人，如何把「心学」从道理做成事功。</p>
+      <div class="cover-chips">
+        <span class="chip ink">人物传记</span><span class="chip">心学</span>
+        <span class="chip">明代</span><span class="chip">事上磨练</span>
+      </div>
+    </div>
+    <div class="cover-hint"><i></i>滚动继续 · Scroll &nbsp;|&nbsp; 或按 ↓</div>
+  </section>
+
+  <!-- ========== P2 · 目录总览 ========== -->
+  <section class="slide" id="s-toc" aria-labelledby="htoc">
+    <div class="s-head">
+      <p class="kicker"><b>CONTENTS</b>&nbsp;目录总览</p>
+      <h2 id="htoc">这份笔记讲什么 <em>· 一键直达</em></h2>
+    </div>
+    <div class="s-body">
+      <p class="toc-intro">共 17 页。滚轮 / 方向键逐页翻看，点击下方任一项可直接跳转；关键概念共 8 张，分三页铺开。</p>
+      <div class="toc-grid">
+        <button class="toc-tile" data-go="#s-01"><span class="num">01</span><p class="t">书籍信息</p><p class="d">传主 · 作者 · 版本 · 体裁定位</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-02"><span class="num">02</span><p class="t">一句话总览</p><p class="d">这本书真正在讲什么</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-03"><span class="num">03</span><p class="t">传主画像</p><p class="d">三个关键特质，各配一件具体的事</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-04"><span class="num">04</span><p class="t">人生时间线</p><p class="d">深化 · 轴C · 9 个转折节点</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-05"><span class="num">05</span><p class="t">关键抉择</p><p class="d">4 个处境 · 代价 · 结果</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-06"><span class="num">06</span><p class="t">成败归因</p><p class="d">可复制的能力 vs 时代红利</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-07"><span class="num">07</span><p class="t">关键概念</p><p class="d">8 张卡（分 3 页）：一句话讲明白 + 例子</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-lens"><span class="num">08</span><p class="t">视角矩阵</p><p class="d">深化 · 轴B · 四种透镜看同一个人</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-10"><span class="num">09</span><p class="t">争议与阴影面</p><p class="d">避免神化 · 三处两说并陈</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-11"><span class="num">10</span><p class="t">金句摘录</p><p class="d">临终一句，标出语境</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-12"><span class="num">11</span><p class="t">我能带走什么</p><p class="d">4 条可迁移动作</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-13"><span class="num">12</span><p class="t">适合谁读</p><p class="d">推荐 · 慎入 · 别拿它当什么</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-end"><span class="num">&mdash;</span><p class="t">结语</p><p class="d">一句话收束 + 版本出处</p><span class="go">›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P3 · 书籍信息 ========== -->
+  <section class="slide" id="s-01" aria-labelledby="h01">
+    <div class="s-head">
+      <p class="kicker"><b>01</b>&nbsp;书籍信息</p>
+      <h2 id="h01">先认清这是本什么书</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-main">传主</span><h4>王守仁（1472&mdash;1529）</h4><p>字伯安，号阳明，浙江余姚人。明代思想家、军事家，心学集大成者。生前封新建伯，身后追赠新建侯、谥文成，万历十二年从祀孔庙。</p></div>
+        <div class="card"><span class="ribbon c-acc">作者</span><h4>度阴山</h4><p>1979 年生，中国人民大学史学硕士，长于通俗历史写作。本书是「讲故事的人物传记」，不是学术考证，叙事偏传主视角。</p></div>
+        <div class="card"><span class="ribbon c-teal">版本</span><h4>江苏凤凰文艺出版社</h4><p>2021 年 9 月第 1 版 · ISBN 978-7-5594-6201-5 · 291 页 · 约 32 万字 · 丛编「这本史书真好看文库 020」。</p></div>
+        <div class="card"><span class="ribbon c-indigo">体裁</span><h4>通俗人物传记</h4><p>非自传、非授权。主线：悟道 → 南赣用兵 → 平宁王 → 定广西 → 外篇谈心学的用法与修法。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>问题意识：</b>作者想回答的不是「心学讲了什么」，而是「一个人被打到谷底之后，怎样把自己重新立起来、并把道理用到具体的事上」。读法上建议把它当「入门故事书」——先建立人物与概念的印象，再回到《传习录》原文求证。</div>
+    </div>
+  </section>
+
+  <!-- ========== P4 · 一句话总览 ========== -->
+  <section class="slide quote-slide" id="s-02" aria-label="一句话总览">
+    <span class="q-mark"></span>
+    <blockquote>他不是在讲道理，是用一生演示：认知一旦真，行动自然跟上。</blockquote>
+    <p class="quote-src">一句话总览 · 我的提炼</p>
+  </section>
+
+  <!-- ========== P5 · 传主画像 ========== -->
+  <section class="slide" id="s-03" aria-labelledby="h03">
+    <div class="s-head">
+      <p class="kicker"><b>03</b>&nbsp;传主画像</p>
+      <h2 id="h03">三个特质，各配一件具体的事</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-main">特质一</span><h4>屡败屡试的理想主义</h4>
+          <p>十二岁问塾师「何谓第一等事」，答「读书登第」他不满足，说「读书学圣贤」。此后格竹七日成疾、上疏下狱、万里贬谪，一路被砸，做圣人这个目标始终没改。</p>
+          <p class="b"><strong>看这一点：</strong>他的「志」是在被现实反复否掉之后仍然保留的，不是少年意气。</p></div>
+        <div class="card"><span class="ribbon c-acc">特质二</span><h4>事上磨练的实践者</h4>
+          <p>心学不在静坐里，在事上。南赣剿匪、平宁王、抚思田，他把「心」和「兵」合起来用：打仗前先定心，用兵之前先用心。</p>
+          <p class="b"><strong>看这一点：</strong>他很少只讲道理，每提一句心学，后面都跟着一件做过的事。</p></div>
+        <div class="card"><span class="ribbon c-moss">特质三</span><h4>以心为尺的判断者</h4>
+          <p>不听命于权威，只俯首于自己的心。对朱熹「格物」存疑，主张「心即理」，凡事回到自己那颗良知上做判断。</p>
+          <p class="b"><strong>看这一点：</strong>「不听命于权威」是他一生既立大功、又屡遭忌恨的共同原因。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P6 · 人生时间线（深化 · 轴C） ========== -->
+  <section class="slide" id="s-04" aria-labelledby="h04">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;人生时间线 &nbsp;·&nbsp; 深化 · 轴C 纵向背景</p>
+      <h2 id="h04">只放真正改变走向的那几步</h2>
+    </div>
+    <div class="s-body">
+      <div class="cline" style="grid-template-columns:repeat(auto-fit,minmax(min(262px,100%),1fr))">
+        <div class="cl-row"><span class="y">1489 · 18岁</span><h5>格竹之惑</h5><p>照朱熹之法格亭前竹子，七日劳思成疾，种下对「格物」的怀疑。</p></div>
+        <div class="cl-row"><span class="y">1506 · 35岁</span><h5>廷杖下狱</h5><p>上疏救戴铣等，触怒刘瑾，廷杖四十，贬贵州龙场驿丞。</p></div>
+        <div class="cl-row"><span class="y">1508 · 37岁</span><h5>龙场悟道</h5><p>春夜大悟「圣人之道，吾性自足」，心学由此开山。</p></div>
+        <div class="cl-row"><span class="y">1509 · 38岁</span><h5>揭知行合一</h5><p>贵阳讲学，提出「知行合一」，正面回应「知而不行」。</p></div>
+        <div class="cl-row"><span class="y">1517 · 46岁</span><h5>南赣剿匪</h5><p>正德十一年受命，次年正月到赣开府，两年荡平数十年匪患。</p></div>
+        <div class="cl-row"><span class="y">1519 · 48岁</span><h5>平宁王</h5><p>朱宸濠反，他不用诏书、就地募兵，七月廿六擒宸濠于樵舍。</p></div>
+        <div class="cl-row"><span class="y">1521 · 50岁</span><h5>揭致良知</h5><p>始揭「致良知」之教，心学由此成型（揭出之年另有异说）。</p></div>
+        <div class="cl-row"><span class="y">1527 · 56岁</span><h5>天泉证道</h5><p>出征思田前夜，与弟子论「四句教」，留下王门的总纲。</p></div>
+        <div class="cl-row"><span class="y">1529 · 57岁</span><h5>卒于南安</h5><p>嘉靖七年十一月廿九（公历 1529-01-09）卒于青龙铺舟中，遗言「此心光明，亦复何言」。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P7 · 关键抉择 ========== -->
+  <section class="slide" id="s-05" aria-labelledby="h05">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;关键抉择</p>
+      <h2 id="h05">四个时刻：处境 · 怎么选 · 代价 · 结果</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">抉择 ①</span><h4>救戴铣，还是保自己？</h4>
+          <p><b>处境：</b>正德元年刘瑾擅权，南京给事中戴铣等上疏被逮。</p>
+          <p><b>怎么选：</b>他上疏论救。</p>
+          <p><b>代价：</b>廷杖四十，下诏狱，贬贵州龙场驿丞。</p>
+          <p class="b"><strong>结果：</strong>仕途清零，却把他推到了后来的悟道之地。</p></div>
+        <div class="card"><span class="ribbon c-acc">抉择 ②</span><h4>龙场绝境，怨天还是立命？</h4>
+          <p><b>处境：</b>万里贬谪，瘴疠之地，无屋可居，随从皆病。</p>
+          <p><b>怎么选：</b>不怨不逃，自筑草庵，静坐自问「圣人处此，更有何道」。</p>
+          <p><b>代价：</b>以命相搏的孤独与凶险。</p>
+          <p class="b"><strong>结果：</strong>一夜大悟「吾性自足」，心学由此开山。</p></div>
+        <div class="card"><span class="ribbon c-teal">抉择 ③</span><h4>宁王造反，等诏还是先打？</h4>
+          <p><b>处境：</b>正德十四年朱宸濠举兵，朝廷无诏，手中无兵。</p>
+          <p><b>怎么选：</b>不待诏，就地募兵，用反间拖延其东下，逼其决战鄱阳湖。</p>
+          <p><b>代价：</b>有僭越之嫌，功成后反遭构陷。</p>
+          <p class="b"><strong>结果：</strong>月余擒宸濠，事功之巅，也是祸端之始。</p></div>
+        <div class="card"><span class="ribbon c-moss">抉择 ④</span><h4>思田是抚、八寨是剿？</h4>
+          <p><b>处境：</b>嘉靖六年受命征思田，同时八寨、断藤峡为患。</p>
+          <p><b>怎么选：</b>思田以抚定为主；八寨、断藤峡则雷霆扫穴。</p>
+          <p><b>代价：</b>带病出征，师老兵疲。</p>
+          <p class="b"><strong>结果：</strong>二月抚定思田，七月破八寨；次年病逝于归途。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P8 · 成败归因 ========== -->
+  <section class="slide" id="s-06" aria-labelledby="h06">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;成败归因</p>
+      <h2 id="h06">可复制的能力，和不能复制的时运，必须分开写</h2>
+    </div>
+    <div class="s-body">
+      <div class="duo">
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--main)"></span><h4>左栏 · 可复制的能力与习惯</h4></div>
+          <ul>
+            <li><b>把道理落到具体事：</b>每提一句心学，都拿到剿匪、平叛、抚民里验一遍，不落空谈。</li>
+            <li><b>先立心不乱：</b>遇事先定心、不被情绪与利害牵走，再谈对策（对付池仲容即此）。</li>
+            <li><b>硬功夫不含糊：</b>十家牌法、选练民兵、以间用计——心学之外，是实打实的治军与情报。</li>
+            <li><b>屡败重建的韧性：</b>下狱、贬谪、被诬，每次都从头再立，不把失败当成身份。</li>
+          </ul></div>
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--teal)"></span><h4>右栏 · 时代红利与运气</h4></div>
+          <ul>
+            <li><b>藩王积弊：</b>宁王久蓄异志而朝廷不察，才给了他「以一省之力平叛」的机会。</li>
+            <li><b>贵人举荐：</b>兵部尚书王琼力排众议，把南赣与平叛的兵权交到他手上。</li>
+            <li><b>对手轻敌：</b>宸濠误判形势、迟疑不进，让他抢到了时间。</li>
+            <li><b>朝局混乱：</b>正德、嘉靖两朝政争不断，既给了他空间，也让他功高被忌、几无善赏。</li>
+          </ul></div>
+      </div>
+      <p class="note" style="margin-top:.8rem"><b>提醒：</b>把结果反过来解释成「心学的功效」，是传记最容易犯的错（幸存者偏差）。两栏对照着看，才知道哪些能学、哪些学不来。</p>
+    </div>
+  </section>
+
+  <!-- ========== P9 · 关键概念 1/3 ========== -->
+  <section class="slide" id="s-07" aria-labelledby="h07">
+    <div class="s-head">
+      <p class="kicker"><b>07</b>&nbsp;关键概念 &nbsp;·&nbsp; 共 8 张（第 1 页 / 共 3 页）</p>
+      <h2 id="h07">先把术语讲成人话，再谈怎么用</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-main">概念 ①</span><p class="c-en">Xin Ji Li</p><h4>心即理</h4>
+          <p class="say">天理不在外面的书和物上，就在你自己的心里；丢开心去外面找理，是找错了地方。</p>
+          <p class="eg"><b>例子：</b>他疑朱熹「格物穷理」——想知道「孝」该怎么做，不必先格遍天下孝子，问自己那颗不忍的心最直接。</p>
+          <p class="b"><strong>容易搞混：</strong>不是「我想怎样就怎样」，而是「是非之心，人皆有之」。</p></div>
+        <div class="card"><span class="ribbon c-acc">概念 ②</span><p class="c-en">Zhi Xing He Yi</p><h4>知行合一</h4>
+          <p class="say">真知道一定会去做；知道却没做，说明那只是听说过，不是真知道。</p>
+          <p class="eg"><b>例子：</b>他说「知而不行，只是未知」——嘴上说孝顺，却从不照料父母，那不算「知孝」。</p>
+          <p class="b"><strong>容易搞混：</strong>不是「想完就当做完」，而是用来判断「这是不是真知」的标准。</p></div>
+        <div class="card"><span class="ribbon c-moss">概念 ③</span><p class="c-en">Zhi Liang Zhi</p><h4>致良知</h4>
+          <p class="say">人人心里都有能分辨善恶的良知，把它推到底、照着做，就是修养。</p>
+          <p class="eg"><b>例子：</b>把心里那点良知扩展开，落到每一次判断和行动上——「致良知」是心学的总纲。</p>
+          <p class="b"><strong>容易搞混：</strong>不是听凭第一冲动，是听那个没被私欲遮住的判断。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P10 · 关键概念 2/3 ========== -->
+  <section class="slide" id="s-08" aria-labelledby="h08">
+    <div class="s-head">
+      <p class="kicker"><b>07</b>&nbsp;关键概念 &nbsp;·&nbsp; 共 8 张（第 2 页 / 共 3 页）</p>
+      <h2 id="h08">这三个最容易被误读，逐个别清</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-indigo">概念 ④</span><p class="c-en">Ge Wu Zhi Zhi</p><h4>格物致知</h4>
+          <p class="say">「格」是纠正、把偏了的摆正，不是趴在竹子上去研究它；纠正心之不正，就是格物。</p>
+          <p class="eg"><b>例子：</b>少年格竹七日成疾（1489）——那次失败让他后来改写了「格物」的解法。<b>格竹是故事，格物是概念，别混。</b></p>
+          <p class="b"><strong>容易搞混：</strong>与朱熹「即物穷理」相对，他主「正心」，方向恰好相反。</p></div>
+        <div class="card"><span class="ribbon c-teal">概念 ⑤</span><p class="c-en">Shi Shang Mo Lian</p><h4>事上磨练</h4>
+          <p class="say">修养不在静坐里做，在具体的事上做；越麻烦的事，越是练心的场地。</p>
+          <p class="eg"><b>例子：</b>断案时存天理、去人欲，剿匪时心不乱——把每件俗事都当成修行来用。</p>
+          <p class="b"><strong>容易搞混：</strong>不是躲进深山清修，也不是光忙不省。</p></div>
+        <div class="card"><span class="ribbon c-plum">概念 ⑥</span><p class="c-en">Xin Wai Wu Wu</p><h4>心外无物</h4>
+          <p class="say">一件事对你有没有意义、算不算「事」，取决于心有没有照见它；心不到处，物不成其为物。</p>
+          <p class="eg"><b>例子：</b>「岩中花树」之问——你看它时它才鲜明起来。说的是意义的世界，不是物质不存在。</p>
+          <p class="b"><strong>容易搞混：</strong>不是否定客观存在，别读成一句唯心主义口号。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P11 · 关键概念 3/3 ========== -->
+  <section class="slide" id="s-09" aria-labelledby="h09">
+    <div class="s-head">
+      <p class="kicker"><b>07</b>&nbsp;关键概念 &nbsp;·&nbsp; 共 8 张（第 3 页 / 共 3 页）</p>
+      <h2 id="h09">收尾两张：一个是总纲，一个是内功</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">概念 ⑦</span><p class="c-en">Si Ju Jiao</p><h4>四句教</h4>
+          <p class="say">无善无恶心之体，有善有恶意之动，知善知恶是良知，为善去恶是格物——身心意知，一层层说透。</p>
+          <p class="eg"><b>例子：</b>天泉证道（1527）出征前夜定下这四句，成了王门后学的总纲；后学分「四无」「四有」两派。</p>
+          <p class="b"><strong>容易搞混：</strong>四句是一条链，不是四句并排的口号。</p></div>
+        <div class="card"><span class="ribbon c-acc">概念 ⑧</span><p class="c-en">Po Xin Zhong Zei</p><h4>破心中贼</h4>
+          <p class="say">山里的贼好破，心里的私欲难破；真正难的是跟自己那点私心较劲。</p>
+          <p class="eg"><b>例子：</b>他说「破山中贼易，破心中贼难」——剿匪是外功，去私欲是内功，外功看得见，内功才见人。</p>
+          <p class="b"><strong>容易搞混：</strong>不是灭掉所有欲望，是去掉遮住良知的那点私情私欲。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P12 · 视角矩阵（深化 · 轴B） ========== -->
+  <section class="slide" id="s-lens" aria-labelledby="hlens">
+    <div class="s-head">
+      <p class="kicker"><b>08</b>&nbsp;视角矩阵 &nbsp;·&nbsp; 深化 · 轴B</p>
+      <h2 id="hlens">同一个人，四种眼光看</h2>
+    </div>
+    <div class="s-body">
+      <div class="lens">
+        <div class="ln"><span class="who">Author · 作者视角</span><h4><span class="dot" style="background:var(--main)"></span>把它讲成「管用的故事」</h4>
+          <p>度阴山把王阳明写成「用一生证明心学管用」的实践者，重故事与事功，目的是让普通人读懂、能用。代价是对学说内部的辨析与阴影面都着墨偏轻。</p></div>
+        <div class="ln"><span class="who">Subject · 传主自述</span><h4><span class="dot" style="background:var(--accent)"></span>我从没把自己当失败者</h4>
+          <p>他自己说「吾性自足」「此心光明」；被贬、被诬、被禁，在他眼里都是「事上磨练」的一部分。这是一种强解释力的自我叙述，也是一种自我辩护。</p></div>
+        <div class="ln"><span class="who">Critic · 批判者视角</span><h4><span class="dot" style="background:var(--plum)"></span>空谈之讥与权变之疑</h4>
+          <p>后世质疑其学末流流于空谈心性、讥为「满街圣人」；对他的权变用计（如诱杀已请降的池仲容）也多有道德争议。这些在本书里常被写成「不得已」。</p></div>
+        <div class="ln"><span class="who">Practitioner · 跨界实践者</span><h4><span class="dot" style="background:var(--teal)"></span>当成一套决策框架用</h4>
+          <p>把「心即理」当决策框架：先分清眼前是事实问题还是情绪问题，先把心定住，再找对策。带队、谈判、救火、救急，都可以照着试。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P13 · 争议与阴影面 ========== -->
+  <section class="slide" id="s-10" aria-labelledby="h10">
+    <div class="s-head">
+      <p class="kicker"><b>09</b>&nbsp;争议与阴影面</p>
+      <h2 id="h10">避免神化：该两说并陈的地方，就两说并陈</h2>
+    </div>
+    <div class="s-body">
+      <div class="twrap">
+        <table class="tbl">
+          <tr><th>争议点</th><th>通常说法（含本书）</th><th>对照与提醒</th></tr>
+          <tr><td><b>平叛天数</b></td><td>本书与通俗叙述作「三十五天内平定」。</td><td>《明史·诸王二》原文作「四十有三日」（43 天）——<b>起算口径不同</b>，不可只写 35 天。</td></tr>
+          <tr><td><b>池仲容之死</b></td><td>设宴诱杀已请降的池仲容，书中叙述偏正面，视为平乱必要之举。</td><td>从「效率」看是成功，从「信义」看是争议；这是他一生的权变底色。</td></tr>
+          <tr><td><b>功高被诬</b></td><td>平宁王后受武宗近臣倾轧，诬其与宸濠有私，他避祸让功。</td><td>一生军功几乎没换来善赏，<b>「能打」与「被赏」是两回事</b>。</td></tr>
+          <tr><td><b>晚年与身后</b></td><td>嘉靖朝遭桂萼等攻讦，王学一度被斥为「伪学」遭禁遏。</td><td>直到隆庆、万历年间才得追赠与从祀——身后荣典来得很晚。</td></tr>
+          <tr><td><b>幸存者偏差</b></td><td>叙事常把「心学管用」倒推出来，用成功反证方法正确。</td><td>读时留意：哪些是他真做对，哪些只是事后被成功者修饰过的说法。</td></tr>
+        </table>
+      </div>
+      <p class="small" style="margin-top:.6rem">另有两处文字细节易错，已在时间线与概念页标出：龙场悟道原文作「吾<strong>性</strong>自足」（非「吾心自足」）；卒年明纪年作嘉靖七年（1528），公历为 1529-01-09。</p>
+    </div>
+  </section>
+
+  <!-- ========== P14 · 金句摘录 ========== -->
+  <section class="slide quote-slide" id="s-11" aria-label="金句摘录">
+    <span class="q-mark"></span>
+    <blockquote>此心光明，亦复何言。</blockquote>
+    <p class="quote-src">临终 · 江西南安府大庾县青龙铺舟中 &nbsp;|&nbsp; 嘉靖七年十一月廿九（公历 1529-01-09）</p>
+  </section>
+
+  <!-- ========== P15 · 我能带走什么 ========== -->
+  <section class="slide" id="s-12" aria-labelledby="h12">
+    <div class="s-head">
+      <p class="kicker"><b>11</b>&nbsp;我能带走什么</p>
+      <h2 id="h12">读完怎么用：四条能落地的动作</h2>
+    </div>
+    <div class="s-body">
+      <ul class="ticks">
+        <li><span class="i">01</span><p class="t">遇事分成「事实 / 情绪」两栏</p><p class="d">先定心，再找对策。心不定时做的决定，多半要返工。</p></li>
+        <li><span class="i">02</span><p class="t">把一句口号落成一个动作</p><p class="d">今天挑一件具体的事，把学到的道理验一遍；验不过就改，别停在「懂了」。</p></li>
+        <li><span class="i">03</span><p class="t">拿良知当检查表</p><p class="d">拿不准时问自己「这么做，我夜里睡得着吗」；答不上来，就先缓一步。</p></li>
+        <li><span class="i">04</span><p class="t">不把失败当成身份</p><p class="d">被否、被贬、被误解，只当一次「事上磨练」；事过了就重新立，别把它缝进自我评价里。</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== P16 · 适合谁读 ========== -->
+  <section class="slide" id="s-13" aria-labelledby="h13">
+    <div class="s-head">
+      <p class="kicker"><b>12</b>&nbsp;适合谁读</p>
+      <h2 id="h13">推荐给谁，劝退谁，别拿它当什么</h2>
+    </div>
+    <div class="s-body">
+      <div class="who">
+        <div class="w"><span class="emoji">👍</span><span class="nm">推荐</span><p>想读人物故事、又想顺带懂点心学的人；正处在低谷、需要重建心气的人；带团队、要做决策的管理者。</p></div>
+        <div class="w"><span class="emoji">⚠️</span><span class="nm">慎入</span><p>想找严格学术考证的读者。本书是通俗演绎，叙事偏传主视角，史实细节需另找年谱与正史核对。</p></div>
+        <div class="w"><span class="emoji">🚫</span><span class="nm">别拿它当</span><p>心学教科书或原典。要读文本请直接读《传习录》；要读学术性传记，可看《王阳明大传》。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P17 · 结语 ========== -->
+  <section class="slide end" id="s-end" aria-label="结语">
+    <span class="end-ribbon">FIN · 阅毕</span>
+    <p class="big">五百年来，真正难的从来不是「懂」，是「做到」。</p>
+    <p>本书是把心学讲成故事的一本通俗传记。版本：江苏凤凰文艺出版社 2021 年 9 月第 1 版（ISBN 978-7-5594-6201-5，291 页）。史实细节请以《明史》《王阳明年谱》及《传习录》原文为准。</p>
+  </section>
+
+</div><!-- /#deck -->
+
+<!-- ============ 左侧 sticky 目录（首页封面隐藏；l1=模块，l2=该模块分页子项） ============ -->
+<nav class="toc-side js-only" id="tocSide" aria-label="章节目录">
+  <p class="toc-side-title">CONTENTS · 目录</p>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-01"><span class="no">01</span>书籍信息</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-02"><span class="no">02</span>一句话总览</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-03"><span class="no">03</span>传主画像</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-04"><span class="no">04</span>人生时间线</a>
+    <a class="ts-item l2" data-go="#s-04">轴C · 9 个转折节点</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-05"><span class="no">05</span>关键抉择</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-06"><span class="no">06</span>成败归因</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-07"><span class="no">07</span>关键概念</a>
+    <a class="ts-item l2" data-go="#s-07">1/3 心即理 · 知行合一 · 致良知</a>
+    <a class="ts-item l2" data-go="#s-08">2/3 格物致知 · 事上磨练 · 心外无物</a>
+    <a class="ts-item l2" data-go="#s-09">3/3 四句教 · 破心中贼</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-lens"><span class="no">08</span>视角矩阵</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-10"><span class="no">09</span>争议与阴影面</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-11"><span class="no">10</span>金句摘录</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-12"><span class="no">11</span>我能带走什么</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-13"><span class="no">12</span>适合谁读</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-end"><span class="no">&mdash;</span>结语</a></div>
+</nav>
+
+<!-- ============ 全局翻页控件（JS 负责填充与高亮） ============ -->
+<div id="progress" class="js-only" role="presentation"></div>
+<div id="brand" class="js-only"><i></i><span>《知行合一王阳明》</span></div>
+<nav id="dots" class="js-only" aria-label="页码导航"></nav>
+<div id="counter" class="js-only"><b>1</b> / <span>1</span></div>
+<div id="navbtns" class="js-only">
+  <button id="prevBtn" aria-label="上一页">‹</button>
+  <button id="nextBtn" aria-label="下一页">›</button>
+</div>
+<p id="hint" class="js-only">滚轮 / <kbd>↑↓</kbd> / <kbd>空格</kbd> 翻页 · <kbd>Home</kbd> 回封面</p>
+
+<script>
+(function () {
+  'use strict';
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var prog = document.getElementById('progress');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = slides.length;
+  var idx = 0;
+  var H = deck.clientHeight || window.innerHeight;
+  var ticking = false;
+  var baseTitle = document.title;
+
+  /* 页码计数 / 进度条 / 圆点高亮 */
+  function paint() {
+    var cur = Math.max(0, Math.min(total - 1, Math.round(deck.scrollTop / H)));
+    idx = cur;
+    var dots = dotsBox.children;
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === cur);
+      if (i === cur) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    }
+    counter.innerHTML = '<b>' + (cur + 1) + '</b> / ' + total;
+    prog.style.width = ((cur + 1) / total * 100) + '%';
+    document.title = baseTitle.replace(/^\d+ \/ \d+ · /, '');
+    document.title = (cur + 1) + ' / ' + total + ' · ' + document.title;
+    /* 左侧 sticky 目录：首页（封面）隐藏 + 高亮当前 slide 所在模块与条目 */
+    document.body.classList.toggle('on-cover', cur === 0);
+    var curId = slides[cur] ? slides[cur].id : '';
+    var chaps = document.querySelectorAll('.ts-chap');
+    for (var c = 0; c < chaps.length; c++) {
+      chaps[c].classList.toggle('on', !!chaps[c].querySelector('.ts-item[data-go="#' + curId + '"]'));
+    }
+    var tsItems = document.querySelectorAll('.ts-item');
+    for (var m = 0; m < tsItems.length; m++) {
+      tsItems[m].classList.toggle('active', tsItems[m].getAttribute('data-go') === '#' + curId);
+    }
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        H = deck.clientHeight || window.innerHeight;
+        paint();
+        ticking = false;
+      });
+    }
+  }
+
+  /* 跳页 */
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    try { deck.scrollTo({ top: i * H, behavior: reduced ? 'auto' : 'smooth' }); }
+    catch (__e) { try { deck.scrollTop = i * H; } catch (_) {} }
+  }
+
+  /* 右侧圆点 */
+  for (var i = 0; i < total; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', '第 ' + (n + 1) + ' 页');
+      b.addEventListener('click', function () { go(n); });
+      dotsBox.appendChild(b);
+    })(i);
+  }
+
+  /* 上一页 / 下一页按钮 */
+  document.getElementById('prevBtn').addEventListener('click', function () { go(idx - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { go(idx + 1); });
+
+  /* 目录总览 tile：data-go → 跳页 */
+  var tiles = document.querySelectorAll('[data-go]');
+  for (var t = 0; t < tiles.length; t++) {
+    (function (el) {
+      el.addEventListener('click', function () {
+        var target = document.querySelector(el.getAttribute('data-go'));
+        if (target) go(slides.indexOf(target));
+      });
+    })(tiles[t]);
+  }
+
+  /* 键盘：方向键 / PageUp / PageDown / 空格 / Home / End */
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(idx + 1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+  });
+
+  deck.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  paint();
+})();
+</script>
+<script>
+/* __TOC_SMOOTH_SCROLL__ 跨浏览器页内锚点滚动（兼容 QQ 浏览器 file:// 下原生 hash 跳转失效） */
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+</body>
+</html>

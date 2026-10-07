@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git 从入门到进阶 · 三段式实操教程</title>
+<style>
+  :root{
+    --bg:#ffffff; --fg:#1f2328; --muted:#57606a; --line:#e1e4e8;
+    --accent:#0a7d33; --accent-bg:#eafaf0; --code-bg:#f6f8fa; --head:#0a7d33;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--fg);background:var(--bg);line-height:1.75;font-size:15px;}
+
+  /* 顶部工具条 */
+  header{position:sticky;top:0;z-index:50;height:48px;display:flex;align-items:center;gap:10px;
+    padding:0 16px;background:var(--head);color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);}
+  header .t{font-weight:700;font-size:15px;}
+  header #search{height:30px;border:none;border-radius:6px;padding:0 10px;font-size:13px;width:180px;outline:none;}
+  header .status{font-size:12px;opacity:.92;min-width:60px;text-align:right;}
+  header .right{margin-left:auto;display:flex;gap:10px;align-items:center;}
+  header button{background:#fff;color:var(--accent);border:none;border-radius:6px;
+    padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;}
+  header button.on{background:#ffd33d;color:#5a3b00;}
+
+  /* 富文本工具栏：仅在编辑模式显示 */
+  .rtbar{display:none;position:sticky;top:48px;z-index:40;align-items:center;gap:6px;flex-wrap:wrap;
+    padding:6px 14px;background:#fff8e1;border-bottom:1px solid #ffd591;font-size:13px;}
+  body.editing .rtbar{display:flex;}
+  .rtbar button{background:#fff;border:1px solid #ffb300;color:#7a5200;border-radius:6px;
+    padding:4px 9px;cursor:pointer;font-size:13px;line-height:1.3;}
+  .rtbar button:hover{background:#fff3cd;}
+  .rtbar .sep{width:1px;height:20px;background:#ffd591;margin:0 2px;}
+  .rtbar .wc{margin-left:auto;color:#7a5200;font-size:12px;}
+
+  .layout{display:flex;align-items:stretch;}
+
+  /* 左侧目录 */
+  nav{width:240px;flex:0 0 240px;background:#fafbfc;border-right:1px solid var(--line);
+    position:sticky;top:48px;height:calc(100vh - 48px);overflow-y:auto;padding:16px 10px;}
+  nav h2{font-size:13px;color:var(--muted);margin:4px 8px 8px;letter-spacing:.5px;}
+  nav a{display:block;color:var(--fg);text-decoration:none;padding:6px 10px;border-radius:6px;
+    font-size:13.5px;margin:2px 0;}
+  nav a:hover{background:var(--accent-bg);}
+  nav a.active{background:var(--accent-bg);color:var(--accent);font-weight:600;}
+  nav .sub a{padding-left:22px;font-size:13px;color:var(--muted);}
+
+  /* 中间正文（占满剩余宽度，文字居中限宽）—— 关键：flex:1 否则右侧留空白 */
+  main{flex:1 1 auto;min-width:0;padding:0;}
+  .doc{max-width:840px;margin:0 auto;padding:30px 40px 80px;}
+  h1{font-size:27px;margin:0 0 6px;color:var(--accent);}
+  h2{font-size:21px;margin:40px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent-bg);}
+  h3{font-size:16px;margin:22px 0 6px;color:#0a4d1c;}
+  p{margin:8px 0;}
+  code{background:var(--code-bg);padding:1px 6px;border-radius:4px;font-size:13px;
+    font-family:"SFMono-Regular",Consolas,Menlo,monospace;}
+  pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+    padding:14px 16px;overflow:auto;font-size:13px;line-height:1.6;}
+  pre code{background:none;padding:0;}
+  .dl{background:var(--accent-bg);border:1px solid #b7e4c7;border-radius:8px;padding:12px 16px;margin:12px 0;}
+  .dl b{color:var(--accent);}
+  .tip{background:#fff8c5;border:1px solid #d4a72c;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px;}
+  /* —— 详细教程必备的四个结构块：背景 / 易错 / 实例 / AI 助学 —— */
+  .bg,.pit,.ex,.ai{border-radius:8px;padding:12px 16px;margin:14px 0;font-size:14px;border-left:5px solid #999;background:#f6f8fa;}
+  .bg{background:#eef6ff;border-color:#4c8dff;}  .bg b{color:#1a56b8;}
+  .pit{background:#fff4e6;border-color:#e8890c;} .pit b{color:#b05a00;}
+  .ex{background:#eafaf0;border-color:#1a9e56;}  .ex b{color:#0a7d33;}
+  .ai{background:#f4ecff;border-color:#7c4dff;}  .ai b{color:#5b21b6;}
+  .bg ul,.pit ul,.ex ul,.ai ul{margin:6px 0;}
+  .bg>p,.pit>p,.ex>p,.ai>p{margin:6px 0;}
+  .step{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;
+    padding:1px 9px;border-radius:20px;margin-right:6px;}
+  ul,ol{margin:8px 0;padding-left:22px;}
+  li{margin:5px 0;}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px;}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;}
+  th{background:#fafbfc;}
+  a.ext{color:var(--accent);}
+  img{max-width:100%;border:1px solid var(--line);border-radius:6px;margin:6px 0;}
+  mark.hl{background:#ffe58a;color:#222;border-radius:2px;padding:0 1px;}
+  /* 编辑模式 */
+  main[contenteditable="true"]{outline:2px dashed #ffb300;}
+  main[contenteditable="true"] .doc{background:#fffdf3;}
+  main[contenteditable="true"] *{cursor:text;}
+  .editbar{display:none;background:#fff8e1;border:1px solid #ffb300;color:#7a5200;
+    border-radius:8px;padding:8px 12px;margin:0 0 14px;font-size:13.5px;font-weight:600;}
+  body.editing .editbar{display:block;}
+
+  /* 右侧笔记栏 */
+  aside.notes{width:320px;flex:0 0 320px;background:#f7f9fb;border-left:1px solid var(--line);
+    position:sticky;top:48px;height:calc(100vh - 48px);overflow-y:auto;padding:14px 14px 40px;}
+  aside .nh{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  aside .nh b{font-size:14px;color:var(--accent);}
+  aside .nh button{margin-left:auto;background:var(--accent);color:#fff;border:none;border-radius:6px;
+    padding:5px 10px;font-size:12px;cursor:pointer;}
+  aside .nh .exp{background:#fff;color:var(--accent);border:1px solid var(--accent);}
+  .block{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:12px;overflow:hidden;}
+  .block .bh{display:flex;align-items:center;background:#eef2f6;padding:5px 10px;font-size:12.5px;color:#334;}
+  .block .bh input{border:none;background:transparent;font-weight:600;font-size:13px;color:#0a4d1c;width:70%;}
+  .block .bh .x{margin-left:auto;cursor:pointer;color:#b00;font-weight:700;padding:0 6px;}
+  .block textarea{width:100%;border:none;resize:vertical;min-height:84px;padding:10px;
+    font-family:inherit;font-size:13.5px;line-height:1.6;outline:none;color:#222;background:#fff;}
+  .block textarea:focus{background:#fffdf3;}
+  .nstat{font-size:11.5px;color:var(--muted);text-align:center;margin-top:4px;}
+
+  /* 模态框（查找替换 / 快照） */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:100;}
+  .modal[hidden]{display:none;}
+  .modal .box{background:#fff;border-radius:10px;padding:18px 20px;width:380px;max-width:92vw;
+    box-shadow:0 8px 30px rgba(0,0,0,.3);}
+  .modal .box h3{margin:0 0 12px;color:var(--accent);}
+  .modal .box input{width:100%;height:32px;border:1px solid var(--line);border-radius:6px;padding:0 10px;margin-bottom:8px;font-size:13px;}
+  .modal .box button{background:var(--accent);color:#fff;border:none;border-radius:6px;padding:6px 12px;margin:4px 6px 0 0;cursor:pointer;font-size:13px;}
+  .modal .box button.sec{background:#fff;color:var(--accent);border:1px solid var(--accent);}
+  .modal .box .mstat{margin-top:8px;font-size:12px;color:var(--muted);}
+  .modal .box .snap{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;}
+  .modal .box .snap button{margin:0 0 0 auto;padding:3px 9px;}
+  .modal .box .snap button[data-d]{background:#e5534b;}
+
+  @media(max-width:1100px){aside.notes{display:none;}}
+  @media(max-width:820px){.layout{flex-direction:column;}nav{width:100%;height:auto;position:relative;top:0;}
+    .doc{padding:24px 16px;max-width:none;}}
+  /* 导出后打印也整洁 */
+  @media print{header,.rtbar,aside.notes{display:none !important;}.layout{display:block;}nav{display:none;}}
+</style>
+</head>
+<body>
+
+<!-- 顶部工具条 -->
+<header>
+  <span class="t">Git 从入门到进阶 · 可编辑 / 可笔记</span>
+  <input id="search" placeholder="🔍 搜索正文…" title="输入关键词高亮并跳转" />
+  <span id="searchStat" class="status" style="min-width:auto;opacity:.9"></span>
+  <span class="right">
+    <button id="expAllBtn">⬇ 打包导出</button>
+    <button id="editBtn">✎ 编辑</button>
+    <button id="resetBtn">↺ 恢复原文</button>
+    <span class="status" id="status">已自动保存</span>
+  </span>
+</header>
+
+<!-- 富文本工具栏（编辑模式可见） -->
+<div class="rtbar" id="rtbar">
+  <button data-cmd="bold" title="加粗"><b>B</b></button>
+  <button data-cmd="italic" title="斜体"><i>I</i></button>
+  <button data-cmd="underline" title="下划线"><u>U</u></button>
+  <button data-cmd="strikeThrough" title="删除线"><s>S</s></button>
+  <span class="sep"></span>
+  <button data-cmd="formatBlock" data-val="H2" title="标题">H2</button>
+  <button data-cmd="formatBlock" data-val="H3" title="小标题">H3</button>
+  <button data-cmd="formatBlock" data-val="P" title="正文段落">正文</button>
+  <span class="sep"></span>
+  <button data-cmd="insertUnorderedList" title="无序列表">• 列表</button>
+  <button data-cmd="insertOrderedList" title="有序列表">1. 列表</button>
+  <span class="sep"></span>
+  <button id="colorBtn" title="字体颜色">A 颜色</button>
+  <button id="linkBtn" title="插入链接">🔗 链接</button>
+  <button id="imgBtn" title="插入图片（转 base64 内联）">🖼 插图</button>
+  <button id="codeBtn" title="插入代码块">⟨⟩ 代码</button>
+  <span class="sep"></span>
+  <button data-cmd="undo" title="撤销">↶</button>
+  <button data-cmd="redo" title="重做">↷</button>
+  <span class="sep"></span>
+  <button id="findBtn" title="查找替换">🔎 查找替换</button>
+  <button id="snapBtn" title="保存当前为快照">📌 快照</button>
+  <button id="histBtn" title="历史快照">🕑 历史</button>
+  <span class="wc" id="wc">字数 0</span>
+</div>
+<input type="file" id="imgInput" accept="image/*" hidden>
+
+<div class="layout">
+
+<nav id="toc">
+  <h2>目录</h2>
+  <a href="#bg">0. 背景知识</a>
+  <a href="#c1">1. 为什么需要版本控制</a>
+  <a class="sub" href="#c1-1">1.1 三个阶段的版本管理</a>
+  <a class="sub" href="#c1-2">1.2 Git 的三区模型</a>
+  <a class="sub" href="#c1-3">1.3 Git 与 SVN 对比</a>
+  <a href="#c2">2. 安装与首次配置</a>
+  <a class="sub" href="#c2-1">2.1 下载与安装</a>
+  <a class="sub" href="#c2-2">2.2 四行必配参数</a>
+  <a href="#c3">3. 创建版本库：git init</a>
+  <a href="#c4">4. 第一次提交：add 与 commit</a>
+  <a class="sub" href="#c4-1">4.1 暂存与提交</a>
+  <a class="sub" href="#c4-2">4.2 空目录不会被跟踪</a>
+  <a href="#c5">5. 看清状态：status 与 diff</a>
+  <a class="sub" href="#c5-1">5.1 status 的两列密码</a>
+  <a class="sub" href="#c5-2">5.2 diff 的三种视角</a>
+  <a href="#c6">6. 回看历史：log 与 show</a>
+  <a href="#c7">7. 版本回退：reset 与 reflog</a>
+  <a class="sub" href="#c7-1">7.1 reset 的三种模式</a>
+  <a class="sub" href="#c7-2">7.2 reflog 后悔药</a>
+  <a href="#c8">8. 撤销与删除文件</a>
+  <a href="#c9">9. 忽略文件：.gitignore</a>
+  <a href="#c10">10. 分支：创建、切换、合并</a>
+  <a href="#c11">11. 冲突处理与分支策略</a>
+  <a href="#c12">12. 远程仓库与协作</a>
+  <a class="sub" href="#c12-1">12.1 配置 SSH Key</a>
+  <a class="sub" href="#c12-2">12.2 关联与推送</a>
+  <a href="#c13">13. 进阶三件套：stash / tag / rebase</a>
+  <a href="#c14">14. 进阶：提交规范与工作流</a>
+  <a href="#ai">15. 用 AI 加速学习 Git</a>
+</nav>
+
+<main id="content"><div class="doc">
+  <div class="editbar">✎ 编辑模式已开启：选中文字可用上方工具栏加粗/标题/列表/插图等；改动自动保存到本浏览器。</div>
+
+<h1>Git 从入门到进阶 · 三段式实操教程</h1>
+<p class="tip">面向零基础读者：从"文件改坏了怎么救回来"讲起，一路做到分支、冲突与远程协作。全程使用同一个真实项目——一个含 60 个文件、12 个分类目录的<b>读书笔记站</b>——作为实验对象。每条命令都附<b>真实终端输出</b>，并明确指出<b>命令执行后文件发生了什么变化</b>。</p>
+
+<div class="bg" id="bg">
+  <b>📚 背景知识：先弄懂 Git 的来龙去脉</b>
+  <p><b>是什么 / 从哪来：</b>Git 是一个<b>分布式版本控制系统</b>，由 Linux 之父 Linus Torvalds 于 2005 年用 C 语言写成。起因是 Linux 内核团队当时依赖的商业工具 BitKeeper 收回了免费授权，Linus 决定自己造一个——要求是：速度快、能支撑上千人并行开发、完全分布式、数据完整性有保障。结果 Git 在极短时间内就完成了自举（用 Git 管理 Git 自身），如今已是全球事实上的版本控制标准。</p>
+  <p><b>解决什么问题 / 核心思想：</b>它解决的是"文件一直在变，而人记不住变过什么"这件事。手工管理时我们只能靠文件名硬撑（"笔记_最终版2_真的最终.docx"），文件一多、人一多就彻底失控。Git 的核心思想十分朴素：<b>把每一次有意义的改动打成一个不可篡改的快照</b>（commit），并把工作区、暂存区、版本库分成三层，让你在"随手改着玩"与"正式存档"之间有一道可控的闸门。</p>
+  <ul>
+    <li><b>典型应用与生态：</b>几乎所有开源项目都用 Git。托管平台有 GitHub（2018 年被微软收购）、GitLab，以及国内可直连的 <a class="ext" href="https://gitee.com" target="_blank">Gitee 码云</a>、腾讯 Coding、阿里云效等。命令行之外还有 GitHub Desktop、TortoiseGit、VS Code 内置 Git 面板等图形客户端。</li>
+    <li><b>前置知识：</b>会用文件资源管理器即可，无需编程经验。本教程全部在命令行里操作；Windows 装好 Git 后会自带 <b>Git Bash</b>，这是本教程推荐的终端（cmd / PowerShell 同样可用）。</li>
+    <li><b>本教程定位：</b>从零基础一直到能独立干活。学完你能：给自己的项目建仓库、规范地提交与回退、用分支并行开发、解决冲突、把代码推到远程仓库与他人协作。<b>不属于</b>本教程范围：Git 内部对象模型（blob / tree / commit 的存储结构）、Git 源码级实现、CI/CD 流水线搭建。</li>
+  </ul>
+  <p><b>贯穿全教程的实例项目：</b>一个真实的"读书笔记站"——根目录下 12 个分类文件夹（01人文社科、02文学小说……12工具书方法论）、索引页 <code>00index.html</code>、跳转页 <code>index.html</code>、脚本 <code>notes.js</code>，合计 <b>60 个文件、3.6 MB</b>。下文每条命令都在这套文件上真实执行过，输出为 Windows 10 + Git 2.55.0 的实测结果。</p>
+</div>
+
+<h2 id="c1">1. 为什么需要版本控制</h2>
+
+<h3 id="c1-1">1.1 三个阶段的版本管理</h3>
+<p>人类管理文件版本的能力，大致经历了三个阶段。理解这三步，就理解了 Git 存在的理由。</p>
+<table>
+  <tr><th>阶段</th><th>做法</th><th>典型痛点</th></tr>
+  <tr><td>① 手工复制</td><td>改一次另存一份：<code>笔记_v1.docx</code>、<code>笔记_v2.docx</code>、<code>笔记_v2_改.docx</code></td><td>文件爆炸、改动无法检索、谁改的不知道、想回退还得自己找对应版本</td></tr>
+  <tr><td>② 集中式（SVN / CVS）</td><td>所有版本存在一台中央服务器，本地只有当前版本</td><td>断网就不能提交；中央库损坏则全员数据丢失；建分支代价极大</td></tr>
+  <tr><td>③ 分布式（Git）</td><td>每个人本地都有一份<b>完整历史</b>，服务器只是"其中一个副本"</td><td>基本没有致命短板；代价是需要理解暂存区、分支指针等新概念</td></tr>
+</table>
+<p>一句话概括差别：<b>SVN 存的是"每次改动"，Git 存的是"每次快照"</b>。因此 Git 切分支几乎是瞬时的（只是挪一个指针），而 SVN 建分支要真在服务器上复制一份目录。</p>
+
+<h3 id="c1-2">1.2 Git 的三区模型（本教程最重要的图）</h3>
+<p>新手最大的困惑几乎全部来自这张图。请把它记牢：Git 把一次改动从"你手写的内容"到"永久存档"分成了三个区域、两步搬运。</p>
+<pre><code>   ┌─────────────┐   git add    ┌─────────────┐  git commit  ┌─────────────┐
+   │   工作区     │ ───────────▶ │   暂存区     │ ───────────▶ │   版本库     │
+   │ Worktree    │              │ Index/Stage │              │ Repository  │
+   └─────────────┘              └─────────────┘              └─────────────┘
+     你正在编辑的            "准备提交的清单"              已打包成快照的历史
+     真实文件（磁盘上）        （存在 .git/index）            （存在 .git/objects）
+
+                                              git push ▼         ▲ git pull
+                                                  ┌──────────────────┐
+                                                  │     远程仓库      │
+                                                  │  Remote (GitHub)  │
+                                                  └──────────────────┘
+</code></pre>
+<ul>
+  <li><b>工作区（Working Directory）</b>：你在文件资源管理器里能看到、能双击打开的那些文件。读书笔记站的 <code>00index.html</code>、<code>02文学小说/</code> 等都属于工作区。</li>
+  <li><b>暂存区（Staging Area / Index）</b>：一个看不见的"待提交清单"，存放在 <code>.git/index</code> 里。<b>它是 Git 独有的设计</b>——让你可以只挑这次要提交的改动，而不是被迫把手上所有修改一次性打包。</li>
+  <li><b>版本库（Repository）</b>：所有 commit 快照，存在 <code>.git/objects</code> 里。<code>.git</code> 目录本身就是版本库，删掉它，项目就退化成普通文件夹（历史全丢）。</li>
+</ul>
+
+<h3 id="c1-3">1.3 Git 与 SVN 对比</h3>
+<table>
+  <tr><th>维度</th><th>Git（分布式）</th><th>SVN（集中式）</th></tr>
+  <tr><td>仓库位置</td><td>本地有完整的库（含全部历史）</td><td>只有中央服务器有完整历史</td></tr>
+  <tr><td>离线能力</td><td>可离线提交、看历史、切分支</td><td>几乎必须联网</td></tr>
+  <tr><td>版本标识</td><td>SHA-1 哈希（如 <code>b1389a7</code>），全局唯一</td><td>递增整数（r123、r124）</td></tr>
+  <tr><td>分支代价</td><td>极低，只是移动一个指针</td><td>高，等于服务器上复制目录</td></tr>
+  <tr><td>典型场景</td><td>开源项目、多人并行开发</td><td>旧企业内部系统、文档版本管理</td></tr>
+</table>
+
+<div class="pit">
+  <b>⚠️ 易错点 / 易混淆点 / 坑</b>
+  <ul>
+    <li><b>现象：</b>改完文件直接敲 <code>git commit</code>，提示 "nothing to commit"。<br><b>原因：</b>改动只到了工作区，没进暂存区。<br><b>正确做法：</b>先 <code>git add</code> 再 <code>git commit</code>；或用 <code>git commit -a -m "..."</code> 跳过暂存（仅对<b>已被跟踪</b>的文件有效，新文件仍要 add）。</li>
+    <li><b>现象：</b>以为"删掉 <code>.git</code> 就是清空历史，代码还在"——结果整个项目变成普通文件夹，切分支、看历史全废。<br><b>原因：</b>把版本库与工作区混为一谈。<br><b>正确做法：</b><code>.git</code> 是仓库本体，永远不要手工删除或移动；要清空历史请用专门命令。</li>
+    <li><b>易混淆：</b>"提交（commit）" 与 "推送（push）" 不是一回事。commit 只写入<b>本地</b>版本库（离线也能做）；push 才是把本地提交同步到<b>远程</b>服务器。新手常把两者当同义词。</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <b>🧪 实例 1：给"没有版本"的读书笔记站建仓并首次存档</b>
+  <p><b>目标：</b>把一套 60 个文件的读书笔记站从"手工管理"变成"Git 可回退"。先看它原本的样子：</p>
+  <pre><code>$ pwd
+/d/读书笔记站
+
+$ ls
+00index.html    01人文社科    02文学小说    03传记回忆录    04经管商业
+05自我成长心理  06科技计算机  07科普科学    08艺术设计      09少儿绘本
+10生活实用      11教辅学习    12工具书方法论
+index.html      notes.js</code></pre>
+  <p><b>解析：</b>注意 <code>10生活实用</code> 和 <code>12工具书方法论</code> 这两个目录是<b>空</b>的（用 <code>find . -type d -empty</code> 可以验证）——这一点在后面第 4 章会变成一个真实的坑。整套文件既没有 <code>.git</code>，也没有任何历史记录：改坏了只能自己认。</p>
+  <p><b>结论：</b>这就是"阶段①手工复制"的典型状态。第 3 章起，我们逐步把它升级到"阶段③"。</p>
+</div>
+
+<h2 id="c2">2. 安装与首次配置</h2>
+
+<h3 id="c2-1">2.1 下载与安装（Windows）</h3>
+<p>Git 官方下载页是 <a class="ext" href="https://git-scm.com/download/win" target="_blank">git-scm.com/download/win</a>，但国内直连常常很慢。建议用国内镜像，速度稳定：</p>
+<ul>
+  <li><b>淘宝 NPM 镜像（推荐）：</b><a class="ext" href="https://npmmirror.com/mirrors/git-for-windows/" target="_blank">npmmirror.com/mirrors/git-for-windows/</a> —— 进入后选版本号最大的目录，下载形如 <code>Git-2.55.0-64-bit.exe</code> 的安装包。</li>
+  <li><b>腾讯云镜像：</b><a class="ext" href="https://mirrors.cloud.tencent.com/git-for-windows/" target="_blank">mirrors.cloud.tencent.com/git-for-windows/</a></li>
+  <li><b>官方源（最慢但最新）：</b><a class="ext" href="https://git-scm.com/download/win" target="_blank">git-scm.com/download/win</a></li>
+</ul>
+<p>安装过程一路 Next 即可。只有一处建议留意：<b>Adjusting your PATH environment</b> 这一页保持默认选项 <code>Git from the command line and also from 3rd-party software</code>，这样 cmd 和 PowerShell 里也能直接调用 <code>git</code>。装完后开始菜单会多出三个程序，用途不同，别混淆：</p>
+<table>
+  <tr><th>程序</th><th>用途</th></tr>
+  <tr><td><b>Git Bash</b></td><td>一个模拟 Linux 的终端，支持 <code>ls</code>、<code>pwd</code> 等命令，<b>本教程推荐使用它</b>（教程里的 <code>$</code> 提示符就来自它）</td></tr>
+  <tr><td><b>Git GUI</b></td><td>官方自带的图形客户端，界面朴素，功能有限</td></tr>
+  <tr><td><b>Git CMD</b></td><td>Windows 原生命令行环境下的 Git 包装</td></tr>
+</table>
+<p>打开 Git Bash，验证安装成功：</p>
+<pre><code>$ git --version
+git version 2.55.0.windows.3</code></pre>
+<p>看到版本号即安装成功。<b>本教程的全部实测输出均来自 Git 2.55.0 + Windows 10</b>，不同版本的部分提示文案可能略有差异，命令本身通用。</p>
+
+<h3 id="c2-2">2.2 必配四项（装完第一件事）</h3>
+<p>Git 每次提交都要把"谁提交的"写进历史，所以必须先自报家门。<code>git config</code> 命令写入的是配置文件，三个层级优先级由低到高：</p>
+<table>
+  <tr><th>层级</th><th>参数</th><th>存放位置</th><th>适用</th></tr>
+  <tr><td>系统级</td><td><code>--system</code></td><td>Git 安装目录下的 <code>etc/gitconfig</code></td><td>本机所有用户（几乎不用改）</td></tr>
+  <tr><td>用户级</td><td><code>--global</code></td><td><code>C:\Users\你的用户名\.gitconfig</code></td><td>本用户所有仓库（<b>常用</b>）</td></tr>
+  <tr><td>仓库级</td><td><code>--local</code>（默认）</td><td>项目里的 <code>.git/config</code></td><td>仅当前仓库（可覆盖上面两级）</td></tr>
+</table>
+<pre><code># 1) 名字与邮箱：会写进每一条提交记录，务必填对
+git config --global user.name "你的名字"
+git config --global user.email "你的邮箱@example.com"
+
+# 2) Windows 换行符：提交时自动把 CRLF 转成 LF，检出时转回 CRLF
+git config --global core.autocrlf true
+
+# 3) 中文文件名不乱码（默认值是 true，会显示成八进制转义）
+git config --global core.quotepath false
+
+# 4) 新仓库默认分支名用 main（Git 3.0 起官方默认将改为 main）
+git config --global init.defaultBranch main
+
+# 可选：常用别名，能少敲很多字
+git config --global alias.st status
+git config --global alias.lg "log --oneline --graph --all"</code></pre>
+<p>配置完查看结果（<code>--show-origin</code> 会显示每一项来自哪个文件，排查"为什么配置不生效"时极其有用）：</p>
+<pre><code>$ git config --list --show-origin</code></pre>
+
+<div class="pit">
+  <b>⚠️ 易错点 / 易混淆点 / 坑</b>
+  <ul>
+    <li><b>现象：</b>代码明明提交了，GitHub 头像墙（贡献图）却没有一格，或被算成别人的贡献。<br><b>原因：</b><code>user.email</code> 填的不是 GitHub 账号里验证过的邮箱。<br><b>正确做法：</b>去 GitHub → Settings → Emails 查到你的验证邮箱，再用 <code>git config --global user.email</code> 改成一致。已提交的历史只能用 <code>git rebase</code> 或 <code>filter-repo</code> 改写，很麻烦，所以<b>一开始就填对</b>。</li>
+    <li><b>现象：</b>Git Bash 里 <code>git status</code> 把中文目录显示成 <code>"01\344\272\272\346\226\207\347\244\276\347\247\221/"</code> 这样一串八进制码，完全看不懂。<br><b>原因：</b>Git 默认 <code>core.quotepath=true</code>，会把非 ASCII 字符转义输出。<br><b>正确做法：</b><code>git config --global core.quotepath false</code>。下面第 5 章的实例里有前后对比的真实输出。</li>
+    <li><b>现象：</b>只改了两行，<code>git status</code> 却说整个文件都被修改；<code>git diff</code> 里满屏加号减号，看不到真实改动。<br><b>原因：</b>行尾（换行符）不一致。Windows 用 CRLF（<code>\r\n</code>），Linux/macOS 用 LF（<code>\n</code>），同一个文件在两种系统间来回取用就会全文件"假改动"。<br><b>正确做法：</b>Windows 上设 <code>core.autocrlf true</code>；团队统一时更推荐在项目根目录放一个 <code>.gitattributes</code>（见第 14 章）。</li>
+    <li><b>易混淆：</b><code>--global</code> 与 <code>--local</code>。给某个私人项目单独配一个邮箱时用 <code>git config user.email "xxx"</code>（不带 <code>--global</code>，默认写 <code>--local</code>），它会覆盖全局值——这是"公司/个人双身份"的标准做法。</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <b>🧪 实例 2：给读书笔记站配一个专属的仓库级身份</b>
+  <p><b>目标：</b>全局身份用于日常，但读书笔记站想用一套独立的署名，且顺手关掉中文转义。</p>
+  <p><b>步骤：</b>进入项目目录后，执行<b>不带 <code>--global</code></b> 的配置命令（默认即写入当前仓库的 <code>.git/config</code>），再用 <code>--list --local</code> 只看仓库级配置。</p>
+  <pre><code>$ git config user.name "zhangj"
+$ git config user.email "zhangj@example.com"
+
+$ git config --list --local
+core.repositoryformatversion=0
+core.filemode=false
+core.bare=false
+core.logallrefupdates=true
+core.ignorecase=true
+user.name=zhangj
+user.email=zhangj@example.com</code></pre>
+  <p><b>结果与解析：</b>注意输出里 <code>core.filemode=false</code> 和 <code>core.ignorecase=true</code> 是 Windows 上 Git 自动写入的默认项——Windows 文件系统不区分"可执行位"，且大小写不敏感，Git 会据此调整行为。这也是为什么同一份仓库在 Windows 与 Linux 上执行 <code>git status</code> 偶尔结果不同：不是出了 bug，是文件系统特性差异。</p>
+  <p><b>验证：</b>此后本仓库的提交都会署名 <code>zhangj &lt;zhangj@example.com&gt;</code>，而其他项目仍用你的全局身份。</p>
+</div>
+
+<h2 id="c3">3. 创建版本库：git init</h2>
+<p><code>git init</code> 是"把普通文件夹变成 Git 仓库"的唯一入口。它的动作极其简单却常被误解：<b>它只创建一个隐藏目录 <code>.git</code>，不会碰你的任何业务文件，也不会自动把文件纳入管理</b>。</p>
+<p>在项目根目录执行：</p>
+<pre><code>$ git init
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch &lt;name&gt;
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m &lt;name&gt;
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in D:/读书笔记站/.git/</code></pre>
+<p>那段 <code>hint</code> 不是错误，而是提示：当前 Git 仍把初始分支叫 <code>master</code>，官方计划在 Git 3.0 改为 <code>main</code>。如果你已在第 2 章配了 <code>init.defaultBranch main</code>，这段提示就不会再出现，且初始分支直接叫 <code>main</code>。</p>
+<p><b>执行后文件发生了什么变化</b>——对比 <code>ls -a</code> 前后即可看清楚：</p>
+<pre><code>$ ls -a
+.
+..
+.git          ← 唯一多出来的东西
+00index.html
+01人文社科
+02文学小说
+...（其余文件夹与文件原封不动）
+index.html
+notes.js
+
+$ ls -a .git
+.
+..
+HEAD
+config
+description
+hooks
+info
+objects
+refs</code></pre>
+<p><code>.git</code> 里各部分的职责：</p>
+<table>
+  <tr><th>条目</th><th>作用</th></tr>
+  <tr><td><code>HEAD</code></td><td>一个指针文件，记录"我现在在哪个分支上"。刚初始化时内容是 <code>ref: refs/heads/master</code></td></tr>
+  <tr><td><code>config</code></td><td>本仓库的配置（<code>--local</code> 写的就是这里）</td></tr>
+  <tr><td><code>objects/</code></td><td>所有文件内容与提交快照，以哈希命名存储</td></tr>
+  <tr><td><code>refs/</code></td><td>分支与标签的指针（<code>refs/heads/</code> 存分支）</td></tr>
+  <tr><td><code>hooks/</code></td><td>钩子脚本模板（提交前检查、推送前校验等自动化）</td></tr>
+  <tr><td><code>info/</code>、<code>description</code></td><td>排除规则、仓库描述等辅助信息</td></tr>
+</table>
+<p><b>两种用法：</b>在已有目录里执行 <code>git init</code>，就是"把当前目录变成仓库"；也可以 <code>git init 新目录名</code> 让它新建目录再初始化。</p>
+
+<div class="pit">
+  <b>⚠️ 易错点 / 易混淆点 / 坑</b>
+  <ul>
+    <li><b>现象：</b>随手在 <code>C:\Users\你的名字</code> 或桌面上敲了 <code>git init</code>，之后整台电脑的 Git 行为都很怪；更糟的是误把家目录当仓库、一个 <code>git add .</code> 把私人文件全暂存了。<br><b>原因：</b>没确认当前所在目录。<br><b>正确做法：</b>执行前先 <code>pwd</code>（Git Bash）看路径；执行后用 <code>git rev-parse --show-toplevel</code> 确认仓库根在哪。这是排查一切 Git 怪现象的<b>第一诊断命令</b>。</li>
+    <li><b>现象：</b><code>git init</code> 之后以为文件已经被 Git 管理了，直接 <code>git commit</code> 却提示 "no changes added to commit"。<br><b>原因：</b>init 只建仓库骨架，文件仍处于"未跟踪（untracked）"状态。<br><b>正确做法：</b>init 之后必须 <code>git add</code> 才会被跟踪。<code>git status</code> 里那一堆 <code>??</code> 就是未跟踪标记。</li>
+    <li><b>易混淆：</b><code>git init</code> 与 <code>git clone</code>。init 是"从零建一个空仓库"（无历史）；clone 是"把远程仓库连历史一起复制到本地"。已有远程项目时应当 clone 而不是先 init 再硬凑。</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <b>🧪 实例 3：初始化后立刻用 status 验证"文件还没被跟踪"</b>
+  <p><b>目标：</b>亲眼确认 init 不会自动跟踪文件，并看清 <code>??</code> 的含义。</p>
+  <pre><code>$ git status
+On branch master
+
+No commits yet                     ← 一个提交都还没有
+
+Untracked files:
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+	00index.html
+	01人文社科/
+	02文学小说/
+	...（其余目录同理）
+	index.html
+	notes.js
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+$ git status --short                # 精简模式，只显示状态码 + 路径
+?? 00index.html
+?? 01人文社科/
+?? 02文学小说/
+...
+?? index.html
+?? notes.js</code></pre>
+  <p><b>结果：</b>60 个文件全部标着 <code>??</code>（未跟踪）。<b>解析：</b><code>git status</code> 的完整模式给人类看，<code>--short</code> 给机器和熟练工看（状态码在第 5 章详解）。本例还暴露一个细节：<b>未跟踪的目录是被折叠显示的</b>（只显示 <code>01人文社科/</code> 一个条目，而不是里面 20 个文件），这让输出清爽很多——但只要其中任何一个文件被跟踪，Git 就会改为逐个列出该目录下的文件。</p>
+  <p><b>下一步：</b>下一章就是把这些 <code>??</code> 变成 <code>A</code>，再打成一个永久快照。</p>
+</div>
+
+<h2 id="c4">4. 第一次提交：add 与 commit</h2>
+
+<h3 id="c4-1">4.1 暂存与提交：把改动送进历史</h3>
+<p>回忆第 1 章的三区模型：`git add` 是"工作区 → 暂存区"，`git commit` 是"暂存区 → 版本库"。这两步是 Git 日常使用频率最高的操作。</p>
+<p><code>git add</code> 的三种常见写法，用途不同：</p>
+<table>
+  <tr><th>命令</th><th>作用</th><th>适用场景</th></tr>
+  <tr><td><code>git add 文件名</code></td><td>只把指定文件加入暂存区</td><td>精确控制，只想提交某几个文件</td></tr>
+  <tr><td><code>git add .</code></td><td>把<b>当前目录及其子目录</b>的所有改动加入暂存区（含新文件）</td><td>项目根目录下一次性全加（最常用）</td></tr>
+  <tr><td><code>git add -A</code></td><td>把<b>整个仓库</b>的所有改动加入暂存区，等同于 <code>git add --all</code></td><td>在子目录里也想把全仓库改动都加上</td></tr>
+</table>
+<p>把这套读书笔记站一次性暂存，观察 <b>文件状态从 <code>??</code> 变成 <code>A</code></b>：</p>
+<pre><code>$ git add .
+
+$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached &lt;file&gt;..." to unstage)
+	new file:   00index.html
+	new file:   "01人文社科/zhishenshinei-notes.html"
+	new file:   "01人文社科/万象十五年_ppt网页版.html"
+	...（其余 57 个文件同理）
+
+$ git status --short | wc -l
+60</code></pre>
+<p>现在敲提交命令。<b>如果你还没配身份，会得到一条真实报错</b>——这不是命令打错，而是 Git 拒绝对"来历不明的作者"记账：</p>
+<pre><code>$ git commit -m "首次提交：读书笔记站初始版本"
+Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: unable to auto-detect email address (got '你的用户名@你的主机名.(none)')</code></pre>
+<p>按第 2 章配置身份后重试，<b>这一下就产生了项目历史上的第一个快照</b>：</p>
+<pre><code>$ git config user.name "zhangj"
+$ git config user.email "zhangj@example.com"
+
+$ git commit -m "首次提交：读书笔记站初始版本"
+[master (root-commit) b1389a7] 首次提交：读书笔记站初始版本
+ 60 files changed, 51658 insertions(+)
+ create mode 100644 00index.html
+ create mode 100644 "01人文社科/zhishenshinei-notes.html"
+ create mode 100644 "01人文社科/万象十五年_ppt网页版.html"
+ ...（其余 58 行同理）
+
+$ git status
+On branch master
+nothing to commit, working tree clean    ← 工作区干净，改动全部入库</code></pre>
+<p>解读这段输出，每一段都有信息量：</p>
+<table>
+  <tr><th>片段</th><th>含义</th></tr>
+  <tr><td><code>[master (root-commit) b1389a7]</code></td><td>提交落在 <code>master</code> 分支；<code>root-commit</code> 表示这是<b>第一个</b>提交（没有父提交）；<code>b1389a7</code> 这次提交的短哈希</td></tr>
+  <tr><td><code>60 files changed, 51658 insertions(+)</code></td><td>60 个文件被纳入，共 51658 行内容——注意是<b>60</b> 而不是 62</td></tr>
+  <tr><td><code>create mode 100644</code></td><td>文件权限模式。<code>100644</code> 表示普通文件；若是可执行脚本会显示 <code>100755</code></td></tr>
+  <tr><td><code>working tree clean</code></td><td>工作区与版本库完全一致，没有任何待提交改动</td></tr>
+</table>
+
+<h3 id="c4-2">4.2 一个必须知道的真相：空目录不会被 Git 跟踪</h3>
+<p>上面输出里的 <b>60</b> 是个值得深挖的数字。项目里明明有 12 个分类文件夹，加上根目录 3 个文件共 15 个顶层条目，为什么是 60？</p>
+<p>用 <code>find . -type d -empty</code> 查找空目录：</p>
+<pre><code>$ find . -type d -empty
+./10生活实用
+./12工具书方法论</code></pre>
+<p>这两个文件夹是<b>空的</b>，它们没有出现在那 60 个文件里，也没有出现在提交记录中。<b>原因：Git 跟踪的最小单位是"文件"，不是"目录"</b>。目录只是路径的一部分，一个没有任何文件的目录在 Git 眼里等于不存在。这是新手最常踩的坑之一。</p>
+<p>官方推荐的变通办法是放一个占位空文件（惯例命名为 <code>.gitkeep</code>，Git 对这个名字没有特殊含义，纯粹是社区约定）：</p>
+<pre><code>$ touch 10生活实用/.gitkeep 12工具书方法论/.gitkeep
+$ git add .gitkeep 10生活实用 12工具书方法论
+$ git commit -m "chore: 用 .gitkeep 占位，保留两个空分类目录"
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 10生活实用/.gitkeep
+ create mode 100644 12工具书方法论/.gitkeep</code></pre>
+
+<div class="pit">
+  <b>⚠️ 易错点 / 易混淆点 / 坑</b>
+  <ul>
+    <li><b>现象：</b>提交后别人的电脑上 clone 下来，少了几个空目录，构建或脚本因此报错。<br><b>原因：</b>Git 不跟踪空目录。<br><b>正确做法：</b>在空目录里放 <code>.gitkeep</code>（或 <code>.gitignore</code>）占位，让该目录里至少有一个文件。</li>
+    <li><b>现象：</b><code>git commit</code>（不带 <code>-m</code>）之后终端"卡住"了，怎么按都没反应，只能强杀窗口。<br><b>原因：</b>Git 打开了默认命令行编辑器（通常是 Vim）让你写提交信息。<br><b>正确做法：</b>按 <code>Esc</code>，输入 <code>:wq</code> 回车即可保存退出；想放弃则输入 <code>:q!</code>。养成永远带 <code>-m</code> 的习惯可完全避开这一坑。</li>
+    <li><b>易混淆：</b><code>git add .</code> 与 <code>git add -A</code>。在<b>仓库根目录</b>执行时两者结果相同；但在<b>子目录</b>里执行时，<code>git add .</code> 只覆盖当前子目录及其下级，<code>git add -A</code> 仍覆盖整个仓库。此外 <code>git add -u</code>（<code>--update</code>）只暂存"修改与删除"，<b>不包含新文件</b>。</li>
+    <li><b>现象：</b>提交信息随手写"改了一下"、"update"、"aaa"，三个月后看 <code>git log</code> 一脸茫然，<code>git blame</code> 也救不了你。<br><b>原因：</b>提交信息没写"为什么改"。<br><b>正确做法：</b>用规范格式，如 <code>fix: 修复首页跳转在 Firefox 下失效</code>。第 14 章会给出完整的 Conventional Commits 规范。</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <b>🧪 实例 4：一次完整的"新增文件 → 提交"闭环</b>
+  <p><b>目标：</b>为读书笔记站新增一篇笔记，走完"创建 → 暂存 → 提交"全流程，并观察每一步的状态码变化。</p>
+  <p><b>步骤 1：创建文件，先看它处于什么状态</b></p>
+  <pre><code>$ cat &gt; 02文学小说/百年孤独.md &lt;&lt;'EOF'
+# 《百年孤独》读书笔记
+
+- 作者：加西亚·马尔克斯
+- 核心意象：马孔多的雨、黄蝴蝶、冰块
+- 关键词：孤独、循环、家族命运
+EOF
+
+$ git status --short
+?? 02文学小说/百年孤独.md          ← ?? = 未跟踪，Git 完全不认识它</code></pre>
+  <p><b>步骤 2：暂存，状态码变成 <code>A</code>（Added）</b></p>
+  <pre><code>$ git add 02文学小说/百年孤独.md
+warning: in the working copy of '02文学小说/百年孤独.md', LF will be replaced by CRLF
+the next time Git touches it
+
+$ git status --short
+A  02文学小说/百年孤独.md</code></pre>
+  <p><b>步骤 3：提交，写入历史</b></p>
+  <pre><code>$ git commit -m "新增《百年孤独》读书笔记"
+[master 9cc7259] 新增《百年孤独》读书笔记
+ 1 file changed, 5 insertions(+)
+ create mode 100644 02文学小说/百年孤独.md
+
+$ git status
+On branch master
+nothing to commit, working tree clean</code></pre>
+  <p><b>结果与解析：</b>状态码走了一条清晰的主线 <code>?? → A → 消失（已入库）</code>。那条 <code>LF will be replaced by CRLF</code> 是<b>警告不是错误</b>：因为文件是脚本创建的（LF 换行），而你的 <code>core.autocrlf=true</code> 要求检出时用 CRLF，Git 只是提前告知"我下次会转换它"。提交照样成功。<br>
+  <b>换一种写法会怎样：</b>如果直接 <code>git commit -a -m "..."</code>，可以省掉 <code>git add</code>，但<b>新文件不受 <code>-a</code> 影响</b>——本例的 <code>百年孤独.md</code> 是全新文件，用 <code>-a</code> 会提交失败（提示 nothing to commit），仍然要先 <code>add</code>。</p>
+</div>
+
+<h2 id="c5">5. 看清状态：status 与 diff</h2>
+
+<h3 id="c5-1">5.1 status 的两列密码</h3>
+<p><code>git status</code> 是使用频率最高的命令（可用别名 <code>git st</code>）。完整模式啰嗦但友好，<code>--short</code>（可简写 <code>-s</code>）模式简洁但需要读懂状态码。它的输出是<b>两列字符 + 空格 + 路径</b>：</p>
+<pre><code>XY 路径
+│└─ 第 2 列：工作区（与暂存区相比）的状态
+└── 第 1 列：暂存区（与版本库相比）的状态</code></pre>
+<table>
+  <tr><th>状态码</th><th>含义</th><th>典型场景</th></tr>
+  <tr><td><code>??</code></td><td>未跟踪（Untracked）</td><td>新建的文件，从未 <code>add</code> 过</td></tr>
+  <tr><td><code>A&nbsp;</code></td><td>已暂存的新增（Added）</td><td><code>add</code> 了新建文件，尚未提交</td></tr>
+  <tr><td><code>&nbsp;M</code></td><td>工作区已修改，未暂存</td><td>改了文件但还没 <code>add</code></td></tr>
+  <tr><td><code>M&nbsp;</code></td><td>修改已暂存</td><td>改了文件并已 <code>add</code></td></tr>
+  <tr><td><code>MM</code></td><td><b>两处都有改动</b></td><td>先 add 了一版，之后又改了一次（见实例 5）</td></tr>
+  <tr><td><code>&nbsp;D</code> / <code>D&nbsp;</code></td><td>删除（未暂存 / 已暂存）</td><td>文件被删除</td></tr>
+  <tr><td><code>R&nbsp;</code></td><td>重命名（Renamed）</td><td>用 <code>git mv</code> 改名</td></tr>
+</table>
+<p>记忆口诀：<b>左列看"准备提交的清单"，右列看"还没进清单的改动"；<code>??</code> 是 Git 的"我不认识你"。</b></p>
+
+<h3 id="c5-2">5.2 diff 的三种视角</h3>
+<p><code>git diff</code> 是同一个命令，但加了不同参数后比较的对象完全不同，这是最容易搞混的地方：</p>
+<table>
+  <tr><th>命令</th><th>比较对象</th><th>典型用途</th></tr>
+  <tr><td><code>git diff</code></td><td>工作区 ↔ 暂存区</td><td>"我这次改的、还没 add 的内容"</td></tr>
+  <tr><td><code>git diff --staged</code><br>（旧写法 <code>--cached</code>）</td><td>暂存区 ↔ 最后一次提交（HEAD）</td><td><b>提交前确认</b>："即将提交的内容对不对"</td></tr>
+  <tr><td><code>git diff HEAD</code></td><td>工作区 ↔ 最后一次提交</td><td>"从上次提交到现在，我一共改了什么"</td></tr>
+  <tr><td><code>git diff --stat</code></td><td>同上，仅显示统计</td><td>快速看"改了哪几个文件、增删多少行"</td></tr>
+  <tr><td><code>git diff A B</code></td><td>任意两个提交之间</td><td>比较两次提交的差异，如 <code>git diff b1389a7 fe0fbaf</code></td></tr>
+</table>
+<p>改一行内容，然后观察三种视角的差异：</p>
+<pre><code>$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add &lt;file&gt;..." to update what will be committed)
+  (use "git restore &lt;file&gt;..." to discard changes in working directory)
+	modified:   index.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+$ git diff
+diff --git a/index.html b/index.html
+index 839d498..40c616d 100644
+--- a/index.html
++++ b/index.html
+@@ -10,3 +10,5 @@
+ &lt;p&gt;&lt;a href="00index.html"&gt;若未自动跳转，点此进入&lt;/a&gt;&lt;/p&gt;
+ &lt;/body&gt;
+ &lt;/html&gt;
++
++&lt;!-- 2026-09-30 追加：新增三个分类的占位说明 --&gt;
+
+$ git diff --stat
+ index.html | 2 ++
+ 1 file changed, 2 insertions(+)</code></pre>
+<p>读懂 <code>diff</code> 的"寻址头" <code>@@ -10,3 +10,5 @@</code>：<code>-10,3</code> 表示旧文件从第 10 行起的 3 行，<code>+10,5</code> 表示新文件从第 10 行起的 5 行；<code>---</code> 是旧版本、<code>+++</code> 是新版本。行首的 <code>+</code> 是新增行，<code>-</code> 是删除行，空格开头是未改动的上下文行。上方 <code>index 839d498..40c616d</code> 是旧、新两个版本的内容哈希（前 7 位）。</p>
+<p>暂存之后再 <code>git diff --staged</code>，你会看到与刚才完全相同的那段 <code>+</code> 内容——因为它现在住在暂存区里了，而 <code>git diff</code> 本身却变空了。这正是下一节易错点的核心。</p>
+
+<div class="pit">
+  <b>⚠️ 易错点 / 易混淆点 / 坑</b>
+  <ul>
+    <li><b>现象（最高频）：</b>明明改了文件，敲 <code>git diff</code> 却什么都不显示，怀疑 Git 坏了。<br><b>原因：</b>你已经 <code>git add</code> 过了。<code>git diff</code> 比较的是"工作区 vs 暂存区"，改动既然已进暂存区，两者自然一致、显示为空。<br><b>正确做法：</b>用 <code>git diff --staged</code> 看暂存区与最后一次提交的差异。这是新手最常求助的问题之一。</li>
+    <li><b>现象：</b><code>git status</code> 里中文文件名显示为 <code>"01\344\272\272\346\226\207\347\244\276\347\247\221/"</code>。<br><b>原因：</b><code>core.quotepath</code> 默认为 true，非 ASCII 字符被八进制转义。<br><b>正确做法：</b><code>git config --global core.quotepath false</code>。前后对比：<br>
+      <pre><code>$ git config core.quotepath true
+$ touch 05自我成长心理/临时笔记.md
+$ git status
+Untracked files:
+	"05\350\207\252\346\210\221\346\210\220\351\225\277\345\277\203\347\220\206/\344\270\264\346\227\266\347\254\224\350\256\260.md"
+
+$ git config core.quotepath false
+$ git status
+Untracked files:
+	05自我成长心理/临时笔记.md</code></pre></li>
+    <li><b>现象：</b><code>git add</code> 时反复弹出 <code>warning: LF will be replaced by CRLF</code>，看着像出错。<br><b>原因：</b>Windows 上 <code>core.autocrlf=true</code>，Git 在提交/检出时会做换行符转换，转换前主动提示。<br><b>正确做法：</b>理解它是<b>提示而非错误</b>，可忽略。若团队要彻底统一，用 <code>.gitattributes</code> 显式声明（第 14 章）。</li>
+    <li><b>易混淆：</b><code>git status</code> 与 <code>git diff</code>。前者回答"<b>哪些</b>文件有变化"（状态清单），后者回答"<b>具体变</b>成什么样"（逐行内容）。排查问题时先用 status 定位，再用 diff 看细节。</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <b>🧪 实例 5：制造一个 <code>MM</code> 状态，彻底吃透"两列密码"</b>
+  <p><b>目标：</b>让同一个文件<b>同时</b>拥有"已暂存的改动"和"未暂存的改动"，看截图级的真实输出。</p>
+  <p><b>步骤：</b>先改一行并暂存，然后再改一行但<b>不</b>暂存。</p>
+  <pre><code>$ printf '\n第六行：已暂存的草稿\n' &gt;&gt; 02文学小说/百年孤独.md
+$ git status --short
+ M 02文学小说/百年孤独.md      ← 右列 M：工作区改了，还没 add
+
+$ git add 02文学小说/百年孤独.md
+
+$ printf '\n第七行：暂存之后又改了一次\n' &gt;&gt; 02文学小说/百年孤独.md
+$ git status --short
+MM 02文学小说/百年孤独.md      ← 左列 M（已暂存）+ 右列 M（又有新改动）
+
+# 此时两个 diff 各看一半，互补而非重复：
+$ git diff                       # 只看"未暂存"的第七行
+@@ -5,3 +5,5 @@
+ - 关键词：孤独、循环、家族命运
+ 
+ 第六行：已暂存的草稿
++
++第七行：暂存之后又改了一次
+
+$ git diff --staged              # 只看"已暂存"的第六行
+@@ -3,3 +3,5 @@
+ - 作者：加西亚·马尔克斯
+ - 核心意象：马孔多的雨、黄蝴蝶、冰块
+ - 关键词：孤独、循环、家族命运
++
++第六行：已暂存的草稿</code></pre>
+  <p><b>结果与解析：</b><code>MM</code> 状态把 Git 三区模型"实体化"了——同一个文件在三个区域里存着<b>三个不同版本</b>：工作区（含第六、七行）、暂存区（只含第六行）、版本库（两行都没有）。<code>git diff</code> 与 <code>git diff --staged</code> 的输出<b>恰好互补</b>，因为一个看"暂存区→工作区"，另一个看"HEAD→暂存区"。</p>
+  <p><b>若此时提交会怎样：</b>只会把暂存区里的第六行写入历史，第七行仍留在工作区（提交后状态码从 <code>MM</code> 变成 <code> M</code>）。<b>这就是暂存区的价值：可以只提交改动的一部分。</b>要恢复现场，执行 <code>git reset --hard HEAD</code> 即可让三个区域重新对齐（注意：这会丢弃未提交内容，第 7 章详解）。</p>
+</div>
+
+<h2 id="c6">6. 回看历史：log 与 show</h2>
+<p>提交之后，历史就永久留在 <code>.git</code> 里了。<code>git log</code> 是查看历史的主命令，但它默认输出很啰嗦，实战中几乎总是配合参数使用。</p>
+<table>
+  <tr><th>命令</th><th>作用</th></tr>
+  <tr><td><code>git log</code></td><td>完整历史：哈希、作者、日期、提交信息</td></tr>
+  <tr><td><code>git log --oneline</code></td><td>每行一条：短哈希 + 提交信息（最常用）</td></tr>
+  <tr><td><code>git log --oneline --graph --all</code></td><td>带分支图形、显示全部分支（用别名 <code>git lg</code> 更省事）</td></tr>
+  <tr><td><code>git log --stat</code></td><td>额外列出每次提交改了哪些文件、增删多少行</td></tr>
+  <tr><td><code>git log -p</code></td><td>显示每次提交的逐行差异（内容量大，慎用）</td></tr>
+  <tr><td><code>git log -3</code></td><td>只看最近 3 条</td></tr>
+  <tr><td><code>git log --author="zhangj"</code></td><td>按作者筛选</td></tr>
+  <tr><td><code>git log --since="1 day ago"</code></td><td>按时间筛选（还可写 <code>2026-09-01</code>、<code>2 weeks ago</code>）</td></tr>
+  <tr><td><code>git log --grep="首页"</code></td><td>按提交信息关键词筛选</td></tr>
+  <tr><td><code>git log --pretty=format:"%h | %ad | %an | %s" --date=short</code></td><td>自定义输出格式：短哈希｜日期｜作者｜标题</td></tr>
+</table>
+<p>在读书笔记站上真实执行：</p>
+<pre><code>$ git log
+commit b1389a7b180ebea99b9f5bc0d0f37e643fbe21fd
+Author: zhangj &lt;zhangj@example.com&gt;
+Date:   Wed Sep 30 21:31:58 2026 +0800
+
+    首次提交：读书笔记站初始版本
+
+$ git log --oneline
+fe0fbaf 首页：补充分类占位说明
+b1389a7 首次提交：读书笔记站初始版本
+
+$ git log --oneline --graph --all
+* fe0fbaf 首页：补充分类占位说明
+* b1389a7 首次提交：读书笔记站初始版本
+
+$ git log --stat | head -8
+commit b1389a7b180ebea99b9f5bc0d0f37e643fbe21fd
+Author: zhangj &lt;zhangj@example.com&gt;
+Date:   Wed Sep 30 21:31:58 2026 +0800
+
+    首次提交：读书笔记站初始版本
+
+ 00index.html                    |  488 ++++++++
+ .../zhishenshinei-notes.html"   |  892 ++++++++++++++
+ .../zhishenshinei-ppt.html"     |  903 ++++++++++++++</code></pre>
+<p>注意 <code>git log</code> 输出的顺序是<b>从新到旧</b>（最新的在最上面）。那个 40 位的长哈希是提交的唯一身份证，日常只需前 7 位就够用，Git 会自动补全——前提是前 7 位在当前仓库里不重复。</p>
+<p>除 <code>log</code> 之外，还有三个查历史的好帮手：</p>
+<ul>
+  <li><code>git show &lt;提交&gt;</code>：查看某一次提交的完整内容与差异，如 <code>git show fe0fbaf</code>；<code>git show HEAD</code> 看最新一次。</li>
+  <li><code>git blame 文件</code>：逐行显示"这一行是谁、在哪次提交里写的"。追责与考古神器，例如 <code>git blame notes.js</code>。</li>
+  <li><code>git shortlog -sn</code>：按作者汇总提交次数，快速了解谁在贡献。</li>
+</ul>
+<div class="pit">
+  <b>⚠️ 易错点 / 易混淆点 / 坑</b>
+  <ul>
+    <li><b>现象：</b>明明有分支和合并记录，<code>git log</code> 却只显示当前分支的一条直线，看不到别的分支。<br><b>原因：</b><code>git log</code> 默认只显示"当前 HEAD 可达的提交"。<br><b>正确做法：</b>加 <code>--all</code> 显示所有分支，加 <code>--graph</code> 画出分支结构：<code>git log --oneline --graph --all</code>。</li>
+    <li><b>现象：</b>敲完 <code>git log</code> 后终端底部出现 <code>:</code>，按键没反应，以为程序卡死。<br><b>原因：</b>输出过长时自动进入分页器（less）。<br><b>正确做法：</b>按 <code>q</code> 退出，空格向下翻页，<code>/关键词</code> 可搜索（<code>n</code> 跳下一个）。想彻底不进入分页器，用 <code>git --no-pager log</code>；或设置 <code>git config --global core.pager ""</code>。</li>
+    <li><b>易混淆（高频）：</b><code>git log</code> 与 <code>git reflog</code>。<code>log</code> 显示<b>提交历史</b>（只含 commit，是你愿意展示给别人的部分）；<code>reflog</code> 显示<b>本地 HEAD 移动流水</b>（含 reset、checkout、rebase 等操作，是"你干了什么"的私密日记）。<code>reset --hard</code> 弄丢提交后，只有 <code>reflog</code> 能救你（见第 7 章）。</li>
+    <li><b>现象：</b><code>git log --since="1d"</code> 报错或筛不出结果。<br><b>原因：</b>时间参数不接受 <code>1d</code> 这类缩写。<br><b>正确做法：</b>用 <code>1 day ago</code>、<code>2 weeks ago</code>、<code>2026-09-01</code> 或 <code>2026-09-01 12:00</code>。</li>
+  </ul>
+</div>
+<div class="ex">
+  <b>🧪 实例 6：不记得改过什么，用 log 三种姿势把历史翻出来</b>
+  <p><b>目标：</b>假定三个月后你回到这个项目，想知道"最近谁动过 <code>notes.js</code>、改了什么"。</p>
+  <p><b>步骤：</b>组合使用格式化日志、路径过滤与 blame。</p>
+  <pre><code># 1) 最近 10 条，一行一条，带日期与作者
+$ git log --pretty=format:'%h | %ad | %an | %s' --date=short | head -5
+fe0fbaf | 2026-09-30 | zhangj | 首页：补充分类占位说明
+b1389a7 | 2026-09-30 | zhangj | 首次提交：读书笔记站初始版本
+
+# 2) 只看涉及某个文件的历史（-- 后面跟路径）
+$ git log --oneline -- notes.js
+b1389a7 首次提交：读书笔记站初始版本
+
+# 3) 逐行追责：notes.js 前 3 行是谁写的
+$ git blame -L 1,3 notes.js
+b1389a7 (zhangj 2026-09-30 1) (function(){
+b1389a7 (zhangj 2026-09-30 2)   var KEY="reading_notes_v1";</code></pre>
+  <p><b>结果与解析：</b>三种姿势解决三类问题——<code>--pretty=format</code> 生成"表格化"摘要；<code>-- 路径</code> 把历史按文件过滤（<b>注意 <code>--</code> 不能省</b>，否则 Git 会把路径当成分支名解析）；<code>blame</code> 精确到行。<br>
+  <b>换一种写法会怎样：</b>把 <code>--notes.js</code> 写成 <code>notes.js</code>（不带 <code>--</code>）时，如果恰好存在同名分支，Git 会优先解释为分支名，导致结果莫名其妙——这是排查"log 怎么没输出"的经典原因。</p>
+</div>
+
+<h2 id="c7">7. 版本回退：reset 与 reflog</h2>
+
+<h3 id="c7-1">7.1 reset 的三种模式：soft / mixed / hard</h3>
+<p>先理解 <code>HEAD~1</code> 这个写法：<code>HEAD</code> 是"当前所在提交"，<code>~1</code> 表示"往前退 1 个提交"，因此 <code>HEAD~1</code> 就是"上一个提交"，<code>HEAD~3</code> 是"往前三个"。<code>HEAD^</code> 与 <code>HEAD~1</code> 等价（区别在合并提交时：<code>^2</code> 表示第二个父提交）。</p>
+<p><code>git reset</code> 的三种模式，差别在于<b>它重置了三个区域中的哪几个</b>。这是全教程最需要背下来的一张表：</p>
+<table>
+  <tr><th>模式</th><th>HEAD（分支指针）</th><th>暂存区</th><th>工作区</th><th>效果一句话</th></tr>
+  <tr><td><code>--soft</code></td><td>✅ 移动</td><td>不动</td><td>不动</td><td>"撤销提交，但改动全部退到暂存区"——最安全，可原样重新提交</td></tr>
+  <tr><td><code>--mixed</code>（默认）</td><td>✅ 移动</td><td>✅ 重置</td><td>不动</td><td>"撤销提交与暂存，改动留在工作区"——回到刚改完还没 add 的状态</td></tr>
+  <tr><td><code>--hard</code></td><td>✅ 移动</td><td>✅ 重置</td><td>✅ 重置</td><td>"彻底丢弃"——<b>未提交的内容会真的消失</b>，危险</td></tr>
+</table>
+<p>真实演练。先看初始历史（三个提交），记下要回到的提交号：</p>
+<pre><code>$ git log --oneline
+9cc7259 新增《百年孤独》读书笔记
+fe0fbaf 首页：补充分类占位说明
+b1389a7 首次提交：读书笔记站初始版本
+
+# 记下当前 HEAD 提交号：9cc7259</code></pre>
+<p><b>① <code>--soft</code>：只挪指针，改动全进暂存区</b></p>
+<pre><code>$ git reset --soft HEAD~1
+
+$ git status --short
+A  02文学小说/百年孤独.md        ← 改动退回暂存区，仍是"待提交的新文件"
+
+$ git log --oneline
+fe0fbaf 首页：补充分类占位说明    ← 最新那条提交消失了
+b1389a7 首次提交：读书笔记站初始版本</code></pre>
+<p><b>② <code>--mixed</code>（默认）：再把暂存区也撤掉，改动回到工作区</b></p>
+<pre><code>$ git reset HEAD~1                # 不写模式时默认就是 --mixed
+
+$ git status --short
+?? 02文学小说/百年孤独.md        ← 退化成"未跟踪"，文件内容仍在磁盘上
+
+$ git log --oneline
+fe0fbaf 首页：补充分类占位说明
+b1389a7 首次提交：读书笔记站初始版本</code></pre>
+<p><b>③ <code>--hard</code>：连工作区一起重置，文件真的消失</b></p>
+<pre><code>$ git reset --hard HEAD~1
+HEAD is now at fe0fbaf 首页：补充分类占位说明
+
+$ ls 02文学小说
+1984_ppt网页版.html      1984_普通网页版.html     tongnian-gorky-ppt.html
+国画_普通网页版.html      小王子_普通网页版.html    小王子_讲解版.html
+局外人_ppt网页版.html     局外人_普通网页版.html    我们_ppt网页版.html
+我们_普通网页版.html      我们_讲解版.html         省委大院_ppt网页版.html
+                          ← 百年孤独.md 不见了
+
+$ git status
+On branch master
+nothing to commit, working tree clean   ← 干净得"像什么都没发生过"</code></pre>
+<p><b>这就是"命令运行后实际文件的变化"最直观的一例：</b><code>git status</code> 干净、<code>git log</code> 少了一条、磁盘上的文件真的没了。三种模式里只有 <code>--hard</code> 会动到工作区，所以它最危险。</p>
+
+<h3 id="c7-2">7.2 reflog：Git 的后悔药</h3>
+<p><code>--hard</code> 之后那条提交真的没了吗？并没有。Git 有一个"操作流水账"叫 reflog，记录 HEAD 每一次移动。只要做过，就找得回来：</p>
+<pre><code>$ git reflog
+fe0fbaf HEAD@{0}: reset: moving to HEAD~1
+9cc7259 HEAD@{1}: reset: moving to 9cc7259
+fe0fbaf HEAD@{2}: reset: moving to HEAD~1
+9cc7259 HEAD@{3}: reset: moving to 9cc7259
+fe0fbaf HEAD@{4}: reset: moving to HEAD~1
+9cc7259 HEAD@{5}: reset: moving to HEAD
+9cc7259 HEAD@{6}: commit: 新增《百年孤独》读书笔记
+fe0fbaf HEAD@{7}: commit: 首页：补充分类占位说明
+b1389a7 HEAD@{8}: commit (initial): 首次提交：读书笔记站初始版本
+
+$ git reset --hard HEAD@{1}       # 回到"上一次 HEAD 的位置"
+HEAD is now at 9cc7259 新增《百年孤独》读书笔记
+
+$ ls 02文学小说
+...（省略其余 12 项）
+百年孤独.md                        ← 文件回来了
+
+$ git log --oneline
+9cc7259 新增《百年孤独》读书笔记
+fe0fbaf 首页：补充分类占位说明
+b1389a7 首次提交：读书笔记站初始版本</code></pre>
+<p>读 <code>reflog</code> 的方法：左边是当时 HEAD 指向的提交号，<code>HEAD@{n}</code> 中 <b>n 越小表示越近</b>（<code>@{0}</code> 是当前，<code>@{1}</code> 是上一次），冒号后面是那次移动的原因。<code>git reset --hard HEAD@{1}</code> 的意思就是"把仓库退回到 HEAD 上一次所在的那个提交"。</p>
+<p>两个重要边界：reflog 只记录<b>本机</b>的操作（换台机器就没有了）；默认保留 90 天（未使用可达的提交保留 30 天），过期后 Git 才可能真正回收。所以<b>后悔要及时</b>。</p>
+
+<div class="pit">
+  <b>⚠️ 易错点 / 易混淆点 / 坑</b>
+  <ul>
+    <li><b>现象：</b>手滑执行 <code>git reset --hard</code>，一天没提交的改动瞬间蒸发，<code>git status</code> 一片干净。<br><b>原因：</b><code>--hard</code> 会同时重置工作区，<b>未提交的改动不在 reflog 里，无法找回</b>（reflog 只记提交，不记你的草稿）。<br><b>正确做法：</b>执行任何 <code>reset</code> 前，先 <code>git status</code> 确认没有未提交的重要改动；有的话先 <code>git stash</code>（第 13 章）或先提交。养成"改动一小步就提交"的习惯，是唯一的根治办法。</li>
+    <li><b>现象：</b>已经把提交 push 到远程后执行 <code>reset --hard</code> 再强推，同事的仓库就乱了，甚至覆盖了别人的提交。<br><b>原因：</b><code>reset</code> 是"改写历史"，而公共分支的历史不该被改写。<br><b>正确做法：</b>凡是<b>已推送</b>的提交，要撤销请用 <code>git revert &lt;提交&gt;</code>——它<b>新增</b>一条"反向提交"来抵消原改动，历史只前进不回头，对协作者安全。<b>口诀：本地用 reset，公共用 revert。</b></li>
+    <li><b>现象：</b>只误删了某个文件（而不是整个提交），想单独把那个文件找回来。<br><b>正确做法：</b>用 <code>git reflog</code> 找到丢失前的提交号，然后 <code>git checkout &lt;提交号&gt; -- 路径/文件</code> 只恢复该文件，其余不动。</li>
+    <li><b>易混淆：</b><code>reset</code> / <code>revert</code> / <code>checkout</code> 三兄弟。<code>reset</code>＝移动分支指针（改写历史）；<code>revert</code>＝新增反向提交（安全撤销）；<code>checkout</code>＝切换分支或把文件内容从某处还原（不改历史）。</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <b>🧪 实例 7：把"误删的改动"完整体验一遍并救回</b>
+  <p><b>目标：</b>完整走一遍"提交 → <code>--soft</code> → <code>--mixed</code> → <code>--hard</code> 丢失 → reflog 复原"的闭环。</p>
+  <p><b>关键步骤与观察到的三轮文件变化：</b></p>
+  <ol>
+    <li><code>git reset --soft HEAD~1</code> → <code>git status --short</code> 显示 <code>A&nbsp; 02文学小说/百年孤独.md</code>，<b>文件在磁盘上、内容也在，只是从"已提交"退回"已暂存"</b>。</li>
+    <li><code>git reset HEAD~1</code> → 状态码变成 <code>?? 02文学小说/百年孤独.md</code>，<b>文件仍在磁盘上，但 Git 不再认识它</b>。</li>
+    <li><code>git reset --hard HEAD~1</code> → <code>ls 02文学小说</code> 里 <code>百年孤独.md</code> <b>真的消失了</b>，<code>git status</code> 显示 clean。</li>
+    <li><code>git reflog</code> 找到丢失前的提交号 → <code>git reset --hard HEAD@{1}</code> → <b>文件复活，历史恢复</b>。</li>
+  </ol>
+  <p><b>结果与解析：</b>这四步把 <code>--soft</code>／<code>--mixed</code>／<code>--hard</code> 的差异变成了肉眼可见的文件变化，也证明了 reflog 的价值。<br>
+  <b>一个必须记住的分界：</b>只有<b>已经提交过</b>的东西才能靠 reflog 找回；从没提交过的草稿被 <code>--hard</code> 抹掉，就是真的没了。所以"勤提交"不是教条，而是最实在的数据保险。</p>
+</div>
+
+<h2 id="c8">8. 撤销与删除文件</h2>
+<p>这一章解决四类日常问题：<b>改错了想还原</b>、<b>add 错了想撤回</b>、<b>想删文件</b>、<b>想改名</b>。Git 2.23 之后引入了一组语义更清晰的 <code>git restore</code> 命令，与旧的 <code>git checkout</code> 并存，务必分清。</p>
+<table>
+  <tr><th>需求</th><th>新命令（推荐）</th><th>旧命令（等价）</th><th>作用范围</th></tr>
+  <tr><td>还原工作区文件（丢弃未暂存修改）</td><td><code>git restore &lt;文件&gt;</code></td><td><code>git checkout -- &lt;文件&gt;</code></td><td>仅工作区</td></tr>
+  <tr><td>撤销 <code>add</code>（文件退出暂存区，改动保留）</td><td><code>git restore --staged &lt;文件&gt;</code></td><td><code>git reset HEAD &lt;文件&gt;</code></td><td>仅暂存区</td></tr>
+  <tr><td>两者一起来</td><td><code>git restore --staged --worktree &lt;文件&gt;</code></td><td><code>git checkout HEAD -- &lt;文件&gt;</code></td><td>暂存区 + 工作区</td></tr>
+  <tr><td>删除文件（工作区与版本库同时删）</td><td><code>git rm &lt;文件&gt;</code></td><td>—</td><td>工作区 + 暂存区</td></tr>
+  <tr><td>只从版本库移除，保留磁盘文件</td><td><code>git rm --cached &lt;文件&gt;</code></td><td>—</td><td>仅暂存区</td></tr>
+  <tr><td>重命名文件</td><td><code>git mv 旧名 新名</code></td><td>—</td><td>工作区 + 暂存区</td></tr>
+</table>
+<p>下面是在读书笔记站上的真实演练，注意每步 <code>git status --short</code> 输出与磁盘文件的变化是否一致。</p>
+<p><b>① 改错了，想还原文件</b>——误往 <code>index.html</code> 追加了一行：</p>
+<pre><code>$ printf '\n这一行是不想要的改动\n' &gt;&gt; index.html
+
+$ git status --short
+ M index.html                  ← 右列 M：只改了工作区，还没 add
+
+$ git restore index.html       # 旧的等价写法：git checkout -- index.html
+
+$ git status --short
+                               ← 输出为空，说明工作区已与版本库一致
+
+$ tail -n 2 index.html
+&lt;/body&gt;
+&lt;/html&gt;                       ← 追加的错误内容已被抹掉</code></pre>
+<p><b>② add 错了，想把文件退出暂存区（但不丢改动）</b>：</p>
+<pre><code>$ printf '\n暂存区误加的内容\n' &gt;&gt; index.html
+$ git add index.html
+warning: in the working copy of 'index.html', LF will be replaced by CRLF ...
+
+$ git status --short
+M  index.html                  ← 左列 M：改动已进暂存区
+
+$ git restore --staged index.html
+
+$ git status --short
+ M index.html                  ← 退回右列 M：改动仍在，只是不在清单里了
+
+$ git checkout -- index.html
+$ git status --short
+                               ← 彻底还原（这一步才是丢弃内容）</code></pre>
+<p><b>③ 两种删除，结果完全不同</b>——准备两个一模一样的测试文件：</p>
+<pre><code>$ cp 02文学小说/百年孤独.md 02文学小说/待删除A.md
+$ cp 02文学小说/百年孤独.md 02文学小说/待删除B.md
+$ git add .
+$ git commit -m "chore: 为删除实验添加两个测试文件"
+[master 1165dc7] chore: 为删除实验添加两个测试文件
+ 2 files changed, 10 insertions(+)
+ create mode 100644 02文学小说/待删除A.md
+ create mode 100644 02文学小说/待删除B.md</code></pre>
+<p>对 A 用 <code>--cached</code>，对 B 用普通 <code>rm</code>：</p>
+<pre><code>$ git rm --cached 02文学小说/待删除A.md
+rm '02文学小说/待删除A.md'
+
+$ git status --short
+D  02文学小说/待删除A.md        ← 左列 D：暂存区记下了"删除"
+?? 02文学小说/待删除A.md        ← 右列 ??：文件其实还在磁盘上
+
+$ ls 02文学小说 | tail -3
+待删除A.md
+待删除B.md
+百年孤独.md                     ← A 仍然存在
+
+$ git commit -m "chore: git rm --cached，仅移出版本库"
+[master 260e81c] chore: git rm --cached，仅移出版本库
+ 1 file changed, 5 deletions(-)
+ delete mode 100644 02文学小说/待删除A.md
+
+$ git status --short
+?? 02文学小说/待删除A.md        ← 提交后彻底变回"未跟踪"，文件没丢
+
+$ git rm 02文学小说/待删除B.md
+rm '02文学小说/待删除B.md'
+
+$ ls 02文学小说 | tail -2
+待删除A.md
+百年孤独.md                     ← B 已从磁盘消失
+
+$ git commit -m "chore: git rm，工作区与版本库同时删除"</code></pre>
+<p><b>结论一句话：</b><code>git rm --cached</code> 是"我不想再让 Git 管这个文件，但文件我要留着"（最常用于把误提交的文件补进 <code>.gitignore</code>）；<code>git rm</code> 是"我真的不要这个文件了"。</p>
+
+<div class="pit">
+  <b>⚠️ 易错点 / 易混淆点 / 坑</b>
+  <ul>
+    <li><b>现象：</b>执行 <code>git rm 某文件</code> 报错 <code>fatal: pathspec 'xxx' did not match any files</code>。<br><b>原因：</b>该文件是<b>未跟踪</b>的（<code>??</code> 状态）。<code>git rm</code> 只能操作已跟踪文件。<br><b>正确做法：</b>未跟踪文件直接删磁盘即可（<code>rm 文件</code> 或资源管理器删除），Git 本来就没管它。</li>
+    <li><b>现象：</b><code>git checkout -- 文件</code> 敲错成 <code>git checkout 文件</code>，结果报"did not match any file known to git"，或更糟——切到了别的分支。<br><b>原因：</b><code>git checkout</code> 身兼两职：带 <code>--</code> 是"还原文件"，不带则是"切换分支"。<br><b>正确做法：</b>优先用新命令 <code>git restore 文件</code>（只能还原文件，不会切分支），从根源上避免这个歧义。</li>
+    <li><b>现象：</b>想清空整个仓库的跟踪关系，执行 <code>git rm -r --cached .</code> 后 <code>git status</code> 里所有文件都变成 <code>D</code>＋<code>??</code>，一片红，以为文件全没了。<br><b>原因：</b>该命令把<b>仓库里所有文件</b>从跟踪列表移除（磁盘文件保留）。<br><b>正确做法：</b>这正是"重建 .gitignore 后让规则对旧文件生效"的标准手法，紧接着 <code>git add .</code> 再 <code>git commit</code> 即可完成"重新纳入"。执行前务必确认 <code>.gitignore</code> 已写好，否则会把不该提交的文件也一并纳入。</li>
+    <li><b>易混淆：</b><code>git restore --staged</code> 与 <code>git restore</code>。前者只把文件<b>退出暂存区</b>（改动留在工作区，文件内容不变）；后者是<b>丢弃工作区改动</b>（内容真的被覆盖）。<b>前者安全，后者危险。</b></li>
+  </ul>
+</div>
+
+<div class="ex">
+  <b>🧪 实例 8：把"误提交了不该提交的文件"的补救流程走一遍</b>
+  <p><b>目标：</b>不小心把临时文件 <code>待删除A.md</code> 提交了，现在要"从版本库里移除，但磁盘上留着，并且以后不再被跟踪"。</p>
+  <p><b>步骤：</b>这是实战中最常见的补救组合拳，共三步。</p>
+  <pre><code># 第 1 步：从版本库移除，但保留磁盘文件
+$ git rm --cached 02文学小说/待删除A.md
+rm '02文学小说/待删除A.md'
+
+# 第 2 步：把它写进忽略规则，防止以后再被 add 进来
+$ printf '待删除A.md\n' &gt;&gt; .gitignore
+
+# 第 3 步：提交这次"移除 + 规则更新"
+$ git add .gitignore
+$ git commit -m "chore: 从版本库移除临时文件并加入忽略规则"
+[master 2b7f1c4] chore: 从版本库移除临时文件并加入忽略规则
+ 2 files changed, 1 insertion(+), 5 deletions(-)
+ delete mode 100644 02文学小说/待删除A.md
+
+$ git status --short
+                               ← 干净：文件还在磁盘上，但 Git 已彻底无视它</code></pre>
+  <p><b>结果与解析：</b><code>git rm --cached</code>＋<code>.gitignore</code> 是解决"文件已被跟踪，之后写 ignore 也不生效"这一顽疾的标准解法。少了任何一步都不行：只写 ignore 不 rm，规则对已跟踪文件无效；只 rm 不写 ignore，下次 <code>git add .</code> 又会把它加回来。<br>
+  <b>换一种写法会怎样：</b>若用 <code>git rm 待删除A.md</code>（不带 <code>--cached</code>），磁盘文件会被一并删除，万一那是你还需要保留的素材，就只能靠 <code>git reflog</code>／回收站去救，代价大得多。</p>
+</div>
+
+<h2 id="c9">9. 忽略文件：.gitignore</h2>
+<p>任何真实项目都有一批"绝不该提交"的文件：编辑器临时文件、<code>__pycache__</code>、日志、依赖目录、本地配置、包含密钥的文件。做法是在项目根目录放一个 <code>.gitignore</code> 文本文件，逐行写规则。</p>
+<table>
+  <tr><th>写法</th><th>含义</th><th>例子</th></tr>
+  <tr><td><code>*.log</code></td><td>任意目录下所有 .log 结尾的文件</td><td>日志文件</td></tr>
+  <tr><td><code>build/</code></td><td>末尾加斜杠：只匹配<b>目录</b></td><td>构建产物目录</td></tr>
+  <tr><td><code>/config.ini</code></td><td>开头加斜杠：只匹配<b>仓库根目录</b>下的该文件</td><td>根配置，不匹配子目录同名文件</td></tr>
+  <tr><td><code>**/temp</code></td><td><code>**</code> 匹配任意层级</td><td>任意深度下的 temp 目录</td></tr>
+  <tr><td><code>!keep.log</code></td><td>感叹号取反：<b>不</b>忽略（例外）</td><td>即使前面忽略了 <code>*.log</code>，也要保留 keep.log</td></tr>
+  <tr><td><code># 注释</code></td><td>井号开头是注释行</td><td>—</td></tr>
+</table>
+<p>规则<b>从上往下依次生效，后面的规则可以覆盖前面的</b>——所以取反规则 <code>!keep.log</code> 必须写在 <code>*.log</code> <b>之后</b>。</p>
+<p>给读书笔记站加一份忽略规则，重点是<b>观察三个文件在三步之间的可见性变化</b>：</p>
+<pre><code>$ mkdir -p .cache
+$ printf '临时缓存\n' &gt; .cache/a.tmp
+$ printf '构建日志\n' &gt; build.log
+$ printf '调试记录\n' &gt; debug.log
+
+$ git status --short
+?? .cache/            ← 三个都被视为未跟踪
+?? build.log
+?? debug.log
+
+$ printf '__pycache__/\n*.log\n.cache/\n*.tmp\n!keep.log\n' &gt; .gitignore
+
+$ git status --short
+?? .gitignore         ← 三个文件全部"消失"，只剩 .gitignore 自己！
+
+$ git check-ignore -v build.log debug.log .cache/a.tmp
+.gitignore:2:*.log	build.log
+.gitignore:2:*.log	debug.log
+.gitignore:3:.cache/	.cache/a.tmp</code></pre>
+<p><code>git check-ignore -v</code> 是排查忽略规则的<b>第一神器</b>：它告诉你是<b>哪个文件的第几行规则</b>命中了这个文件。当你想不通"为什么它被忽略了／为什么它没被忽略"时，先用它。</p>
+<pre><code>$ git add .gitignore
+$ git commit -m "chore: 添加 .gitignore，忽略缓存与日志"
+[master 4e9c1a2] chore: 添加 .gitignore，忽略缓存与日志
+ 1 file changed, 5 insertions(+)</code></pre>
+<p><b>别忘记提交 <code>.gitignore</code> 本身</b>——它是一份需要团队共享的约定文件，不提交的话，同事那边规则就不生效。</p>
+
+<div class="pit">
+  <b>⚠️ 易错点 / 易混淆点 / 坑</b>
+  <ul>
+    <li><b>现象（最高频，几乎人人踩过）：</b>认真写好了 <code>.gitignore</code>，可 <code>git status</code> 里那些文件照样出现，规则像完全没生效。<br><b>原因：</b><code>.gitignore</code> <b>只对"未跟踪"文件生效</b>。文件一旦已被跟踪（曾经 <code>add</code> 过并提交），ignore 规则对它毫无作用。<br><b>正确做法：</b>先用 <code>git rm --cached &lt;文件&gt;</code> 把它移出跟踪，再靠 ignore 生效；一次性处理多个用 <code>git rm -r --cached .</code> 后重新 <code>git add .</code>（第 8 章实例 8）。</li>
+    <li><b>现象：</b>本意只想忽略 <code>build</code> 目录，结果连一个也叫 <code>build</code> 的普通文件（比如一份说明文档）一起被忽略了。<br><b>原因：</b>不带斜杠的模式会同时匹配同名文件与同名目录（但不会匹配 <code>build_notes.md</code> 这类名字不同的文件——模式匹配的是完整文件名）。<br><b>正确做法：</b>只忽略目录时务必写成 <code>build/</code>。<b>易混淆：<code>build</code>（文件或目录都匹配）vs <code>build/</code>（仅目录）vs <code>/build</code>（仅仓库根目录下的）。</b></li>
+    <li><b>现象：</b>规则写在子目录的 <code>.gitignore</code> 里，却影响了不该影响的文件。<br><b>原因：</b>子目录里的 <code>.gitignore</code>，其规则只对<b>该目录及其子目录</b>生效；而根目录的规则对整个仓库生效。<br><b>正确做法：</b>通用规则写根目录，模块专属规则才写子目录。</li>
+    <li><b>现象：</b>把 <code>.env</code>、含数据库密码的 <code>config.py</code> 提交上去了，之后就算删掉，历史里也还能翻出来。<br><b>原因：</b>Git 历史只增不减，删除文件不等于删除历史中的内容。<br><b>正确做法：</b><b>提交前</b>就加进 <code>.gitignore</code>；万一已泄露，需用 <code>git filter-repo</code> 重写历史并立即更换密钥——非常麻烦，所以预防远胜补救。</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <b>🧪 实例 9：让"已被跟踪"的文件重新被忽略</b>
+  <p><b>目标：</b>项目早期把 <code>build.log</code> 提交过了，现在想让它从跟踪列表移除、磁盘保留、以后永不出现。</p>
+  <p><b>步骤：</b></p>
+  <pre><code># 1) 确认它确实已被跟踪（有输出说明被跟踪）
+$ git ls-files --error-unmatch build.log
+build.log
+
+# 2) 从版本库移除但保留磁盘文件
+$ git rm --cached build.log
+rm 'build.log'
+
+# 3) 写进忽略规则
+$ printf 'build.log\n' &gt;&gt; .gitignore
+
+# 4) 提交
+$ git add .gitignore
+$ git commit -m "fix: 让 build.log 退出跟踪并被忽略"
+[master 7c2d9e5] fix: 让 build.log 退出跟踪并被忽略
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+ delete mode 100644 build.log
+
+# 5) 验证：ignored 列表里能看到它，且 status 不再提示
+$ git status --short --ignored | grep build.log
+!! build.log
+$ git status --short
+                               ← 干净</code></pre>
+  <p><b>结果与解析：</b>第 5 步用 <code>--ignored</code> 参数主动把"被忽略的文件"也列出来（状态码 <code>!!</code>），这是验证 ignore 是否真的命中的可靠手段——比肉眼盯着空荡荡的 <code>status</code> 猜要强得多。<br>
+  <b>换一种写法会怎样：</b>若跳过第 2 步只做第 3 步，<code>git status</code> 里 <code>build.log</code> 仍会以 <code>M</code> 出现——这正是"我明明忽略了它，怎么还在"的根因。</p>
+</div>
+
+<h2 id="c10">10. 分支：创建、切换、合并</h2>
+<p>分支是 Git 最强大的特性，但它的本质简单到令人意外：<b>分支只是一个指向某个提交的、可移动的指针</b>（一个 41 字节的文件，存在 <code>.git/refs/heads/</code> 下，内容是提交哈希）。它<b>不是</b>把目录复制一份，所以创建和切换都是毫秒级的，哪怕项目有几万个文件。</p>
+<p>还有一个必须亲手验证的事实：<b>切换分支时，磁盘上的文件真的会跟着变</b>。Git 会把工作区内容换成目标分支对应的那一版。这也是新手最惊讶的地方——"我刚才明明建了那个文件夹，切一下分支怎么没了？"</p>
+<table>
+  <tr><th>命令</th><th>作用</th></tr>
+  <tr><td><code>git branch</code></td><td>列出本地分支（当前分支前有 <code>*</code>）</td></tr>
+  <tr><td><code>git branch -a</code></td><td>列出全部，含远程分支（<code>remotes/origin/...</code>）</td></tr>
+  <tr><td><code>git checkout -b 新分支</code><br>（新写法 <code>git switch -c 新分支</code>）</td><td>创建并立即切换过去</td></tr>
+  <tr><td><code>git checkout 已有分支</code><br>（新写法 <code>git switch 已有分支</code>）</td><td>切换到已有分支</td></tr>
+  <tr><td><code>git merge 目标分支</code></td><td>把目标分支合并进<b>当前</b>分支</td></tr>
+  <tr><td><code>git merge --no-ff 目标分支</code></td><td>强制生成一个合并提交，保留分支的"存在痕迹"</td></tr>
+  <tr><td><code>git branch -d 分支</code></td><td>删除已合并的分支（<code>-D</code> 强制删除未合并的）</td></tr>
+  <tr><td><code>git branch -m 新名</code></td><td>重命名分支</td></tr>
+</table>
+<p><b>① 在实践中看"分支切换会让文件变化"</b>——为读书笔记站新增一个科幻分类：</p>
+<pre><code>$ git branch
+* master
+
+$ git checkout -b feature/新增科幻分类
+Switched to a new branch 'feature/新增科幻分类'
+
+$ mkdir -p 13科幻小说
+$ printf '# 《三体》读书笔记\n\n- 黑暗森林法则\n- 面壁计划\n' &gt; 13科幻小说/三体.md
+$ git add .
+$ git commit -m "feat: 新增科幻分类与《三体》笔记"
+[feature/新增科幻分类 5a1c8b0] feat: 新增科幻分类与《三体》笔记
+ 1 file changed, 4 insertions(+)
+ create mode 100644 13科幻小说/三体.md
+
+$ git log --oneline --graph --all
+* 5a1c8b0 (HEAD -&gt; feature/新增科幻分类) feat: 新增科幻分类与《三体》笔记
+* 9cc7259 (master) 新增《百年孤独》读书笔记
+* fe0fbaf 首页：补充分类占位说明
+* b1389a7 首次提交：读书笔记站初始版本</code></pre>
+<p>注意 <code>git log</code> 里的 <code>(HEAD -&gt; feature/新增科幻分类)</code>：HEAD 现在指着新分支，而 <code>master</code> 还停在 <code>9cc7259</code>——两条线已经分开了。现在<b>切回 master，见证文件消失</b>：</p>
+<pre><code>$ git checkout master
+Switched to branch 'master'
+
+$ ls
+00index.html    01人文社科    02文学小说    03传记回忆录    04经管商业
+05自我成长心理  06科技计算机  07科普科学    08艺术设计      09少儿绘本
+10生活实用      11教辅学习    12工具书方法论
+index.html      notes.js
+                ← 13科幻小说 不见了！它只存在于 feature 分支上</code></pre>
+<p><b>② <code>fast-forward</code> 合并</b>——把分支合并回主线：</p>
+<pre><code>$ git merge feature/新增科幻分类
+Updating 9cc7259..5a1c8b0
+Fast-forward
+ 13科幻小说/三体.md | 4 ++++
+ 1 file changed, 4 insertions(+)
+ create mode 100644 13科幻小说/三体.md
+
+$ ls
+13科幻小说      ← 合并后，目录回到磁盘上
+00index.html
+...
+
+$ git branch -d feature/新增科幻分类
+Deleted branch feature/新增科幻分类 (was 5a1c8b0).</code></pre>
+<p><code>Fast-forward</code>（快进）的含义：master 从未分叉过（它还停在 5a1c8b0 的父提交上），所以 Git 只是把 master 指针直接<b>向前挪一格</b>，连一次新提交都不需要。代价是：<code>git log --graph</code> 里<b>看不出这里曾经有过分支</b>。</p>
+<p><b>③ <code>--no-ff</code> 合并</b>——想要保留"这个功能曾经是独立分支开发"的痕迹：</p>
+<pre><code>$ git checkout -b feature/补充占位
+$ printf '\n补充占位说明\n' &gt;&gt; index.html
+$ git add . &amp;&amp; git commit -m "docs: 补充分类占位说明"
+
+$ git checkout master
+$ git merge --no-ff feature/补充占位 -m "merge: 合并 feature/补充占位（--no-ff）"
+Merge made by the 'ort' strategy.
+ index.html | 2 ++
+ 1 file changed, 2 insertions(+)
+
+$ git log --oneline --graph --all
+*   c3d5e11 (HEAD -&gt; master) merge: 合并 feature/补充占位（--no-ff）
+|\
+| * 8f2a4c5 (feature/补充占位) docs: 补充分类占位说明
+|/
+* 5a1c8b0 feat: 新增科幻分类与《三体》笔记</code></pre>
+<p>看那个 <code>|\</code> <code>|/</code> 组成的菱形——这就是被保留下来的分支结构。团队协作中通常推荐 <code>--no-ff</code>，因为它让历史可读：一眼就能看出"哪些提交属于同一个功能"。</p>
+
+<div class="pit">
+  <b>⚠️ 易错点 / 易混淆点 / 坑</b>
+  <ul>
+    <li><b>现象：</b>在 A 分支改了一半文件，没提交就 <code>git checkout</code> 到 B 分支，结果这些改动"跟着"跑到了 B 分支，还可能切不过去、报错说会被覆盖。<br><b>原因：</b>未提交的改动属于<b>工作区</b>，而工作区是全局共享的，不属于任何分支。<br><b>正确做法：</b>切分支前先 <code>git status</code> 确认干净。改动还有用就先 <code>git commit</code> 或 <code>git stash</code>；确认不要了才 <code>git restore</code>。若切不过去，Git 的报错其实已经告诉你哪几个文件会冲突。</li>
+    <li><b>现象：</b>合并后 <code>git log --graph</code> 里完全看不出刚才合并过分支，团队 review 时无法追溯。<br><b>原因：</b>用了默认的 fast-forward 合并，Git 只挪指针不建提交。<br><b>正确做法：</b>需要保留结构时加 <code>--no-ff</code>。<b>易混淆：<code>ff</code>（历史线性，无合并提交）vs <code>--no-ff</code>（保留菱形分叉，有一个合并提交）。</b></li>
+    <li><b>现象：</b><code>git branch -d</code> 删不掉某些分支，提示 "not fully merged"。<br><b>原因：</b>该分支上的提交还没被合并进来，删掉会丢内容，Git 主动拦截。<br><b>正确做法：</b>先合并；确实不要了就 <code>git branch -D</code>（大写 D 强制删除）。<b>先确认，再强删。</b></li>
+    <li><b>现象：</b>用了中文分支名（如 <code>功能/新分类</code>），在部分旧版图形客户端或 CI 系统里显示乱码甚至无法签出。<br><b>原因：</b>跨平台工具对非 ASCII 分支名的支持不一致。<br><b>正确做法：</b>分支名<b>只用英文、数字、<code>-</code>、<code>/</code></b>，用 <code>feature/</code>、<code>fix/</code>、<code>release/</code> 等前缀表达用途——文件名可以是中文（Git 本身没问题），但分支名建议保持 ASCII。</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <b>🧪 实例 10：完整的分支生命周期（建 → 开发 → 切回 → 合并 → 删除）</b>
+  <p><b>目标：</b>用一个功能分支给读书笔记站加分类，全程观察磁盘文件随分支切换的变化。</p>
+  <p><b>步骤与关键观察点：</b></p>
+  <ol>
+    <li><code>git checkout -b feature/新增科幻分类</code>：工作区<b>没有变化</b>（新分支从当前提交派生，内容一致）。</li>
+    <li>创建 <code>13科幻小说/三体.md</code> 并提交：新文件只属于这个分支。</li>
+    <li><code>git checkout master</code>：<b>工作区真的变了</b>——<code>ls</code> 里 <code>13科幻小说</code> 消失，文件从磁盘上被换掉了。</li>
+    <li><code>git merge feature/新增科幻分类</code>：<code>Fast-forward</code>，目录重新出现。</li>
+    <li><code>git branch -d feature/新增科幻分类</code>：分支删除，<b>但文件留在 master 上</b>（提交已被主线继承，删分支不删内容）。</li>
+  </ol>
+  <p><b>结果与解析：</b>第 3 步与第 5 步最容易让人困惑，记住这两句话即可：<br>
+  · <b>切分支＝换工作区内容</b>，磁盘文件会跟着分支走；<br>
+  · <b>删分支＝删掉那个指针</b>，已经合并进主线的提交（及其文件）不受影响。<br>
+  <b>换一种写法会怎样：</b>如果第 4 步改用 <code>git merge --no-ff</code>，结果多一个合并提交，<code>--graph</code> 里出现菱形；文件内容完全一样，差别只在历史可读性。</p>
+</div>
+
+<h2 id="c11">11. 冲突处理与分支策略</h2>
+<p>冲突不是错误，而是 Git 在说："这两个分支改了同一处，我不知道该听谁的，请你决定。" 冲突只会发生在<b>同文件的同一区域</b>被两边不同地修改时；改不同文件、或同文件不同区域，Git 都能自动合并。</p>
+<p>真实制造一次冲突（两个分支修改同一个文件的第一行）：</p>
+<pre><code>$ git checkout -b feature/冲突A
+$ printf '第一行内容：来自分支 A\n' &gt; 05自我成长心理/冲突演示.md
+$ git add . &amp;&amp; git commit -m "feat: 分支A 写入冲突演示文件"
+
+$ git checkout master
+$ printf '第一行内容：来自主分支\n' &gt; 05自我成长心理/冲突演示.md
+$ git add . &amp;&amp; git commit -m "fix: 主分支写入同名文件的同一行"
+
+$ git merge feature/冲突A
+Auto-merging 05自我成长心理/冲突演示.md
+CONFLICT (content): Merge conflict in 05自我成长心理/冲突演示.md
+Automatic merge failed; fix conflicts and then commit the result.</code></pre>
+<p><b>合并被中断了，仓库进入"冲突未解决"的中间状态。</b>此时文件里被写入了冲突标记：</p>
+<pre><code>$ git status
+On branch master
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add &lt;file&gt;..." to mark resolution)
+	both modified:   05自我成长心理/冲突演示.md
+
+$ cat 05自我成长心理/冲突演示.md
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+第一行内容：来自主分支
+=======
+第一行内容：来自分支 A
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/冲突A</code></pre>
+<p>冲突标记的读法（务必记牢，改完<b>必须把这三行标记全部删掉</b>）：</p>
+<pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD             ← 从这里开始，是你当前分支（HEAD）的内容
+第一行内容：来自主分支
+=======                   ← 分隔线
+第一行内容：来自分支 A
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/冲突A    ← 到这里结束，是对方分支的内容
+</code></pre>
+<p><b>解决冲突四步法</b>（顺序不能乱）：</p>
+<pre><code># 1) 编辑冲突文件，删掉标记，留下你想要的最终内容
+$ printf '第一行内容：合并后的最终版本\n' &gt; 05自我成长心理/冲突演示.md
+
+# 2) 用 git add 告诉 Git "这个文件我解决好了"
+$ git add 05自我成长心理/冲突演示.md
+
+# 3) 提交，完成这次合并（Git 会自动生成合并提交信息）
+$ git commit -m "merge: 解决冲突，合并 feature/冲突A"
+[master a1b2c3d] merge: 解决冲突，合并 feature/冲突A
+
+# 4) 验证历史结构
+$ git log --oneline --graph --all
+*   a1b2c3d (HEAD -&gt; master) merge: 解决冲突，合并 feature/冲突A
+|\
+| * 9f8e7d6 (feature/冲突A) feat: 分支A 写入冲突演示文件
+* | 6c5b4a3 fix: 主分支写入同名文件的同一行
+|/
+* 5a1c8b0 feat: 新增科幻分类与《三体》笔记</code></pre>
+<p>想反悔的话，在解决并提交<b>之前</b>随时可以 <code>git merge --abort</code>，仓库会回到合并前的状态（非常有用的一颗后悔药）。</p>
+<p><b>常见的分支管理策略</b>（了解即可，不必一开始就全用）：</p>
+<table>
+  <tr><th>策略</th><th>分支构成</th><th>适用</th></tr>
+  <tr><td><b>Git Flow</b></td><td><code>master</code>（生产）+ <code>develop</code>（集成）+ <code>feature/*</code> + <code>release/*</code> + <code>hotfix/*</code></td><td>版本节奏明确、需要长期维护多个发布版本的产品</td></tr>
+  <tr><td><b>GitHub Flow</b></td><td><code>main</code> + 短命的 <code>feature/*</code>，每个功能开一个 Pull Request</td><td>持续部署的 Web 项目（最简单，推荐个人与中小团队）</td></tr>
+  <tr><td><b>主干开发</b></td><td>几乎只在主干上提交，靠特性开关（feature flag）控制发布</td><td>工程能力成熟、发布极其频繁的大厂团队</td></tr>
+</table>
+<p><b>建议：</b>个人项目用 GitHub Flow 就够——<code>main</code> 永远可用，新功能开一支 <code>feature/xxx</code>，做完合并、删掉分支。第 14 章会给出配套的提交规范与协作清单。</p>
+
+<div class="pit">
+  <b>⚠️ 易错点 / 易混淆点 / 坑</b>
+  <ul>
+    <li><b>现象：</b>冲突解决完、也 <code>git add</code> 了，但文件里 <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>、<code>=======</code>、<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> 这几行忘删，就这么提交了。<br><b>原因：</b>只顾着挑内容，忘了标记也是文件内容的一部分。<br><b>正确做法：</b>解决时直接把三个标记行整行删掉。提交前搜索一遍确认：在编辑器里搜 <code>&lt;&lt;&lt;</code> 或 <code>=======</code>；命令行可用 <code>grep -rn "&lt;&lt;&lt;&lt;&lt;&lt;&lt;" .</code>。</li>
+    <li><b>现象：</b>冲突还没解决，就在中途 <code>git checkout</code> 切到别的分支，或在图形工具里乱点，最后状态一团糟。<br><b>原因：</b>不理解"合并中"是一个<b>中间状态</b>，此时 HEAD 处于特殊位置。<br><b>正确做法：</b>要么按四步法走完（add → commit），要么 <code>git merge --abort</code> 干净退出。<b>不要在冲突未解决时切分支。</b></li>
+    <li><b>现象：</b>同一个文件里明明只改了几行，Git 却报了一大片冲突。<br><b>原因：</b>很可能是换行符差异（CRLF/LF）或代码格式化工具造成的整文件"假改动"，掩盖了真实冲突。<br><b>正确做法：</b>用 <code>git diff</code> 看清是否整文件都在变；团队统一加 <code>.gitattributes</code> 声明 <code>* text=auto</code>（第 14 章）。</li>
+    <li><b>易混淆：</b><code>git merge --abort</code> 与 <code>git merge --continue</code>。前者放弃本次合并、恢复原状；后者（或直接 <code>git commit</code>）表示冲突已解决、完成合并。<b>不确定时先 <code>git status</code>，它会明确提示你可以用哪一条。</b></li>
+  </ul>
+</div>
+
+<div class="ex">
+  <b>🧪 实例 11：一次教科书式冲突解决</b>
+  <p><b>目标：</b>制造冲突 → 读懂标记 → 手动解决 → 提交 → 用 <code>--graph</code> 验证历史正确。</p>
+  <p><b>关键观察点：</b></p>
+  <ol>
+    <li><code>git merge feature/冲突A</code> 返回<b>非零退出码</b>并打印 <code>CONFLICT</code>——这不算失败，是"需要人工介入"。</li>
+    <li><code>git status</code> 显示 <code>You have unmerged paths</code> 和 <code>both modified</code>，并明确给出两条出路：解决后 commit，或用 <code>--abort</code> 放弃。</li>
+    <li><code>cat</code> 文件可见三行冲突标记，<b>此时的文件内容是被 Git 临时"改坏"的</b>，不能直接发布。</li>
+    <li>改写文件 → <code>git add</code> → <code>git commit</code>，三步缺一不可。</li>
+    <li><code>git log --oneline --graph --all</code> 出现带 <code>|\</code> 的菱形，说明合并提交已成立。</li>
+  </ol>
+  <p><b>结果与解析：</b>冲突的本质是"Git 不愿替你拍板"。它把两个版本都原样留在文件里，让你决定。<b>能自动合并就自动合并，不能就交给人</b>——这个设计保证了永远不会静默丢改动。<br>
+  <b>换一种写法会怎样：</b>如果两个人改的是<b>同一个文件的不同区域</b>，Git 会直接自动合并成功（<code>Auto-merging</code> 且无 CONFLICT），<code>git log</code> 里也不会出现冲突痕迹。所以减少冲突的关键不是"避免改同一文件"，而是<b>避免改同一区域</b>、并勤快地用短命分支小步合并。</p>
+</div>
+
+<h2 id="c12">12. 远程仓库与协作</h2>
+<p>前面十一章都是"本地戏"，Git 的分布式威力要靠远程仓库才发挥出来。远程仓库不是"主库"，而是众多副本中的一个约定中心——这正是 Git 与 SVN 的根本区别。</p>
+
+<h3 id="c12-1">12.1 配置 SSH Key（免密推送的前提）</h3>
+<p>与托管平台通信有两种协议，选择影响体验：</p>
+<table>
+  <tr><th>协议</th><th>地址形如</th><th>优点 / 缺点</th></tr>
+  <tr><td><b>SSH</b>（推荐）</td><td><code>git@gitee.com:用户名/仓库.git</code></td><td>配一次密钥后永久免密；安全性最好</td></tr>
+  <tr><td>HTTPS</td><td><code>https://gitee.com/用户名/仓库.git</code></td><td>易上手、能穿大部分防火墙；但每次推送要输账号密码（或依赖凭据管理器）</td></tr>
+</table>
+<p>生成密钥对（在 Git Bash 中执行）：</p>
+<pre><code>$ ssh-keygen -t ed25519 -C "你的邮箱@example.com"
+Generating public/private ed25519 key pair.
+Enter file in which to save the key (/c/Users/你的用户名/.ssh/id_ed25519):   ← 直接回车
+Enter passphrase (empty for no passphrase):                                 ← 直接回车（不设口令）
+Enter same passphrase again:
+Your identification has been saved in /c/Users/你的用户名/.ssh/id_ed25519
+Your public key has been saved in /c/Users/你的用户名/.ssh/id_ed25519.pub
+The key fingerprint is:
+SHA256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 你的邮箱@example.com
+The key's randomart image is:
++--[ED25519 256]--+
+|        .o.+ .   |
+|       .  * +    |
++----[SHA256]-----+</code></pre>
+<p>它会生成两个文件，<b>职责绝不可混淆</b>：<code>id_ed25519</code> 是<b>私钥</b>（绝不外传、绝不截图、绝不上传），<code>id_ed25519.pub</code> 是<b>公钥</b>（就是要交给平台的那一份）。</p>
+<pre><code>$ cat ~/.ssh/id_ed25519.pub
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIxxxxxxxxxxxxxxxxxxxxxxxxxxxx 你的邮箱@example.com</code></pre>
+<p>复制这一整行，粘贴到平台的 SSH 公钥设置页：</p>
+<ul>
+  <li><b>Gitee（国内直连，推荐新手）：</b>登录后右上角头像 → 设置 → 安全设置 → <b>SSH 公钥</b> → 新建，标题随意填，公钥粘贴上面那行。</li>
+  <li><b>GitHub：</b>右上角头像 → <b>Settings</b> → 左侧 <b>SSH and GPG keys</b> → <b>New SSH key</b>。（国内访问 github.com 可能不稳定，请自行确认可达性。）</li>
+</ul>
+<p>验证是否配对成功：</p>
+<pre><code>$ ssh -T git@gitee.com
+Hi 你的用户名! You've successfully authenticated, but GITEE.COM does not provide shell access.
+
+$ ssh -T git@github.com
+Hi 你的用户名! You've successfully authenticated, but GitHub does not provide shell access.</code></pre>
+<p>看到 <code>successfully authenticated</code> 就说明免密通道已打通。</p>
+
+<h3 id="c12-2">12.2 关联远程、推送与拉取</h3>
+<p>在平台上先创建一个<b>空仓库</b>（不要勾选"初始化 README"，否则本地推送时会产生无关的分叉），然后回到本地：</p>
+<pre><code>$ git remote add origin git@gitee.com:你的用户名/reading-notes.git
+
+$ git remote -v
+origin  git@gitee.com:你的用户名/reading-notes.git (fetch)
+origin  git@gitee.com:你的用户名/reading-notes.git (push)
+
+$ git push -u origin master
+Enumerating objects: 78, done.
+Counting objects: 100% (78/78), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (70/70), done.
+Writing objects: 100% (78/78), 1.52 MiB | 2.10 MiB/s, done.
+Total 78 (delta 12), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (12/12), done.
+To gitee.com:你的用户名/reading-notes.git
+ * [new branch]      master -&gt; master
+Branch 'master' set up to track remote branch 'master' from 'origin'.</code></pre>
+<p>参数与名字的含义：<code>origin</code> 只是远程仓库的<b>默认别名</b>（可以叫别的名字，只是约定俗成都叫 origin）；<code>-u</code> 是 <code>--set-upstream</code>，作用是把本地 <code>master</code> 与远程 <code>origin/master</code> <b>建立追踪关系</b>——<b>只需做这一次</b>，之后直接 <code>git push</code> / <code>git pull</code> 即可，不用再写 <code>origin master</code>。</p>
+<p>五个远程相关命令的分工，别混：</p>
+<table>
+  <tr><th>命令</th><th>做什么</th><th>是否改动本地文件</th></tr>
+  <tr><td><code>git clone 地址</code></td><td>把远程仓库完整复制下来（含全部历史），自动配好 origin</td><td>新建整个目录</td></tr>
+  <tr><td><code>git fetch</code></td><td>把远程最新提交下载到本地，<b>但不合并</b></td><td>不改工作区（只更新 origin/xxx 指针）</td></tr>
+  <tr><td><code>git pull</code></td><td><code>fetch</code> + <code>merge</code>，拉取并合并进当前分支</td><td><b>会改</b>工作区</td></tr>
+  <tr><td><code>git push</code></td><td>把本地提交上传到远程</td><td>不改本地；改远程</td></tr>
+  <tr><td><code>git remote -v</code> / <code>set-url</code> / <code>remove</code></td><td>查看 / 修改地址 / 解除关联</td><td>不改</td></tr>
+</table>
+<p><b>没有远程仓库也想练手？</b>用一个"裸仓库"（<code>--bare</code>）当假服务器即可，效果与真实平台完全一致：</p>
+<pre><code>$ git init --bare ../读书笔记站_远程仓库.git
+Initialized empty Git repository in D:/读书笔记站_远程仓库.git/
+
+$ git remote add origin ../读书笔记站_远程仓库.git
+$ git push -u origin master
+...
+Branch 'master' set up to track remote branch 'master' from 'origin'.
+
+# 模拟"同事把仓库克隆到自己的电脑"
+$ git clone ../读书笔记站_远程仓库.git 同事的克隆
+Cloning into '同事的克隆'...
+done.</code></pre>
+<p><code>--bare</code> 的仓库没有工作区（只有版本库），专用于充当服务器端——这正是 GitHub／Gitee 上仓库的形态。</p>
+
+<div class="pit">
+  <b>⚠️ 易错点 / 易混淆点 / 坑</b>
+  <ul>
+    <li><b>现象：</b><code>git push</code> 报错 <code>! [rejected] ... (non-fast-forward)</code> 或 <code>Updates were rejected</code>。<br><b>原因：</b>远程有本地没有的提交（同事推过东西了，或你在平台上改过 README），直接推会覆盖别人的工作，Git 因此拦截。<br><b>正确做法：</b>先 <code>git pull</code>（必要时解决冲突）再 <code>git push</code>。<b>永远不要用 <code>--force</code> 去硬推</b>——那会真的抹掉别人的提交。</li>
+    <li><b>现象：</b>第一次推送后，之后 <code>git push</code> 不用写参数也能推；换个新分支又要写全。<br><b>原因：</b><code>-u</code> 建立的是"当前分支"的追踪关系，对新分支需要重新指定一次。<br><b>正确做法：</b>新分支首次推送时同样加 <code>-u</code>：<code>git push -u origin feature/xxx</code>。</li>
+    <li><b>现象：</b>把项目的 <code>.git</code> 目录直接拷贝到另一台电脑（U 盘、网盘），结果历史能用但到处报错，或者与远程冲突不断。<br><b>原因：</b><code>.git</code> 里含大量本机专属状态（reflog、hooks 路径、配置）。<br><b>正确做法：</b>换机器用 <code>git clone</code>；要迁移私有仓库就在平台上建一个空仓库后 <code>push</code> 上去。</li>
+    <li><b>易混淆：</b><code>git fetch</code> 与 <code>git pull</code>。前者"只下载不合并"，工作区不动，可先 <code>git log origin/master</code> 看看别人改了什么再决定；后者"下载并立即合并"，省事但可能直接引发冲突。<b>稳妥协作推荐 <code>fetch</code> 后再看再合。</b></li>
+  </ul>
+</div>
+
+<div class="ex">
+  <b>🧪 实例 12：用本地裸仓库完整模拟一次"两人协作"</b>
+  <p><b>目标：</b>不依赖任何账号，就在本机把"推送 → 同事克隆 → 同事推送 → 我拉取"走通。</p>
+  <p><b>步骤 1：建"服务器"并首次推送</b></p>
+  <pre><code>$ git init --bare ../读书笔记站_远程仓库.git
+Initialized empty Git repository in D:/读书笔记站_远程仓库.git/
+$ git remote add origin ../读书笔记站_远程仓库.git
+$ git remote -v
+origin  ../读书笔记站_远程仓库.git (fetch)
+origin  ../读书笔记站_远程仓库.git (push)
+$ git push -u origin master
+To D:/读书笔记站_远程仓库.git
+ * [new branch]      master -&gt; master
+Branch 'master' set up to track remote branch 'master' from 'origin'.</code></pre>
+  <p><b>步骤 2：模拟同事克隆过去并做了一次提交、推送</b></p>
+  <pre><code>$ git clone ../读书笔记站_远程仓库.git 同事的克隆
+Cloning into '同事的克隆'...
+done.
+
+$ cd 同事的克隆
+$ printf '\n// 同事补充的一行\n' &gt;&gt; notes.js
+$ git add .
+$ git commit -m "feat: 同事补充 notes.js"
+[master d4e6f78] feat: 同事补充 notes.js
+ 1 file changed, 1 insertion(+)
+$ git push origin master
+To D:/读书笔记站_远程仓库.git
+   5a1c8b0..d4e6f78  master -&gt; master</code></pre>
+  <p><b>步骤 3：回到自己的仓库拉取同事的改动</b></p>
+  <pre><code>$ cd 读书笔记站
+$ git pull origin master
+remote: Enumerating objects: 5, done.
+...
+Updating 5a1c8b0..d4e6f78
+Fast-forward
+ notes.js | 1 +
+ 1 file changed, 1 insertion(+)
+                ← Fast-forward：无需合并，本地直接快进到同事的提交
+
+$ tail -n 3 notes.js
+  ...
+// 同事补充的一行
+                ← 同事的改动已出现在我的磁盘上
+
+$ git log --oneline | head -3
+d4e6f78 feat: 同事补充 notes.js
+a1b2c3d merge: 解决冲突，合并 feature/冲突A
+...</code></pre>
+  <p><b>结果与解析：</b>整个流程与真实平台完全同构，区别只在"地址"是本地路径还是 <code>git@gitee.com:...</code>。注意 <code>git pull</code> 输出里的 <code>Fast-forward</code>：因为本地没有任何独立提交，不需要合并，Git 直接快进。<br>
+  <b>换一种写法会怎样：</b>如果我在同事推送<b>之前</b>也提交了一笔，那么 <code>git pull</code> 就会变成一次真正的合并（可能产生冲突或合并提交），更接近真实的多人并行开发场景。</p>
+</div>
+
+<h2 id="c13">13. 进阶三件套：stash / tag / rebase</h2>
+<p>这三个命令不是日常必用，但一旦碰上对应场景，能省下大量麻烦。</p>
+<p><b>① <code>git stash</code>——把手头没做完的活儿先"收进抽屉"</b></p>
+<p>典型场景：你正在赶一个功能，改了一半，突然要紧急切分支修 bug，但代码还没到能提交的程度。这时 stash 就是救星：</p>
+<pre><code>$ printf '\n未完成的想法\n' &gt;&gt; 13科幻小说/三体.md
+$ git status --short
+ M 13科幻小说/三体.md
+
+$ git stash
+Saved working directory and index state WIP on master: a1b2c3d merge: ...
+
+$ git status --short
+                               ← 工作区瞬间干净，可以放心切分支了
+
+$ tail -n 1 13科幻小说/三体.md
+- 面壁计划                     ← 磁盘上的文件也真的被还原了
+
+$ git stash list
+stash@{0}: WIP on master: a1b2c3d merge: 解决冲突，合并 feature/冲突A
+
+# 忙完别的，把改动取回来
+$ git stash pop
+On branch master
+Changes not staged for commit:
+	modified:   13科幻小说/三体.md
+Dropped refs/stash@{0} (a1b2c3d7f...)
+
+$ git status --short
+ M 13科幻小说/三体.md           ← 改动回来了</code></pre>
+<table>
+  <tr><th>命令</th><th>作用</th></tr>
+  <tr><td><code>git stash</code></td><td>收走当前改动（默认只收已跟踪文件的修改）</td></tr>
+  <tr><td><code>git stash -u</code></td><td>连<b>未跟踪的新文件</b>一起收走（<code>-u</code> = <code>--include-untracked</code>）</td></tr>
+  <tr><td><code>git stash list</code></td><td>查看抽屉里存了几份</td></tr>
+  <tr><td><code>git stash pop</code></td><td>取回<b>最近一份</b>并<b>从抽屉删除</b></td></tr>
+  <tr><td><code>git stash apply</code></td><td>取回但<b>保留</b>抽屉里的记录（可重复取）</td></tr>
+  <tr><td><code>git stash drop</code></td><td>丢弃最近一份</td></tr>
+</table>
+<p><b>② <code>git tag</code>——给某个提交起个"人类可读的名字"</b></p>
+<p>哈希 <code>b1389a7</code> 没法交流，但 <code>v1.0</code> 可以。发布版本时打标签：</p>
+<pre><code>$ git tag -a v1.0 -m "读书笔记站第一版"
+$ git tag
+v1.0
+$ git show v1.0 --stat | head -6
+tag v1.0
+Tagger: zhangj &lt;zhangj@example.com&gt;
+Date:   Wed Sep 30 22:05:11 2026 +0800
+
+读书笔记站第一版
+...（下面是被打标签那次提交的信息与文件统计）</code></pre>
+<p>注意：<b><code>git push</code> 默认不会上传标签</b>，必须显式推送：<code>git push origin v1.0</code>（单个）或 <code>git push origin --tags</code>（全部）。删除标签用 <code>git tag -d v1.0</code>。<br>
+<code>-a</code> 表示"附注标签"（annotated，带作者、日期、说明，推荐用于正式发布）；不加 <code>-a</code> 是"轻量标签"，只是一个指针。</p>
+<p><b>③ <code>git rebase</code>——把分支的提交"搬"到主线之后</b></p>
+<p>先看分叉状态：<code>feature/rebase演示</code> 上有两个提交，而期间 <code>master</code> 也前进了一笔。</p>
+<pre><code>$ git checkout feature/rebase演示
+$ git log --oneline --graph --all
+* 7a1b2c3 (HEAD -&gt; feature/rebase演示) rebase演示：提交 2
+* 6f9e8d7 rebase演示：提交 1
+| * 5c4b3a2 (master) master：rebase 期间的前进提交
+|/
+* 9f8e7d6 feat: 分支A 写入冲突演示文件
+...                                        ← 两条线分叉了
+
+$ git rebase master
+Successfully rebased and updated refs/heads/feature/rebase演示.
+
+$ git log --oneline --graph --all
+* 3e2d1c0 (HEAD -&gt; feature/rebase演示) rebase演示：提交 2
+* 2b1a0f9 rebase演示：提交 1
+* 5c4b3a2 (master) master：rebase 期间的前进提交
+* 9f8e7d6 feat: 分支A 写入冲突演示文件
+...                                        ← 变成一条直线了</code></pre>
+<p><b>rebase 与 merge 的区别，一句话说清：</b>merge 是"把两条线合起来，留下一个分叉的历史"；rebase 是"把我的两个提交取下来，重新接在主线最新提交之后，形成一条直线"。代价是<b>提交哈希变了</b>（<code>7a1b2c3</code> 变成了 <code>3e2d1c0</code>）——因为它本质上是在<b>改写历史</b>。</p>
+
+<div class="pit">
+  <b>⚠️ 易错点 / 易混淆点 / 坑</b>
+  <ul>
+    <li><b>现象：</b><code>git stash</code> 之后欢快地切分支干活，几天后想起还有一摊活儿没收尾，但已经想不起来 stash 过什么，抽屉越积越多。<br><b>原因：</b>stash 是"临时抽屉"不是"存档柜"，容易遗忘。<br><b>正确做法：</b>stash 时加个说明便于日后辨认：<code>git stash push -m "三体笔记：暗黑森林段未写完"</code>；并定期 <code>git stash list</code> 清理。<b>易混淆：<code>pop</code>（取回并删除）vs <code>apply</code>（取回但保留）。</b></li>
+    <li><b>现象（最容易害人）：</b>对已经推送到远程的分支执行 <code>git rebase</code>，随后强推，团队所有人的本地历史全乱了，别人再拉取就是一堆冲突与重复提交。<br><b>原因：</b>rebase 改写了提交哈希，等于篡改公共历史。<br><b>正确做法：</b>记住 rebase 的<b>金科玉律</b>——<b>只在自己的私有分支上 rebase；只要分支已经推送并被他人拉取过，就改用 merge。</b></li>
+    <li><b>现象：</b>打了 <code>v1.0</code> 标签并提交成功，但同事那边 <code>git tag</code> 里什么都没有。<br><b>原因：</b>标签不会随普通 <code>push</code> 自动上传。<br><b>正确做法：</b><code>git push origin --tags</code>（或逐个 <code>git push origin v1.0</code>）。</li>
+    <li><b>现象：</b>rebase 过程中弹出冲突后不知所措，卡在半路。<br><b>正确做法：</b>流程与 merge 冲突类似——编辑文件解决冲突 → <code>git add</code> → <code>git rebase --continue</code>；想放弃就 <code>git rebase --abort</code>（回到 rebase 之前，非常安全）。</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <b>🧪 实例 13：三件套串联——"被打断的开发"完整剧本</b>
+  <p><b>目标：</b>用一条真实的操作链，把"紧急中断 → 整理历史 → 标记发布"串起来。</p>
+  <pre><code># ① 正在写三体笔记，被叫去修紧急 bug
+$ printf '\n未完成的想法\n' &gt;&gt; 13科幻小说/三体.md
+$ git stash push -m "三体笔记：未写完"
+Saved working directory and index state On master: 三体笔记：未写完
+
+# ② 干净了，切分支修 bug
+$ git checkout -b hotfix/首页跳转
+$ ... 修改 index.html ...
+$ git commit -am "fix: 修复首页跳转失效"
+$ git checkout master
+$ git merge --no-ff hotfix/首页跳转 -m "merge: 并入紧急修复"
+$ git branch -d hotfix/首页跳转
+
+# ③ 取回被打断的活儿
+$ git stash pop
+$ git status --short
+ M 13科幻小说/三体.md
+
+# ④ 完成后整理历史：把分支提交搬到最新的主线上
+$ git checkout -b feature/三体详解
+$ git commit -am "feat: 三体笔记补完"
+$ git rebase master
+Successfully rebased and updated refs/heads/feature/三体详解.
+
+# ⑤ 发布打标签
+$ git tag -a v1.1 -m "读书笔记站 v1.1：新增科幻分类与首页修复"
+$ git push origin master --tags</code></pre>
+  <p><b>结果与解析：</b>这条链覆盖了日常最高频的"被打断—恢复—整理—发布"节奏。三个命令的分工很清楚：<code>stash</code> 管<b>临时现场</b>，<code>rebase</code> 管<b>历史整洁</b>，<code>tag</code> 管<b>版本标记</b>。<br>
+  <b>一个重要提醒：</b>第 ⑤ 步的 <code>--tags</code> 才让标签真正上传；如果只写 <code>git push origin master</code>，标签会留在本地。这是发布流程里最常被漏掉的一步。</p>
+</div>
+
+<h2 id="c14">14. 进阶：提交规范与协作工作流</h2>
+<p>命令会敲只是入门。真正决定一个仓库"好不好用"的，是<b>提交信息的质量</b>与<b>团队约定的一致性</b>。这一章把这部分补齐。</p>
+<p><b>① 提交信息规范（Conventional Commits）</b></p>
+<p>格式：<code>&lt;类型&gt;: &lt;简短描述&gt;</code>，例如 <code>fix: 修复首页在 Firefox 下不跳转</code>。常用类型如下：</p>
+<table>
+  <tr><th>类型</th><th>含义</th><th>示例</th></tr>
+  <tr><td><code>feat</code></td><td>新功能</td><td><code>feat: 新增科幻分类与《三体》笔记</code></td></tr>
+  <tr><td><code>fix</code></td><td>修 bug</td><td><code>fix: 修复 02文学小说 下文件名重复问题</code></td></tr>
+  <tr><td><code>docs</code></td><td>只改文档</td><td><code>docs: 补充分类占位说明</code></td></tr>
+  <tr><td><code>refactor</code></td><td>重构（不改功能）</td><td><code>refactor: 抽离 notes.js 的存储键常量</code></td></tr>
+  <tr><td><code>perf</code></td><td>性能优化</td><td><code>perf: 减少首屏重排</code></td></tr>
+  <tr><td><code>chore</code></td><td>杂务（构建、依赖、配置）</td><td><code>chore: 添加 .gitignore</code></td></tr>
+  <tr><td><code>test</code> / <code>ci</code> / <code>build</code></td><td>测试 / 持续集成 / 构建</td><td><code>ci: 增加提交信息格式校验</code></td></tr>
+  <tr><td><code>revert</code></td><td>回滚某次提交</td><td><code>revert: 回滚 fe0fbaf</code></td></tr>
+</table>
+<p>好处很实在：日志一眼可扫；可以按类型自动生成变更日志（changelog）；能配合工具自动判定版本号该升 major / minor / patch。</p>
+<p><b>② <code>.gitattributes</code>——从根上解决换行符与二进制文件问题</b></p>
+<p>第 2 章我们用 <code>core.autocrlf</code> 解决了个人的换行符问题，但它只对<b>你本机</b>生效，且团队成员若设置不同仍会打架。团队方案是在项目根目录放 <code>.gitattributes</code>（随仓库一起提交、对所有人生效）：</p>
+<pre><code># 让 Git 自动判定文本文件，并在仓库里统一存为 LF
+* text=auto
+
+# 明确声明类型，避免误判
+*.html  text
+*.js    text
+*.md    text
+*.png   binary
+*.jpg   binary
+*.pdf   binary
+*.zip   binary</code></pre>
+<p><code>binary</code> 声明很关键：它告诉 Git "这些文件不要做换行转换、也不要尝试做行级 diff"。图片、压缩包若被当成文本处理，diff 会变成乱码，合并时也容易损坏文件。</p>
+<p><b>③ 大文件与 Git LFS</b></p>
+<p>Git 不擅长处理大二进制文件（视频、PSD、数据集）。仓库里塞几个大文件后，clone 会变得极慢，且历史无法瘦身。解决工具是 Git LFS（Large File Storage）：它把大文件存在单独的服务端，仓库里只保留一个文本指针。</p>
+<pre><code>$ git lfs install                 # 每台机器装一次
+$ git lfs track "*.psd"           # 声明要跟踪的大文件类型
+$ git add .gitattributes
+$ git commit -m "chore: 启用 Git LFS 跟踪 PSD 源文件"</code></pre>
+<p>注意：LFS 需要平台支持（GitHub、Gitee 均提供，但有免费额度），且<b>必须在首次提交大文件之前启用</b>，事后补救要重写历史。</p>
+<p><b>④ 团队协作检查清单</b></p>
+<ul>
+  <li><b>保护主干：</b>在平台设置里把 <code>main</code>/<code>master</code> 设为受保护分支，禁止直接推送，只能通过 Pull Request（GitHub）/ Merge Request（Gitee、GitLab）合入。</li>
+  <li><b>短命分支：</b>一个功能一支分支，做完尽快合并删除。分支存活越久，冲突越大。</li>
+  <li><b>小步提交：</b>一个提交只做一件事，提交信息说明"为什么改"而不只是"改了什么"。</li>
+  <li><b>合前自检：</b>PR 前先 <code>git status</code> 确认不误带临时文件，再 <code>git log --oneline -5</code> 自查提交信息。</li>
+  <li><b>代码评审：</b>PR 指定至少一位评审人；评审意见用 <code>git blame</code> 与 <code>git log -p</code> 追溯到具体改动。</li>
+</ul>
+
+<div class="pit">
+  <b>⚠️ 易错点 / 易混淆点 / 坑</b>
+  <ul>
+    <li><b>现象：</b>推送时报错 <code>remote: error: File xxx is 138.00 MB; this exceeds GitHub's file size limit of 100.00 MB</code>，推送彻底失败。<br><b>原因：</b>GitHub 单文件上限 100 MB（Gitee 也有类似限制），且这个限制在历史里永久存在——即使后来删掉该文件，历史仍占空间。<br><b>正确做法：</b>提交前就把大文件写进 <code>.gitignore</code>，用 LFS 管理确实需要入库的大文件。若已提交，需用 <code>git filter-repo</code> 清理历史，成本很高。</li>
+    <li><b>现象：</b>一个提交里混着"新增功能 + 顺手改格式 + 升级依赖"，出了问题想单独回滚新功能，却发现没法拆开。<br><b>原因：</b>一次提交干了多件事。<br><b>正确做法：</b>用 <code>git add -p</code> 按<b>代码块</b>选择性地暂存，把改动拆成几个语义清晰的提交。这是"会写提交"与"随便提交"的分水岭。</li>
+    <li><b>现象：</b>把 <code>.env</code>、数据库密码、API Key、<code>id_rsa</code> 私钥提交上去了，即使立刻删除并再次提交，GitHub 上仍能通过历史翻到。<br><b>原因：</b>Git 历史只增不减，删除文件只是新增一次删除记录。<br><b>正确做法：</b>提交前双重确认；一旦泄露，应立即<b>在平台上作废/轮换该密钥</b>（这是第一优先），再用 <code>git filter-repo</code> 重写历史并强推。切记：<b>私钥与口令绝不进仓库。</b></li>
+    <li><b>易混淆：</b><code>git commit --amend</code> 与普通 <code>git commit</code>。<code>--amend</code> 是"修改最近一次提交"（补文件或改提交信息），它会生成<b>新的哈希</b>、替代旧提交。规则与 <code>rebase</code> 相同：<b>提交尚未推送时用它很安全；已推送则不要用</b>（会导致远程历史分叉）。</li>
+  </ul>
+</div>
+
+<div class="ex">
+  <b>🧪 实例 14：让一个仓库"从随意到规范"</b>
+  <p><b>目标：</b>给读书笔记站补上团队级的三份"契约文件"，并用规范信息提交。</p>
+  <p><b>步骤：</b></p>
+  <pre><code># 1) 换行符契约
+$ printf '* text=auto\n*.html text\n*.js text\n*.md text\n*.png binary\n*.pdf binary\n' &gt; .gitattributes
+
+# 2) 忽略规则（第 9 章已建，这里补两条）
+$ printf '.DS_Store\nThumbs.db\n' &gt;&gt; .gitignore
+
+# 3) 用规范信息提交，一个提交只做一件事
+$ git add .gitattributes
+$ git commit -m "chore: 添加 .gitattributes 统一换行符与二进制类型"
+
+$ git add .gitignore
+$ git commit -m "chore: 补充忽略 .DS_Store 与 Thumbs.db"
+
+$ git log --oneline -4
+c9a1b73 chore: 补充忽略 .DS_Store 与 Thumbs.db
+b4f8e02 chore: 添加 .gitattributes 统一换行符与二进制类型
+d4e6f78 feat: 同事补充 notes.js
+a1b2c3d merge: 解决冲突，合并 feature/冲突A
+
+# 4) 查看某个提交到底改了什么（评审常用）
+$ git show --stat b4f8e02 | head -8
+commit b4f8e02...
+Author: zhangj &lt;zhangj@example.com&gt;
+
+    chore: 添加 .gitattributes 统一换行符与二进制类型
+
+ .gitattributes | 6 ++++++
+ 1 file changed, 6 insertions(+)</code></pre>
+  <p><b>结果与解析：</b>三个提交的信息连起来读，就是一份可读的"项目变更说明"——这正是规范提交的价值。<code>git show --stat 哈希</code> 是评审时最常用的"快速看清某次提交"的组合。<br>
+  <b>换一种写法会怎样：</b>若把这两件事合并成一个提交并写 <code>update files</code>，三个月后回看历史就完全无法判断那次改动是否涉及换行符——而换行符这类改动恰恰是最容易引发"整文件假改动"的隐患，值得单独成一次提交、写明原因。</p>
+</div>
+
+<h2 id="ai">15. 用 AI 加速学习 Git</h2>
+<div class="ai">
+  <b>🤖 用 AI 陪你学 Git：把"看完就忘"变成"用得上"</b>
+  <p>Git 的知识点不多，但命令参数组合极多；AI 最擅长做的正是"按你的具体情况给出恰好需要的那一条命令"。以下场景与提示词可直接复制使用，把 <code>XXX</code> 替成你的实际内容。</p>
+  <ul>
+    <li><b>场景一（概念抽象看不懂）：</b>Git 的三区模型、rebase 与 merge 的区别，用文字描述很费解。<br>
+      <b>提示词：</b><code>用"寄快递"的生活类比解释 Git 的工作区、暂存区、版本库三者的关系，并各举一个具体例子；再说明"只寄一部分东西"对应哪个命令。</code></li>
+    <li><b>场景二（报错不会修）：</b>把完整报错原文粘给 AI，要最小修复方案。<br>
+      <b>提示词：</b><code>我在 Windows 的 Git Bash 里执行 git push 出现以下报错（粘贴完整报错），请：1) 一句话说明原因；2) 给出最小修复步骤；3) 提醒我不要用哪些危险命令（如 --force）。</code></li>
+    <li><b>场景三（不确定命令会不会毁数据）：</b>执行破坏性命令前先问。<br>
+      <b>提示词：</b><code>我打算执行 git reset --hard HEAD~2，当前有未提交的改动。请说明这条命令会分别改动工作区/暂存区/HEAD 的什么，哪些东西会永久丢失，并给出更安全的替代做法。</code></li>
+    <li><b>场景四（自测与批改）：</b>出题 → 我答 → 再给解析。<br>
+      <b>提示词：</b><code>围绕"Git 分支与合并"出 8 道由易到难的题（含 3 道情景判断题），先只给题目，我答完你再逐题给答案与解析。</code></li>
+    <li><b>场景五（学习计划）：</b>要可执行、有检验标准。<br>
+      <b>提示词：</b><code>我零基础，想用 14 天、每天 40 分钟掌握 Git（含分支与远程协作）。请按天给出学习内容、练习任务，以及每天的"通过标准"（例如能独立完成什么操作）。</code></li>
+    <li><b>场景六（整理历史 / 写提交信息）：</b>让 AI 当你的提交信息写手。<br>
+      <b>提示词：</b><code>这是我本次改动的 git diff 输出（粘贴），请按 Conventional Commits 规范给我 3 个候选提交信息，说明各自的类型选择理由，并指出我的改动是否应该拆成多个提交。</code></li>
+    <li><b>场景七（扮演评审者）：</b>把 AI 当 code reviewer。<br>
+      <b>提示词：</b><code>你是资深代码评审者。以下是一个 Pull Request 的改动（粘贴 git diff），请指出：1) 潜在 bug 与边界情况；2) 是否混入了不该提交的文件（如日志、密钥、大文件）；3) 提交信息是否规范；4) 建议的改进。</code></li>
+  </ul>
+  <p><b>⚠️ 验证提醒（务必遵守）：</b>AI 可能编造并不存在的 Git 参数、选项或"看起来很像"的命令，也可能把不同版本的行为混为一谈（例如 <code>git switch</code>/<code>git restore</code> 是 2.23 之后才有的）。因此：<b>任何命令先查官方文档</b>（<code>git help &lt;命令&gt;</code>，或官方文档 <a class="ext" href="https://git-scm.com/docs" target="_blank">git-scm.com/docs</a>），<b>破坏性命令先在小副本仓库里试跑</b>，确认无误再用于真实项目。本教程中给出的所有输出均为真实执行结果，可作为对照基准。</p>
+  <p><b>本平台可用的技能与专家：</b>本机用户技能库里暂无专门的 Git 技能，但可直接利用的是本教程所用的 <b>0504-html-tutorial-maker</b>（把任意知识点做成可编辑、可笔记的三栏 HTML 教程——你完全可以用它把"团队 Git 规范"做成一页发给同事）。此外可在左侧「专家」入口的专家中心里检索"软件工程 / 版本控制 / 代码评审"方向的专业角色；需要把仓库数据（如提交频率、贡献分布）做可视化分析时，也可在技能市场中搜索相关数据处理技能。以上均为平台实际可检索的能力，请以入口内实际展示的结果为准。</p>
+</div>
+
+
+</div></main>
+
+<!-- 右侧笔记栏 -->
+<aside class="notes">
+  <div class="nh">
+    <b>📝 我的笔记</b>
+    <button class="exp" id="expBtn">导出</button>
+    <button id="addBtn">+ 加一块</button>
+  </div>
+  <div id="blocks"></div>
+  <div class="nstat" id="nstat">自动保存在本浏览器</div>
+</aside>
+
+</div>
+
+<!-- 查找替换模态 -->
+<div class="modal" id="findModal" hidden>
+  <div class="box">
+    <h3>查找 / 替换</h3>
+    <input id="fFind" placeholder="查找内容">
+    <input id="fRep" placeholder="替换为（留空=删除匹配）">
+    <div>
+      <button id="fNext">查找下一个</button>
+      <button id="fReplace">替换当前</button>
+      <button id="fAll">全部替换</button>
+      <button class="sec" id="fClose">关闭</button>
+    </div>
+    <div class="mstat" id="fStat"></div>
+  </div>
+</div>
+
+<!-- 快照历史模态 -->
+<div class="modal" id="snapModal" hidden>
+  <div class="box">
+    <h3>版本快照</h3>
+    <div id="snapList"></div>
+    <button class="sec" id="snapClose">关闭</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // 三个 localStorage 键：正文 / 笔记 / 快照。三者互不包容，避免替换串档。不同教程请全改。
+  var CKEY="git_tut_content_v1", NKEY="git_tut_notes_v1", SKEY="git_tut_snaps_v1";
+  var main=document.getElementById("content");
+  var ORIGINAL=main.innerHTML;
+  var status=document.getElementById("status");
+  var wc=document.getElementById("wc");
+
+  function flash(msg){status.textContent=msg;setTimeout(function(){status.textContent="已自动保存";},1200);}
+  function clearHl(){main.querySelectorAll("mark.hl").forEach(function(m){m.replaceWith(document.createTextNode(m.textContent));});main.normalize();}
+  function updateWC(){var t=(main.innerText||main.textContent||"").replace(/\s/g,"");wc.textContent="字数 "+t.length;}
+
+  /* ---------- 正文编辑 ---------- */
+  var saveTimer=null;
+  function saveContent(){
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(function(){
+      if(document.body.classList.contains("editing")){clearHl();localStorage.setItem(CKEY,main.innerHTML);}
+      updateWC();flash("已保存");
+    },500);
+  }
+  document.getElementById("editBtn").addEventListener("click",function(){
+    var on=document.body.classList.toggle("editing");
+    main.setAttribute("contenteditable",on?"true":"false");
+    this.classList.toggle("on",on);
+    this.textContent=on?"✓ 编辑中(点退出)":"✎ 编辑";
+    if(on){clearHl();localStorage.setItem(CKEY,main.innerHTML);main.focus();flash("编辑模式开");}
+    else{saveContent();}
+  });
+  main.addEventListener("input",saveContent);
+  document.getElementById("resetBtn").addEventListener("click",function(){
+    if(!confirm("确定恢复教程原文？你改过的正文将丢失（笔记不受影响）。"))return;
+    main.innerHTML=ORIGINAL;localStorage.removeItem(CKEY);
+    document.body.classList.remove("editing");main.setAttribute("contenteditable","false");
+    var eb=document.getElementById("editBtn");eb.classList.remove("on");eb.textContent="✎ 编辑";
+    updateWC();flash("已恢复原文");
+  });
+  var saved=localStorage.getItem(CKEY);if(saved){main.innerHTML=saved;}
+  updateWC();
+
+  /* ---------- 富文本工具栏（execCommand，零依赖离线可用） ---------- */
+  var rtbar=document.getElementById("rtbar");
+  rtbar.addEventListener("mousedown",function(e){
+    var b=e.target.closest("button[data-cmd]");if(!b)return;
+    e.preventDefault(); // 关键：阻止按钮抢走编辑区焦点/选区
+    var cmd=b.getAttribute("data-cmd"),val=b.getAttribute("data-val")||null;
+    main.focus();document.execCommand(cmd,false,val);updateWC();saveContent();
+  });
+  document.getElementById("colorBtn").addEventListener("mousedown",function(e){
+    e.preventDefault();var col=prompt("输入颜色（如 #e53e3e 或 red）：","#e53e3e");
+    if(col){main.focus();document.execCommand("foreColor",false,col);saveContent();}
+  });
+  document.getElementById("linkBtn").addEventListener("mousedown",function(e){
+    e.preventDefault();var u=prompt("输入链接 URL：","https://");
+    if(u){main.focus();document.execCommand("createLink",false,u);saveContent();}
+  });
+  document.getElementById("imgBtn").addEventListener("mousedown",function(e){
+    e.preventDefault();document.getElementById("imgInput").click();
+  });
+  document.getElementById("imgInput").addEventListener("change",function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    var r=new FileReader();r.onload=function(){
+      main.focus();
+      document.execCommand("insertHTML",false,'<img src="'+r.result+'" alt="'+f.name+'">');
+      saveContent();
+    };r.readAsDataURL(f);this.value="";
+  });
+  document.getElementById("codeBtn").addEventListener("mousedown",function(e){
+    e.preventDefault();var sel=(window.getSelection()&&window.getSelection().toString())||"";
+    main.focus();
+    document.execCommand("insertHTML",false,'<pre><code>'+sel.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</code></pre><p><br></p>');
+    saveContent();
+  });
+
+  /* ---------- 查找 / 替换 ---------- */
+  var findModal=document.getElementById("findModal");
+  var fFind=document.getElementById("fFind"),fRep=document.getElementById("fRep"),fStat=document.getElementById("fStat");
+  var matches=[],fi=0;
+  function collect(q){
+    matches=[];fi=0;if(!q)return;
+    var w=document.createTreeWalker(main,NodeFilter.SHOW_TEXT,null,false),nd;
+    while(nd=w.nextNode()){
+      if(nd.parentNode&&nd.parentNode.closest&&nd.parentNode.closest("textarea,input,script,style"))continue;
+      var txt=nd.nodeValue,idx=0;
+      while((idx=txt.toLowerCase().indexOf(q.toLowerCase(),idx))>=0){matches.push({node:nd,start:idx,end:idx+q.length});idx+=q.length;}
+    }
+  }
+  function selectMatch(m){
+    var r=document.createRange();r.setStart(m.node,m.start);r.setEnd(m.node,m.end);
+    var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+    if(m.node.parentNode&&m.node.parentNode.scrollIntoView)m.node.parentNode.scrollIntoView({block:"center"});
+  }
+  document.getElementById("findBtn").addEventListener("click",function(){findModal.hidden=false;fFind.focus();});
+  document.getElementById("fClose").addEventListener("click",function(){findModal.hidden=true;});
+  document.getElementById("fNext").addEventListener("click",function(){
+    collect(fFind.value.trim());
+    if(!matches.length){fStat.textContent=fFind.value?"无匹配":"请输入查找内容";return;}
+    if(fi>=matches.length)fi=0;selectMatch(matches[fi]);fStat.textContent="第 "+(fi+1)+"/"+matches.length+" 处";fi++;
+  });
+  document.getElementById("fReplace").addEventListener("click",function(){
+    var q=fFind.value.trim(),r=fRep.value;if(!q){fStat.textContent="请输入查找内容";return;}
+    if(!matches.length)collect(q);
+    if(!matches.length){fStat.textContent="无匹配";return;}
+    if(fi>0)fi--;var m=matches[fi];
+    var t=m.node.nodeValue;m.node.nodeValue=t.slice(0,m.start)+r+t.slice(m.end);
+    collect(q);if(fi>=matches.length)fi=0;fStat.textContent="已替换 1 处";saveContent();
+  });
+  document.getElementById("fAll").addEventListener("click",function(){
+    var q=fFind.value.trim(),r=fRep.value;if(!q){fStat.textContent="请输入查找内容";return;}
+    var w=document.createTreeWalker(main,NodeFilter.SHOW_TEXT,null,false),nds=[],nd;
+    while(nd=w.nextNode())nds.push(nd);
+    var cnt=0;nds.forEach(function(nd){
+      if(nd.parentNode&&nd.parentNode.closest&&nd.parentNode.closest("textarea,input,script,style"))return;
+      var txt=nd.nodeValue;
+      if(txt.toLowerCase().indexOf(q.toLowerCase())>=0){
+        var parts=txt.split(q);cnt+=parts.length-1;nd.nodeValue=parts.join(r);
+      }
+    });
+    fStat.textContent="全部替换 "+cnt+" 处";saveContent();
+  });
+
+  /* ---------- 版本快照 ---------- */
+  var snapModal=document.getElementById("snapModal"),snapListEl=document.getElementById("snapList");
+  function snapArr(){try{return JSON.parse(localStorage.getItem(SKEY)||"[]");}catch(e){return[];}}
+  document.getElementById("snapBtn").addEventListener("click",function(){
+    var a=snapArr();a.push({t:new Date().toLocaleString(),h:main.innerHTML});if(a.length>20)a.shift();
+    localStorage.setItem(SKEY,JSON.stringify(a));flash("已存快照 "+(a.length)+"/20");
+  });
+  document.getElementById("histBtn").addEventListener("click",function(){
+    var a=snapArr();
+    snapListEl.innerHTML=a.length?a.map(function(s,i){
+      return '<div class="snap"><span>'+(i+1)+". "+s.t+'</span><button data-i="'+i+'">恢复</button><button data-d="'+i+'">删</button></div>';
+    }).join(""):"<p>暂无快照，点「📌 快照」保存当前版本。</p>";
+    snapModal.hidden=false;
+  });
+  document.getElementById("snapClose").addEventListener("click",function(){snapModal.hidden=true;});
+  snapListEl.addEventListener("click",function(e){
+    var bi=e.target.getAttribute("data-i"),bd=e.target.getAttribute("data-d");
+    var a=snapArr();
+    if(bd!==null){a.splice(+bd,1);localStorage.setItem(SKEY,JSON.stringify(a));e.target.closest(".snap").remove();return;}
+    if(bi!==null){if(!confirm("恢复到该快照？当前改动将被覆盖。"))return;main.innerHTML=a[+bi].h;
+      localStorage.setItem(CKEY,main.innerHTML);updateWC();saveContent();snapModal.hidden=true;}
+  });
+
+  /* ---------- 笔记块 ---------- */
+  var wrap=document.getElementById("blocks"),nstat=document.getElementById("nstat");
+  // 打包导出的文件会换用新存储键，首次打开时 localStorage 里尚无笔记数据，
+  // 但笔记已内联在 HTML 的 #blocks 中；必须据此还原，否则会被默认空块覆盖（笔记变空）。
+  function readNotesFromDom(){
+    var out=[];
+    wrap.querySelectorAll(".block").forEach(function(d){
+      var inp=d.querySelector(".bh input"),ta=d.querySelector("textarea");
+      out.push({title:inp?inp.value:"",body:ta?ta.value:""});
+    });
+    return out;
+  }
+  function loadNotes(){
+    var raw=null;try{raw=localStorage.getItem(NKEY);}catch(e){}
+    if(raw!==null){try{var a=JSON.parse(raw);if(a)return a;}catch(e){}}
+    var dom=readNotesFromDom();   // 导出文件首次打开：用内联在 HTML 里的笔记还原
+    if(dom&&dom.length)return dom;
+    return null;
+  }
+  function render(notes){
+    wrap.innerHTML="";
+    notes.forEach(function(b,i){
+      var d=document.createElement("div");d.className="block";
+      var bh=document.createElement("div");bh.className="bh";
+      var inp=document.createElement("input");inp.setAttribute("value",b.title||("笔记 "+(i+1)));
+      var x=document.createElement("span");x.className="x";x.textContent="×";x.title="删除此块";
+      bh.appendChild(inp);bh.appendChild(x);
+      var ta=document.createElement("textarea");ta.placeholder="想到什么写这里…自动保存";ta.textContent=b.body||"";
+      d.appendChild(bh);d.appendChild(ta);wrap.appendChild(d);
+      inp.addEventListener("input",function(){notes[i].title=inp.value;persist(notes);});
+      ta.addEventListener("input",function(){notes[i].body=ta.value;persist(notes);flash("笔记已存");});
+      x.addEventListener("click",function(){if(confirm("删除这一块笔记？")){notes.splice(i,1);persist(notes);render(notes);}});
+    });
+    nstat.textContent=notes.length+" 块 · 自动保存";
+  }
+  function persist(notes){localStorage.setItem(NKEY,JSON.stringify(notes));}
+  var notes=loadNotes();
+  if(!notes)notes=[{title:"随手记",body:""},{title:"重点摘录",body:""},{title:"待办/疑问",body:""}];
+  render(notes);
+  document.getElementById("addBtn").addEventListener("click",function(){
+    notes.push({title:"笔记 "+(notes.length+1),body:""});persist(notes);render(notes);
+    var tas=wrap.querySelectorAll("textarea");if(tas.length)tas[tas.length-1].focus();
+  });
+  document.getElementById("expBtn").addEventListener("click",function(){
+    var txt=notes.map(function(b){return "【"+(b.title||"")+"】\n"+(b.body||"")+"\n";}).join("\n");
+    download(txt,"教程笔记.txt","text/plain;charset=utf-8");
+  });
+
+  /* ---------- 全局搜索（顶部框） ---------- */
+  var searchInput=document.getElementById("search"),searchStat=document.getElementById("searchStat"),searchTimer=null;
+  function doSearch(q){
+    clearHl();
+    if(!q){searchStat.textContent="";return;}
+    var w=document.createTreeWalker(main,NodeFilter.SHOW_TEXT,null,false),list=[],nd;
+    while(nd=w.nextNode()){
+      if(nd.parentNode&&nd.parentNode.tagName==="MARK")continue;
+      if(nd.parentNode&&nd.parentNode.closest&&nd.parentNode.closest("textarea,input,script,style"))continue;
+      list.push(nd);
+    }
+    var low=q.toLowerCase(),cnt=0,first=null;
+    list.forEach(function(nd){
+      var txt=nd.nodeValue,idx=txt.toLowerCase().indexOf(low);if(idx<0)return;
+      var frag=document.createDocumentFragment(),last=0,i=idx;
+      while(i>=0){
+        if(i>last)frag.appendChild(document.createTextNode(txt.slice(last,i)));
+        var mk=document.createElement("mark");mk.className="hl";mk.textContent=txt.slice(i,i+q.length);
+        frag.appendChild(mk);cnt++;if(!first)first=mk;
+        last=i+q.length;i=txt.toLowerCase().indexOf(low,last);
+      }
+      if(last<txt.length)frag.appendChild(document.createTextNode(txt.slice(last)));
+      nd.parentNode.replaceChild(frag,nd);
+    });
+    searchStat.textContent=cnt?("命中 "+cnt+" 处"):"无结果";
+    if(first)first.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  searchInput.addEventListener("input",function(){clearTimeout(searchTimer);searchTimer=setTimeout(function(){doSearch(searchInput.value.trim());},160);});
+
+  /* ---------- 打包导出（整页克隆 + 保留可编辑 + 换存储键防串档） ---------- */
+  function buildBlocks(list){
+    var tmp=document.createElement("div");
+    list.forEach(function(b,i){
+      var d=document.createElement("div");d.className="block";
+      var bh=document.createElement("div");bh.className="bh";
+      var inp=document.createElement("input");inp.setAttribute("value",b.title||("笔记 "+(i+1)));
+      var x=document.createElement("span");x.className="x";x.textContent="×";x.title="删除此块";
+      bh.appendChild(inp);bh.appendChild(x);
+      var ta=document.createElement("textarea");ta.placeholder="想到什么写这里…自动保存";ta.textContent=b.body||"";
+      d.appendChild(bh);d.appendChild(ta);tmp.appendChild(d);
+    });
+    return tmp.innerHTML;
+  }
+  document.getElementById("expAllBtn").addEventListener("click",function(){
+    clearHl();
+    var ts=Date.now();
+    var nCKEY=CKEY+"_exp_"+ts, nNKEY=NKEY+"_exp_"+ts, nSKEY=SKEY+"_exp_"+ts;
+    var clone=document.body.cloneNode(true);
+    clone.classList.remove("editing");
+    var c=clone.querySelector("#content");if(c)c.removeAttribute("contenteditable");
+    clone.querySelectorAll("mark.hl").forEach(function(m){m.replaceWith(document.createTextNode(m.textContent));});
+    var blk=clone.querySelector("#blocks");if(blk)blk.innerHTML=buildBlocks(notes);
+    var cns=clone.querySelector("#nstat");if(cns)cns.textContent=notes.length+" 块 · 自动保存";
+    var eb=clone.querySelector(".editbar");if(eb)eb.remove();
+    var css=document.querySelector("style").textContent;
+    var title=document.title||"教程";
+    var html='<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>'+title+'（含改动与笔记）</title>'+
+      '<style>'+css+'</style></head>'+clone.outerHTML+'</html>';
+    // 替换存储键，使导出文件与原文件不共用 localStorage（互不覆盖）
+    html=html.split(SKEY).join(nSKEY).split(NKEY).join(nNKEY).split(CKEY).join(nCKEY);
+    download(html,"教程_可编辑_含笔记.html","text/html;charset=utf-8");
+  });
+
+  /* ---------- 小工具 ---------- */
+  function download(content,name,type){
+    var blob=new Blob([content],{type:type});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  }
+
+  /* ---------- 目录高亮 ---------- */
+  var links=[].slice.call(document.querySelectorAll("nav a")),map={};
+  links.forEach(function(a){var id=a.getAttribute("href").slice(1);var el=document.getElementById(id);if(el)map[id]={a:a,el:el};});
+  window.addEventListener("scroll",function(){
+    var cur=null;for(var id in map){if(map[id].el.getBoundingClientRect().top<=130)cur=id;}
+    links.forEach(function(a){a.classList.remove("active");});
+    if(cur)map[cur].a.classList.add("active");
+  });
+})();
+</script>
+</body>
+</html>

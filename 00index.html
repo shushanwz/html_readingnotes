@@ -154,10 +154,6 @@ h1 em{font-style:normal;color:var(--accent);}
 .entry.video{border-style:dashed;}
 .entry.video::before{content:"";width:0;height:0;border-left:5px solid currentColor;
   border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;opacity:.72;flex:0 0 auto;}
-/* 讲解版入口：加一个播放三角 + 虚线边，和阅读向入口区分开 */
-.entry.video{border-style:dashed;}
-.entry.video::before{content:"";width:0;height:0;border-left:5px solid currentColor;
-  border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;opacity:.72;flex:0 0 auto;}
 
 /* 待补占位 */
 .todo{padding:clamp(14px,2.2vh,20px) clamp(16px,2vw,22px);border:1px dashed var(--rule);border-radius:var(--radius);
@@ -483,6 +479,5 @@ footer code{font-family:var(--serif-en);font-size:.8rem;background:var(--paper-2
   }, false);
 })();
 </script>
-
 </body>
 </html>

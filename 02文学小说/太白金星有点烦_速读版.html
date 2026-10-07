@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  读书笔记网页 · 速读版（0504-reading-notes-suite）
+  书名：太白金星有点烦 · 马伯庸
+  类型：02 文学小说 · 历史可能性小说 / 职场戏仿长篇
+  章卡版式：小说版（仅 02 文学小说专用）——每章「本章故事」+ 3 分析槽，无例证槽、无「如果只读一段」
+  分组：原书 15 章不分篇、各章无标题（版权页仅标第一至第十五章），本页按叙事阶段分 3 组（每组 5 章），章名为编者按情节所加
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《太白金星有点烦》读书笔记 · 马伯庸</title>
+<meta name="description" content="《太白金星有点烦》速读版：按原书章节顺序逐章提炼，含精读索引、全书脉络与目录出处">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* 02 文学小说主色：紫褐 + 靛蓝 */
+  --main:#6e4a68; --accent:#4c5478;
+  --burgundy:#6e4a68; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+  --toc-w:224px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  background-attachment:fixed;
+  color:var(--ink);font-family:var(--serif);
+  font-size:17px;line-height:1.95;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:70;transition:width .1s linear;}
+
+/* ==================== Hero ==================== */
+.hero{position:relative;min-height:clamp(460px,70vh,720px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--rule);isolation:isolate;}
+.shelf{
+  position:absolute;inset:0;background-color:#2a1f16;
+  background-image:
+    repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0) 214px,rgba(24,16,10,.92) 214px,rgba(24,16,10,.92) 222px,rgba(0,0,0,.55) 222px,rgba(0,0,0,.55) 240px,rgba(0,0,0,0) 240px,rgba(0,0,0,0) 256px),
+    repeating-linear-gradient(90deg,#6e4a68 0 26px,#34284f 26px 27px,#7a6440 27px 49px,#3c4a78 49px 50px,#4a3b58 50px 74px,#6a4a52 74px 75px,#3f5540 75px 103px,#5a3a63 103px 104px,#6b5a3a 104px 130px,#34416a 130px 131px,#6e4a68 131px 159px,#4a5a6a 159px 160px,#5c3f58 160px 188px,#7a6a3a 188px 189px,#34414f 189px 214px),
+    repeating-linear-gradient(90deg,rgba(235,225,250,.10) 0 2px,rgba(0,0,0,.30) 2px 6px,rgba(255,255,255,.04) 6px 14px,rgba(0,0,0,.34) 14px 17px),
+    repeating-linear-gradient(to bottom,rgba(220,205,240,.13) 0 3px,rgba(0,0,0,0) 3px 9px,rgba(0,0,0,.22) 9px 12px,rgba(0,0,0,0) 12px 22px,rgba(220,210,240,.07) 22px 24px,rgba(0,0,0,0) 24px 34px),
+    linear-gradient(180deg,#3a2a3c,#241a2e);
+  filter:saturate(.9) blur(.4px);transform:scale(1.04);
+}
+.hero .beam{position:absolute;inset:0;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 18% 8%,rgba(226,210,245,.30),transparent 62%),
+             radial-gradient(90% 70% at 82% 96%,rgba(206,196,235,.16),transparent 60%);}
+.hero .scrim{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(20,14,26,.95) 0%,rgba(24,17,32,.86) 26%,rgba(30,21,40,.60) 52%,rgba(38,27,48,.34) 74%,rgba(44,32,54,.44) 100%),
+             linear-gradient(to right,rgba(16,11,22,.72) 0%,rgba(16,11,22,.28) 52%,rgba(16,11,22,.60) 100%);}
+.hero .vig{position:absolute;inset:0;box-shadow:inset 0 0 200px rgba(0,0,0,.72);}
+.hero-inner{position:relative;z-index:3;width:100%;max-width:1120px;margin:0 auto;padding:clamp(40px,8vh,84px) clamp(20px,5vw,40px) clamp(38px,6vh,64px);color:#f6ecd9;}
+.hero .kicker{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.36em;text-transform:uppercase;color:rgba(240,232,250,.72);margin:0 0 1.3rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;}
+.hero .kicker i{width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block;}
+.hero h1{font-size:clamp(2.1rem,7.2vw,4.3rem);line-height:1.14;font-weight:600;margin:0;letter-spacing:.06em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.hero h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.74rem,2vw,1.02rem);letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:rgba(240,232,250,.74);margin-top:1.05rem;text-shadow:none;}
+.hero .byline{font-size:clamp(.95rem,2.4vw,1.12rem);color:rgba(240,232,250,.9);margin:.9rem 0 0;letter-spacing:.06em;}
+.hero .divider{width:82px;height:2px;margin:1.7rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(76,84,120,.15));}
+.hero .tagline{font-size:clamp(.95rem,2.3vw,1.08rem);color:rgba(240,232,250,.82);max-width:44ch;margin:0;line-height:1.9;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.9rem;}
+.chip{font-size:.78rem;letter-spacing:.1em;padding:.34rem .8rem;border:1px solid rgba(240,232,250,.34);border-radius:999px;color:rgba(240,232,250,.88);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(76,84,120,.85);border-color:rgba(76,84,120,.9);color:#fff8ec;}
+
+/* ==================== 布局 + 目录 ==================== */
+.layout{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,40px);position:relative;z-index:2;
+  display:grid;grid-template-columns:var(--toc-w) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;}
+.toc{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;padding:26px 0 40px;border-right:1px solid var(--rule-soft);scrollbar-width:thin;}
+.toc h5{font-family:var(--serif-en);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 1rem;font-weight:400;}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t;}
+.toc > ol > li{counter-increment:t;margin-bottom:.15rem;}
+.toc a{display:block;text-decoration:none;border:none;color:var(--ink-soft);font-size:.86rem;line-height:1.6;padding:.34rem .6rem .34rem 1.5rem;position:relative;border-left:2px solid transparent;transition:all .18s ease;}
+.toc > ol > li > a::before{content:counter(t,decimal-leading-zero);position:absolute;left:.1rem;top:.42rem;font-family:var(--serif-en);font-size:.66rem;color:var(--ink-faint);letter-spacing:.04em;}
+.toc a:hover{color:var(--main);}
+.toc a.active{color:var(--main);border-left-color:var(--main);background:rgba(110,74,104,.06);font-weight:600;}
+.toc .sub{list-style:none;margin:.1rem 0 .5rem;padding:0 0 0 1.5rem;}
+.toc .sub a{font-size:.79rem;padding:.2rem .5rem;color:var(--ink-faint);border-left:1px solid var(--rule);}
+.toc .sub a.active{color:var(--accent);border-left-color:var(--accent);background:rgba(76,84,120,.07);font-weight:400;}
+.toc-foot{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--rule-soft);font-size:.74rem;color:var(--ink-faint);line-height:1.7;}
+#tocBtn{position:fixed;right:16px;bottom:20px;z-index:65;display:none;align-items:center;gap:.4rem;
+  font-family:var(--serif);font-size:.86rem;letter-spacing:.1em;padding:.6rem 1rem;
+  background:var(--paper-2);color:var(--ink);border:1px solid var(--rule);border-radius:999px;
+  box-shadow:0 4px 18px rgba(80,64,40,.18);cursor:pointer;}
+#tocBack{position:fixed;inset:0;z-index:63;background:rgba(40,32,22,.42);opacity:0;pointer-events:none;transition:opacity .22s ease;}
+@media (max-width:999px){
+  .layout{grid-template-columns:minmax(0,1fr);}
+  .toc{position:fixed;top:0;right:0;z-index:64;height:100%;width:min(78vw,300px);max-height:none;
+    background:var(--paper-2);border-left:1px solid var(--rule);border-right:none;padding:26px 20px 40px;
+    box-shadow:-8px 0 30px rgba(60,48,30,.18);transform:translateX(102%);transition:transform .28s cubic-bezier(.22,.61,.36,1);}
+  body.toc-open .toc{transform:none;}
+  body.toc-open #tocBack{opacity:1;pointer-events:auto;}
+  #tocBtn{display:inline-flex;}
+}
+
+/* ==================== 正文排版 ==================== */
+.content{min-width:0;max-width:820px;}
+section{padding:clamp(48px,7vw,84px) 0;scroll-margin-top:24px;}
+section + section{border-top:1px solid var(--rule-soft);}
+.eyebrow{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .8rem;display:flex;align-items:center;gap:.7rem;}
+.eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--rule),transparent);}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:600;margin:0 0 .5rem;letter-spacing:.05em;line-height:1.4;}
+.kicker{font-family:var(--serif-en);font-style:italic;color:var(--ink-faint);font-size:.9rem;margin:0 0 2.2rem;letter-spacing:.04em;}
+h3{font-size:1.06rem;font-weight:600;margin:2.4rem 0 .9rem;letter-spacing:.05em;scroll-margin-top:24px;padding-left:.7rem;border-left:3px solid var(--accent);}
+h3:first-of-type{margin-top:1.8rem;}
+p{color:var(--ink-soft);}
+strong{color:var(--ink);}
+.ribbon{position:absolute;top:-1px;right:24px;width:30px;height:52px;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);box-shadow:0 3px 8px rgba(70,52,30,.24);z-index:2;}
+.ribbon::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.34),rgba(255,255,255,0) 34%,rgba(0,0,0,.22));}
+.r-burgundy{background:linear-gradient(180deg,#9c4545,#7c2f2f);}
+.r-teal{background:linear-gradient(180deg,#48786f,#335c56);}
+.r-ochre{background:linear-gradient(180deg,#c08a35,#9c6a1f);}
+.r-indigo{background:linear-gradient(180deg,#5b6389,#414868);}
+.r-plum{background:linear-gradient(180deg,#7e5678,#5f3d5a);}
+.r-moss{background:linear-gradient(180deg,#6b7c46,#4f5d31);}
+
+/* 元信息卡片网格 */
+.card{position:relative;background:linear-gradient(180deg,var(--paper-2),#f7f0e3);border:1px solid var(--rule);border-radius:var(--radius);padding:28px 24px 24px;box-shadow:var(--shadow-1);}
+.card .label{font-family:var(--serif-en);font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .7rem;}
+.card .value{font-size:1.05rem;font-weight:600;margin:0 0 .5rem;line-height:1.6;letter-spacing:.03em;color:var(--ink);}
+.card .note{font-size:.88rem;color:var(--ink-soft);margin:0;line-height:1.85;}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:2rem;}
+.card.span2{grid-column:span 2;}
+@media (max-width:600px){.card.span2{grid-column:span 1;}}
+
+/* 一句话总览 / 引言块 */
+.overview blockquote{margin:0;padding:1.6rem 0 .2rem;font-size:clamp(1.14rem,3.1vw,1.55rem);line-height:2;letter-spacing:.03em;color:var(--ink);}
+.overview .sub{margin-top:1.4rem;font-size:.96rem;color:var(--ink-soft);max-width:62ch;}
+.mark{background:linear-gradient(180deg,transparent 62%,rgba(76,84,120,.20) 62%);padding:0 .1em;}
+
+/* 双栏对照 + 表格 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:2rem;}
+@media (max-width:820px){.duo{grid-template-columns:1fr;}}
+.sys{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:32px 26px 26px;box-shadow:var(--shadow-1);overflow:hidden;}
+.sys::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;}
+.sys1::before{background:linear-gradient(90deg,var(--burgundy),#c4755f);}
+.sys2::before{background:linear-gradient(90deg,var(--teal),#6fa39b);}
+.sys .no{font-family:var(--serif-en);font-size:3.2rem;line-height:1;font-weight:700;margin:0;}
+.sys1 .no{color:var(--burgundy);} .sys2 .no{color:var(--teal);}
+.sys h4{margin:0 0 .2rem;font-size:1.1rem;letter-spacing:.08em;color:var(--ink);}
+.sys .en{font-family:var(--serif-en);font-style:italic;color:var(--ink-faint);font-size:.82rem;margin:0 0 1.2rem;}
+.sys ul{margin:0;padding:0;list-style:none;}
+.sys li{padding:.66rem 0 .66rem 1.3rem;border-top:1px dashed var(--rule);position:relative;font-size:.92rem;line-height:1.85;color:var(--ink-soft);}
+.sys li::before{content:"";position:absolute;left:0;top:1.25rem;width:6px;height:6px;transform:rotate(45deg);}
+.sys1 li::before{background:var(--burgundy);} .sys2 li::before{background:var(--teal);}
+.sys li b{color:var(--ink);font-weight:600;}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);margin-top:22px;}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:.9rem;}
+thead th{background:linear-gradient(180deg,#efe6d5,#e8ddc8);color:var(--ink);font-weight:600;letter-spacing:.1em;padding:13px 15px;text-align:left;border-bottom:1px solid var(--rule);font-size:.82rem;white-space:nowrap;}
+tbody td{padding:12px 15px;border-bottom:1px solid var(--rule-soft);vertical-align:top;line-height:1.8;color:var(--ink-soft);}
+tbody tr:last-child td{border-bottom:none;}
+tbody td:first-child{font-weight:600;color:var(--ink);white-space:nowrap;background:rgba(255,255,255,.34);}
+tbody tr:nth-child(even){background:rgba(255,255,255,.24);}
+.hint{display:none;font-size:.75rem;color:var(--ink-faint);margin:.55rem 0 0;text-align:right;font-style:italic;}
+@media (max-width:600px){.hint{display:block;}}
+.bridge{margin-top:22px;padding:18px 22px;border-left:3px solid var(--accent);background:linear-gradient(90deg,rgba(76,84,120,.09),rgba(76,84,120,.02));border-radius:0 var(--radius) var(--radius) 0;font-size:.93rem;color:var(--ink-soft);}
+.bridge b{color:var(--ink);}
+.bridge + .bridge{margin-top:12px;}
+
+/* 论点 / 概念卡片网格 */
+.args{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:18px;margin-top:2rem;}
+.arg{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:30px 22px 22px;box-shadow:var(--shadow-1);transition:transform .28s ease,box-shadow .28s ease;}
+.arg:hover{transform:translateY(-3px);box-shadow:var(--shadow-2);}
+.arg .idx{font-family:var(--serif-en);font-size:.69rem;letter-spacing:.24em;color:var(--ink-faint);margin:0 0 .45rem;}
+.arg h4{margin:0 0 .2rem;font-size:1.05rem;font-weight:600;letter-spacing:.06em;line-height:1.6;color:var(--ink);}
+.arg .en{font-family:var(--serif-en);font-style:italic;font-size:.78rem;color:var(--ink-faint);margin:0 0 .9rem;}
+.arg dl{margin:0;}
+.arg dt{font-size:.75rem;letter-spacing:.14em;color:var(--main);margin:.7rem 0 .15rem;font-weight:600;}
+.arg dd{margin:0;font-size:.89rem;line-height:1.82;color:var(--ink-soft);}
+.arg dd b{color:var(--ink);}
+
+/* 脉络 / 流程节点（5 列自适应） */
+.flow{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:2.4rem;}
+.flow::before{content:"";position:absolute;top:22px;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,var(--rule) 8%,var(--rule) 92%,transparent);}
+.node{position:relative;z-index:1;}
+.node .no{width:44px;height:44px;border-radius:50%;background:var(--paper);border:1px solid var(--rule);display:grid;place-items:center;font-family:var(--serif-en);font-size:.9rem;font-weight:700;color:var(--ink);margin:0 auto 1rem;box-shadow:0 0 0 6px var(--paper);}
+.node .no.i{color:var(--burgundy);} .node .no.ii{color:var(--ochre);} .node .no.iii{color:var(--moss);}
+.node .no.iv{color:var(--teal);} .node .no.v{color:var(--indigo);}
+.node h5{margin:0 0 .3rem;font-size:.94rem;font-weight:600;letter-spacing:.05em;line-height:1.55;text-align:center;color:var(--ink);}
+.node .ch{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);text-align:center;margin:0 0 .85rem;}
+.node ul{margin:0;padding:.8rem 0 0;list-style:none;border-top:1px solid var(--rule-soft);}
+.node li{font-size:.83rem;line-height:1.72;color:var(--ink-soft);padding:.34rem 0 .34rem .9rem;position:relative;}
+.node li::before{content:"";position:absolute;left:0;top:.88rem;width:4px;height:1px;background:var(--ink-faint);}
+@media (max-width:1000px){.flow{grid-template-columns:repeat(2,1fr);gap:26px 18px;}.flow::before{display:none;}}
+@media (max-width:600px){.flow{grid-template-columns:1fr;gap:22px;}.node{padding-left:58px;}.node .no{position:absolute;left:0;top:0;margin:0;}.node h5,.node .ch{text-align:left;}}
+.arc{margin-top:26px;padding:18px 22px;border:1px solid var(--rule);border-radius:var(--radius);background:rgba(255,255,255,.42);font-size:.92rem;color:var(--ink-soft);}
+.arc b{color:var(--ink);}
+
+/* 金句 */
+.quotes{margin-top:2rem;display:grid;gap:18px;}
+.q{position:relative;background:linear-gradient(180deg,var(--paper-2),#f8f1e4);border:1px solid var(--rule);border-radius:var(--radius);padding:28px 28px 24px 32px;box-shadow:var(--shadow-1);}
+.q::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--ochre),rgba(169,118,42,.25));}
+.q p{font-size:clamp(1.0rem,2.5vw,1.2rem);line-height:2.05;letter-spacing:.03em;margin:0;color:var(--ink);}
+.q .src{margin:.85rem 0 0;font-family:var(--serif-en);font-style:italic;font-size:.78rem;color:var(--ink-faint);letter-spacing:.06em;}
+.q:nth-child(2)::before{background:linear-gradient(180deg,var(--burgundy),rgba(110,74,104,.25));}
+.q:nth-child(3)::before{background:linear-gradient(180deg,var(--teal),rgba(60,107,100,.25));}
+.q:nth-child(4)::before{background:linear-gradient(180deg,var(--indigo),rgba(76,84,120,.25));}
+.q:nth-child(5)::before{background:linear-gradient(180deg,var(--plum),rgba(110,74,104,.25));}
+
+/* 批判 / 争议块 */
+.crit{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:24px 24px 20px;margin:1.1rem 0;box-shadow:var(--shadow-1);}
+.crit h4{margin:0 0 .5rem;font-size:1rem;font-weight:600;letter-spacing:.05em;color:var(--ink);}
+.crit p{margin:0 0 .7rem;font-size:.91rem;line-height:1.85;}
+.crit p:last-child{margin-bottom:0;}
+.crit .mine{font-size:.87rem;color:var(--ink-soft);background:rgba(76,84,120,.07);border-left:2px solid var(--indigo);padding:.65rem .85rem;margin-top:.8rem;line-height:1.8;}
+.crit .mine b{color:var(--indigo);}
+.tagline-mini{display:inline-block;font-size:.7rem;letter-spacing:.14em;padding:.2rem .55rem;border-radius:999px;margin-bottom:.6rem;border:1px solid currentColor;}
+.t-red{color:var(--burgundy);} .t-teal{color:var(--teal);} .t-ochre{color:var(--ochre);}
+.t-indigo{color:var(--indigo);} .t-moss{color:var(--moss);} .t-plum{color:var(--plum);}
+
+/* 行动项 */
+.acts{margin-top:2rem;display:grid;gap:14px;}
+.act{display:grid;grid-template-columns:52px 1fr;gap:6px;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-1);align-items:start;}
+.act .n{font-family:var(--serif-en);font-size:1.5rem;font-weight:700;line-height:1.15;color:var(--accent);opacity:.75;}
+.act h4{margin:0 0 .3rem;font-size:1rem;font-weight:600;letter-spacing:.05em;color:var(--ink);}
+.act p{margin:0;font-size:.91rem;line-height:1.85;}
+.act .how{display:block;margin-top:.5rem;font-size:.85rem;color:var(--main);letter-spacing:.03em;}
+@media (max-width:600px){.act{grid-template-columns:1fr;gap:2px;padding:16px;}.act .n{font-size:1.15rem;}}
+
+/* 适合谁读 */
+.who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:2rem;}
+.who{border:1px solid var(--rule);border-radius:var(--radius);padding:20px;background:var(--paper-2);box-shadow:var(--shadow-1);}
+.who .tag{display:inline-block;font-size:.7rem;letter-spacing:.16em;padding:.22rem .58rem;border-radius:999px;margin-bottom:.8rem;border:1px solid currentColor;}
+.who h4{margin:0 0 .4rem;font-size:.97rem;font-weight:600;letter-spacing:.05em;color:var(--ink);}
+.who p{margin:0;font-size:.87rem;line-height:1.8;}
+.caution{margin-top:22px;padding:16px 20px;border:1px dashed var(--rule);border-radius:var(--radius);background:rgba(110,74,104,.05);font-size:.9rem;color:var(--ink-soft);}
+.caution b{color:var(--burgundy);}
+.caution + .caution{margin-top:12px;}
+
+footer{border-top:1px solid var(--rule);padding:40px 0 60px;text-align:center;color:var(--ink-faint);font-size:.82rem;position:relative;z-index:2;}
+footer .fl{font-family:var(--serif-en);letter-spacing:.5em;margin-bottom:.9rem;}
+
+/* 入场动画 + 降级 */
+.reveal-ready .reveal{opacity:0;transform:translateY(16px);}
+.reveal{transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);}
+.reveal.in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}html{scroll-behavior:auto;}.reveal-ready .reveal{opacity:1;transform:none;}}
+@media (max-width:480px){
+  body{font-size:16px;line-height:1.9;}
+  .card,.arg,.sys{padding-left:20px;padding-right:20px;}
+  .q{padding:22px 18px 20px 26px;}
+  .hero{min-height:52vh;}
+  .hero-fast{min-height:clamp(190px,34vh,240px);}
+}
+
+/* ==================== 打印 / 导出 PDF（勿删） ==================== */
+@media print{
+  @page{margin:15mm;}
+  #progress,.toc,#tocBtn,#tocBack{display:none !important;}
+  body::after{display:none !important;}
+  html,body{background:#fff !important;background-image:none !important;color:#000;font-size:10.5pt;line-height:1.6;letter-spacing:0;}
+  .layout{display:block !important;max-width:none;padding:0;}
+  .content{max-width:none;}
+  *{box-shadow:none !important;text-shadow:none !important;}
+  .reveal,.reveal-ready .reveal{opacity:1 !important;transform:none !important;}
+  .hero{min-height:0 !important;display:block !important;border-bottom:1px solid #666 !important;page-break-inside:avoid;}
+  .hero .shelf,.hero .beam,.hero .scrim,.hero .vig{display:none !important;}
+  .hero-inner{padding:0 0 4mm !important;color:#000 !important;max-width:none;}
+  .hero .kicker{color:#444 !important;font-size:8pt;letter-spacing:.12em;margin-bottom:2mm;}
+  .hero h1{font-size:20pt !important;color:#000 !important;letter-spacing:.02em;}
+  .hero h1 small{font-size:9pt !important;color:#444 !important;letter-spacing:.1em;margin-top:1mm;}
+  .hero .byline,.hero .tagline{font-size:10pt !important;color:#222 !important;}
+  .hero .divider{margin:2mm 0;}
+  .hero-chips{margin-top:2mm;}
+  .chip{border:1px solid #888 !important;color:#000 !important;background:none !important;font-size:8pt;}
+  section{padding:5mm 0 !important;border-top:1px solid #ccc !important;}
+  section:first-of-type{border-top:none !important;}
+  h2{font-size:14pt !important;break-after:avoid;page-break-after:avoid;}
+  h3{font-size:11.5pt !important;margin:4mm 0 2mm;break-after:avoid;page-break-after:avoid;}
+  h4,h5{break-after:avoid;page-break-after:avoid;}
+  .card,.arg,.sys,.q,.act,.who,.crit,.arc,.bridge,.node{break-inside:avoid;page-break-inside:avoid;background:#fff !important;border:1px solid #ccc !important;border-radius:2px;}
+  .meta-grid,.args,.duo,.who-grid,.quotes{display:block !important;}
+  .meta-grid>*,.args>*,.duo>*,.who-grid>*,.quotes>*{margin-bottom:3mm;}
+  .tscroll{overflow:visible !important;border:1px solid #ccc !important;box-shadow:none !important;}
+  table{min-width:0 !important;width:100% !important;}
+  thead th{background:#f0f0f0 !important;color:#000 !important;font-size:9pt;}
+  tbody td{font-size:9pt;border-bottom:1px solid #e0e0e0 !important;background:none !important;}
+  tr{break-inside:avoid;page-break-inside:avoid;}
+  .ribbon{display:none !important;}
+  a{color:#000 !important;border:none !important;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#444;}
+  footer{border-top:1px solid #ccc !important;padding-top:4mm;font-size:8pt;color:#444 !important;}
+}
+
+/* ============================================================
+   速读版新增令牌（类型定制位）
+   ============================================================ */
+:root{
+  --main-tint:rgba(110,74,104,.09);
+  --main-tint-2:rgba(110,74,104,.02);
+  --main-line:rgba(110,74,104,.30);
+}
+
+/* ============================================================
+   速读版新增组件（只新增类与新增规则，不删改上面既有规则）
+   ============================================================ */
+
+/* ---- 速读版角标 ---- */
+.badge-fast{position:absolute;top:clamp(10px,2vh,18px);right:clamp(14px,3vw,28px);z-index:5;
+  font-family:var(--serif);font-size:.72rem;letter-spacing:.22em;padding:.28rem .68rem;
+  border:1px solid rgba(246,236,217,.46);border-radius:999px;color:rgba(246,236,217,.94);background:rgba(0,0,0,.24);}
+
+/* ---- 窄条 Hero ---- */
+.hero-fast{min-height:clamp(180px,26vh,220px);align-items:flex-end;}
+.hero-fast .hero-inner{padding:clamp(16px,3vh,30px) clamp(20px,5vw,40px) clamp(14px,2.6vh,26px);}
+.hero-fast .kicker{font-size:.66rem;letter-spacing:.3em;margin-bottom:.7rem;}
+.hero-fast h1{font-size:clamp(1.5rem,4.4vw,2.5rem);}
+.hero-fast h1 small{margin-top:.5rem;font-size:clamp(.66rem,1.6vw,.86rem);letter-spacing:.24em;}
+.hero-fast .byline{margin-top:.45rem;font-size:clamp(.86rem,2vw,1rem);}
+.hero-fast .hero-chips{margin-top:.8rem;gap:.45rem;}
+.hero-fast .chip{font-size:.72rem;padding:.26rem .68rem;}
+
+/* ---- 窄条 Hero 主视觉：天庭夜空（紫褐/靛蓝，纯 CSS，与原书神仙主题贴合） ---- */
+.hero-fast .shelf{
+  background-color:#161029;
+  background-image:
+    radial-gradient(1.7px 1.7px at 12% 30%, rgba(255,255,255,.92), transparent 60%),
+    radial-gradient(1.4px 1.4px at 30% 66%, rgba(224,232,255,.84), transparent 60%),
+    radial-gradient(1.6px 1.6px at 55% 24%, rgba(255,255,255,.88), transparent 60%),
+    radial-gradient(1.3px 1.3px at 74% 70%, rgba(230,224,255,.80), transparent 60%),
+    radial-gradient(1.5px 1.5px at 88% 40%, rgba(255,255,255,.82), transparent 60%),
+    linear-gradient(104deg, rgba(76,84,120,0) 0%, rgba(110,74,104,.42) 32%, rgba(170,150,200,.24) 52%, rgba(76,84,120,0) 80%),
+    linear-gradient(180deg,#241a3a 0%,#161029 62%,#0e0a1c 100%);
+  filter:saturate(.96);transform:scale(1.03);
+}
+.hero-fast .scrim{background:linear-gradient(to top,rgba(12,8,22,.88) 0%,rgba(16,11,28,.54) 48%,rgba(22,15,38,.30) 100%),
+                            linear-gradient(to right,rgba(12,8,22,.62) 0%,rgba(12,8,22,.18) 58%,rgba(12,8,22,.50) 100%);}
+.hero-fast .vig{box-shadow:inset 0 0 120px rgba(0,0,0,.58);}
+
+/* ---- 页首精读汇总带 ---- */
+.pickbar{position:relative;z-index:2;max-width:1120px;margin:0 auto;
+  padding:13px clamp(18px,5vw,40px);display:flex;align-items:baseline;gap:.5rem .9rem;flex-wrap:wrap;
+  border-bottom:1px solid var(--rule-soft);
+  background:linear-gradient(90deg,var(--main-tint),var(--main-tint-2) 58%,transparent);}
+.pb-lead{margin:0;font-size:.84rem;letter-spacing:.04em;color:var(--ink-soft);white-space:nowrap;}
+.pb-lead b{color:var(--main);font-size:1.06rem;font-weight:700;padding:0 .12em;}
+.pb-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem .5rem;}
+.pb-list a{display:inline-block;text-decoration:none;font-size:.79rem;letter-spacing:.03em;
+  padding:.2rem .62rem;border:1px solid var(--rule);border-radius:999px;
+  color:var(--ink-soft);background:var(--paper-2);transition:all .18s ease;}
+.pb-list a:hover,.pb-list a:focus{color:var(--main);border-color:var(--main);}
+
+/* ---- 目录：篇不参与编号 ---- */
+.toc > ol > li.no-num{counter-increment:none;}
+.toc > ol > li.no-num > a::before{content:none;}
+.toc > ol > li.no-num > a{padding-left:.6rem;font-weight:600;color:var(--ink);letter-spacing:.02em;}
+
+/* ---- 篇分组 ---- */
+.part{padding:clamp(34px,5vw,54px) 0;scroll-margin-top:24px;}
+.part-head{position:relative;margin:0 0 1.7rem;padding:0 0 .85rem;border-bottom:2px solid var(--rule);
+  display:flex;align-items:baseline;gap:.6rem .9rem;flex-wrap:wrap;}
+.part-head::after{content:"";position:absolute;left:0;bottom:-2px;width:74px;height:2px;background:linear-gradient(90deg,var(--main),transparent);}
+.part-head .pno{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.26em;color:var(--ink-faint);white-space:nowrap;}
+.part-head h2{flex:1 1 auto;min-width:55%;margin:0;font-size:clamp(1.24rem,2.9vw,1.68rem);}
+.part-head .pch{font-family:var(--serif-en);font-size:.76rem;letter-spacing:.1em;color:var(--main);
+  border:1px solid currentColor;border-radius:999px;padding:.13rem .58rem;white-space:nowrap;}
+.part-note{margin:-1.1rem 0 1.5rem;font-size:.79rem;font-style:italic;color:var(--ink-faint);}
+
+/* ---- 章卡 ---- */
+.fch{margin:0 0 18px;padding:24px 24px 18px;}
+.fch:last-child{margin-bottom:0;}
+.fch-head{display:flex;align-items:baseline;gap:.55rem .7rem;flex-wrap:wrap;margin:0 0 .8rem;}
+.fch-head .cn{font-family:var(--serif-en);font-size:.72rem;letter-spacing:.18em;color:var(--ink-faint);white-space:nowrap;}
+.fch-head .ct{flex:1 1 auto;margin:0;padding-left:0;border-left:none;
+  font-size:clamp(1.02rem,2.5vw,1.22rem);font-weight:600;letter-spacing:.04em;line-height:1.5;color:var(--ink);}
+.fch-one{margin:0 0 1rem;font-size:clamp(1.0rem,2.3vw,1.14rem);line-height:1.9;letter-spacing:.02em;color:var(--ink);}
+.fch-story{margin:0 0 1.15rem;padding:0 0 .95rem;border-bottom:1px dashed var(--rule);}
+.fch-story .sl{display:block;font-family:var(--serif-en);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .32rem;}
+.fch-story p{margin:0;font-size:clamp(1.0rem,2.3vw,1.14rem);line-height:1.95;letter-spacing:.02em;color:var(--ink);}
+.fch-body{display:grid;gap:13px;margin:0 0 .9rem;}
+.slot{position:relative;padding-left:13px;border-left:1px solid var(--rule);}
+.slot .sl{display:block;font-family:var(--serif-en);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .28rem;}
+.slot p{margin:0;font-size:.92rem;line-height:1.86;}
+.slot-take{border-left:3px solid var(--main);border-radius:0 var(--radius) var(--radius) 0;
+  padding:.72rem .9rem .72rem 12px;background:linear-gradient(90deg,var(--main-tint),var(--main-tint-2));}
+.slot-take .sl{color:var(--main);}
+.slot-take p{color:var(--ink);font-weight:600;}
+.con{list-style:none;margin:0;padding:0;}
+.con li{position:relative;padding:.2rem 0 .2rem 1rem;font-size:.9rem;line-height:1.82;color:var(--ink-soft);}
+.con li::before{content:"";position:absolute;left:0;top:.86rem;width:5px;height:5px;transform:rotate(45deg);background:var(--accent);}
+.con li b{color:var(--ink);font-weight:600;}
+
+/* ---- 跳读槽：精读判定（小说版无「如果只读一段」，故只保留 deep） ---- */
+.readfirst{margin:0;padding-top:.85rem;border-top:1px dashed var(--rule);
+  font-size:.82rem;font-style:italic;color:var(--ink-faint);line-height:1.8;}
+.readfirst b{font-style:normal;font-weight:600;color:var(--ink-soft);}
+.deep{display:inline-block;font-size:.68rem;letter-spacing:.13em;padding:.15rem .55rem;border-radius:999px;
+  border:1px solid currentColor;white-space:nowrap;}
+.deep-yes{color:var(--main);font-weight:600;}
+.deep-yes::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:currentColor;margin-right:.3rem;vertical-align:middle;}
+.deep-no{color:var(--ink-faint);opacity:.72;}
+.fch-side{margin:.7rem 0 0;padding:.58rem .85rem;border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;
+  background:linear-gradient(90deg,rgba(76,84,120,.10),rgba(76,84,120,.02));
+  font-size:.86rem;color:var(--ink-soft);line-height:1.8;}
+.fch-side b{color:var(--ink);}
+
+/* ---- 脉络图：按实际篇数取列数 ---- */
+.flow.flow-3{grid-template-columns:repeat(3,1fr);}
+.flow.flow-3::before{display:none;}
+@media (max-width:1000px){.flow.flow-3{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:600px){.flow.flow-3{grid-template-columns:1fr;}}
+.flow.flow-4{grid-template-columns:repeat(4,1fr);}
+.flow.flow-4::before{display:none;}
+@media (max-width:1000px){.flow.flow-4{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:600px){.flow.flow-4{grid-template-columns:1fr;}}
+
+/* ============================================================
+   速读版打印补丁
+   ============================================================ */
+@media print{
+  .badge-fast{display:none !important;}
+  .pickbar{display:block !important;max-width:none;padding:2mm 0 3mm !important;
+    border-bottom:1px solid #ccc !important;background:none !important;}
+  .pb-lead{font-size:9pt;margin-bottom:1.5mm;}
+  .pb-lead b{color:#000 !important;}
+  .pb-list{display:block !important;list-style:none;padding-left:0;}
+  .pb-list li{display:inline-block;margin:0 6px 2mm 0;}
+  .pb-list a{border:1px solid #999 !important;color:#000 !important;background:none !important;font-size:8.5pt;}
+  .part{padding:5mm 0 !important;border-top:1px solid #ccc !important;}
+  .part-head{border-bottom:1px solid #999 !important;margin-bottom:3mm;break-after:avoid;page-break-after:avoid;}
+  .part-head::after{display:none !important;}
+  .part-head .pch{color:#000 !important;border-color:#999 !important;}
+  .part-note{color:#444 !important;margin-bottom:2mm;}
+  .fch{margin-bottom:3mm !important;padding:3mm !important;break-inside:avoid;page-break-inside:avoid;
+    background:#fff !important;border:1px solid #ccc !important;}
+  .fch-head{margin-bottom:2mm;}
+  .fch-head .ct{font-size:12pt !important;color:#000 !important;}
+  .fch-one{font-size:10.5pt !important;color:#000 !important;margin-bottom:2mm;}
+  .fch-story{border-bottom:1px dashed #bbb !important;margin-bottom:2mm !important;}
+  .fch-story .sl{color:#555 !important;font-size:7.5pt;}
+  .fch-story p{font-size:10.5pt !important;color:#000 !important;}
+  .fch-body{display:block !important;}
+  .slot{margin-bottom:2mm;}
+  .slot .sl{color:#555 !important;font-size:7.5pt;}
+  .slot-take,.fch-side{background:none !important;border-left:2px solid #999 !important;padding:.5mm 0 .5mm 3mm !important;}
+  .slot-take .sl{color:#000 !important;}
+  .con{padding-left:0;}
+  .readfirst{border-top:1px dashed #bbb !important;color:#444 !important;font-size:8.5pt;}
+  .readfirst b{color:#222 !important;}
+  .deep{border-color:#888 !important;color:#333 !important;}
+  .deep-yes::before{background:#333 !important;}
+  .acts{display:block !important;}
+  .acts>*{margin-bottom:3mm;}
+  .flow.flow-3,.flow.flow-4{display:block !important;}
+  .flow.flow-3 .node,.flow.flow-4 .node{margin-bottom:3mm;}
+  .caution{background:none !important;border:1px solid #ccc !important;}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ==================== HERO（速读版：窄条 · 天庭夜空） ==================== -->
+<header class="hero hero-fast">
+  <span class="badge-fast">速读版</span>
+  <div class="shelf" aria-hidden="true"></div>
+  <div class="beam" aria-hidden="true"></div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="vig" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="kicker">逐章速读 <i></i> 02 文学小说 · 历史可能性小说 <i></i> No.15</p>
+    <h1>太白金星有点烦
+      <small>MA BOYONG · A NOVEL OF HEAVENLY BUREAUCRACY</small>
+    </h1>
+    <p class="byline">马伯庸 &nbsp;·&nbsp; 湖南文艺出版社，2023</p>
+    <div class="hero-chips">
+      <span class="chip ink">逐章速读 · 共 15 章</span>
+      <span class="chip">职场戏仿</span>
+      <span class="chip">西游新解</span>
+      <span class="chip">约 20 分钟读完</span>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== 页首精读汇总带 ==================== -->
+<nav class="pickbar" id="pickbar" aria-label="值得精读的章节">
+  <p class="pb-lead">全书 <b>15</b> 章，只有 <b>5</b> 章值得精读</p>
+  <ul class="pb-list">
+    <li><a href="#ch02">第 2 章 · 八十一难与观音的博弈</a></li>
+    <li><a href="#ch07">第 7 章 · 五庄观的生意</a></li>
+    <li><a href="#ch11">第 11 章 · 广寒宫与大闹天宫初露</a></li>
+    <li><a href="#ch13">第 13 章 · 名额贿赂的潜规则</a></li>
+    <li><a href="#ch15">第 15 章 · 凌云渡证金仙</a></li>
+  </ul>
+</nav>
+
+<div class="layout">
+
+  <!-- ==================== 目录（两级：篇 → 章） ==================== -->
+  <aside class="toc" id="toc">
+    <h5>Contents</h5>
+    <ol>
+      <li><a href="#pre">读前 1 分钟</a></li>
+      <li><a href="#map">全书脉络图</a></li>
+      <li class="no-num">
+        <a href="#part1">第一组 · 立项与安插</a>
+        <ul class="sub">
+          <li><a href="#ch01">第 1 章 取经工程立项</a></li>
+          <li><a href="#ch02">第 2 章 八十一难与观音的博弈</a></li>
+          <li><a href="#ch03">第 3 章 天蓬入队</a></li>
+          <li><a href="#ch04">第 4 章 黄风怪劫</a></li>
+          <li><a href="#ch05">第 5 章 卷帘入队</a></li>
+        </ul>
+      </li>
+      <li class="no-num">
+        <a href="#part2">第二组 · 导演与暗流</a>
+        <ul class="sub">
+          <li><a href="#ch06">第 6 章 三官殿周旋</a></li>
+          <li><a href="#ch07">第 7 章 五庄观的生意</a></li>
+          <li><a href="#ch08">第 8 章 通臂猿猴之死</a></li>
+          <li><a href="#ch09">第 9 章 黄袍怪劫</a></li>
+          <li><a href="#ch10">第 10 章 悟净的底牌</a></li>
+        </ul>
+      </li>
+      <li class="no-num">
+        <a href="#part3">第三组 · 真相与证道</a>
+        <ul class="sub">
+          <li><a href="#ch11">第 11 章 广寒宫初露</a></li>
+          <li><a href="#ch12">第 12 章 六耳举发</a></li>
+          <li><a href="#ch13">第 13 章 名额贿赂</a></li>
+          <li><a href="#ch14">第 14 章 假猴王之死</a></li>
+          <li><a href="#ch15">第 15 章 凌云渡证金仙</a></li>
+        </ul>
+      </li>
+      <li><a href="#take">读完带走</a></li>
+      <li><a href="#warn">整书提醒</a></li>
+      <li><a href="#src">目录与版本出处</a></li>
+    </ol>
+    <p class="toc-foot">按「02 文学小说」速读模板生成<br>原书各章无标题，章名为编者所加</p>
+  </aside>
+
+  <div class="content">
+
+<!-- ==================== 板块① 读前 1 分钟 ==================== -->
+<section id="pre">
+  <p class="eyebrow reveal">01 &nbsp;/&nbsp; Before You Read</p>
+  <h2 class="reveal">读前 1 分钟</h2>
+  <p class="kicker reveal">先用一分钟判断：要不要读这本书、该怎么读</p>
+
+  <div class="meta-grid">
+    <div class="card reveal">
+      <span class="ribbon r-indigo"></span>
+      <p class="label">Version</p>
+      <p class="value">马伯庸 &nbsp;·&nbsp; 湖南文艺出版社</p>
+      <p class="note">2023 年 6 月第 1 版，ISBN 9787572610912，平装 276 页，属「博集天卷·马伯庸作品」。全书 15 章 + 后记，原书各章无标题。</p>
+    </div>
+    <div class="card reveal">
+      <span class="ribbon r-teal"></span>
+      <p class="label">Why Read It</p>
+      <p class="value">用天庭职场重讲西游，照见打工人</p>
+      <p class="note">把取经做成跨部门工程，把神佛写成甩锅、报销、关系户缠身的社畜；幽默之下是真诚的悲悯。</p>
+    </div>
+    <div class="card reveal">
+      <span class="ribbon r-ochre"></span>
+      <p class="label">Threshold</p>
+      <p class="value">零门槛，一天可读完</p>
+      <p class="note">无需西游原典基础；熟悉《西游记》会更懂互文，不熟悉也不妨碍。最费劲的是第 11–15 章的真相线。</p>
+    </div>
+    <div class="card span2 reveal">
+      <span class="ribbon r-moss"></span>
+      <p class="label">In One Sentence</p>
+      <p class="value">神仙的烦，是凡人挣扎的镜子：太白金星李长庚，就是那个接了活就下不来的打工人</p>
+      <p class="note">它想推翻「神仙超脱」的想象、立「因果缠身才是常态」的真相；读完你会拿到一把尺子——用来量量自己手上的活与锅。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 板块② 全书脉络图 ==================== -->
+<section id="map">
+  <p class="eyebrow reveal">02 &nbsp;/&nbsp; Book Map</p>
+  <h2 class="reveal">全书脉络图</h2>
+  <p class="kicker reveal">一张图看完这本书的推进逻辑（原书不分篇，节点按叙事阶段切分）</p>
+
+  <div class="flow flow-3">
+    <div class="node reveal">
+      <span class="no i">I</span>
+      <h5>立项与安插</h5>
+      <p class="ch">CH.1–5</p>
+      <ul>
+        <li>取经工程启动，李长庚接活</li>
+        <li>八戒、沙僧作为关系户入队</li>
+      </ul>
+    </div>
+    <div class="node reveal">
+      <span class="no ii">II</span>
+      <h5>导演与暗流</h5>
+      <p class="ch">CH.6–10</p>
+      <ul>
+        <li>劫难外包、黄袍怪、宝象国</li>
+        <li>广寒宫前奏，真相开始冒头</li>
+      </ul>
+    </div>
+    <div class="node reveal">
+      <span class="no iii">III</span>
+      <h5>真相与证道</h5>
+      <p class="ch">CH.11–15</p>
+      <ul>
+        <li>名额贿赂、大闹天宫真相</li>
+        <li>六耳之死、李长庚证金仙</li>
+      </ul>
+    </div>
+  </div>
+  <p class="arc reveal"><b>推进逻辑：</b>从「办工程」到「查旧案」再到「了因果」——前一组埋下的人情与因果，成为后一组李长庚升迁路上的绊脚石，三组共同指向「超脱因果」的翻转式解读。</p>
+</section>
+
+<!-- ==================== 第一组（第1–5章） ==================== -->
+<section class="part" id="part1">
+  <div class="part-head reveal">
+    <span class="pno">第一组</span>
+    <h2>立项与安插</h2>
+    <span class="pch">第 1–5 章</span>
+  </div>
+  <p class="part-note">原书 15 章不分篇、各章无标题；此分组与章名为速读辅助，非原书结构。</p>
+
+  <article class="card reveal fch" id="ch01">
+    <header class="fch-head">
+      <span class="cn">第 1 章</span>
+      <h3 class="ct">取经工程立项：一份甩不掉的活</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <div class="fch-story">
+      <span class="sl">本章故事</span>
+      <p>天庭与灵山联合启动「西天取经」项目，佛祖二弟子金蝉子转世的玄奘要成佛，需走一场过场。玉帝把差事转给启明殿主太白金星李长庚，命他策划九九八十一难。李长庚本以为熟门熟路，观音却告知远不止一难，还来了位告御状的六耳猕猴。</p>
+    </div>
+    <div class="fch-body">
+      <div class="slot">
+        <span class="sl">这一章在解决什么问题</span>
+        <p>李长庚为何接下这桩谁都能推、他却推不掉的差事？</p>
+      </div>
+      <div class="slot">
+        <span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>镀金取经</b>：玄奘成佛只差一场编排好的过场，并非真历险。</li>
+          <li><b>揭帖</b>：天庭对每一难所作的官方工作汇报，写不好就背锅。</li>
+        </ul>
+      </div>
+      <div class="slot slot-take">
+        <span class="sl">读完该记住的一件事</span>
+        <p>活儿落到谁头上，往往不看本事，看谁最不方便推。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card reveal fch" id="ch02">
+    <header class="fch-head">
+      <span class="cn">第 2 章</span>
+      <h3 class="ct">八十一难与观音的博弈</h3>
+      <span class="deep deep-yes">值得精读</span>
+    </header>
+    <div class="fch-story">
+      <span class="sl">本章故事</span>
+      <p>观音告知取经需历八十一难，临时帮忙成了长期固定项目。李长庚在第十难安排黑熊精到观音禅院偷袈裟，使观音名声受损，以报被算计之仇。观音这才意识到李长庚不是任人拿捏的老实人，两人关系开始暗中较劲又互相掣肘。</p>
+    </div>
+    <div class="fch-body">
+      <div class="slot">
+        <span class="sl">这一章在解决什么问题</span>
+        <p>被甩锅的人，如何不声不响地还一手？</p>
+      </div>
+      <div class="slot">
+        <span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>造销</b>：每办一难都要做的费用报销，神仙也逃不开。</li>
+          <li><b>关系户</b>：各方塞进取经队的神仙与妖怪，各有后台。</li>
+        </ul>
+      </div>
+      <div class="slot slot-take">
+        <span class="sl">读完该记住的一件事</span>
+        <p>对方明知是你搞的、抓不住把柄，才是最无形的威慑。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card reveal fch" id="ch03">
+    <header class="fch-head">
+      <span class="cn">第 3 章</span>
+      <h3 class="ct">天蓬入队：被安排的关系户</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <div class="fch-story">
+      <span class="sl">本章故事</span>
+      <p>李长庚赴兜率宫打探，察觉玉帝对天蓬有起复之意，顺势运作，让天蓬进取经队、法名悟能，别名八戒，抢了灵山关系户黄风怪的名额。取经出意外，黄风怪打伤悟空、抓走玄奘，李长庚以「群策群力」说服众神认下此劫。</p>
+    </div>
+    <div class="fch-body">
+      <div class="slot">
+        <span class="sl">这一章在解决什么问题</span>
+        <p>一个名额背后，是几层上级的人情与算计？</p>
+      </div>
+      <div class="slot">
+        <span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>起复</b>：被贬神仙重新起用，往往需上面一句顺水推舟。</li>
+          <li><b>群策群力</b>：把责任摊给众神共担的话术与甩锅术。</li>
+        </ul>
+      </div>
+      <div class="slot slot-take">
+        <span class="sl">读完该记住的一件事</span>
+        <p>关系户顶掉正规名额，往往只需上面一句「顺水推舟」。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card reveal fch" id="ch04">
+    <header class="fch-head">
+      <span class="cn">第 4 章</span>
+      <h3 class="ct">黄风怪劫：群策群力与暗流</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <div class="fch-story">
+      <span class="sl">本章故事</span>
+      <p>取经遇险，黄风怪打伤悟空、擒走玄奘。李长庚以「群策群力」让众神认下这一劫，黄风洞内玄奘竟与黄风怪欢谈。观音心灰，李长庚进洞协调帮了她一把，却揪出幕后推手阿傩。最后由虚构的灵吉菩萨收走黄风怪，六耳再求见、西王母也找上门。</p>
+    </div>
+    <div class="fch-body">
+      <div class="slot">
+        <span class="sl">这一章在解决什么问题</span>
+        <p>一场劫难，到底是谁在导演、谁在背锅？</p>
+      </div>
+      <div class="slot">
+        <span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>阿傩</b>：灵山暗中推手的影子角色，操弄名额与因果。</li>
+          <li><b>揭帖公关</b>：把意外圆成既定安排的话术。</li>
+        </ul>
+      </div>
+      <div class="slot slot-take">
+        <span class="sl">读完该记住的一件事</span>
+        <p>出了事先想怎么写汇报，常比先想怎么解决更要紧。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card reveal fch" id="ch05">
+    <header class="fch-head">
+      <span class="cn">第 5 章</span>
+      <h3 class="ct">卷帘入队：西王母与三官殿的施压</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <div class="fch-story">
+      <span class="sl">本章故事</span>
+      <p>西王母施压，逼李长庚把卷帘大将安排进取经队历练。李长庚找观音商量，在既定的第三徒前加塞，法名悟净。随后三官大帝请李长庚「喝茶」，黎山老母、文殊、普贤已下凡考验师徒并留存影，步步紧逼、矛头直指观音，李长庚含糊周旋才化险为夷。</p>
+    </div>
+    <div class="fch-body">
+      <div class="slot">
+        <span class="sl">这一章在解决什么问题</span>
+        <p>上层一句「顺便」，底下要跑断多少腿？</p>
+      </div>
+      <div class="slot">
+        <span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>加塞</b>：在既定名单中硬插自己人，是仙界常态。</li>
+          <li><b>存影</b>：暗中留下的影像证据，可作日后把柄。</li>
+        </ul>
+      </div>
+      <div class="slot slot-take">
+        <span class="sl">读完该记住的一件事</span>
+        <p>最麻烦的从不是笨嘴拙舌，是不知对方真实目的。</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ==================== 第二组（第6–10章） ==================== -->
+<section class="part" id="part2">
+  <div class="part-head reveal">
+    <span class="pno">第二组</span>
+    <h2>导演与暗流</h2>
+    <span class="pch">第 6–10 章</span>
+  </div>
+  <p class="part-note">原书 15 章不分篇、各章无标题；此分组与章名为速读辅助，非原书结构。</p>
+
+  <article class="card reveal fch" id="ch06">
+    <header class="fch-head">
+      <span class="cn">第 6 章</span>
+      <h3 class="ct">三官殿周旋：文殊普贤针对观音</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <div class="fch-story">
+      <span class="sl">本章故事</span>
+      <p>三官殿内，文殊、普贤借考验师徒之名存影，实则针对观音。李长庚先含糊推脱，后只说废话，在黎山老母递茶暗示下惊险过关。事后他与观音小酌，提出「找一劫立功、拔高声望」的主意，两人革命友谊有了质的飞跃，李长庚也离金仙更近一步。</p>
+    </div>
+    <div class="fch-body">
+      <div class="slot">
+        <span class="sl">这一章在解决什么问题</span>
+        <p>当别人拿你搭档开刀，你站不站得出来说话？</p>
+      </div>
+      <div class="slot">
+        <span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>革命友谊</b>：李长庚与观音从互相算计到并肩。</li>
+          <li><b>立功拔声望</b>：用一劫给搭档造势的权宜之策。</li>
+        </ul>
+      </div>
+      <div class="slot slot-take">
+        <span class="sl">读完该记住的一件事</span>
+        <p>斗归斗，别做绝；留一分善念，方得长久。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card reveal fch" id="ch07">
+    <header class="fch-head">
+      <span class="cn">第 7 章</span>
+      <h3 class="ct">五庄观：镇元子与白骨精的生意</h3>
+      <span class="deep deep-yes">值得精读</span>
+    </header>
+    <div class="fch-story">
+      <span class="sl">本章故事</span>
+      <p>李长庚与观音到五庄观，请爱显摆的镇元子配合护法，拿人参果树做文章。镇元子顺势推销人参果，还推荐白骨精做劫赚外快。李长庚与白骨精交涉，对方不断加塞服务、抬高费用——神仙的劫难，竟成了一场明码标价的生意。</p>
+    </div>
+    <div class="fch-body">
+      <div class="slot">
+        <span class="sl">这一章在解决什么问题</span>
+        <p>当劫难也能外包、加价，神圣还剩几分？</p>
+      </div>
+      <div class="slot">
+        <span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>劳务外包</b>：白骨精一类本地妖怪承接劫难赚佣金。</li>
+          <li><b>大成若缺</b>：越显得稀缺，越卖得上价——镇元子的营销经。</li>
+        </ul>
+      </div>
+      <div class="slot slot-take">
+        <span class="sl">读完该记住的一件事</span>
+        <p>本地妖怪心眼多易生变，还是用自己人更稳——这是甲方心态。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card reveal fch" id="ch08">
+    <header class="fch-head">
+      <span class="cn">第 8 章</span>
+      <h3 class="ct">通臂猿猴之死与六耳扮悟空</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <div class="fch-story">
+      <span class="sl">本章故事</span>
+      <p>五庄观事毕，李长庚接到传信：通臂猿猴死了。他前往花果山想叫回请假飞走的悟空，却听悟空回忆过往。悟空走不了，李长庚便让六耳扮作悟空，办下白骨精一难。事后往兜率宫借人，才知沙僧的降魔宝杖原是广寒宫桂花树的一枝。</p>
+    </div>
+    <div class="fch-body">
+      <div class="slot">
+        <span class="sl">这一章在解决什么问题</span>
+        <p>一具尸体、一桩旧案，为何让李长庚心头一紧？</p>
+      </div>
+      <div class="slot">
+        <span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>通臂猿猴</b>：掌握名额内幕、离奇死亡的关键者。</li>
+          <li><b>假悟空</b>：六耳替悟空顶班的权宜之计，埋下后患。</li>
+        </ul>
+      </div>
+      <div class="slot slot-take">
+        <span class="sl">读完该记住的一件事</span>
+        <p>死了一个知道太多的人，往往不是巧合。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card reveal fch" id="ch09">
+    <header class="fch-head">
+      <span class="cn">第 9 章</span>
+      <h3 class="ct">黄袍怪劫：宝象国的因果</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <div class="fch-story">
+      <span class="sl">本章故事</span>
+      <p>师徒赴宝象国途中失陷波月洞，被囚十三年的百花羞说服黄袍怪（奎木狼）放了玄奘。玄奘坚持解救，观音态度转变，众人合力设局：玄奘变虎、观音征调、猴子现身、李长庚上天，环环相扣救下百花羞，奎宿被罚。玄奘的一连串灵魂拷问，让李长庚打圆场。</p>
+    </div>
+    <div class="fch-body">
+      <div class="slot">
+        <span class="sl">这一章在解决什么问题</span>
+        <p>当「受害者」反过来替加害者说话，局怎么破？</p>
+      </div>
+      <div class="slot">
+        <span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>奎木狼</b>：下凡为妖的黄袍怪，实是天庭旧人。</li>
+          <li><b>小机关</b>：玉帝用来惩戒不敬者的计时装置。</li>
+        </ul>
+      </div>
+      <div class="slot slot-take">
+        <span class="sl">读完该记住的一件事</span>
+        <p>每一次拖延，都在把路越走越窄，可又不能不走。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card reveal fch" id="ch10">
+    <header class="fch-head">
+      <span class="cn">第 10 章</span>
+      <h3 class="ct">悟净的底牌：为嫦娥讨公道</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <div class="fch-story">
+      <span class="sl">本章故事</span>
+      <p>庆功宴后，李长庚找悟净单独聊。悟净大方承认：此行入队，是为嫦娥讨回公道。原来卷帘打碎玻璃盏、被贬下界，背后是天庭高层的算计。李长庚这才明白沙僧入队远比表面复杂，随后前往广寒宫，想弄清金蟾与桂花树的蹊跷。</p>
+    </div>
+    <div class="fch-body">
+      <div class="slot">
+        <span class="sl">这一章在解决什么问题</span>
+        <p>一个低调的徒弟，藏着多深的旧账？</p>
+      </div>
+      <div class="slot">
+        <span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>玻璃盏</b>：卷帘获罪的那桩「因」，实为高层算计。</li>
+          <li><b>待罪之果</b>：观音要沙僧在凡间另背一桩罪，以控下人。</li>
+        </ul>
+      </div>
+      <div class="slot slot-take">
+        <span class="sl">读完该记住的一件事</span>
+        <p>有些人入局不为前程，只为替谁讨个说法。</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ==================== 第三组（第11–15章） ==================== -->
+<section class="part" id="part3">
+  <div class="part-head reveal">
+    <span class="pno">第三组</span>
+    <h2>真相与证道</h2>
+    <span class="pch">第 11–15 章</span>
+  </div>
+  <p class="part-note">原书 15 章不分篇、各章无标题；此分组与章名为速读辅助，非原书结构。</p>
+
+  <article class="card reveal fch" id="ch11">
+    <header class="fch-head">
+      <span class="cn">第 11 章</span>
+      <h3 class="ct">广寒宫：金蟾真相与大闹天宫初露</h3>
+      <span class="deep deep-yes">值得精读</span>
+    </header>
+    <div class="fch-story">
+      <span class="sl">本章故事</span>
+      <p>李长庚赴广寒宫，从嫦娥处得知：沙僧本是三足金蟾。他借此与嫦娥谈条件，并让吴刚砍出二郎神等人在广寒宫的图影，欲探大闹天宫真相。老君处又透露炼丹内幕。六耳执意去三官殿举发悟空，李长庚查通臂猿猴亡魂却因生死簿崩坏无果。</p>
+    </div>
+    <div class="fch-body">
+      <div class="slot">
+        <span class="sl">这一章在解决什么问题</span>
+        <p>一帧被砍出的图影，照见了哪桩五百年前的旧案？</p>
+      </div>
+      <div class="slot">
+        <span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>三足金蟾</b>：沙僧真实身份，与广寒宫渊源深厚。</li>
+          <li><b>图影</b>：吴刚斧下显形的往事画面，揭出旧案。</li>
+        </ul>
+      </div>
+      <div class="slot slot-take">
+        <span class="sl">读完该记住的一件事</span>
+        <p>未知的隐患，比确定的危险更令人心神不宁。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card reveal fch" id="ch12">
+    <header class="fch-head">
+      <span class="cn">第 12 章</span>
+      <h3 class="ct">炼丹内幕与六耳举发</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <div class="fch-story">
+      <span class="sl">本章故事</span>
+      <p>李长庚从老君处得知炼丹内幕，返回处理造销，又遇六耳讨说法。六耳执意去三官殿举发悟空，李长庚屡遭王灵官、三官大帝轮番盘问，均如实交代。推演中他隐约察觉：悟空大闹天宫，或替二郎神背了锅，仙界诸多委屈因无权势被埋没。</p>
+    </div>
+    <div class="fch-body">
+      <div class="slot">
+        <span class="sl">这一章在解决什么问题</span>
+        <p>当上访户盯上你搭档，你保还是不保？</p>
+      </div>
+      <div class="slot">
+        <span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>炼丹内幕</b>：老君透露的天庭秘事，牵出旧案。</li>
+          <li><b>背锅</b>：悟空替二郎神担下大闹天宫之责。</li>
+        </ul>
+      </div>
+      <div class="slot slot-take">
+        <span class="sl">读完该记住的一件事</span>
+        <p>黑锅扣在头上，甭管冤不冤，都落得一头灰。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card reveal fch" id="ch13">
+    <header class="fch-head">
+      <span class="cn">第 13 章</span>
+      <h3 class="ct">名额贿赂：菩提弟子的潜规则</h3>
+      <span class="deep deep-yes">值得精读</span>
+    </header>
+    <div class="fch-story">
+      <span class="sl">本章故事</span>
+      <p>地官大帝限制李长庚下凡，西王母敲打他过往逾矩。危急时，李长庚从濒临魂飞魄散的通臂猿猴处得知：当年菩提祖师弟子名额，是通臂猿猴贿赂篡改得来，孙悟空才顶替了六耳。他写好文书提请凌霄宝殿裁定，却见揭帖里六耳已作为假猴王被打死。</p>
+    </div>
+    <div class="fch-body">
+      <div class="slot">
+        <span class="sl">这一章在解决什么问题</span>
+        <p>一个名额的买卖，毁掉的是谁的一生？</p>
+      </div>
+      <div class="slot">
+        <span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>名额篡改</b>：一船瓜果买通都管、调换入门资格。</li>
+          <li><b>假猴王</b>：六耳被定性为悟空心魔，抹去存在。</li>
+        </ul>
+      </div>
+      <div class="slot slot-take">
+        <span class="sl">读完该记住的一件事</span>
+        <p>走不出内心执念，到哪里都是囚徒。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card reveal fch" id="ch14">
+    <header class="fch-head">
+      <span class="cn">第 14 章</span>
+      <h3 class="ct">假猴王之死：六耳的结局</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <div class="fch-story">
+      <span class="sl">本章故事</span>
+      <p>李长庚急问观音，得知取经队遇袭，六耳被说成悟空心魔。他在南天门遇悟空，为其指路，并提及六耳与通臂猿猴之事。悟空听后想通诸多隐情——自己替二郎神背锅、与六耳实为一体两心。真相浮出，六耳却已身死，再讨不回属于他的名字。</p>
+    </div>
+    <div class="fch-body">
+      <div class="slot">
+        <span class="sl">这一章在解决什么问题</span>
+        <p>当真相大白，蒙冤者还在吗？</p>
+      </div>
+      <div class="slot">
+        <span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>一体两心</b>：悟空与六耳，是死心与苟活的两面。</li>
+          <li><b>心魔定性</b>：抹去六耳存在、将其说成悟空心魔的话术。</li>
+        </ul>
+      </div>
+      <div class="slot slot-take">
+        <span class="sl">读完该记住的一件事</span>
+        <p>有些人求的不过一句「我才是真的」，却要用命去喊。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="card reveal fch" id="ch15">
+    <header class="fch-head">
+      <span class="cn">第 15 章</span>
+      <h3 class="ct">凌云渡：证金仙与残蜕还因果</h3>
+      <span class="deep deep-yes">值得精读</span>
+    </header>
+    <div class="fch-story">
+      <span class="sl">本章故事</span>
+      <p>玄奘师徒抵凌云渡，李长庚观礼。观音见他宝光浓郁却生分许多。玄奘不愿断绝浊世，踏上无底船退去凡胎、斩断俗因。李长庚参透玉帝与佛祖安排悟空取经的深意，得以晋升金仙。悟空残蜕留给六耳还因果，李长庚升仙前把一缕浊念托给观音——或成诗人李白。</p>
+    </div>
+    <div class="fch-body">
+      <div class="slot">
+        <span class="sl">这一章在解决什么问题</span>
+        <p>所谓得道，放下的是因果，还是那缕舍不下的浊念？</p>
+      </div>
+      <div class="slot">
+        <span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>无底船</b>：褪去凡胎、舍下浊念之渡。</li>
+          <li><b>浊念化李白</b>：李长庚留给人间的那缕执念与诗心。</li>
+        </ul>
+      </div>
+      <div class="slot slot-take">
+        <span class="sl">读完该记住的一件事</span>
+        <p>超脱因果不是不沾因果，而是肯把那缕浊念，诚实地留给人间。</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ==================== 板块③ 读完带走 ==================== -->
+<section id="take">
+  <p class="eyebrow reveal">03 &nbsp;/&nbsp; Take Away</p>
+  <h2 class="reveal">读完带走</h2>
+  <p class="kicker reveal">如果这本书只留下几件事，应该是这几件</p>
+
+  <div class="acts">
+    <div class="act reveal">
+      <div class="n">01</div>
+      <div>
+        <h4>取经是镀金，劫难是编排</h4>
+        <p>玄奘成佛只差一场过场，八十一难由天庭灵山联手导演——很多「艰苦上升通道」本质是内部安排。</p>
+        <span class="how">→ 用处：看清身边哪些「难关」其实是被安排好的过场。</span>
+      </div>
+    </div>
+    <div class="act reveal">
+      <div class="n">02</div>
+      <div>
+        <h4>因果缠身，才是修仙常态</h4>
+        <p>李长庚越想断因果、越被琐事缠住；六耳之冤正是他「袖手」攒下的那一笔。</p>
+        <span class="how">→ 用处：所谓得道不是算尽因果，而是守住本心、把眼前的活认真干完。</span>
+      </div>
+    </div>
+    <div class="act reveal">
+      <div class="n">03</div>
+      <div>
+        <h4>六耳是全书最该被记住的人</h4>
+        <p>被顶替、上访无门、死后被抹去存在——他不是反派，而是被牺牲的失语者。</p>
+        <span class="how">→ 用处：在「赢家叙事」里，记得替那个没名字的人留一秒。</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="take-who" class="reveal">适合谁读 / 不必读</h3>
+  <div class="who-grid">
+    <div class="who reveal">
+      <span class="tag t-teal">推荐</span>
+      <h4>体制内 / 职场人</h4>
+      <p>对甩锅、报销、关系户有切身体会的人，最容易在李长庚身上狠狠共情。</p>
+    </div>
+    <div class="who reveal">
+      <span class="tag t-teal">推荐</span>
+      <h4>西游爱好者</h4>
+      <p>想看一个「取经工程幕后版」、重新理解悟空与六耳关系的人。</p>
+    </div>
+    <div class="who reveal">
+      <span class="tag t-ochre">慎入</span>
+      <h4>求纯文学实验者</h4>
+      <p>它是通俗戏仿而非先锋实验，叙事工整但野心不在形式革新。</p>
+    </div>
+    <div class="who reveal">
+      <span class="tag t-red">不必读</span>
+      <h4>反感职场梗者</h4>
+      <p>若已对「职场黑话」脱敏疲劳，书中密集的机关隐喻可能让你出戏。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 尾部整书提醒 ==================== -->
+<section id="warn">
+  <p class="eyebrow reveal">04 &nbsp;/&nbsp; Cautions</p>
+  <h2 class="reveal">整书提醒</h2>
+  <p class="kicker reveal">读这本书之前，先知道这几件事</p>
+
+  <div class="caution reveal"><b>这是戏仿，不是原著考据：</b>马伯庸用天庭职场重讲西游，人物关系与因果均属作者设定，勿与原著或史实混为一谈；想对照请回《西游记》与作者其他作品。</div>
+  <div class="caution reveal"><b>六耳线有虚构成分：</b>「孙悟空顶替六耳」「替二郎神背锅」是本书的「历史可能性」解读，并非《西游记》原典情节；把它当隐喻读，别当考据读。</div>
+  <div class="caution reveal"><b>本页为速读提炼：</b>按原书章节顺序逐章提炼，每章只保留一桩故事、一个问题、两个概念与一句要点；不做完整论证，关键情节请回原书核对。</div>
+</section>
+
+<!-- ==================== 目录与版本出处 ==================== -->
+<section id="src">
+  <p class="eyebrow reveal">05 &nbsp;/&nbsp; Sources</p>
+  <h2 class="reveal">目录与版本出处</h2>
+  <p class="kicker reveal">本页章序与版本信息的依据</p>
+
+  <div class="bridge reveal"><b>版本：</b>马伯庸《太白金星有点烦》，湖南文艺出版社 2023 年 6 月第 1 版，ISBN 9787572610912，平装 276 页，属「博集天卷·马伯庸作品」。</div>
+  <div class="bridge reveal"><b>章序：</b>本页章名依据出版社公布的目录框架（第一至第十五章 + 后记）；原书各章仅有编号、无标题，本页章名为编者按叙事阶段所加。</div>
+  <div class="bridge reveal"><b>版本差异：</b>不同平台编目一致（15 章 + 后记），未见章节归属分歧；页数有 276 / 280 两种标法，均属同一版本印次差异，以实物版权页为准。</div>
+  <div class="bridge reveal"><b>体例：</b>本页是速读版，按原书章节顺序逐章提炼，每章只保留一句话、问题、关键概念、例证与要点；不做完整论证，也不代替原书。</div>
+</section>
+  </div><!-- /content -->
+
+</div><!-- /layout -->
+
+<button id="tocBtn" hidden aria-label="打开目录">☰ 目录</button>
+<div id="tocBack"></div>
+
+<footer>
+  <p class="fl">❧</p>
+  <p>太白金星有点烦 速读版 &nbsp;·&nbsp; 马伯庸, <em>A Novel of Heavenly Bureaucracy</em> (2023)</p>
+  <p style="margin-top:.4rem;">按「02 文学小说」速读模板生成 &nbsp;·&nbsp; 章序依据湖南文艺出版社 2023 版官方目录</p>
+</footer>
+<script>
+(function(){
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0) + '%';
+  }
+  var toc = document.getElementById('toc');
+  var btn = document.getElementById('tocBtn');
+  var back = document.getElementById('tocBack');
+  if (btn) {
+    btn.removeAttribute('hidden');
+    function close(){ document.body.classList.remove('toc-open'); }
+    btn.addEventListener('click', function(){ document.body.classList.toggle('toc-open'); });
+    back.addEventListener('click', close);
+    toc.addEventListener('click', function(e){ if (e.target.tagName === 'A') close(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  }
+  var links = [].slice.call(toc.querySelectorAll('a[href^="#"]'));
+  var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); })
+                     .filter(function(el){ return !!el; });
+  function setActive(id){
+    links.forEach(function(a){
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', on);
+      if (on){
+        var sub = a.parentElement.parentElement;
+        if (sub && sub.classList.contains('sub')){
+          var parentA = sub.previousElementSibling;
+          if (parentA && parentA.tagName === 'A') parentA.classList.add('active');
+        }
+      }
+    });
+  }
+  function pickByPos(){
+    var top = -1, pick = null;
+    targets.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top <= 120 && r.top > top){ top = r.top; pick = el.id; }
+    });
+    if (pick) setActive(pick);
+  }
+  if ('IntersectionObserver' in window){
+    var seen = {};
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ seen[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+      var best = null, bestRatio = 0;
+      Object.keys(seen).forEach(function(id){ if (seen[id] > bestRatio){ bestRatio = seen[id]; best = id; } });
+      if (best){ setActive(best); return; }
+      pickByPos();
+    }, {rootMargin:'-10% 0px -55% 0px', threshold:[0, .15, .4, .75, 1]});
+    targets.forEach(function(el){ io.observe(el); });
+  } else {
+    window.addEventListener('scroll', pickByPos, {passive:true});
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  var items = [].slice.call(document.querySelectorAll('.reveal'));
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  document.documentElement.classList.add('reveal-ready');
+  var io2 = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io2.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+  items.forEach(function(el, i){
+    el.style.transitionDelay = (Math.min(i % 5, 4) * 60) + 'ms';
+    io2.observe(el);
+  });
+})();
+</script>
+<script>
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+</body>
+</html>
