@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  读书笔记 · PPT 翻页阅读页
+  ------------------------------------------------------------
+  书名：《系统之美》
+  作者：德内拉·梅多斯（Donella H. Meadows，1941–2001）
+  阅读场景：自我提升 + 工作参考（用户未指定，按方法论类默认）
+  处方：T1 理论建构 · 12 工具书方法论 · 短 · 轴A 深度阶梯 + 轴B 视角矩阵
+  主色：墨绿 #3c6b64 + 赭石 #a9762a
+  版本：邱昭良译，浙江人民出版社；原书 Thinking in Systems: A Primer，1999 年
+  结构：三部分七章；按主题模块重组为 17 页（封面 + 目录 + 15 正文 + 结语）
+  ------------------------------------------------------------
+  页面清单：
+    P1 封面 · P2 目录总览 · P3 书籍信息 · P4 一句话总览 · P5 核心框架
+    P6 六步方法流程 · P7 词汇表（上）· P8 词汇表（下）· P9 好系统的三大特征
+    P10 六种认知障碍 · P11 八大系统陷阱 · P12 十二杠杆点 · P13 金句
+    P14 轴A 深度阶梯（把「治标不治本」打穿五层）· P15 轴B 视角矩阵
+    P16 批判与失效边界 · P17 结语
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《系统之美》读书笔记 · 德内拉·梅多斯</title>
+<meta name="description" content="德内拉·梅多斯《系统之美》PPT 翻页版读书笔记：系统思考的方法流程、八大陷阱、十二杠杆点与失效边界。">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* 04 经管商业：墨绿 + 靛蓝 */
+  --main:#3c6b64; --accent:#a9762a;
+  --burgundy:#8a3a3a; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.9;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{ /* 纸纤维噪点 */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+/* ============ 无 JS 降级：页面退化为普通纵向文档 ============ */
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+.js-only{display:none;}
+html.js .js-only{display:block;}
+
+/* ==================== 幻灯容器 ==================== */
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(40px,5.4vh,64px) clamp(22px,5vw,72px) clamp(70px,9vh,96px);
+  overflow:hidden;isolation:isolate;
+  border-bottom:1px solid var(--rule);
+}
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:thin;}
+.s-body > *:last-child{margin-bottom:.5rem;}
+
+/* ==================== 页头（kicker + 标题） ==================== */
+.s-head{flex:0 0 auto;margin-bottom:clamp(14px,2.4vh,26px);}
+.kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 .55rem;
+  font-family:var(--serif-en);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:34px;height:1px;background:var(--main);opacity:.6;}
+.kicker b{color:var(--main);font-weight:600;letter-spacing:.12em;text-transform:none;}
+.s-head h2{margin:0;font-size:clamp(1.5rem,3.2vw + 1.1vh,2.4rem);font-weight:600;line-height:1.3;letter-spacing:.03em;color:var(--ink);}
+.s-head h2 em{font-style:normal;color:var(--accent);}
+.s-sub{margin:.5rem 0 0;color:var(--ink-soft);font-size:clamp(.82rem,1vw + .9vh,.95rem);}
+
+/* ==================== 封面页 ==================== */
+.slide.cover{padding:0;border-bottom:none;}
+.s-art{position:absolute;inset:0;background-color:#10201e;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(169,118,42,.20) 0 16px, transparent 16px 38px),
+    repeating-linear-gradient(180deg, rgba(255,255,255,.045) 0 1px, transparent 1px 42px),
+    linear-gradient(180deg,#17333e 0%,#0c1715 100%);
+  filter:saturate(.9) blur(.3px);transform:scale(1.04);z-index:-3;}
+.cover .beam{position:absolute;inset:0;z-index:-2;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 18% 8%,rgba(90,150,138,.30),transparent 62%),
+             radial-gradient(90% 70% at 82% 96%,rgba(120,130,180,.18),transparent 60%);}
+.cover .scrim{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(12,22,20,.96) 0%,rgba(16,28,25,.86) 30%,rgba(20,34,30,.60) 55%,rgba(24,40,36,.36) 76%,rgba(28,46,41,.50) 100%),
+             linear-gradient(to right,rgba(10,18,16,.72) 0%,rgba(10,18,16,.28) 55%,rgba(10,18,16,.62) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 220px rgba(0,0,0,.72);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;padding:clamp(48px,9vh,110px) clamp(22px,5vw,72px) clamp(46px,8vh,96px);color:#f6ecd9;}
+.cover .kicker{color:rgba(246,236,217,.7);justify-content:flex-start;}
+.cover .kicker::before{background:var(--accent);}
+.cover h1{font-size:clamp(1.9rem,6.2vw + 2.2vh,4.2rem);line-height:1.16;font-weight:600;margin:.6rem 0 0;letter-spacing:.05em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.cover h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.72rem,1.5vw + .6vh,1rem);letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:rgba(246,236,217,.72);margin-top:1.1rem;text-shadow:none;}
+.cover .byline{font-size:clamp(.92rem,1.8vw + 1vh,1.14rem);color:rgba(246,236,217,.9);margin:1rem 0 0;letter-spacing:.06em;}
+.cover .divider{width:82px;height:2px;margin:1.8rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(169,118,42,.15));}
+.cover .tagline{font-size:clamp(.92rem,1.8vw + 1vh,1.06rem);color:rgba(246,236,217,.84);max-width:46ch;margin:0;line-height:1.95;}
+.cover-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem;}
+.chip{font-size:.76rem;letter-spacing:.1em;padding:.34rem .82rem;border:1px solid rgba(246,236,217,.34);border-radius:999px;color:rgba(246,236,217,.88);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(169,118,42,.88);border-color:rgba(169,118,42,.95);color:#fbf6ec;}
+.cover-hint{position:absolute;left:0;right:0;bottom:clamp(12px,2.6vh,22px);z-index:4;display:flex;justify-content:center;gap:.6rem;align-items:center;
+  font-family:var(--serif-en);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,236,217,.6);}
+.cover-hint i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ==================== 目录总览页 ==================== */
+.toc-intro{margin:0 0 clamp(12px,2vh,20px);color:var(--ink-soft);font-size:clamp(.84rem,1vw + .9vh,.96rem);}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.toc-tile{position:relative;text-align:left;cursor:pointer;font-family:var(--serif);
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);
+  padding:clamp(10px,1.9vh,16px) clamp(12px,1.6vw,18px) clamp(10px,1.9vh,16px) clamp(40px,4vw,52px);
+  box-shadow:var(--shadow-1);color:var(--ink);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
+.toc-tile:hover{border-color:var(--main);transform:translateY(-2px);box-shadow:var(--shadow-2);}
+.toc-tile .num{position:absolute;left:clamp(10px,1.6vw,16px);top:50%;transform:translateY(-50%);
+  font-family:var(--serif-en);font-size:clamp(.8rem,1.6vw,1.05rem);color:var(--accent);font-weight:600;}
+.toc-tile .t{font-size:clamp(.95rem,1.6vw + .8vh,1.08rem);font-weight:600;margin:0 0 .15rem;letter-spacing:.03em;}
+.toc-tile .d{font-size:clamp(.72rem,.9vw + .7vh,.8rem);color:var(--ink-soft);line-height:1.55;margin:0;}
+.toc-tile .go{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--rule);font-size:1.05rem;transition:color .18s ease,transform .18s ease;}
+.toc-tile:hover .go{color:var(--main);transform:translate(3px,-50%);}
+
+/* ==================== 通用版式 ==================== */
+.lead{font-size:clamp(1.02rem,1.6vw + 1.3vh,1.24rem);color:var(--ink);line-height:1.95;margin:0 0 1rem;max-width:64ch;}
+.lead b,.tick b,.card b,.p b{color:var(--main);font-weight:600;}
+.muted{color:var(--ink-soft);}
+.small{font-size:clamp(.76rem,.95vw + .7vh,.85rem);line-height:1.75;color:var(--ink-soft);}
+p{margin:.35rem 0;}
+a{color:var(--main);}
+
+.grid{display:grid;gap:clamp(10px,1.8vh,16px);align-items:stretch;}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+
+.card{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(12px,2.4vh,20px) clamp(13px,1.8vw,20px);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:.3rem;}
+.card h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);line-height:1.5;letter-spacing:.02em;}
+.card .c-en{font-family:var(--serif-en);font-size:clamp(.62rem,.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 .1rem;}
+.card p{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;margin:.1rem 0;}
+.card .b{font-size:clamp(.7rem,.9vw + .65vh,.8rem);color:var(--ink-soft);border-top:1px dashed var(--rule-soft);padding-top:.5rem;margin-top:.35rem;line-height:1.7;}
+.card strong{color:var(--main);}
+.ribbon{position:absolute;top:0;right:clamp(10px,1.6vw,16px);
+  font-size:.62rem;letter-spacing:.14em;padding:.32rem .72rem .3rem;color:#fdf6ea;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);}
+.ribbon.c-main{background:var(--main);} .ribbon.c-acc{background:var(--accent);}
+.ribbon.c-teal{background:var(--teal);} .ribbon.c-indigo{background:var(--indigo);}
+.ribbon.c-plum{background:var(--plum);} .ribbon.c-moss{background:var(--moss);}
+
+/* 双栏对照 */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(12px,2vh,18px);}
+.dcol{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.6vh,20px);box-shadow:var(--shadow-1);}
+.dcol .dh{display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem;}
+.dcol .dh .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+.dcol h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);}
+.dcol ul{margin:.2rem 0 0;padding:0;list-style:none;}
+.dcol li{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;padding:.24rem 0 .24rem 1.2rem;position:relative;color:var(--ink-soft);}
+.dcol li::before{content:"·";position:absolute;left:.2rem;color:var(--accent);font-weight:700;}
+.dcol li b{color:var(--ink);}
+
+/* 表格 */
+.twrap{position:relative;overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);scrollbar-width:thin;}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:clamp(.76rem,.95vw + .7vh,.86rem);}
+.tbl th{background:color-mix(in srgb,var(--main) 9%,var(--paper-2));color:var(--ink);font-weight:600;text-align:left;
+  padding:clamp(.5rem,.8vh,.68rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule);white-space:nowrap;letter-spacing:.04em;}
+.tbl td{padding:clamp(.48rem,.75vh,.62rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-soft);line-height:1.65;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td b,.tbl td strong{color:var(--ink);}
+.tbl tr:nth-child(even) td{background:rgba(60,107,100,.04);}
+.table-hint{display:none;}
+@media (max-width:600px){.table-hint{display:block;text-align:right;font-size:.68rem;color:var(--ink-faint);letter-spacing:.08em;margin:.3rem 0 0;}}
+
+/* 金句整页 */
+.quote-slide{justify-content:center;text-align:center;padding:clamp(40px,8vh,80px) clamp(24px,8vw,120px);}
+.q-mark{font-family:var(--serif-en);font-size:clamp(2rem,6vw,4rem);color:var(--accent);line-height:.5;margin:0 0 1.2rem;display:block;}
+.quote-slide blockquote{margin:0;font-size:clamp(1.25rem,2.6vw + 2.2vh,2rem);line-height:1.9;letter-spacing:.04em;color:var(--ink);max-width:30ch;margin-inline:auto;text-wrap:balance;}
+.quote-slide blockquote::before{content:"“";}
+.quote-slide blockquote::after{content:"”";}
+.quote-src{margin-top:2rem;color:var(--ink-faint);font-size:clamp(.74rem,1vw + .7vh,.86rem);letter-spacing:.18em;}
+.quote-src::before{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:.9rem auto;}
+
+/* 流程/脉络 */
+.flow{display:grid;gap:clamp(8px,1.4vh,12px);}
+.flow-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+.flow-5{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));}
+.fl-step{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.7vh,14px) clamp(10px,1.4vw,14px);box-shadow:var(--shadow-1);}
+.fl-step .n{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--accent);letter-spacing:.18em;display:block;margin-bottom:.15rem;}
+.fl-step h5{margin:0 0 .2rem;font-size:clamp(.88rem,1.4vw + .7vh,1rem);letter-spacing:.02em;}
+.fl-step p{margin:0;font-size:clamp(.72rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 作者主张 / 我的理解 */
+.mine{background:color-mix(in srgb,var(--indigo) 8%,var(--paper-2));border:1px solid color-mix(in srgb,var(--indigo) 32%,var(--rule));border-left:3px solid var(--indigo);}
+.mine .m-h{display:flex;align-items:center;gap:.5rem;font-size:.76rem;letter-spacing:.14em;color:var(--indigo);margin:0 0 .3rem;}
+.mine .m-h::before{content:"◎";}
+.mine p{font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;color:var(--ink-soft);}
+.mine p b{color:var(--indigo);}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:.4rem 0;color:var(--ink-soft);font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;}
+.note b{color:var(--accent);}
+
+/* 行动清单 */
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.ticks li{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px) clamp(10px,1.9vh,15px) clamp(40px,4vw,46px);box-shadow:var(--shadow-1);}
+.ticks .i{position:absolute;left:clamp(9px,1.4vw,13px);top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;font-family:var(--serif-en);}
+.ticks .t{font-size:clamp(.92rem,1.5vw + .8vh,1.05rem);font-weight:600;margin:0 0 .1rem;color:var(--ink);}
+.ticks .t b{color:var(--main);}
+.ticks .d{font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;margin:0;}
+.ticks .d::before{content:"→ 做法：";color:var(--main);}
+
+/* 深化页组件 */
+.ladder{display:grid;gap:clamp(8px,1.4vh,12px);}
+.ld-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,1.6vw,16px);align-items:baseline;
+  background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.ld-no{font-family:var(--serif-en);font-size:clamp(.68rem,.85vw,.8rem);letter-spacing:.16em;color:var(--main);white-space:nowrap;padding-top:.2rem;}
+.ld-row h4{margin:0 0 .1rem;font-size:clamp(.92rem,1.4vw + .8vh,1.05rem);}
+.ld-row p{margin:0;font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;}
+.ld-row .q{display:block;color:var(--ink-faint);font-size:clamp(.68rem,.85vw + .5vh,.76rem);margin-top:.1rem;}
+.lens{display:grid;gap:clamp(10px,1.6vh,14px);grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));}
+.ln{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.2vh,18px);box-shadow:var(--shadow-1);}
+.ln .who{font-family:var(--serif-en);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:.3rem;}
+.ln h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.ln p{margin:0;font-size:clamp(.75rem,.95vw + .68vh,.84rem);line-height:1.8;color:var(--ink-soft);}
+.ln .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:.35rem;vertical-align:0;}
+.rebut{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.rebut .rd{border-radius:var(--radius);padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);border:1px solid var(--rule);}
+.rebut .rd h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.rebut .rd p{margin:0;font-size:clamp(.74rem,.92vw + .66vh,.84rem);line-height:1.78;color:var(--ink-soft);}
+.rebut .rd.vs{background:color-mix(in srgb,var(--plum) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--plum) 30%,var(--rule));}
+.rebut .rd.back{background:color-mix(in srgb,var(--teal) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--teal) 30%,var(--rule));}
+
+/* 人群分布 */
+.who{display:grid;gap:clamp(8px,1.4vh,12px);grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));}
+.who .w{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px);box-shadow:var(--shadow-1);}
+.who .w .emoji{font-size:1.1rem;margin-right:.4rem;}
+.who .w .nm{font-weight:600;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.who .w p{margin:.15rem 0 0;font-size:clamp(.73rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 结语页 */
+.end{justify-content:center;text-align:center;}
+.end .big{font-size:clamp(1.5rem,3.4vw + 2.4vh,2.6rem);font-weight:600;margin:1rem 0 0;}
+.end p{color:var(--ink-soft);max-width:44ch;margin:1rem auto 0;font-size:clamp(.9rem,1.2vw + 1vh,1.05rem);}
+.end-ribbon{display:inline-block;color:#fff;font-size:.74rem;letter-spacing:.3em;padding:.5rem 1.2rem .46rem;background:var(--main);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);}
+
+/* ==================== 左侧 sticky 目录 ==================== */
+:root{--tocw:min(212px,20vw);}
+.toc-side{position:fixed;left:clamp(8px,1.2vw,16px);top:50%;transform:translateY(-50%);z-index:60;
+  width:var(--tocw);max-height:min(66vh,560px);overflow-y:auto;scrollbar-width:thin;
+  background:rgba(251,246,236,.88);border:1px solid var(--rule-soft);border-radius:8px;
+  padding:12px 8px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);
+  font-size:clamp(.74rem,.85vw,.84rem);transition:opacity .28s ease,transform .28s ease;}
+body.on-cover .toc-side{opacity:0;transform:translate(calc(-1 * var(--tocw) / 4 - 10px),-50%);pointer-events:none;}
+.toc-side-title{margin:2px 6px 8px;font-family:var(--serif-en);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink-faint);display:flex;align-items:center;gap:.45rem;}
+.toc-side-title::before{content:"";width:16px;height:1px;background:var(--main);opacity:.55;}
+.ts-chap{margin:0 0 2px;}
+.ts-item{display:flex;align-items:baseline;gap:.45rem;text-decoration:none;color:var(--ink-soft);
+  padding:.22rem .5rem .22rem .7rem;border-left:2px solid transparent;border-radius:0 3px 3px 0;line-height:1.55;cursor:pointer;transition:all .15s ease;}
+.ts-item:hover{color:var(--main);background:rgba(60,107,100,.05);}
+.ts-item .no{font-family:var(--serif-en);font-size:.64rem;color:var(--ink-faint);letter-spacing:.05em;flex:0 0 auto;}
+.ts-item.l1{font-weight:600;}
+.ts-item.l2{padding-left:1.4rem;font-size:clamp(.68rem,.78vw,.78rem);color:var(--ink-faint);}
+.ts-chap.on > .ts-item.l1,.ts-item.active{color:var(--main);border-left-color:var(--main);background:rgba(60,107,100,.07);}
+.ts-item.active{font-weight:600;}
+@media (min-width:1180px){
+  html.js .slide:not(.cover){padding-left:calc(clamp(22px,5vw,72px) + var(--tocw) + 26px);}
+}
+@media (max-width:1179px){html.js .toc-side{display:none;}}
+
+/* ==================== 全局悬浮装饰 ==================== */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:80;}
+#brand{position:fixed;top:clamp(12px,2vh,20px);left:clamp(14px,2.4vw,26px);z-index:70;display:flex;align-items:center;gap:.55rem;
+  font-size:.78rem;letter-spacing:.16em;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--rule);
+  padding:.4rem .9rem;border-radius:999px;box-shadow:var(--shadow-1);max-width:min(46vw,420px);}
+#brand i{width:7px;height:7px;border-radius:50%;background:var(--main);flex:0 0 auto;}
+#brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#dots{position:fixed;right:clamp(10px,1.6vw,18px);top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:9px;padding:10px 6px;background:rgba(251,246,236,.82);border:1px solid var(--rule-soft);border-radius:999px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);}
+#dots button{width:8px;height:8px;border-radius:999px;border:1px solid var(--rule);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;position:relative;}
+#dots button:hover{background:var(--rule);}
+#dots button.active{background:var(--main);border-color:var(--main);height:20px;}
+#navbtns{position:fixed;right:clamp(10px,1.6vw,18px);bottom:clamp(12px,2.4vh,22px);z-index:70;display:flex;align-items:center;gap:.4rem;}
+#navbtns button{width:clamp(34px,4.4vh,42px);height:clamp(34px,4.4vh,42px);border-radius:50%;border:1px solid var(--rule);
+  background:var(--paper-2);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow-1);line-height:1;transition:all .18s ease;font-family:var(--serif);}
+#navbtns button:hover{background:var(--main);color:#fdf6ea;border-color:var(--main);}
+#counter{position:fixed;right:clamp(14px,2.6vw,30px);bottom:clamp(58px,8vh,72px);z-index:70;text-align:right;
+  font-family:var(--serif-en);font-size:clamp(.78rem,1.4vw,.95rem);letter-spacing:.18em;color:var(--ink-soft);background:rgba(251,246,236,.85);border:1px solid var(--rule-soft);border-radius:999px;padding:.35rem .95rem;box-shadow:var(--shadow-1);}
+#counter b{color:var(--main);font-weight:600;}
+#hint{position:fixed;left:clamp(14px,2.4vw,26px);bottom:clamp(12px,2.4vh,22px);z-index:70;font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);}
+#hint kbd{font-family:var(--serif-en);border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 .32rem;background:var(--paper-2);font-size:.66rem;}
+@media (max-width:720px){
+  #dots{display:none;}
+  #brand{display:none;}
+  #hint{display:none;}
+}
+
+@media (max-height:560px){
+  .slide{padding-top:clamp(26px,4vh,44px);padding-bottom:clamp(52px,10vh,72px);}
+  .s-head{margin-bottom:10px;}
+  #counter{bottom:46px;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;animation:none!important;transition:none!important;}
+}
+
+/* ==================== 打印 / 导出 PDF ==================== */
+@media print{
+  @page{margin:15mm;}
+  body{background:#fff!important;}
+  body::after{display:none!important;}
+  html.js body{height:auto;overflow:visible;}
+  html.js #deck{height:auto;overflow:visible;scroll-snap-type:none;}
+  html.js .slide{height:auto;min-height:0;}
+  .slide{break-after:page;border-bottom:none;padding:0 0 4mm;overflow:visible;}
+  .s-body{overflow:visible;justify-content:flex-start;}
+  .js-only{display:none!important;}
+  .cover{padding:0 0 6mm;}
+  .s-art,.cover .beam,.cover .scrim,.cover .vig,.cover-hint{display:none!important;}
+  .cover-inner{color:var(--ink);padding:0;margin:0;}
+  .cover .kicker,.cover-inner .kicker,.cover h1 small,.cover .byline,.cover .tagline,.cover .chip{color:var(--ink-soft);border-color:var(--rule);}
+  .cover h1{color:var(--ink);font-size:24pt;text-shadow:none;}
+  .cover .chip{background:transparent;}
+  .cover .chip.ink{background:var(--main);color:#fff;}
+  #progress,#dots,#tocSide,#navbtns,#counter,#brand,#hint{display:none!important;}
+  .card,.dcol,.fl-step,.ticks li,.who .w,.toc-tile,.ld-row,.ln,.cl-row,.cmp,.quiz li,.rebut .rd{box-shadow:none;break-inside:avoid;}
+  .s-head,.h2,h2,h3,h4,h5{break-after:avoid;}
+  table.tbl{min-width:0;font-size:9.5pt;}
+  .tbl th,.tbl td{padding:2mm 2.5mm;}
+  .twrap{overflow:visible;border:none;background:none;box-shadow:none;}
+  .grid,.duo,.flow,.ticks,.who,.ladder,.lens,.cline,.compare,.quiz,.rebut{display:block;}
+  .grid>*,.duo>*,.flow>*,.ticks>li,.who>*,.cols-2>*,.cols-3>*,.cols-4>*,.ld-row,.ln,.cl-row,.cmp,.quiz>li,.rebut .rd{margin:0 0 2.5mm;}
+  .quote-slide{text-align:left;padding:4mm 0;}
+  .quote-slide blockquote{max-width:none;font-size:14pt;}
+  .quote-src{text-align:left;}
+  .quote-src::before{margin:.8rem 0;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#666;word-break:break-all;}
+}
+</style>
+</head>
+<body class="on-cover">
+<script>document.documentElement.classList.add('js')</script>
+
+
+<div id="deck">
+
+  <!-- ========== P1 · 封面 ========== -->
+  <section class="slide cover" id="s-cover" aria-label="封面">
+    <div class="s-art"></div><div class="beam"></div><div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker">工具书方法论 · 系统思考 · READING NOTES</p>
+      <h1>系统之美
+        <small>MEADOWS · THINKING IN SYSTEMS</small>
+      </h1>
+      <p class="byline">德内拉·梅多斯（Donella H. Meadows，1941–2001） · 系统动力学家</p>
+      <div class="divider"></div>
+      <p class="tagline">别急着找责任人。先看清那只把结果又推回来的回路——问题多半不是人不对，而是结构在推着所有人往前走。</p>
+      <div class="cover-chips">
+        <span class="chip ink">反馈回路</span><span class="chip">存量与流量</span>
+        <span class="chip">八大陷阱</span><span class="chip">12 杠杆点 · 1999 / 7 章</span>
+      </div>
+    </div>
+    <div class="cover-hint"><i></i>滚动继续 · Scroll &nbsp;|&nbsp; 或按 ↓</div>
+  </section>
+
+  <!-- ========== P2 · 目录总览 ========== -->
+  <section class="slide" id="s-toc" aria-labelledby="htoc">
+    <div class="s-head">
+      <p class="kicker"><b>CONTENTS</b>&nbsp;目录总览</p>
+      <h2 id="htoc">这份笔记讲什么 <em>· 一键直达</em></h2>
+    </div>
+    <div class="s-body">
+      <p class="toc-intro">共 17 页。滚轮 / 方向键逐页翻看，点击下方任一项可直接跳转。</p>
+      <div class="toc-grid">
+        <button class="toc-tile" data-go="#s-01"><span class="num">01</span><p class="t">书籍信息</p><p class="d">作者 · 领域 · 问题意识</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-02"><span class="num">02</span><p class="t">一句话总览</p><p class="d">这本书在争论什么</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-03"><span class="num">03</span><p class="t">核心框架</p><p class="d">要素—连接—目标</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-04"><span class="num">04</span><p class="t">方法全流程</p><p class="d">六步从表象到杠杆</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-05"><span class="num">05</span><p class="t">词汇表（上）</p><p class="d">系统·存量·流量·回路</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-06"><span class="num">06</span><p class="t">词汇表（下）</p><p class="d">调节·增强·延迟·杠杆</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-07"><span class="num">07</span><p class="t">好系统的特征</p><p class="d">适应力·自组织·层次性</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-08"><span class="num">08</span><p class="t">六种障碍</p><p class="d">我们为什么看错</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-09"><span class="num">09</span><p class="t">八大陷阱</p><p class="d">越治越糟的成因</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-10"><span class="num">10</span><p class="t">十二杠杆点</p><p class="d">干预的效力排序</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-11"><span class="num">11</span><p class="t">金句摘录</p><p class="d">大意转述 · 待核原句</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-12"><span class="num">12</span><p class="t">轴A 深度阶梯</p><p class="d">把命题打穿五层</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-13"><span class="num">13</span><p class="t">轴B 视角矩阵</p><p class="d">四种人怎么读它</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-14"><span class="num">14</span><p class="t">批判与边界</p><p class="d">局限 + 失效场景</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-15"><span class="num">15</span><p class="t">我的定制版</p><p class="d">流程改写 + 最小版本</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-end"><span class="num">—</span><p class="t">结语</p><p class="d">一句话收束</p><span class="go">›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P3 · 书籍信息 ========== -->
+  <section class="slide" id="s-01" aria-labelledby="h01">
+    <div class="s-head"><p class="kicker"><b>01</b>&nbsp;书籍信息</p><h2 id="h01">谁写的、属于哪一脉</h2></div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-teal">作者</span><h4>德内拉·梅多斯</h4><p>Donella Meadows，《增长的极限》第一作者，达特茅斯学院任教。</p></div>
+        <div class="card"><span class="ribbon c-indigo">领域</span><h4>系统动力学</h4><p>继承福瑞斯特建模传统，把模型语言译成可用概念。</p></div>
+        <div class="card"><span class="ribbon c-acc">出版</span><h4>原书 1999</h4><p>Diana Wright 整理；中译本邱昭良译，浙江人民出版社。</p></div>
+        <div class="card"><span class="ribbon c-main">体裁</span><h4>方法论入门</h4><p>不用方程，给一套看结构与找杠杆的心智工具。</p></div>
+      </div>
+      <div class="note" style="margin-top:.9rem"><b>问题意识：</b>作者回应的是「线性直觉」——面对反馈、延迟与非线性，把问题归给个人会让善意干预变成长期损害。她给的不是一个万能模型，而是一套可复用的观察顺序。</div>
+    </div>
+  </section>
+
+  <!-- ========== P4 · 一句话总览 ========== -->
+  <section class="slide quote-slide" id="s-02" aria-label="一句话总览">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>问题往往不是「人不对」，而是结构在推着所有人往同一个方向走。</blockquote>
+    <p class="quote-src">— 德内拉·梅多斯 ·《系统之美》大意</p>
+  </section>
+
+  <!-- ========== P5 · 核心框架 ========== -->
+  <section class="slide" id="s-03" aria-labelledby="h03">
+    <div class="s-head"><p class="kicker"><b>03</b>&nbsp;核心框架</p><h2 id="h03">系统的三件套 <em>与两种回路</em></h2></div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-main">要素</span><h4>Elements</h4><p>看得见的零件。换掉全部球员，球队仍可以是球队。</p></div>
+        <div class="card"><span class="ribbon c-acc">连接</span><h4>Interconnections</h4><p>要素之间的关系与规则。它比要素更决定系统行为。</p></div>
+        <div class="card"><span class="ribbon c-teal">目标</span><h4>Purpose</h4><p>系统为何存在。目标错了，回路会稳稳把你带到错处。</p></div>
+      </div>
+      <div class="duo" style="margin-top:.9rem">
+        <div class="card"><span class="ribbon c-indigo">调节回路</span><h4>把偏离拉回来</h4><p>维持稳定；但目标有误时，它维护的是错误。</p></div>
+        <div class="card"><span class="ribbon c-plum">增强回路</span><h4>让偏离滚更大</h4><p>放大增长也放大崩溃；现实里终会撞上限制因素。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P6 · 方法全流程 ========== -->
+  <section class="slide" id="s-04" aria-labelledby="h04">
+    <div class="s-head"><p class="kicker"><b>04</b>&nbsp;方法全流程</p><h2 id="h04">六步：从表象 <em>到杠杆</em></h2></div>
+    <div class="s-body">
+      <div class="flow">
+        <div class="fl-step"><span class="n">01</span><div><h5>划定边界</h5><p>输入反复出现的问题，产出系统边界图。</p></div></div>
+        <div class="fl-step"><span class="n">02</span><div><h5>数存量</h5><p>列出积累量与变化率，产出存量—流量清单。</p></div></div>
+        <div class="fl-step"><span class="n">03</span><div><h5>画回路</h5><p>标调节与增强，产出因果回路图。</p></div></div>
+        <div class="fl-step"><span class="n">04</span><div><h5>查延迟</h5><p>找行动到结果的时差，标出延迟位置。</p></div></div>
+        <div class="fl-step"><span class="n">05</span><div><h5>对陷阱</h5><p>比对八种系统陷阱，产出诊断结论。</p></div></div>
+        <div class="fl-step"><span class="n">06</span><div><h5>找杠杆</h5><p>按层级排序干预点，并给政策装上反馈。</p></div></div>
+      </div>
+      <p class="note" style="margin-top:.7rem"><b>最小可行版本：</b>只做三件事——写下反复出现的行为、画一条最明显的回路、标出一个延迟。十分钟，能拿掉大部分误判。</p>
+    </div>
+  </section>
+
+  <!-- ========== P7 · 词汇表上 ========== -->
+  <section class="slide" id="s-05" aria-labelledby="h05">
+    <div class="s-head"><p class="kicker"><b>05</b>&nbsp;词汇表（上）</p><h2 id="h05">看懂系统的 <em>四个零件</em></h2></div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-teal">Stock</span><h4>存量</h4><p>某一刻积在那里的量，是系统的记忆。水库、余额、信任都是；它决定此刻状态。</p></div>
+        <div class="card"><span class="ribbon c-acc">Flow</span><h4>流量</h4><p>让存量增减的速度，是你能拧动的阀门。只看流量不看存量，会误判波动。</p></div>
+        <div class="card"><span class="ribbon c-indigo">System</span><h4>系统</h4><p>要素＋连接＋目标。边界是我们为回答问题划的，划错就看不到关键回路。</p></div>
+        <div class="card"><span class="ribbon c-main">Loop</span><h4>反馈回路</h4><p>结果绕回来影响原因的闭合链条。只看到一段因果，往往会误判方向。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P8 · 词汇表下 ========== -->
+  <section class="slide" id="s-06" aria-labelledby="h06">
+    <div class="s-head"><p class="kicker"><b>06</b>&nbsp;词汇表（下）</p><h2 id="h06">看错系统的 <em>四个陷阱词</em></h2></div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-indigo">Balancing</span><h4>调节回路</h4><p>把偏离拉回来的力量。目标错了，它会稳定地维护错误。</p></div>
+        <div class="card"><span class="ribbon c-plum">Reinforcing</span><h4>增强回路</h4><p>放大增长也放大崩溃；总会撞上限制因素，不会无限。</p></div>
+        <div class="card"><span class="ribbon c-acc">Delay</span><h4>时间延迟</h4><p>行动到结果的时差。看不到延迟就会反复加码，造成震荡。</p></div>
+        <div class="card"><span class="ribbon c-teal">Leverage</span><h4>杠杆点</h4><p>小改变带来大变化的位置。越上层效力越大，阻力也越大。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P9 · 好系统特征 ========== -->
+  <section class="slide" id="s-07" aria-labelledby="h07">
+    <div class="s-head"><p class="kicker"><b>07</b>&nbsp;系统之美</p><h2 id="h07">好系统的 <em>三大特征</em></h2></div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-teal">Resilience</span><h4>适应力</h4><p>受冲击后恢复功能的能力，来自多样性与冗余。砍光冗余，短期省钱、长期脆弱。</p></div>
+        <div class="card"><span class="ribbon c-acc">Self-org</span><h4>自组织</h4><p>系统自己长出新结构的能力。过度控制会杀死它，适度放手反而更稳。</p></div>
+        <div class="card"><span class="ribbon c-indigo">Hierarchy</span><h4>层次性</h4><p>分层让复杂可运作。每层只对上一层负责，问题才不会被层层放大。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>例子：</b>物种越多的生态系统越能扛住病害；单一树种人工林遇虫害往往整片死亡。稳定不是僵住，而是能在变化中保持功能。</div>
+    </div>
+  </section>
+
+  <!-- ========== P10 · 六种障碍 ========== -->
+  <section class="slide" id="s-08" aria-labelledby="h08">
+    <div class="s-head"><p class="kicker"><b>08</b>&nbsp;系统之奇</p><h2 id="h08">我们为什么 <em>总看错</em></h2></div>
+    <div class="s-body">
+      <div class="ticks">
+        <ul>
+          <li><b>别被表象迷惑</b>：事件只是水面浪花，底下的结构才决定走向。</li>
+          <li><b>非线性</b>：小因可能大果，大投入可能没反应，别做线性外推。</li>
+          <li><b>划定边界</b>：边界划窄了，关键回路就在你的视野之外。</li>
+          <li><b>限制因素</b>：增长总会遇到瓶颈，换个桶短板决定容量。</li>
+          <li><b>时间延迟</b>：看不到时差就会过度干预，制造震荡。</li>
+          <li><b>有限理性</b>：每个人按自己看到的信息理性行动，整体却可能非理性。</li>
+        </ul>
+      </div>
+      <p class="note" style="margin-top:.7rem"><b>推进逻辑：</b>这六条不是知识点清单，而是六副「眼镜」——每条都指出一种把结构误读成事件的倾向。</p>
+    </div>
+  </section>
+
+  <!-- ========== P11 · 八大陷阱 ========== -->
+  <section class="slide" id="s-09" aria-labelledby="h09">
+    <div class="s-head"><p class="kicker"><b>09</b>&nbsp;系统之危与机</p><h2 id="h09">八大陷阱 <em>与对策</em></h2></div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-main">01</span><h4>政策阻力</h4><p>各方目标不一，越用力反弹越大。找共同上层目标。</p></div>
+        <div class="card"><span class="ribbon c-acc">02</span><h4>公地悲剧</h4><p>共享资源被耗尽。明晰使用权，让使用者担责。</p></div>
+        <div class="card"><span class="ribbon c-teal">03</span><h4>目标侵蚀</h4><p>达不成悄悄降标准。守住目标，公开标准。</p></div>
+        <div class="card"><span class="ribbon c-indigo">04</span><h4>竞争升级</h4><p>你加我也加。引入外部约束或转向合作。</p></div>
+        <div class="card"><span class="ribbon c-plum">05</span><h4>富者愈富</h4><p>领先者滚雪球。给后来者留空间，多样与反垄断。</p></div>
+        <div class="card"><span class="ribbon c-moss">06</span><h4>转移负担</h4><p>缓解替代根本，能力变弱。设退场时间。</p></div>
+        <div class="card"><span class="ribbon c-acc">07</span><h4>规避规则</h4><p>钻空子。让规则与真实目标对齐。</p></div>
+        <div class="card"><span class="ribbon c-main">08</span><h4>目标错位</h4><p>忠实完成错误目标。先查目的与指标是否匹配。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P12 · 十二杠杆点 ========== -->
+  <section class="slide" id="s-10" aria-labelledby="h10">
+    <div class="s-head"><p class="kicker"><b>10</b>&nbsp;系统之杠杆点</p><h2 id="h10">干预的 <em>十二个层级</em></h2></div>
+    <div class="s-body">
+      <div class="ladder">
+        <div class="ld-row"><span class="no">弱</span><div><h4>12 数字 / 11 缓冲器 / 10 结构 / 9 延迟</h4><p>容易动手，影响有限，常只改变表象。</p></div></div>
+        <div class="ld-row"><span class="no">中</span><div><h4>8 调节回路 / 7 增强回路 / 6 信息流</h4><p>改回路与谁能看到信息，效力明显上升。</p></div></div>
+        <div class="ld-row"><span class="no">强</span><div><h4>5 规则 / 4 自组织 / 3 目标</h4><p>改激励、让系统自我演化、重新定义目的。</p></div></div>
+        <div class="ld-row"><span class="no">最强</span><div><h4>2 社会范式 / 1 超越范式</h4><p>改生成系统的心智模式；阻力最大，也最根本。</p></div></div>
+      </div>
+      <p class="note" style="margin-top:.7rem"><b>用法：</b>先问「我动的是哪一层」。只改补贴数字收效有限；把排放信息公开、改变考核目标，反而重塑企业行为。</p>
+    </div>
+  </section>
+
+  <!-- ========== P13 · 金句 ========== -->
+  <section class="slide quote-slide" id="s-11" aria-label="金句摘录">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>你无法控制系统，但你可以与它共舞。</blockquote>
+    <p class="quote-src">— 第 7 章「与系统共舞」大意 · 待核原句</p>
+  </section>
+
+  <!-- ========== P14 · 轴A 深度阶梯 ========== -->
+  <section class="slide" id="s-12" aria-labelledby="h12">
+    <div class="s-head"><p class="kicker"><b>轴A · 深度阶梯 · L1–L5</b></p><h2 id="h12">把「治标不治本」 <em>打穿五层</em></h2></div>
+    <div class="s-body">
+      <div class="ladder">
+        <div class="ld-row"><span class="no">L1</span><div><h4>事件层</h4><p>又出问题了。最显眼，信息量最低。</p></div></div>
+        <div class="ld-row"><span class="no">L2</span><div><h4>行为层</h4><p>把半年数据拉出来，看到反复出现的曲线。</p></div></div>
+        <div class="ld-row"><span class="no">L3</span><div><h4>结构层</h4><p>找到那条「缓解越用力、根本越弱」的转移负担回路。</p></div></div>
+        <div class="ld-row"><span class="no">L4</span><div><h4>心智层</h4><p>问为何默认「先救火」——急件文化把长期投入挤掉了。</p></div></div>
+        <div class="ld-row"><span class="no">L5</span><div><h4>范式层</h4><p>把「问题要立刻消失」改成「问题要逐步不再复发」，目标变了，回路才会变。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P15 · 轴B 视角矩阵 ========== -->
+  <section class="slide" id="s-13" aria-labelledby="h13">
+    <div class="s-head"><p class="kicker"><b>轴B · 视角矩阵</b></p><h2 id="h13">四种人 <em>怎么读这本书</em></h2></div>
+    <div class="s-body">
+      <div class="lens">
+        <div class="ln"><span class="who">一线执行者</span><p>只看第 1–2 章与第 7 章：先学会画回路，再挑两条法则练。</p></div>
+        <div class="ln"><span class="who">团队主管</span><p>重点读第 5 章陷阱与第 6 章杠杆点，用来审视流程与考核。</p></div>
+        <div class="ln"><span class="who">政策设计者</span><p>第 4 章延迟与第 7 章反馈政策最有用：给每条对策装调整信号。</p></div>
+        <div class="ln"><span class="who">系统思考熟手</span><p>从第 5–6 章切入，可作为陷阱与杠杆的对照清单来用。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P16 · 批判与边界 ========== -->
+  <section class="slide" id="s-14" aria-labelledby="h14">
+    <div class="s-head"><p class="kicker"><b>14</b>&nbsp;批判与边界</p><h2 id="h14">这本书 <em>不能替你做什么</em></h2></div>
+    <div class="s-body">
+      <div class="duo">
+        <div class="card"><span class="ribbon c-main">局限</span><h4>不给量化模型</h4><p>刻意不用方程，适合建立直觉，不适合直接做预测或精确设计。</p></div>
+        <div class="card"><span class="ribbon c-acc">偏向</span><h4>案例有年代领域性</h4><p>多取自环境、生态与宏观发展；迁到企业或 IT 场景要重新校准。</p></div>
+        <div class="card"><span class="ribbon c-indigo">边界</span><h4>不做价值判断</h4><p>它解释结构如何制造行为，但目标该不该这样定，仍需伦理讨论。</p></div>
+        <div class="card"><span class="ribbon c-teal">启发式</span><h4>清单不是定律</h4><p>八陷阱、十二杠杆是归纳框架，同一结构在不同系统表现可能不同。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P17 · 我的定制版 ========== -->
+  <section class="slide" id="s-15" aria-labelledby="h15">
+    <div class="s-head"><p class="kicker"><b>15</b>&nbsp;我的定制版</p><h2 id="h15">把流程接到 <em>真实工作里</em></h2></div>
+    <div class="s-body">
+      <div class="flow">
+        <div class="fl-step"><span class="n">01</span><div><h5>把反复返工当症状</h5><p>记录近三个月同类差错的环节、频率与前后动作。</p></div></div>
+        <div class="fl-step"><span class="n">02</span><div><h5>找那只增强回路</h5><p>核查「赶工→漏检→返工→更赶工」，画出回路并标延迟。</p></div></div>
+        <div class="fl-step"><span class="n">03</span><div><h5>动规则而非催</h5><p>检查点前置、交付标准写清，比强调「仔细点」有效。</p></div></div>
+        <div class="fl-step"><span class="n">04</span><div><h5>给流程装反馈</h5><p>每次项目结束记录差错率，连续两期超阈值就回看规则。</p></div></div>
+      </div>
+      <p class="note" style="margin-top:.7rem"><b>适用规模：</b>个人习惯、团队协作、组织制度与公共政策都能用；越大的系统、越长的延迟，越需要这套方法。一次性的简单任务不必套流程。</p>
+    </div>
+  </section>
+
+  <!-- ========== P18 · 结语 ========== -->
+  <section class="slide end" id="s-end" aria-label="结语">
+    <span class="end-ribbon">FIN · 阅毕</span>
+    <p class="big">先看清回路，再决定施力点</p>
+    <p>把「谁导致的」换成「什么结构在制造它」——这是《系统之美》最值得带走的一句话。邱昭良译，浙江人民出版社。</p>
+  </section>
+
+</div><!-- /#deck -->
+</div><!-- /#deck -->
+
+<!-- ============ 左侧 sticky 目录 ============ -->
+<nav class="toc-side js-only" id="tocSide" aria-label="章节目录">
+  <p class="toc-side-title">CONTENTS · 目录</p>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-01"><span class="no">01</span>书籍信息</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-02"><span class="no">02</span>一句话总览</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-03"><span class="no">03</span>核心框架</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-04"><span class="no">04</span>方法全流程</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-05"><span class="no">05</span>词汇表（上）</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-06"><span class="no">06</span>词汇表（下）</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-07"><span class="no">07</span>好系统的特征</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-08"><span class="no">08</span>六种障碍</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-09"><span class="no">09</span>八大陷阱</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-10"><span class="no">10</span>十二杠杆点</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-11"><span class="no">11</span>金句摘录</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-12"><span class="no">12</span>轴A 深度阶梯</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-13"><span class="no">13</span>轴B 视角矩阵</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-14"><span class="no">14</span>批判与边界</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-15"><span class="no">15</span>我的定制版</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-end"><span class="no">—</span>结语</a></div>
+</nav>
+
+<!-- ============ 全局翻页控件 ============ -->
+<div id="progress" class="js-only" role="presentation"></div>
+<div id="brand" class="js-only"><i></i><span>系统之美》读书笔记 · 德内拉·梅多斯 · 读书笔记</span></div>
+<nav id="dots" class="js-only" aria-label="页码导航"></nav>
+<div id="counter" class="js-only"><b>1</b> / <span>1</span></div>
+<div id="navbtns" class="js-only">
+  <button id="prevBtn" aria-label="上一页">‹</button>
+  <button id="nextBtn" aria-label="下一页">›</button>
+</div>
+<p id="hint" class="js-only">滚轮 / <kbd>↑↓</kbd> / <kbd>空格</kbd> 翻页 · <kbd>Home</kbd> 回封面</p>
+
+<script>
+(function () {
+  'use strict';
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var prog = document.getElementById('progress');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = slides.length;
+  var idx = 0;
+  var H = deck.clientHeight || window.innerHeight;
+  var ticking = false;
+  var baseTitle = document.title;
+
+  function paint() {
+    var cur = Math.max(0, Math.min(total - 1, Math.round(deck.scrollTop / H)));
+    idx = cur;
+    var dots = dotsBox.children;
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === cur);
+      if (i === cur) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    }
+    counter.innerHTML = '<b>' + (cur + 1) + '</b> / ' + total;
+    prog.style.width = ((cur + 1) / total * 100) + '%';
+    document.title = baseTitle.replace(/^\d+ \/ \d+ · /, '');
+    document.title = (cur + 1) + ' / ' + total + ' · ' + document.title;
+    document.body.classList.toggle('on-cover', cur === 0);
+    var curId = slides[cur] ? slides[cur].id : '';
+    var chaps = document.querySelectorAll('.ts-chap');
+    for (var c = 0; c < chaps.length; c++) {
+      chaps[c].classList.toggle('on', !!chaps[c].querySelector('.ts-item[data-go="#' + curId + '"]'));
+    }
+    var tsItems = document.querySelectorAll('.ts-item');
+    for (var m = 0; m < tsItems.length; m++) {
+      tsItems[m].classList.toggle('active', tsItems[m].getAttribute('data-go') === '#' + curId);
+    }
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        H = deck.clientHeight || window.innerHeight;
+        paint();
+        ticking = false;
+      });
+    }
+  }
+
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    try { deck.scrollTo({ top: i * H, behavior: reduced ? 'auto' : 'smooth' }); } catch (__e) { try { deck.scrollTop = i * H; } catch (_) {} }
+  }
+
+  for (var i = 0; i < total; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', '第 ' + (n + 1) + ' 页');
+      b.addEventListener('click', function () { go(n); });
+      dotsBox.appendChild(b);
+    })(i);
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', function () { go(idx - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { go(idx + 1); });
+
+  var tiles = document.querySelectorAll('[data-go]');
+  for (var t = 0; t < tiles.length; t++) {
+    (function (el) {
+      el.addEventListener('click', function () {
+        var target = document.querySelector(el.getAttribute('data-go'));
+        if (target) go(slides.indexOf(target));
+      });
+    })(tiles[t]);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(idx + 1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+  });
+
+  deck.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  paint();
+})();
+</script>
+<script>
+/* __TOC_SMOOTH_SCROLL__ 跨浏览器页内锚点滚动（兼容 QQ 浏览器 file:// 下原生 hash 跳转失效） */
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+
+
+</body>
+</html>

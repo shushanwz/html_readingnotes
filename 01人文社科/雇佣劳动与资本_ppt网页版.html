@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  读书笔记 · PPT 翻页阅读页（0504-reading-notes-suite）
+  ------------------------------------------------------------
+  书名：《雇佣劳动与资本》
+  作者：卡尔·马克思（Karl Marx，1818–1883）
+  阅读场景：自我提升（用户未指定，按默认处理）
+  主类：01 人文社科 · 政治经济学 / 思想史
+  书型：T5 论战/立论（跟资产阶级政治经济学辩论：资本不是物，是生产关系）
+  处方：T5 论战 · 01 人文社科 · 短 · 轴A 深度阶梯 + 轴B 视角矩阵 + 轴E 反读页（T5 必开）
+  深化页：轴A 在 P12–P14（劳动力/劳动五层 / L3 机理 / L4–L5 边界本质），轴B 在 P15，轴E 反读在 P16
+  分页预算：封面 1 + 目录总览 1 + 正文 17 + 结语 1 = 20 页，每页 150–320 字
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《雇佣劳动与资本》· PPT 阅读笔记</title>
+<meta name="description" content="马克思《雇佣劳动与资本》PPT 翻页版读书笔记：劳动力与劳动之别、资本作为关系、剩余价值与劳资对立，含反读页。">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* 主色：01 人文社科（酒红 + 赭石，书卷气） */
+  --main:#8a3a3a; --accent:#a9762a;
+  --burgundy:#8a3a3a; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.9;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{ /* 纸纤维噪点 */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+/* ============ 无 JS 降级：页面退化为普通纵向文档 ============ */
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+.js-only{display:none;}
+html.js .js-only{display:block;}
+
+/* ==================== 幻灯容器 ==================== */
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(40px,5.4vh,64px) clamp(22px,5vw,72px) clamp(70px,9vh,96px);
+  overflow:hidden;isolation:isolate;
+  border-bottom:1px solid var(--rule);
+}
+/* 正文区：默认一屏放下；万一内容略高，此区可独立细滚，绝不裁切文字 */
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:thin;}
+.s-body > *:last-child{margin-bottom:.5rem;}
+
+/* ==================== 页头（kicker + 标题） ==================== */
+.s-head{flex:0 0 auto;margin-bottom:clamp(14px,2.4vh,26px);}
+.kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 .55rem;
+  font-family:var(--serif-en);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:34px;height:1px;background:var(--main);opacity:.6;}
+.kicker b{color:var(--main);font-weight:600;letter-spacing:.12em;text-transform:none;}
+.s-head h2{margin:0;font-size:clamp(1.5rem,3.2vw + 1.1vh,2.4rem);font-weight:600;line-height:1.3;letter-spacing:.03em;color:var(--ink);}
+.s-head h2 em{font-style:normal;color:var(--accent);}
+.s-sub{margin:.5rem 0 0;color:var(--ink-soft);font-size:clamp(.82rem,1vw + .9vh,.95rem);}
+
+/* ==================== 封面页 ==================== */
+.slide.cover{padding:0;border-bottom:none;}
+/* 封面主视觉：暗室长明灯（纯 CSS 绘制）—— 呼应书中「身为灯台，心为灯炷」 */
+.s-art{position:absolute;inset:0;background-color:#1b1209;
+  background-image:
+    radial-gradient(8% 11% at 50% 44%, rgba(255,245,216,.95), rgba(255,205,124,.50) 58%, transparent 76%),
+    radial-gradient(30% 38% at 50% 47%, rgba(255,186,92,.48), rgba(255,150,50,.13) 46%, transparent 72%),
+    radial-gradient(75% 62% at 50% 60%, rgba(178,108,40,.20), transparent 72%),
+    repeating-linear-gradient(90deg,rgba(255,236,200,.032) 0 3px,rgba(0,0,0,.20) 3px 9px,rgba(255,236,200,.018) 9px 16px,rgba(0,0,0,.26) 16px 20px),
+    repeating-linear-gradient(180deg,rgba(255,220,160,.042) 0 2px,rgba(0,0,0,.16) 2px 7px),
+    linear-gradient(180deg,#2b1d11 0%,#170f08 62%,#0b0705 100%);
+  filter:saturate(.92);transform:scale(1.04);z-index:-3;}
+.cover .beam{position:absolute;inset:0;z-index:-2;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 18% 8%,rgba(255,226,168,.30),transparent 62%),
+             radial-gradient(90% 70% at 82% 96%,rgba(255,206,140,.16),transparent 60%);}
+.cover .scrim{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(20,14,9,.96) 0%,rgba(24,17,11,.86) 30%,rgba(30,21,13,.60) 55%,rgba(38,27,17,.36) 76%,rgba(44,32,20,.50) 100%),
+             linear-gradient(to right,rgba(16,11,7,.72) 0%,rgba(16,11,7,.28) 55%,rgba(16,11,7,.62) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 220px rgba(0,0,0,.72);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;padding:clamp(48px,9vh,110px) clamp(22px,5vw,72px) clamp(46px,8vh,96px);color:#f6ecd9;}
+.cover .kicker{color:rgba(246,236,217,.7);justify-content:flex-start;}
+.cover .kicker::before{background:var(--accent);}
+.cover h1{font-size:clamp(1.9rem,6.2vw + 2.2vh,4.2rem);line-height:1.16;font-weight:600;margin:.6rem 0 0;letter-spacing:.05em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.cover h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.72rem,1.5vw + .6vh,1rem);letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:rgba(246,236,217,.72);margin-top:1.1rem;text-shadow:none;}
+.cover .byline{font-size:clamp(.92rem,1.8vw + 1vh,1.14rem);color:rgba(246,236,217,.9);margin:1rem 0 0;letter-spacing:.06em;}
+.cover .divider{width:82px;height:2px;margin:1.8rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(169,118,42,.15));}
+.cover .tagline{font-size:clamp(.92rem,1.8vw + 1vh,1.06rem);color:rgba(246,236,217,.84);max-width:46ch;margin:0;line-height:1.95;}
+.cover-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem;}
+.chip{font-size:.76rem;letter-spacing:.1em;padding:.34rem .82rem;border:1px solid rgba(246,236,217,.34);border-radius:999px;color:rgba(246,236,217,.88);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(169,118,42,.88);border-color:rgba(169,118,42,.95);color:#fff8ec;}
+.cover-hint{position:absolute;left:0;right:0;bottom:clamp(12px,2.6vh,22px);z-index:4;display:flex;justify-content:center;gap:.6rem;align-items:center;
+  font-family:var(--serif-en);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,236,217,.6);}
+.cover-hint i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ==================== 目录总览页 ==================== */
+.toc-intro{margin:0 0 clamp(12px,2vh,20px);color:var(--ink-soft);font-size:clamp(.84rem,1vw + .9vh,.96rem);}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.toc-tile{position:relative;text-align:left;cursor:pointer;font-family:var(--serif);
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);
+  padding:clamp(10px,1.9vh,16px) clamp(12px,1.6vw,18px) clamp(10px,1.9vh,16px) clamp(40px,4vw,52px);
+  box-shadow:var(--shadow-1);color:var(--ink);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
+.toc-tile:hover{border-color:var(--main);transform:translateY(-2px);box-shadow:var(--shadow-2);}
+.toc-tile .num{position:absolute;left:clamp(10px,1.6vw,16px);top:50%;transform:translateY(-50%);
+  font-family:var(--serif-en);font-size:clamp(.8rem,1.6vw,1.05rem);color:var(--accent);font-weight:600;}
+.toc-tile .t{font-size:clamp(.95rem,1.6vw + .8vh,1.08rem);font-weight:600;margin:0 0 .15rem;letter-spacing:.03em;}
+.toc-tile .d{font-size:clamp(.72rem,.9vw + .7vh,.8rem);color:var(--ink-soft);line-height:1.55;margin:0;}
+.toc-tile .go{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--rule);font-size:1.05rem;transition:color .18s ease,transform .18s ease;}
+.toc-tile:hover .go{color:var(--main);transform:translate(3px,-50%);}
+
+/* ==================== 通用版式 ==================== */
+.lead{font-size:clamp(1.02rem,1.6vw + 1.3vh,1.24rem);color:var(--ink);line-height:1.95;margin:0 0 1rem;max-width:64ch;}
+.lead b,.tick b,.card b,.p b{color:var(--main);font-weight:600;}
+.muted{color:var(--ink-soft);}
+.small{font-size:clamp(.76rem,.95vw + .7vh,.85rem);line-height:1.75;color:var(--ink-soft);}
+p{margin:.35rem 0;}
+a{color:var(--main);}
+
+.grid{display:grid;gap:clamp(10px,1.8vh,16px);align-items:stretch;}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+
+.card{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(12px,2.4vh,20px) clamp(13px,1.8vw,20px);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:.3rem;}
+.card h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);line-height:1.5;letter-spacing:.02em;}
+.card .c-en{font-family:var(--serif-en);font-size:clamp(.62rem,.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 .1rem;}
+.card p{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;margin:.1rem 0;}
+.card .b{font-size:clamp(.7rem,.9vw + .65vh,.8rem);color:var(--ink-soft);border-top:1px dashed var(--rule-soft);padding-top:.5rem;margin-top:.35rem;line-height:1.7;}
+.card strong{color:var(--main);}
+/* 书签色带：卡片右上角燕尾小标（用颜色类或 style 指定色） */
+.ribbon{position:absolute;top:0;right:clamp(10px,1.6vw,16px);
+  font-size:.62rem;letter-spacing:.14em;padding:.32rem .72rem .3rem;color:#fdf6ea;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);}
+.ribbon.c-main{background:var(--main);} .ribbon.c-acc{background:var(--accent);}
+.ribbon.c-teal{background:var(--teal);} .ribbon.c-indigo{background:var(--indigo);}
+.ribbon.c-plum{background:var(--plum);} .ribbon.c-moss{background:var(--moss);}
+
+/* 双栏对照（系统 1 / 系统 2、论点 vs 反方 等） */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(12px,2vh,18px);}
+.dcol{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.6vh,20px);box-shadow:var(--shadow-1);}
+.dcol .dh{display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem;}
+.dcol .dh .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+.dcol h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);}
+.dcol ul{margin:.2rem 0 0;padding:0;list-style:none;}
+.dcol li{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;padding:.24rem 0 .24rem 1.2rem;position:relative;color:var(--ink-soft);}
+.dcol li::before{content:"·";position:absolute;left:.2rem;color:var(--accent);font-weight:700;}
+.dcol li b{color:var(--ink);}
+
+/* 表格（宽表请用 .twrap 包裹，窄屏内可左右滑动） */
+.twrap{position:relative;overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);scrollbar-width:thin;}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:clamp(.76rem,.95vw + .7vh,.86rem);}
+.tbl th{background:color-mix(in srgb,var(--main) 9%,var(--paper-2));color:var(--ink);font-weight:600;text-align:left;
+  padding:clamp(.5rem,.8vh,.68rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule);white-space:nowrap;letter-spacing:.04em;}
+.tbl td{padding:clamp(.48rem,.75vh,.62rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-soft);line-height:1.65;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td b,.tbl td strong{color:var(--ink);}
+.tbl tr:nth-child(even) td{background:rgba(138,58,58,.02);}
+.table-hint{display:none;}
+@media (max-width:600px){.table-hint{display:block;text-align:right;font-size:.68rem;color:var(--ink-faint);letter-spacing:.08em;margin:.3rem 0 0;}}
+
+/* 金句整页 */
+.quote-slide{justify-content:center;text-align:center;padding:clamp(40px,8vh,80px) clamp(24px,8vw,120px);}
+.q-mark{font-family:var(--serif-en);font-size:clamp(2rem,6vw,4rem);color:var(--accent);line-height:.5;margin:0 0 1.2rem;display:block;}
+.quote-slide blockquote{margin:0;font-size:clamp(1.25rem,2.6vw + 2.2vh,2rem);line-height:1.9;letter-spacing:.04em;color:var(--ink);max-width:30ch;margin-inline:auto;text-wrap:balance;}
+.quote-slide blockquote::before{content:"“";}
+.quote-slide blockquote::after{content:"”";}
+.quote-src{margin-top:2rem;color:var(--ink-faint);font-size:clamp(.74rem,1vw + .7vh,.86rem);letter-spacing:.18em;}
+.quote-src::before{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:.9rem auto;}
+
+/* 流程/脉络：横向步骤链 */
+.flow{display:grid;gap:clamp(8px,1.4vh,12px);}
+.flow-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+.flow-5{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));}
+.fl-step{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.7vh,14px) clamp(10px,1.4vw,14px);box-shadow:var(--shadow-1);}
+.fl-step .n{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--accent);letter-spacing:.18em;display:block;margin-bottom:.15rem;}
+.fl-step h5{margin:0 0 .2rem;font-size:clamp(.88rem,1.4vw + .7vh,1rem);letter-spacing:.02em;}
+.fl-step p{margin:0;font-size:clamp(.72rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 「作者主张 / 我的理解」区分块 */
+.mine{background:color-mix(in srgb,var(--indigo) 8%,var(--paper-2));border:1px solid color-mix(in srgb,var(--indigo) 32%,var(--rule));border-left:3px solid var(--indigo);}
+.mine .m-h{display:flex;align-items:center;gap:.5rem;font-size:.76rem;letter-spacing:.14em;color:var(--indigo);margin:0 0 .3rem;}
+.mine .m-h::before{content:"◎";}
+.mine p{font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;color:var(--ink-soft);}
+.mine p b{color:var(--indigo);}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:.4rem 0;color:var(--ink-soft);font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;}
+.note b{color:var(--accent);}
+
+/* 行动清单 */
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.ticks li{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px) clamp(10px,1.9vh,15px) clamp(40px,4vw,46px);box-shadow:var(--shadow-1);}
+.ticks .i{position:absolute;left:clamp(9px,1.4vw,13px);top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;font-family:var(--serif-en);}
+.ticks .t{font-size:clamp(.92rem,1.5vw + .8vh,1.05rem);font-weight:600;margin:0 0 .1rem;color:var(--ink);}
+.ticks .t b{color:var(--main);}
+.ticks .d{font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;margin:0;}
+.ticks .d::before{content:"→ 做法：";color:var(--main);}
+
+/* 人群 / 标签分布 */
+.who{display:grid;gap:clamp(8px,1.4vh,12px);grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));}
+.who .w{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px);box-shadow:var(--shadow-1);}
+.who .w .emoji{font-size:1.1rem;margin-right:.4rem;}
+.who .w .nm{font-weight:600;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.who .w p{margin:.15rem 0 0;font-size:clamp(.73rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 结语页 */
+.end{justify-content:center;text-align:center;}
+.end .big{font-size:clamp(1.5rem,3.4vw + 2.4vh,2.6rem);font-weight:600;margin:1rem 0 0;}
+.end p{color:var(--ink-soft);max-width:44ch;margin:1rem auto 0;font-size:clamp(.9rem,1.2vw + 1vh,1.05rem);}
+.end-ribbon{display:inline-block;color:#fff;font-size:.74rem;letter-spacing:.3em;padding:.5rem 1.2rem .46rem;background:var(--main);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);}
+
+/* ==================== 左侧 sticky 目录 ==================== */
+:root{--tocw:min(212px,20vw);}
+.toc-side{position:fixed;left:clamp(8px,1.2vw,16px);top:50%;transform:translateY(-50%);z-index:60;
+  width:var(--tocw);max-height:min(66vh,560px);overflow-y:auto;scrollbar-width:thin;
+  background:rgba(251,246,236,.88);border:1px solid var(--rule-soft);border-radius:8px;
+  padding:12px 8px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);
+  font-size:clamp(.74rem,.85vw,.84rem);transition:opacity .28s ease,transform .28s ease;}
+body.on-cover .toc-side{opacity:0;transform:translate(calc(-1 * var(--tocw) / 4 - 10px),-50%);pointer-events:none;}
+.toc-side-title{margin:2px 6px 8px;font-family:var(--serif-en);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink-faint);display:flex;align-items:center;gap:.45rem;}
+.toc-side-title::before{content:"";width:16px;height:1px;background:var(--main);opacity:.55;}
+.ts-chap{margin:0 0 2px;}
+.ts-item{display:flex;align-items:baseline;gap:.45rem;text-decoration:none;color:var(--ink-soft);
+  padding:.22rem .5rem .22rem .7rem;border-left:2px solid transparent;border-radius:0 3px 3px 0;line-height:1.55;cursor:pointer;transition:all .15s ease;}
+.ts-item:hover{color:var(--main);background:rgba(138,58,58,.05);}
+.ts-item .no{font-family:var(--serif-en);font-size:.64rem;color:var(--ink-faint);letter-spacing:.05em;flex:0 0 auto;}
+.ts-item.l1{font-weight:600;}
+.ts-item.l2{padding-left:1.4rem;font-size:clamp(.68rem,.78vw,.78rem);color:var(--ink-faint);}
+.ts-chap.on > .ts-item.l1,.ts-item.active{color:var(--main);border-left-color:var(--main);background:rgba(138,58,58,.07);}
+.ts-item.active{font-weight:600;}
+/* 显示目录时正文左移避免遮挡（封面首页不位移） */
+@media (min-width:1180px){
+  html.js .slide:not(.cover){padding-left:calc(clamp(22px,5vw,72px) + var(--tocw) + 26px);}
+}
+@media (max-width:1179px){html.js .toc-side{display:none;}}
+
+/* ==================== 深化页组件（处方要求才用） ==================== */
+/* 轴A 深度阶梯 */
+.ladder{display:grid;gap:clamp(8px,1.4vh,12px);}
+.ld-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,1.6vw,16px);align-items:baseline;
+  background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.ld-no{font-family:var(--serif-en);font-size:clamp(.68rem,.85vw,.8rem);letter-spacing:.16em;color:var(--main);white-space:nowrap;padding-top:.2rem;}
+.ld-row h4{margin:0 0 .1rem;font-size:clamp(.92rem,1.4vw + .8vh,1.05rem);}
+.ld-row p{margin:0;font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;}
+.ld-row .q{display:block;color:var(--ink-faint);font-size:clamp(.68rem,.85vw + .5vh,.76rem);margin-top:.1rem;}
+/* 轴B 视角矩阵 */
+.lens{display:grid;gap:clamp(10px,1.6vh,14px);grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));}
+.ln{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.2vh,18px);box-shadow:var(--shadow-1);}
+.ln .who{font-family:var(--serif-en);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:.3rem;}
+.ln h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.ln p{margin:0;font-size:clamp(.75rem,.95vw + .68vh,.84rem);line-height:1.8;color:var(--ink-soft);}
+.ln .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:.35rem;vertical-align:0;}
+/* 轴C 纵向时间线 */
+.cline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:clamp(8px,1.4vh,12px);}
+.cl-row{background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:var(--radius);padding:clamp(9px,1.7vh,14px);box-shadow:var(--shadow-1);}
+.cl-row .y{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--main);letter-spacing:.08em;display:block;margin-bottom:.2rem;}
+.cl-row h5{margin:0 0 .15rem;font-size:clamp(.86rem,1.3vw + .7vh,.98rem);}
+.cl-row p{margin:0;font-size:clamp(.7rem,.9vw + .64vh,.8rem);color:var(--ink-soft);line-height:1.7;}
+/* 轴D 横向对照 */
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.cmp{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(10px,1.9vh,15px);box-shadow:var(--shadow-1);}
+.cmp h4{margin:0 0 .3rem;font-size:clamp(.92rem,1.4vw + .7vh,1.02rem);}
+.cmp p{margin:0;font-size:clamp(.74rem,.9vw + .66vh,.84rem);color:var(--ink-soft);line-height:1.75;}
+/* 轴E 自测 / 反读 / 概念徽标 */
+.quiz{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.quiz li{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.quiz .qno{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:.15rem;}
+.quiz p{margin:0;font-size:clamp(.78rem,1vw + .72vh,.88rem);color:var(--ink);line-height:1.8;}
+.quiz .blank{display:block;margin-top:.5rem;color:var(--ink-faint);font-size:clamp(.7rem,.9vw,.8rem);letter-spacing:.08em;}
+.rebut{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.rebut .rd{border-radius:var(--radius);padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);border:1px solid var(--rule);}
+.rebut .rd h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.rebut .rd p{margin:0;font-size:clamp(.74rem,.92vw + .66vh,.84rem);line-height:1.78;color:var(--ink-soft);}
+.rebut .rd.vs{background:color-mix(in srgb,var(--plum) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--plum) 30%,var(--rule));}
+.rebut .rd.back{background:color-mix(in srgb,var(--teal) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--teal) 30%,var(--rule));}
+.mk{display:inline-block;font-size:.62rem;letter-spacing:.08em;padding:.12rem .55rem;border-radius:999px;margin-right:.4rem;vertical-align:.12rem;}
+.mk.drv{background:var(--teal);color:#f2fbf8;}
+.mk.rej{background:var(--plum);color:#faf2f6;}
+.mk.rel{background:var(--accent);color:#fdf6ea;}
+
+/* ==================== 全局悬浮装饰 ==================== */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:80;}
+#brand{position:fixed;top:clamp(12px,2vh,20px);left:clamp(14px,2.4vw,26px);z-index:70;display:flex;align-items:center;gap:.55rem;
+  font-size:.78rem;letter-spacing:.16em;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--rule);
+  padding:.4rem .9rem;border-radius:999px;box-shadow:var(--shadow-1);max-width:min(46vw,420px);}
+#brand i{width:7px;height:7px;border-radius:50%;background:var(--main);flex:0 0 auto;}
+#brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#dots{position:fixed;right:clamp(10px,1.6vw,18px);top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:9px;padding:10px 6px;background:rgba(251,246,236,.82);border:1px solid var(--rule-soft);border-radius:999px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);}
+#dots button{width:8px;height:8px;border-radius:999px;border:1px solid var(--rule);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;position:relative;}
+#dots button:hover{background:var(--rule);}
+#dots button.active{background:var(--main);border-color:var(--main);height:20px;}
+#navbtns{position:fixed;right:clamp(10px,1.6vw,18px);bottom:clamp(12px,2.4vh,22px);z-index:70;display:flex;align-items:center;gap:.4rem;}
+#navbtns button{width:clamp(34px,4.4vh,42px);height:clamp(34px,4.4vh,42px);border-radius:50%;border:1px solid var(--rule);
+  background:var(--paper-2);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow-1);line-height:1;transition:all .18s ease;font-family:var(--serif);}
+#navbtns button:hover{background:var(--main);color:#fdf6ea;border-color:var(--main);}
+#counter{position:fixed;right:clamp(14px,2.6vw,30px);bottom:clamp(58px,8vh,72px);z-index:70;text-align:right;
+  font-family:var(--serif-en);font-size:clamp(.78rem,1.4vw,.95rem);letter-spacing:.18em;color:var(--ink-soft);background:rgba(251,246,236,.85);border:1px solid var(--rule-soft);border-radius:999px;padding:.35rem .95rem;box-shadow:var(--shadow-1);}
+#counter b{color:var(--main);font-weight:600;}
+#hint{position:fixed;left:clamp(14px,2.4vw,26px);bottom:clamp(12px,2.4vh,22px);z-index:70;font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);}
+#hint kbd{font-family:var(--serif-en);border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 .32rem;background:var(--paper-2);font-size:.66rem;}
+@media (max-width:720px){
+  #dots{display:none;}
+  #brand{display:none;}
+  #hint{display:none;}
+}
+
+/* 横屏矮屏：收紧纵向留白，保证内容一屏 */
+@media (max-height:560px){
+  .slide{padding-top:clamp(26px,4vh,44px);padding-bottom:clamp(52px,10vh,72px);}
+  .s-head{margin-bottom:10px;}
+  #counter{bottom:46px;}
+}
+
+/* 尊重减弱动效 */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;animation:none!important;transition:none!important;}
+}
+
+/* ==================== 打印 / 导出 PDF ==================== */
+@media print{
+  @page{margin:15mm;}
+  body{background:#fff!important;}
+  body::after{display:none!important;}
+  html.js body{height:auto;overflow:visible;}
+  html.js #deck{height:auto;overflow:visible;scroll-snap-type:none;}
+  html.js .slide{height:auto;min-height:0;}
+  .slide{break-after:page;border-bottom:none;padding:0 0 4mm;overflow:visible;}
+  .s-body{overflow:visible;justify-content:flex-start;}
+  .js-only{display:none!important;}
+  .cover{padding:0 0 6mm;}
+  .s-art,.cover .beam,.cover .scrim,.cover .vig,.cover-hint{display:none!important;}
+  .cover-inner{color:var(--ink);padding:0;margin:0;}
+  .cover .kicker,.cover-inner .kicker,.cover h1 small,.cover .byline,.cover .tagline,.cover .chip{color:var(--ink-soft);border-color:var(--rule);}
+  .cover h1{color:var(--ink);font-size:24pt;text-shadow:none;}
+  .cover .chip{background:transparent;}
+  .cover .chip.ink{background:var(--main);color:#fff;}
+  #progress,#dots,#tocSide,#navbtns,#counter,#brand,#hint{display:none!important;}
+  .card,.dcol,.fl-step,.ticks li,.who .w,.toc-tile,.ld-row,.ln,.cl-row,.cmp,.quiz li,.rebut .rd{box-shadow:none;break-inside:avoid;}
+  .s-head,.h2,h2,h3,h4,h5{break-after:avoid;}
+  table.tbl{min-width:0;font-size:9.5pt;}
+  .tbl th,.tbl td{padding:2mm 2.5mm;}
+  .twrap{overflow:visible;border:none;background:none;box-shadow:none;}
+  .grid,.duo,.flow,.ticks,.who,.ladder,.lens,.cline,.compare,.quiz,.rebut{display:block;}
+  .grid>*,.duo>*,.flow>*,.ticks>li,.who>*,.cols-2>*,.cols-3>*,.cols-4>*,.ld-row,.ln,.cl-row,.cmp,.quiz>li,.rebut .rd{margin:0 0 2.5mm;}
+  .quote-slide{text-align:left;padding:4mm 0;}
+  .quote-slide blockquote{max-width:none;font-size:14pt;}
+  .quote-src{text-align:left;}
+  .quote-src::before{margin:.8rem 0;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#666;word-break:break-all;}
+}
+</style>
+</head>
+<body class="on-cover">
+<script>document.documentElement.classList.add('js')</script>
+<div id="deck">
+
+  <!-- ========== P1 · 封面 ========== -->
+  <section class="slide cover" id="s-cover" aria-label="封面">
+    <div class="s-art"></div><div class="beam"></div><div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker">政治经济学 · 思想史 · READING NOTES</p>
+      <h1>雇佣劳动与资本
+        <small>MARX · LOHNARBEIT UND KAPITAL</small>
+      </h1>
+      <p class="byline">卡尔·马克思（Karl Marx，1818–1883） · 德国哲学家、政治经济学家</p>
+      <div class="divider"></div>
+      <p class="tagline">资本不是一堆钱或机器，而是一段历史性的社会关系——五节演讲，把利润从哪来讲透。</p>
+      <div class="cover-chips">
+        <span class="chip ink">劳动力</span><span class="chip">剩余价值</span>
+        <span class="chip">资本是关系</span><span class="chip">1847 / 布鲁塞尔</span>
+      </div>
+    </div>
+    <div class="cover-hint"><i></i>滚动继续 · Scroll &nbsp;|&nbsp; 或按 ↓</div>
+  </section>
+
+  <!-- ========== P2 · 目录总览 ========== -->
+  <section class="slide" id="s-toc" aria-labelledby="htoc">
+    <div class="s-head">
+      <p class="kicker"><b>CONTENTS</b>&nbsp;目录总览</p>
+      <h2 id="htoc">这份笔记讲什么 <em>· 一键直达</em></h2>
+    </div>
+    <div class="s-body">
+      <p class="toc-intro">共 20 页。前 4 页是书本身（版本、主张、框架、概念），P6 起按五节展开，P12 起按阅读处方逐层读深——论战型书必开反读页（P16）。点任一项可直接跳转。</p>
+      <div class="toc-grid">
+        <button class="toc-tile" data-go="#s-01"><span class="num">01</span><p class="t">书籍信息</p><p class="d">版本、结构与问题意识</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-02"><span class="num">02</span><p class="t">一句话总览</p><p class="d">全书在争哪一句话</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-03"><span class="num">03</span><p class="t">核心框架</p><p class="d">四环节推出利润</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-04"><span class="num">04</span><p class="t">关键概念 ①②</p><p class="d">劳动力 · 劳动之别</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-05"><span class="num">05</span><p class="t">关键概念 ③④</p><p class="d">工资 · 资本是关系</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-06"><span class="num">06</span><p class="t">关键概念 ⑤⑥⑦</p><p class="d">剩余价值 · 积累 · 对立</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-07"><span class="num">07</span><p class="t">第一节 · 工资</p><p class="d">它买的到底是什么</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-08"><span class="num">08</span><p class="t">第二、三节</p><p class="d">价格与工资的决定</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-09"><span class="num">09</span><p class="t">第四、五节</p><p class="d">资本增殖与利益对立</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-10"><span class="num">10</span><p class="t">论证脉络与金句</p><p class="d">五步楼梯 · 四条摘录</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-11"><span class="num">11</span><p class="t">恩格斯的修正</p><p class="d">一字之改：劳动→劳动力</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-12"><span class="num">12</span><p class="t">轴A · 深度阶梯</p><p class="d">五层打穿「工资买劳动力」（3 页）</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-15"><span class="num">13</span><p class="t">轴B · 视角矩阵</p><p class="d">作者 / 工人 / 批评者 / 今天</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-16"><span class="num">14</span><p class="t">轴E · 反读页</p><p class="d">如果站在对面，怎么反驳</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-17"><span class="num">15</span><p class="t">现实启发</p><p class="d">四件今天就能做的事</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-18"><span class="num">16</span><p class="t">适合谁读</p><p class="d">门槛、读法、不适合谁</p><span class="go">›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P3 · 书籍信息 ========== -->
+  <section class="slide" id="s-01" aria-labelledby="h01">
+    <div class="s-head">
+      <p class="kicker"><b>01</b>&nbsp;书籍信息</p>
+      <h2 id="h01">一篇没写完的演讲，为何成入口</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-main">著者</span><h4>卡尔·马克思</h4><p>Karl Marx（1818–1883）。1847 年 12 月在布鲁塞尔德意志工人协会作系列演讲，本书即基于此；1849 年以社论连载于《新莱茵报》，未载完。</p></div>
+        <div class="card"><span class="ribbon c-acc">译本</span><h4>中央编译局 译</h4><p>人民出版社通行本，收入「马列主义经典作家文库」（2019，ISBN 9787010185712，86 页）。另附恩格斯导言与马克思手稿《工资》。</p></div>
+        <div class="card"><span class="ribbon c-teal">位置</span><h4>1847 · 过渡期</h4><p>介于《哲学的贫困》与《资本论》之间。术语尚未完全成熟，但核心区分已经锋利——读的是框架，不是终版。</p></div>
+        <div class="card"><span class="ribbon c-indigo">结构</span><h4>导言 + 五节 + 附录</h4><p>恩格斯导言 / 工资是什么 / 商品价格 / 工资的决定 / 资本的性质与增殖 / 劳资关系；附录《工资》及补充。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>问题意识：</b>回应古典政治经济学把资本当物的自然属性；反驳「工资＝劳动价值」这个看似公平的前提；与拉萨尔式「工资铁律」划界。靶子不是某个资本家，而是把剥削包装成自由等价交换的那套叙述。</div>
+      <div class="mine" style="margin-top:.7rem"><p class="m-h">我的理解</p><p>全书最有力的动作不是控诉，而是换一个词：把「出卖劳动」改成「出卖劳动力」。词一换，利润的来源就从道德问题变成逻辑问题。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P4 · 一句话总览 ========== -->
+  <section class="slide quote-slide" id="s-02" aria-label="一句话总览">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>工资买的不是劳动，而是劳动力——这个区分一立起来，利润的来源、资本的历史性、劳资利益的对立，就都能从交换本身推出来。</blockquote>
+    <p class="quote-src">一句话总览 · 我的提炼（非原文）</p>
+  </section>
+
+  <!-- ========== P5 · 核心框架 ========== -->
+  <section class="slide" id="s-03" aria-labelledby="h03">
+    <div class="s-head">
+      <p class="kicker"><b>03</b>&nbsp;核心框架 · 对照</p>
+      <h2 id="h03">两种读法 <em>vs</em> 一个区分</h2>
+    </div>
+    <div class="s-body">
+      <div class="duo">
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--main)"></span><h4>常识读法 · 等价交换</h4></div>
+          <ul>
+            <li><b>前提：</b>工人卖「劳动」，资本家付工资</li>
+            <li><b>推理：</b>钱货两清，交易公平</li>
+            <li><b>难题：</b>利润从哪里来？只能归于风险、节俭或经营才能</li>
+            <li><b>结果：</b>把剥削说成个人能力差异</li>
+          </ul></div>
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--teal)"></span><h4>马克思读法 · 劳动力商品</h4></div>
+          <ul>
+            <li><b>前提：</b>工人卖「劳动力」，工资是其价值</li>
+            <li><b>推理：</b>劳动力的使用能创造大于自身的价值</li>
+            <li><b>结论：</b>差额即剩余，被资本占有</li>
+            <li><b>结果：</b>等价交换内部就产出不等价</li>
+          </ul></div>
+      </div>
+      <div class="mine" style="margin-top:.8rem"><p class="m-h">我的理解</p><p>两种读法的分歧不在道德立场，而在<b>一个词的定义</b>。这就是本书为什么薄而有力：它把整座大厦的压力，压在「劳动 / 劳动力」这一个楔子上。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P6 · 关键概念 1/3 ========== -->
+  <section class="slide" id="s-04" aria-labelledby="h04">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;关键概念（第 1 页 / 共 3 页）</p>
+      <h2 id="h04">劳动力与劳动：全书的地基</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">概念 ①</span><h4>劳动力 Labour Power</h4>
+          <p><strong>主张：</strong>工人出卖的是劳动能力；其价值由再生产它所需的生活资料决定。</p>
+          <p><strong>依据 / 例：</strong>恩格斯导言说明：1891 年版把原文「出卖劳动」改作「出卖劳动力」，以与马克思后期观点一致。</p>
+          <p class="b"><strong>边界：</strong>此处为纲要式表述，完整范畴见《资本论》第一卷。</p></div>
+        <div class="card"><span class="ribbon c-acc">概念 ②</span><h4>劳动 Labour</h4>
+          <p><strong>主张：</strong>劳动是劳动力的使用过程，是价值形成的活动本身，不是可买卖的商品。</p>
+          <p><strong>依据 / 例：</strong>若工资真买了全部劳动，资本家就得不到剩余，等价交换下利润无从产生。</p>
+          <p class="b"><strong>边界：</strong>日常语言说「出卖劳动」无妨，要改的是把它当经济学命题时。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P7 · 关键概念 2/3 ========== -->
+  <section class="slide" id="s-05" aria-labelledby="h05">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;关键概念（第 2 页 / 共 3 页）</p>
+      <h2 id="h05">工资与资本：价格与关系</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">概念 ③</span><h4>工资 Wage</h4>
+          <p><strong>主张：</strong>工资不是「劳动的价值」，而是劳动力价值的转化形式。</p>
+          <p><strong>依据 / 例：</strong>同一岗位在不同城市工资不同，主要因再生产劳动力成本与供求不同。</p>
+          <p class="b"><strong>边界：</strong>这是抽象趋势，不等于每个具体工资都能被单一公式解释。</p></div>
+        <div class="card"><span class="ribbon c-acc">概念 ④</span><h4>资本 Capital</h4>
+          <p><strong>主张：</strong>资本是生产关系，不是物；机器只有在一定关系中才成为资本。</p>
+          <p><strong>依据 / 例：</strong>「纺纱机是纺棉花的机器，只有在一定的关系下，它才成为资本。」</p>
+          <p class="b"><strong>边界：</strong>作者反驳的是「物性永恒化」，不是说机器本身邪恶。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P8 · 关键概念 3/3 ========== -->
+  <section class="slide" id="s-06" aria-labelledby="h06">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;关键概念（第 3 页 / 共 3 页）</p>
+      <h2 id="h06">剩余、积累与利益对立</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-main">概念 ⑤</span><h4>剩余价值</h4><p>劳动力创造的价值超过其自身价值的部分，被资本占有。本书尚未用成熟术语，但机制已经指明。</p></div>
+        <div class="card"><span class="ribbon c-acc">概念 ⑥</span><h4>资本积累</h4><p>增殖反过来扩大生产，压低工资、加剧工人间竞争，形成循环。附录《工资》有详列。</p></div>
+        <div class="card"><span class="ribbon c-teal">概念 ⑦</span><h4>利益对立</h4><p>工资与利润反向变动——对立是结构性的，不是脾气问题，也不是某个企业主特别刻薄。</p></div>
+      </div>
+      <p class="bridge" style="margin-top:.8rem">七个概念串起来只做一件事：把「不公平」从道德控诉变成可从交换前提推出的结论。这是全书最值得学的动作。</p>
+    </div>
+  </section>
+
+  <!-- ========== P9 · 第一、二节 ========== -->
+  <section class="slide" id="s-07" aria-labelledby="h07">
+    <div class="s-head">
+      <p class="kicker"><b>07</b>&nbsp;正文 · 第一节</p>
+      <h2 id="h07">工资是什么？它被什么决定</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">第 1 节</span><h4>先拆穿一个错觉</h4>
+          <p><strong>主张：</strong>工资表现为「劳动的价格」，实则是劳动力价格的转化形式。</p>
+          <p><strong>依据：</strong>如果工资真买下全部劳动，交换就是等价的，利润无法解释。</p>
+          <p class="b"><strong>关键：</strong>换词不是文字游戏——它决定了后面整个推导能否成立。</p></div>
+        <div class="card"><span class="ribbon c-acc">第 1 节</span><h4>工资如何波动</h4>
+          <p><strong>主张：</strong>工资随劳动力供求、生活资料价格与劳资力量对比而变。</p>
+          <p><strong>依据 / 例：</strong>产业后备军扩大时，在岗工人议价能力下降。</p>
+          <p class="b"><strong>边界：</strong>演讲给的是趋势框架，不是逐月工资预测模型。</p></div>
+      </div>
+      <div class="mine" style="margin-top:.7rem"><p class="m-h">我的理解</p><p>这一节其实是全书的地基施工：先告诉读者「你以为买的是劳动，其实买的是能力」，后面四节才谈得上展开。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P10 · 第二、三节 ========== -->
+  <section class="slide" id="s-08" aria-labelledby="h08">
+    <div class="s-head">
+      <p class="kicker"><b>08</b>&nbsp;正文 · 第二、三节</p>
+      <h2 id="h08">价格怎么定，工资又怎么定</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">第 2 节</span><h4>商品价格由生产费用决定</h4>
+          <p><strong>主张：</strong>竞争使商品价格趋向其生产费用，而非由个别卖家的意愿决定。</p>
+          <p><strong>依据 / 例：</strong>同行竞争压低利润，价格围绕成本线摆动。</p>
+          <p class="b"><strong>作用：</strong>为「劳动力也有可计算的价值」这一命题提供计价基础。</p></div>
+        <div class="card"><span class="ribbon c-acc">第 3 节</span><h4>工资的决定</h4>
+          <p><strong>主张：</strong>工资是劳动力价值的表现，取决于再生产所需的生活资料。</p>
+          <p><strong>依据 / 例：</strong>不同城市同岗位工资差异，主要反映再生产成本与供求。</p>
+          <p class="b"><strong>边界：</strong>抽象层次高于具体个案，别拿它直接套某一次谈判。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P11 · 第四、五节 ========== -->
+  <section class="slide" id="s-09" aria-labelledby="h09">
+    <div class="s-head">
+      <p class="kicker"><b>09</b>&nbsp;正文 · 第四、五节</p>
+      <h2 id="h09">资本如何增殖，利益如何对立</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">第 4 节</span><h4>资本的性质与增殖</h4>
+          <p><strong>主张：</strong>资本是生产关系；增殖来自对剩余劳动的占有，不是物的自然产出。</p>
+          <p><strong>依据 / 例：</strong>同一台织机在个体作坊是劳动资料，在雇佣工场是资本。</p>
+          <p class="b"><strong>边界：</strong>反驳物性永恒化，不同于「机器有罪」。</p></div>
+        <div class="card"><span class="ribbon c-acc">第 5 节</span><h4>雇佣劳动与资本的关系</h4>
+          <p><strong>主张：</strong>在既定价值中，工资与利润此消彼长；劳资利益根本对立。</p>
+          <p><strong>依据 / 例：</strong>压低成本时工资是最直接调节项——这是竞争迫使的，不是个人刻薄。</p>
+          <p class="b"><strong>边界：</strong>讲趋势与阶级层面，不等于每家企业每年都如此。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P12 · 论证脉络 ========== -->
+  <section class="slide" id="s-10" aria-labelledby="h10">
+    <div class="s-head">
+      <p class="kicker"><b>10</b>&nbsp;论证脉络 + 金句</p>
+      <h2 id="h10">五步楼梯，四条摘录</h2>
+    </div>
+    <div class="s-body">
+      <div class="flow">
+        <div class="node"><h5>换词</h5><span>第 1 节</span><p>工资买的是劳动力</p></div>
+        <div class="node"><h5>计价</h5><span>第 2 节</span><p>价格趋向生产费用</p></div>
+        <div class="node"><h5>定薪</h5><span>第 3 节</span><p>工资＝劳动力价值</p></div>
+        <div class="node"><h5>定性</h5><span>第 4 节</span><p>资本是关系，增殖靠占有</p></div>
+        <div class="node"><h5>结论</h5><span>第 5 节</span><p>工资利润反向变动</p></div>
+      </div>
+      <div class="quotes" style="margin-top:.7rem">
+        <div class="q"><p>工资是劳动力价格的特种名称。</p><cite>第一节 · 通用中译</cite></div>
+        <div class="q"><p>纺纱机只有在一定的关系下，才成为资本。</p><cite>第四节 · 通用中译</cite></div>
+      </div>
+      <p class="bridge" style="margin-top:.5rem">金句为意译或通用中译概括，非逐字逐版本核对；完整四条见普通笔记版。</p>
+    </div>
+  </section>
+
+  <!-- ========== P13 · 恩格斯的修正 ========== -->
+  <section class="slide" id="s-11" aria-labelledby="h11">
+    <div class="s-head">
+      <p class="kicker"><b>11</b>&nbsp;交叉阅读</p>
+      <h2 id="h11">一字之改：从「劳动」到「劳动力」</h2>
+    </div>
+    <div class="s-body">
+      <div class="duo">
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--main)"></span><h4>1849 原文</h4></div>
+          <ul>
+            <li>工人「出卖劳动」——当时的通俗说法</li>
+            <li>与「工资＝劳动价值」的日常观念一致</li>
+            <li>但与马克思后来成熟的价值理论存在张力</li>
+          </ul></div>
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--teal)"></span><h4>1891 恩格斯校订</h4></div>
+          <ul>
+            <li>改作「出卖劳动力」，与后期观点一致</li>
+            <li>在导言中说明改动理由，公开留下痕迹</li>
+            <li>今天通行本据此，本页亦据此</li>
+          </ul></div>
+      </div>
+      <div class="mine" style="margin-top:.8rem"><p class="m-h">我的理解</p><p>这次修正本身比许多注释都重要：它提醒我们，读经典时要问「我手里是哪个本子」。有学者认为改动也掩盖了思想演变过程——这一点学界有争议，两说并陈，不裁唯一答案。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P14 · 轴A 阶梯总览 ========== -->
+  <section class="slide" id="s-12" aria-labelledby="h12">
+    <div class="s-head">
+      <p class="kicker"><b>12</b>&nbsp;轴A · 深度阶梯 · L1–L5 总览（第 1 页/共 3 页）</p>
+      <h2 id="h12">打穿一个命题：工资买的是劳动力</h2>
+    </div>
+    <div class="s-body">
+      <div class="ladder">
+        <div class="rung"><span class="lv">L1</span><div><h4>字面层</h4><p>工人出卖劳动，工资是劳动的报酬。</p></div></div>
+        <div class="rung"><span class="lv">L2</span><div><h4>结构层</h4><p>工资买的是劳动力，劳动是其使用过程。</p></div></div>
+        <div class="rung"><span class="lv">L3</span><div><h4>机理层</h4><p>劳动力的使用能创造大于自身价值的价值（下一页展开）。</p></div></div>
+        <div class="rung"><span class="lv">L4</span><div><h4>边界层</h4><p>19 世纪工厂制样本；范畴在《资本论》才成熟。</p></div></div>
+        <div class="rung"><span class="lv">L5</span><div><h4>本质层</h4><p>资本不是物，是能把剩余劳动占为己有的社会关系。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P15 · 轴A L3 ========== -->
+  <section class="slide" id="s-13" aria-labelledby="h13">
+    <div class="s-head">
+      <p class="kicker"><b>13</b>&nbsp;轴A · 深度阶梯 · L3 机理层（第 2 页/共 3 页）</p>
+      <h2 id="h13">机理层：等价交换如何产出不等价</h2>
+    </div>
+    <div class="s-body">
+      <div class="steps">
+        <div class="st"><span class="no">1</span><div><h4>劳动力成为商品</h4><p>工人出卖能力，工资对应它的价值——交换在表面上是等价的。</p></div></div>
+        <div class="st"><span class="no">2</span><div><h4>使用价值特殊</h4><p>劳动力一旦被使用，能创造出大于自身价值的价值。</p></div></div>
+        <div class="st"><span class="no">3</span><div><h4>差额被占有</h4><p>这部分超额价值归资本所有——利润由此而来，不是风险回报。</p></div></div>
+        <div class="st"><span class="no">4</span><div><h4>关系被再生产</h4><p>利润再转化为资本，扩大生产，再次雇工——循环持续。</p></div></div>
+      </div>
+      <div class="mine" style="margin-top:.7rem"><p class="m-h">我的理解</p><p>这套机理的关键在于<b>商品的特殊性</b>：一般商品用掉就没了，劳动力用掉反而创造更多。等价交换的形式没被破坏，不等价的结果却产生了。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P16 · 轴A L4-L5 ========== -->
+  <section class="slide" id="s-14" aria-labelledby="h14">
+    <div class="s-head">
+      <p class="kicker"><b>14</b>&nbsp;轴A · 深度阶梯 · L4–L5 边界与本质（第 3 页/共 3 页）</p>
+      <h2 id="h14">边界与本质：能推出什么，不能推出什么</h2>
+    </div>
+    <div class="s-body">
+      <div class="duo">
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--main)"></span><h4>L4 · 边界</h4></div>
+          <ul>
+            <li>写于 1847 年，经验样本是早期工厂制</li>
+            <li>范畴在《资本论》才成熟，本书为纲要</li>
+            <li>工资与利润的反向变动是趋势，非逐年定律</li>
+          </ul></div>
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--teal)"></span><h4>L5 · 本质</h4></div>
+          <ul>
+            <li>资本是历史性的生产关系，不是物的本性</li>
+            <li>利润来自劳动力使用中的超额创造</li>
+            <li>价值在方法：把道德问题还原为交换结构</li>
+          </ul></div>
+      </div>
+      <p class="bridge" style="margin-top:.8rem">读到这一层，就不会把「资本是关系」误读成情绪化口号——它是从交换前提里推出来的结构性判断，有自己的适用边界。</p>
+    </div>
+  </section>
+
+  <!-- ========== P17 · 轴B 视角矩阵 ========== -->
+  <section class="slide" id="s-15" aria-labelledby="h15">
+    <div class="s-head">
+      <p class="kicker"><b>15</b>&nbsp;轴B · 视角矩阵</p>
+      <h2 id="h15">四种视角看同一本书</h2>
+    </div>
+    <div class="s-body">
+      <div class="lens">
+        <div class="ln"><span class="who">作者 · 马克思</span><p>给工人一场能听懂的演讲：不用术语堆砌，靠一个词的区别讲清利润从哪来。</p></div>
+        <div class="ln"><span class="who">当时的工人</span><p>1847 年布鲁塞尔德意志工人协会的听众：第一次听到「你卖的不是劳动」这类系统解释。</p></div>
+        <div class="ln"><span class="who">批评者</span><p>劳动价值论面对边际效用与复杂定价解释力有限；附录的简化也可能忽略技能与议价差异。</p></div>
+        <div class="ln"><span class="who">今天的我们</span><p>平台用工、自动化与金融资本已超出 19 世纪样本；方法要重估，但「追问关系而非物性」仍有锋利之处。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P18 · 轴E 反读页 ========== -->
+  <section class="slide" id="s-16" aria-labelledby="h16">
+    <div class="s-head">
+      <p class="kicker"><b>16</b>&nbsp;轴E · 校验与反读（T5 必开）</p>
+      <h2 id="h16">如果站在对面，怎么反驳这本书</h2>
+    </div>
+    <div class="s-body">
+      <div class="rebut">
+        <div class="rb"><span class="no">反读 1</span><p><b>「劳动力」概念未必必要：</b>有学者认为，1847 演讲里的「劳动」原意并非疏漏；恩格斯的改动虽使体系自洽，却掩盖了思想演变。此处学界有争议。</p></div>
+        <div class="rb"><span class="no">反读 2</span><p><b>价值理论解释力有限：</b>面对边际效用、稀缺性与复杂定价，单靠生产费用难以解释价格；利润也未必都能归到剩余劳动。</p></div>
+        <div class="rb"><span class="no">反读 3</span><p><b>样本与制度已变：</b>19 世纪工厂制的观察不能直接搬到平台用工与自动化生产；工人也并非毫无能动性，附录本身就在谈联合会。</p></div>
+        <div class="rb"><span class="no">反读 4</span><p><b>趋势不等于定律：</b>工资与利润不总是反向变动；生产率提高时二者可以同涨，这是马克思简化模型未覆盖的情形。</p></div>
+      </div>
+      <p class="bridge" style="margin-top:.7rem"><b>反读不是否定：</b>把最强的反驳摆出来，才算读懂一本论战书。上面四条都对应真实争议，此处两说并陈，不替读者裁决。</p>
+    </div>
+  </section>
+
+  <!-- ========== P19 · 现实启发 ========== -->
+  <section class="slide" id="s-17" aria-labelledby="h17">
+    <div class="s-head">
+      <p class="kicker"><b>17</b>&nbsp;现实启发</p>
+      <h2 id="h17">四件今天就能做的事</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-main">看合同</span><h4>分清能力与成果</h4><p>雇佣关系买的是时间与能力使用，不是某次成果的全部价值。谈薪酬前先厘清这一点。</p></div>
+        <div class="card"><span class="ribbon c-acc">算成本</span><h4>算一次再生产费用</h4><p>把生活、学习、休息成本算清，才能判断一份工作是否让你可持续地付出。</p></div>
+        <div class="card"><span class="ribbon c-teal">追问</span><h4>见物先问关系</h4><p>遇到「技术就是这样」「市场就是如此」，追问背后的关系安排，别把现状当物的本性。</p></div>
+        <div class="card"><span class="ribbon c-indigo">分开</span><h4>结构归结构</h4><p>薪资拉扯往往不是对方个人刻薄，而是位置决定的利益方向。看清结构，既不迁怒也不放弃。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P20 · 适合谁读 ========== -->
+  <section class="slide" id="s-18" aria-labelledby="h18">
+    <div class="s-head">
+      <p class="kicker"><b>18</b>&nbsp;适合谁读</p>
+      <h2 id="h18">门槛、读法与边界</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-main">适合</span><h4>这些人</h4><p>政治经济学入门想读薄的一本；想弄清劳动与劳动力之别的人；对工资、利润关系感兴趣的读者。</p></div>
+        <div class="card"><span class="ribbon c-acc">门槛</span><h4>这些难点</h4><p>演讲体通俗但术语需逐字分辨；恩格斯导言信息量大，建议先读；附录《工资》较长可后置。</p></div>
+        <div class="card"><span class="ribbon c-teal">读法</span><h4>这样读</h4><p>先读导言掌握版本背景；正文五节按序读，抓住第一、四节；再进《资本论》第一卷深化。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P21 · 结语 ========== -->
+  <section class="slide end" id="s-end" aria-label="结语">
+    <p class="kicker">THE END · 收束</p>
+    <h2>把「不公平」从前提里推出来</h2>
+    <p>这本书最值得学的，不是某句结论，而是它示范了如何在不说「不公平」三个字的情况下，把不公平从交换的前提里一步步逼出来。读到资本只是一段关系时，物的神话就散了。</p>
+    <div class="end-ribbon">劳动力 → 剩余 → 资本关系 → 利益对立</div>
+    <p class="end-note">本页为读书笔记，不替代原书。金句为意译或通用中译，争议处两说并陈，版本以手中版权页为准。</p>
+  </section>
+
+  <!-- ============ 左侧 sticky 目录 ============ -->
+  
+</div><!-- /#deck -->
+</div><!-- /#deck -->
+
+<!-- ============ 左侧 sticky 目录 ============ -->
+<nav class="toc-side js-only" id="tocSide" aria-label="章节目录">
+    <p class="toc-side-title">CONTENTS · 目录</p>
+    <div class="ts-chap"><a class="ts-item l1" data-go="#s-01"><span class="no">01</span>书籍信息</a></div>
+    <div class="ts-chap"><a class="ts-item l1" data-go="#s-02"><span class="no">02</span>一句话总览</a></div>
+    <div class="ts-chap"><a class="ts-item l1" data-go="#s-03"><span class="no">03</span>核心框架</a></div>
+    <div class="ts-chap"><a class="ts-item l1" data-go="#s-04"><span class="no">04</span>关键概念 ①②</a>
+      <a class="ts-item l2" data-go="#s-05">③ 工资 · ④ 资本</a>
+      <a class="ts-item l2" data-go="#s-06">⑤⑥⑦ 剩余·积累·对立</a></div>
+    <div class="ts-chap"><a class="ts-item l1" data-go="#s-07"><span class="no">05</span>第一节 · 工资</a></div>
+    <div class="ts-chap"><a class="ts-item l1" data-go="#s-08"><span class="no">06</span>第二、三节</a></div>
+    <div class="ts-chap"><a class="ts-item l1" data-go="#s-09"><span class="no">07</span>第四、五节</a></div>
+    <div class="ts-chap"><a class="ts-item l1" data-go="#s-10"><span class="no">08</span>脉络与金句</a></div>
+    <div class="ts-chap"><a class="ts-item l1" data-go="#s-11"><span class="no">09</span>恩格斯的修正</a></div>
+    <div class="ts-chap"><a class="ts-item l1" data-go="#s-12"><span class="no">10</span>轴A · 深度阶梯</a>
+      <a class="ts-item l2" data-go="#s-13">L3 机理层</a>
+      <a class="ts-item l2" data-go="#s-14">L4–L5 边界与本质</a></div>
+    <div class="ts-chap"><a class="ts-item l1" data-go="#s-15"><span class="no">11</span>轴B · 视角矩阵</a></div>
+    <div class="ts-chap"><a class="ts-item l1" data-go="#s-16"><span class="no">12</span>轴E · 反读页</a></div>
+    <div class="ts-chap"><a class="ts-item l1" data-go="#s-17"><span class="no">13</span>现实启发</a></div>
+    <div class="ts-chap"><a class="ts-item l1" data-go="#s-18"><span class="no">14</span>适合谁读</a></div>
+    <div class="ts-chap"><a class="ts-item l1" data-go="#s-end"><span class="no">—</span>结语</a></div>
+  </nav>
+
+<!-- ============ 全局翻页控件（JS 负责填充与高亮） ============ -->
+<div id="progress" class="js-only" role="presentation"></div>
+<div id="brand" class="js-only"><i></i><span>雇佣劳动与资本 · 读书笔记</span></div>
+<nav id="dots" class="js-only" aria-label="页码导航"></nav>
+<div id="counter" class="js-only"><b>1</b> / <span>1</span></div>
+<div id="navbtns" class="js-only">
+  <button id="prevBtn" aria-label="上一页">‹</button>
+  <button id="nextBtn" aria-label="下一页">›</button>
+</div>
+<p id="hint" class="js-only">滚轮 / <kbd>↑↓</kbd> / <kbd>空格</kbd> 翻页 · <kbd>Home</kbd> 回封面</p>
+
+<script>
+(function () {
+  'use strict';
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var prog = document.getElementById('progress');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = slides.length;
+  var idx = 0;
+  var H = deck.clientHeight || window.innerHeight;
+  var ticking = false;
+  var baseTitle = document.title;
+
+  /* 页码计数 / 进度条 / 圆点高亮 */
+  function paint() {
+    var cur = Math.max(0, Math.min(total - 1, Math.round(deck.scrollTop / H)));
+    idx = cur;
+    var dots = dotsBox.children;
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === cur);
+      if (i === cur) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    }
+    counter.innerHTML = '<b>' + (cur + 1) + '</b> / ' + total;
+    prog.style.width = ((cur + 1) / total * 100) + '%';
+    document.title = baseTitle.replace(/^\d+ \/ \d+ · /, '');
+    document.title = (cur + 1) + ' / ' + total + ' · ' + document.title;
+    /* 左侧 sticky 目录：首页（封面）隐藏 + 高亮当前 slide 所在模块与条目 */
+    document.body.classList.toggle('on-cover', cur === 0);
+    var curId = slides[cur] ? slides[cur].id : '';
+    var chaps = document.querySelectorAll('.ts-chap');
+    for (var c = 0; c < chaps.length; c++) {
+      chaps[c].classList.toggle('on', !!chaps[c].querySelector('.ts-item[data-go="#' + curId + '"]'));
+    }
+    var tsItems = document.querySelectorAll('.ts-item');
+    for (var m = 0; m < tsItems.length; m++) {
+      tsItems[m].classList.toggle('active', tsItems[m].getAttribute('data-go') === '#' + curId);
+    }
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        H = deck.clientHeight || window.innerHeight;
+        paint();
+        ticking = false;
+      });
+    }
+  }
+
+  /* 跳页 */
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    try { deck.scrollTo({ top: i * H, behavior: reduced ? 'auto' : 'smooth' }); } catch (__e) { try { deck.scrollTop = i * H; } catch (_) {} }
+  }
+
+  /* 右侧圆点 */
+  for (var i = 0; i < total; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', '第 ' + (n + 1) + ' 页');
+      b.addEventListener('click', function () { go(n); });
+      dotsBox.appendChild(b);
+    })(i);
+  }
+
+  /* 上一页 / 下一页按钮 */
+  document.getElementById('prevBtn').addEventListener('click', function () { go(idx - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { go(idx + 1); });
+
+  /* 目录总览 tile：data-go → 跳页 */
+  var tiles = document.querySelectorAll('[data-go]');
+  for (var t = 0; t < tiles.length; t++) {
+    (function (el) {
+      el.addEventListener('click', function () {
+        var target = document.querySelector(el.getAttribute('data-go'));
+        if (target) go(slides.indexOf(target));
+      });
+    })(tiles[t]);
+  }
+
+  /* 键盘：方向键 / PageUp / PageDown / 空格 / Home / End */
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(idx + 1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+  });
+
+  deck.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  paint();
+})();
+</script>
+<script>
+/* __TOC_SMOOTH_SCROLL__ 跨浏览器页内锚点滚动（兼容 QQ 浏览器 file:// 下原生 hash 跳转失效） */
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+
+</body>
+</html>

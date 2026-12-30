@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<!--
+  形态：PPT 翻页版 · 处方：T7 叙事 · 02 文学小说 · 短 · 轴A + 轴B
+  轴A 主题意象×叙事手法（P9 深度阶梯）；轴B 文学视角矩阵（P10）
+  底本：曹雪芹《红楼梦》前 80 回 + 无名氏续后 40 回，人民文学出版社校注本 120 回
+  分页预算：封面 1 + 目录总览 1 + 正文 14 + 结语 1 = 17 页
+  剧透：故事梗概无剧透页在前，含剧透五阶段在 P6；标注前八十回/后四十回作者争议
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《红楼梦》读书笔记 · 曹雪芹</title>
+<meta name="description" content="曹雪芹《红楼梦》PPT 翻页版读书笔记：家族兴衰、宝黛之情与大观园众女子命运，附版本差异。">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* 02 文学小说主色：紫褐 + 靛蓝 */
+  --main:#6e4a68; --accent:#4c5478;
+  --burgundy:#6e4a68; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.9;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+.js-only{display:none;}
+html.js .js-only{display:block;}
+
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(40px,5.4vh,64px) clamp(22px,5vw,72px) clamp(70px,9vh,96px);
+  overflow:hidden;isolation:isolate;
+  border-bottom:1px solid var(--rule);
+}
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:thin;}
+.s-body > *:last-child{margin-bottom:.5rem;}
+
+.s-head{flex:0 0 auto;margin-bottom:clamp(14px,2.4vh,26px);}
+.kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 .55rem;
+  font-family:var(--serif-en);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:34px;height:1px;background:var(--main);opacity:.6;}
+.kicker b{color:var(--main);font-weight:600;letter-spacing:.12em;text-transform:none;}
+.s-head h2{margin:0;font-size:clamp(1.5rem,3.2vw + 1.1vh,2.4rem);font-weight:600;line-height:1.3;letter-spacing:.03em;color:var(--ink);}
+.s-head h2 em{font-style:normal;color:var(--accent);}
+.s-sub{margin:.5rem 0 0;color:var(--ink-soft);font-size:clamp(.82rem,1vw + .9vh,.95rem);}
+
+.slide.cover{padding:0;border-bottom:none;}
+/* 02 文学小说 · 黄昏书房书架意象（紫褐/靛蓝配色，纯 CSS 绘制） */
+.s-art{position:absolute;inset:0;background-color:#241a2e;
+  background-image:
+    repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0) 214px,rgba(38,26,52,.92) 214px,rgba(38,26,52,.92) 222px,rgba(0,0,0,.55) 222px,rgba(0,0,0,.55) 240px,rgba(0,0,0,0) 240px,rgba(0,0,0,0) 256px),
+    repeating-linear-gradient(90deg,#6e4a68 0 26px,#34284f 26px 27px,#7a6440 27px 49px,#3c4a78 49px 50px,#4a3b58 50px 74px,#6a4a52 74px 75px,#3f5540 75px 103px,#5a3a63 103px 104px,#6b5a3a 104px 130px,#34416a 130px 131px,#6e4a68 131px 159px,#4a5a6a 159px 160px,#5c3f58 160px 188px,#7a6a3a 188px 189px,#34414f 189px 214px),
+    repeating-linear-gradient(90deg, rgba(235,225,250,.10) 0 2px, rgba(0,0,0,.30) 2px 6px, rgba(255,255,255,.04) 6px 14px, rgba(0,0,0,.34) 14px 17px),
+    repeating-linear-gradient(to bottom, rgba(220,205,240,.13) 0 3px, rgba(0,0,0,0) 3px 9px, rgba(0,0,0,.22) 9px 12px, rgba(0,0,0,0) 12px 22px, rgba(220,210,240,.07) 22px 24px, rgba(0,0,0,0) 24px 34px),
+    linear-gradient(180deg,#2a1f38,#1a1426);
+  filter:saturate(.9) blur(.4px);transform:scale(1.04);z-index:-3;}
+.cover .beam{position:absolute;inset:0;z-index:-2;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 18% 8%,rgba(226,210,245,.30),transparent 62%),
+             radial-gradient(90% 70% at 82% 96%,rgba(206,196,235,.16),transparent 60%);}
+.cover .scrim{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(20,14,26,.96) 0%,rgba(24,17,32,.86) 30%,rgba(30,21,40,.60) 55%,rgba(38,27,48,.36) 76%,rgba(44,32,54,.50) 100%),
+             linear-gradient(to right,rgba(16,11,22,.72) 0%,rgba(16,11,22,.28) 55%,rgba(16,11,22,.62) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 220px rgba(0,0,0,.72);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;padding:clamp(48px,9vh,110px) clamp(22px,5vw,72px) clamp(46px,8vh,96px);color:#f6ecd9;}
+.cover .kicker{color:rgba(240,232,250,.72);justify-content:flex-start;}
+.cover .kicker::before{background:var(--accent);}
+.cover h1{font-size:clamp(1.9rem,6.2vw + 2.2vh,4.2rem);line-height:1.16;font-weight:600;margin:.6rem 0 0;letter-spacing:.05em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.cover h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.72rem,1.5vw + .6vh,1rem);letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:rgba(240,232,250,.72);margin-top:1.1rem;text-shadow:none;}
+.cover .byline{font-size:clamp(.92rem,1.8vw + 1vh,1.14rem);color:rgba(240,232,250,.9);margin:1rem 0 0;letter-spacing:.06em;}
+.cover .divider{width:82px;height:2px;margin:1.8rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(76,84,120,.15));}
+.cover .tagline{font-size:clamp(.92rem,1.8vw + 1vh,1.06rem);color:rgba(240,232,250,.84);max-width:46ch;margin:0;line-height:1.95;}
+.cover-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem;}
+.chip{font-size:.76rem;letter-spacing:.1em;padding:.34rem .82rem;border:1px solid rgba(240,232,250,.34);border-radius:999px;color:rgba(240,232,250,.88);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(76,84,120,.9);border-color:rgba(76,84,120,.95);color:#fff8ec;}
+.cover-hint{position:absolute;left:0;right:0;bottom:clamp(12px,2.6vh,22px);z-index:4;display:flex;justify-content:center;gap:.6rem;align-items:center;
+  font-family:var(--serif-en);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(240,232,250,.6);}
+.cover-hint i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+.toc-intro{margin:0 0 clamp(12px,2vh,20px);color:var(--ink-soft);font-size:clamp(.84rem,1vw + .9vh,.96rem);}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.toc-tile{position:relative;text-align:left;cursor:pointer;font-family:var(--serif);
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);
+  padding:clamp(10px,1.9vh,16px) clamp(12px,1.6vw,18px) clamp(10px,1.9vh,16px) clamp(40px,4vw,52px);
+  box-shadow:var(--shadow-1);color:var(--ink);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
+.toc-tile:hover{border-color:var(--main);transform:translateY(-2px);box-shadow:var(--shadow-2);}
+.toc-tile .num{position:absolute;left:clamp(10px,1.6vw,16px);top:50%;transform:translateY(-50%);
+  font-family:var(--serif-en);font-size:clamp(.8rem,1.6vw,1.05rem);color:var(--accent);font-weight:600;}
+.toc-tile .t{font-size:clamp(.95rem,1.6vw + .8vh,1.08rem);font-weight:600;margin:0 0 .15rem;letter-spacing:.03em;}
+.toc-tile .d{font-size:clamp(.72rem,.9vw + .7vh,.8rem);color:var(--ink-soft);line-height:1.55;margin:0;}
+.toc-tile .go{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--rule);font-size:1.05rem;transition:color .18s ease,transform .18s ease;}
+.toc-tile:hover .go{color:var(--main);transform:translate(3px,-50%);}
+
+.lead{font-size:clamp(1.02rem,1.6vw + 1.3vh,1.24rem);color:var(--ink);line-height:1.95;margin:0 0 1rem;max-width:64ch;}
+.lead b,.tick b,.card b,.p b{color:var(--main);font-weight:600;}
+.muted{color:var(--ink-soft);}
+.small{font-size:clamp(.76rem,.95vw + .7vh,.85rem);line-height:1.75;color:var(--ink-soft);}
+p{margin:.35rem 0;}
+a{color:var(--main);}
+
+.grid{display:grid;gap:clamp(10px,1.8vh,16px);align-items:stretch;}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+
+.card{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(12px,2.4vh,20px) clamp(13px,1.8vw,20px);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:.3rem;}
+.card h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);line-height:1.5;letter-spacing:.02em;}
+.card .c-en{font-family:var(--serif-en);font-size:clamp(.62rem,.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 .1rem;}
+.card p{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;margin:.1rem 0;}
+.card .b{font-size:clamp(.7rem,.9vw + .65vh,.8rem);color:var(--ink-soft);border-top:1px dashed var(--rule-soft);padding-top:.5rem;margin-top:.35rem;line-height:1.7;}
+.card .say{font-size:clamp(.76rem,.95vw + .7vh,.88rem);line-height:1.75;color:var(--ink);font-weight:600;
+  background:linear-gradient(90deg,rgba(76,84,120,.11),rgba(76,84,120,.02));border-left:2px solid var(--accent);
+  border-radius:0 2px 2px 0;padding:.4rem .6rem;margin:.15rem 0;}
+.card .eg{font-size:clamp(.74rem,.92vw + .68vh,.86rem);line-height:1.75;color:var(--ink-soft);margin:.1rem 0;}
+.card .eg b{color:var(--ink);font-weight:600;}
+.card strong{color:var(--main);}
+.ribbon{position:absolute;top:0;right:clamp(10px,1.6vw,16px);
+  font-size:.62rem;letter-spacing:.14em;padding:.32rem .72rem .3rem;color:#fdf6ea;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);}
+.ribbon.c-main{background:var(--main);} .ribbon.c-acc{background:var(--accent);}
+.ribbon.c-teal{background:var(--teal);} .ribbon.c-indigo{background:var(--indigo);}
+.ribbon.c-plum{background:var(--plum);} .ribbon.c-moss{background:var(--moss);}
+
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(12px,2vh,18px);}
+.dcol{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.6vh,20px);box-shadow:var(--shadow-1);}
+.dcol .dh{display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem;}
+.dcol .dh .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+.dcol h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);}
+.dcol ul{margin:.2rem 0 0;padding:0;list-style:none;}
+.dcol li{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;padding:.24rem 0 .24rem 1.2rem;position:relative;color:var(--ink-soft);}
+.dcol li::before{content:"·";position:absolute;left:.2rem;color:var(--accent);font-weight:700;}
+.dcol li b{color:var(--ink);}
+
+.twrap{position:relative;overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);scrollbar-width:thin;}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:clamp(.76rem,.95vw + .7vh,.86rem);}
+.tbl th{background:color-mix(in srgb,var(--main) 9%,var(--paper-2));color:var(--ink);font-weight:600;text-align:left;
+  padding:clamp(.5rem,.8vh,.68rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule);white-space:nowrap;letter-spacing:.04em;}
+.tbl td{padding:clamp(.48rem,.75vh,.62rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-soft);line-height:1.65;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td b,.tbl td strong{color:var(--ink);}
+.tbl tr:nth-child(even) td{background:rgba(110,74,104,.02);}
+.table-hint{display:none;}
+@media (max-width:600px){.table-hint{display:block;text-align:right;font-size:.68rem;color:var(--ink-faint);letter-spacing:.08em;margin:.3rem 0 0;}}
+
+.quote-slide{justify-content:center;text-align:center;padding:clamp(40px,8vh,80px) clamp(24px,8vw,120px);}
+.q-mark{font-family:var(--serif-en);font-size:clamp(2rem,6vw,4rem);color:var(--accent);line-height:.5;margin:0 0 1.2rem;display:block;}
+.quote-slide blockquote{margin:0;font-size:clamp(1.25rem,2.6vw + 2.2vh,2rem);line-height:1.9;letter-spacing:.04em;color:var(--ink);max-width:30ch;margin-inline:auto;text-wrap:balance;}
+.quote-slide blockquote::before{content:"“";}
+.quote-slide blockquote::after{content:"”";}
+.quote-src{margin-top:2rem;color:var(--ink-faint);font-size:clamp(.74rem,1vw + .7vh,.86rem);letter-spacing:.18em;}
+.quote-src::before{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:.9rem auto;}
+
+.flow{display:grid;gap:clamp(8px,1.4vh,12px);}
+.flow-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+.flow-5{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));}
+.fl-step{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.7vh,14px) clamp(10px,1.4vw,14px);box-shadow:var(--shadow-1);}
+.fl-step .n{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--accent);letter-spacing:.18em;display:block;margin-bottom:.15rem;}
+.fl-step h5{margin:0 0 .2rem;font-size:clamp(.88rem,1.4vw + .7vh,1rem);letter-spacing:.02em;}
+.fl-step p{margin:0;font-size:clamp(.72rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+.mine{background:color-mix(in srgb,var(--indigo) 8%,var(--paper-2));border:1px solid color-mix(in srgb,var(--indigo) 32%,var(--rule));border-left:3px solid var(--indigo);}
+.mine .m-h{display:flex;align-items:center;gap:.5rem;font-size:.76rem;letter-spacing:.14em;color:var(--indigo);margin:0 0 .3rem;}
+.mine .m-h::before{content:"◎";}
+.mine p{font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;color:var(--ink-soft);}
+.mine p b{color:var(--indigo);}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:.4rem 0;color:var(--ink-soft);font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;}
+.note b{color:var(--accent);}
+
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.ticks li{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px) clamp(10px,1.9vh,15px) clamp(40px,4vw,46px);box-shadow:var(--shadow-1);}
+.ticks .i{position:absolute;left:clamp(9px,1.4vw,13px);top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;font-family:var(--serif-en);}
+.ticks .t{font-size:clamp(.92rem,1.5vw + .8vh,1.05rem);font-weight:600;margin:0 0 .1rem;color:var(--ink);}
+.ticks .t b{color:var(--main);}
+.ticks .d{font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;margin:0;}
+.ticks .d::before{content:"→ 做法：";color:var(--main);}
+
+.who{display:grid;gap:clamp(8px,1.4vh,12px);grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));}
+.who .w{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px);box-shadow:var(--shadow-1);}
+.who .w .emoji{font-size:1.1rem;margin-right:.4rem;}
+.who .w .nm{font-weight:600;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.who .w p{margin:.15rem 0 0;font-size:clamp(.73rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+.end{justify-content:center;text-align:center;}
+.end .big{font-size:clamp(1.5rem,3.4vw + 2.4vh,2.6rem);font-weight:600;margin:1rem 0 0;}
+.end p{color:var(--ink-soft);max-width:44ch;margin:1rem auto 0;font-size:clamp(.9rem,1.2vw + 1vh,1.05rem);}
+.end-ribbon{display:inline-block;color:#fff;font-size:.74rem;letter-spacing:.3em;padding:.5rem 1.2rem .46rem;background:var(--main);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);}
+
+:root{--tocw:min(212px,20vw);}
+.toc-side{position:fixed;left:clamp(8px,1.2vw,16px);top:50%;transform:translateY(-50%);z-index:60;
+  width:var(--tocw);max-height:min(66vh,560px);overflow-y:auto;scrollbar-width:thin;
+  background:rgba(251,246,236,.88);border:1px solid var(--rule-soft);border-radius:8px;
+  padding:12px 8px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);
+  font-size:clamp(.74rem,.85vw,.84rem);transition:opacity .28s ease,transform .28s ease;}
+body.on-cover .toc-side{opacity:0;transform:translate(calc(-1 * var(--tocw) / 4 - 10px),-50%);pointer-events:none;}
+.toc-side-title{margin:2px 6px 8px;font-family:var(--serif-en);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink-faint);display:flex;align-items:center;gap:.45rem;}
+.toc-side-title::before{content:"";width:16px;height:1px;background:var(--main);opacity:.55;}
+.ts-chap{margin:0 0 2px;}
+.ts-item{display:flex;align-items:baseline;gap:.45rem;text-decoration:none;color:var(--ink-soft);
+  padding:.22rem .5rem .22rem .7rem;border-left:2px solid transparent;border-radius:0 3px 3px 0;line-height:1.55;cursor:pointer;transition:all .15s ease;}
+.ts-item:hover{color:var(--main);background:rgba(110,74,104,.05);}
+.ts-item .no{font-family:var(--serif-en);font-size:.64rem;color:var(--ink-faint);letter-spacing:.05em;flex:0 0 auto;}
+.ts-item.l1{font-weight:600;}
+.ts-item.l2{padding-left:1.4rem;font-size:clamp(.68rem,.78vw,.78rem);color:var(--ink-faint);}
+.ts-chap.on > .ts-item.l1,.ts-item.active{color:var(--main);border-left-color:var(--main);background:rgba(110,74,104,.07);}
+.ts-item.active{font-weight:600;}
+@media (min-width:1180px){
+  html.js .slide:not(.cover){padding-left:calc(clamp(22px,5vw,72px) + var(--tocw) + 26px);}
+}
+@media (max-width:1179px){html.js .toc-side{display:none;}}
+
+.ladder{display:grid;gap:clamp(8px,1.4vh,12px);}
+.ld-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,1.6vw,16px);align-items:baseline;
+  background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.ld-no{font-family:var(--serif-en);font-size:clamp(.68rem,.85vw,.8rem);letter-spacing:.16em;color:var(--main);white-space:nowrap;padding-top:.2rem;}
+.ld-row h4{margin:0 0 .1rem;font-size:clamp(.92rem,1.4vw + .8vh,1.05rem);}
+.ld-row p{margin:0;font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;}
+.lens{display:grid;gap:clamp(10px,1.6vh,14px);grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));}
+.ln{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.2vh,18px);box-shadow:var(--shadow-1);}
+.ln .who{font-family:var(--serif-en);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:.3rem;}
+.ln h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.ln p{margin:0;font-size:clamp(.75rem,.95vw + .68vh,.84rem);line-height:1.8;color:var(--ink-soft);}
+.ln .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:.35rem;vertical-align:0;}
+
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:80;}
+#brand{position:fixed;top:clamp(12px,2vh,20px);left:clamp(14px,2.4vw,26px);z-index:70;display:flex;align-items:center;gap:.55rem;
+  font-size:.78rem;letter-spacing:.16em;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--rule);
+  padding:.4rem .9rem;border-radius:999px;box-shadow:var(--shadow-1);max-width:min(46vw,420px);}
+#brand i{width:7px;height:7px;border-radius:50%;background:var(--main);flex:0 0 auto;}
+#brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#dots{position:fixed;right:clamp(10px,1.6vw,18px);top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:9px;padding:10px 6px;background:rgba(251,246,236,.82);border:1px solid var(--rule-soft);border-radius:999px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);}
+#dots button{width:8px;height:8px;border-radius:999px;border:1px solid var(--rule);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;position:relative;}
+#dots button:hover{background:var(--rule);}
+#dots button.active{background:var(--main);border-color:var(--main);height:20px;}
+#navbtns{position:fixed;right:clamp(10px,1.6vw,18px);bottom:clamp(12px,2.4vh,22px);z-index:70;display:flex;align-items:center;gap:.4rem;}
+#navbtns button{width:clamp(34px,4.4vh,42px);height:clamp(34px,4.4vh,42px);border-radius:50%;border:1px solid var(--rule);
+  background:var(--paper-2);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow-1);line-height:1;transition:all .18s ease;font-family:var(--serif);}
+#navbtns button:hover{background:var(--main);color:#fdf6ea;border-color:var(--main);}
+#counter{position:fixed;right:clamp(14px,2.6vw,30px);bottom:clamp(58px,8vh,72px);z-index:70;text-align:right;
+  font-family:var(--serif-en);font-size:clamp(.78rem,1.4vw,.95rem);letter-spacing:.18em;color:var(--ink-soft);background:rgba(251,246,236,.85);border:1px solid var(--rule-soft);border-radius:999px;padding:.35rem .95rem;box-shadow:var(--shadow-1);}
+#counter b{color:var(--main);font-weight:600;}
+#hint{position:fixed;left:clamp(14px,2.4vw,26px);bottom:clamp(12px,2.4vh,22px);z-index:70;font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);}
+#hint kbd{font-family:var(--serif-en);border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 .32rem;background:var(--paper-2);font-size:.66rem;}
+@media (max-width:720px){
+  #dots{display:none;}
+  #brand{display:none;}
+  #hint{display:none;}
+}
+@media (max-height:560px){
+  .slide{padding-top:clamp(26px,4vh,44px);padding-bottom:clamp(52px,10vh,72px);}
+  .s-head{margin-bottom:10px;}
+  #counter{bottom:46px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;animation:none!important;transition:none!important;}
+}
+@media print{
+  @page{margin:15mm;}
+  body{background:#fff!important;}
+  body::after{display:none!important;}
+  html.js body{height:auto;overflow:visible;}
+  html.js #deck{height:auto;overflow:visible;scroll-snap-type:none;}
+  html.js .slide{height:auto;min-height:0;}
+  .slide{break-after:page;border-bottom:none;padding:0 0 4mm;overflow:visible;}
+  .s-body{overflow:visible;justify-content:flex-start;}
+  .js-only{display:none!important;}
+  .cover{padding:0 0 6mm;}
+  .s-art,.cover .beam,.cover .scrim,.cover .vig,.cover-hint{display:none!important;}
+  .cover-inner{color:var(--ink);padding:0;margin:0;}
+  .cover .kicker,.cover-inner .kicker,.cover h1 small,.cover .byline,.cover .tagline,.cover .chip{color:var(--ink-soft);border-color:var(--rule);}
+  .cover h1{color:var(--ink);font-size:24pt;text-shadow:none;}
+  .cover .chip{background:transparent;}
+  .cover .chip.ink{background:var(--main);color:#fff;}
+  #progress,#dots,#tocSide,#navbtns,#counter,#brand,#hint{display:none!important;}
+  .card,.dcol,.fl-step,.ticks li,.who .w,.toc-tile,.ld-row,.ln,.cl-row,.cmp,.quiz li,.rebut .rd{box-shadow:none;break-inside:avoid;}
+  .s-head,.h2,h2,h3,h4,h5{break-after:avoid;}
+  table.tbl{min-width:0;font-size:9.5pt;}
+  .tbl th,.tbl td{padding:2mm 2.5mm;}
+  .twrap{overflow:visible;border:none;background:none;box-shadow:none;}
+  .grid,.duo,.flow,.ticks,.who,.ladder,.lens,.cline,.compare,.quiz,.rebut{display:block;}
+  .grid>*,.duo>*,.flow>*,.ticks>li,.who>*,.cols-2>*,.cols-3>*,.cols-4>*,.ld-row,.ln,.cl-row,.cmp,.quiz>li,.rebut .rd{margin:0 0 2.5mm;}
+  .quote-slide{text-align:left;padding:4mm 0;}
+  .quote-slide blockquote{max-width:none;font-size:14pt;}
+  .quote-src{text-align:left;}
+  .quote-src::before{margin:.8rem 0;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#666;word-break:break-all;}
+}
+</style>
+</head>
+<body class="on-cover">
+<script>document.documentElement.classList.add('js')</script>
+
+
+<div id="deck">
+
+  <!-- ========== P1 · 封面 ========== -->
+  <section class="slide cover" id="s-cover" aria-label="封面">
+    <div class="s-art"></div><div class="beam"></div><div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker">02 文学小说 · T7 叙事 · READING NOTES</p>
+      <h1>红楼梦
+        <small>CAO XUEQIN · DREAM OF THE RED CHAMBER</small>
+      </h1>
+      <p class="byline">曹雪芹（前 80 回）· 无名氏续 / 程伟元、高鹗整理 &nbsp;·&nbsp; 人文社校注本 120 回</p>
+      <div class="divider"></div>
+      <p class="tagline">白茫茫大地真干净——一部写尽繁华、才情与离散的世情小说。</p>
+      <div class="cover-chips">
+        <span class="chip ink">世情小说</span><span class="chip">家族兴衰</span>
+        <span class="chip">四大名著</span><span class="chip">情与命运</span>
+      </div>
+    </div>
+    <div class="cover-hint"><i></i>滚动继续 · Scroll &nbsp;|&nbsp; 或按 ↓</div>
+  </section>
+
+  <!-- ========== P2 · 目录总览 ========== -->
+  <section class="slide" id="s-toc" aria-labelledby="htoc">
+    <div class="s-head">
+      <p class="kicker"><b>CONTENTS</b>&nbsp;目录总览</p>
+      <h2 id="htoc">这份笔记讲什么 <em>· 一键直达</em></h2>
+    </div>
+    <div class="s-body">
+      <p class="toc-intro">红楼梦写的是一个世界如何一点点耗光自己：繁华、才情与情，都在家族与命运的夹缝里散场。共 17 页：滚轮 / 方向键逐页翻看，点击下方任一项可直接跳转。</p>
+      <div class="toc-grid">
+        <button class="toc-tile" data-go="#s-01"><span class="num">01</span><p class="t">书籍信息</p><p class="d">作者 · 版本 · 作者争议</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-02"><span class="num">02</span><p class="t">一句话总览</p><p class="d">这本书在讲什么</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-03"><span class="num">03</span><p class="t">故事梗概（无剧透）</p><p class="d">先知道背景</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-04"><span class="num">04</span><p class="t">故事梗概（含剧透）</p><p class="d">五阶段脉络全貌</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-05"><span class="num">05</span><p class="t">人物关系</p><p class="d">主子与丫鬟的群像</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-06"><span class="num">06</span><p class="t">主题意象（上）</p><p class="d">盛衰 · 情</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-07"><span class="num">07</span><p class="t">主题意象（下）</p><p class="d">人无标签 · 大观园</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-08"><span class="num">08</span><p class="t">叙事与手法</p><p class="d">预叙 · 日常 · 诗词 · 口语</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-09"><span class="num">09</span><p class="t">深度阶梯（轴A）</p><p class="d">情节 → 结构 → 意图 → 肌理</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-10"><span class="num">10</span><p class="t">视角矩阵（轴B）</p><p class="d">作者 / 叙事者 / 人物 / 读者</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-11"><span class="num">11</span><p class="t">金句</p><p class="d">判词与诗词中的命运</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-12"><span class="num">12</span><p class="t">感受与联想</p><p class="d">从新奇到麻木</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-13"><span class="num">13</span><p class="t">延伸阅读</p><p class="d">版本与同题材</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-14"><span class="num">14</span><p class="t">适合谁读</p><p class="d">推荐 / 慎入 / 不必读</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-end"><span class="num">—</span><p class="t">结语</p><p class="d">一句话收束全篇</p><span class="go">›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P3 · 书籍信息 ========== -->
+  <section class="slide" id="s-01" aria-labelledby="h01">
+    <div class="s-head">
+      <p class="kicker"><b>01</b>&nbsp;书籍信息</p>
+      <h2 id="h01">一部写「好景不长」的世情小说</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-main">作者</span><h4>曹雪芹</h4><p>名霑，字梦阮，号雪芹。前 80 回为其所作；后 40 回一般为无名氏续、程伟元与高鹗整理刊行。</p></div>
+        <div class="card"><span class="ribbon c-acc">体裁</span><h4>世情小说</h4><p>以家族日常、人情往来与女子命运为重心，把「没有大事发生」的日子写成文学。</p></div>
+        <div class="card"><span class="ribbon c-teal">版本</span><h4>120 回校注本</h4><p>前 80 回据脂评本系统校理，后 40 回据程甲本等整理；脂评抄本多止于 80 回。</p></div>
+        <div class="card"><span class="ribbon c-indigo">规模</span><h4>数百人物</h4><p>以贾史王薛四大家族兴衰为背景，以宝黛情感与大观园众女子命运为主线。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>问题意识：</b>它追问「当一切注定失去，人还剩下什么」。后 40 回作者与原稿关系学界有争议，本页按通行 120 回本梳理。</div>
+    </div>
+  </section>
+
+  <!-- ========== P4 · 一句话总览 ========== -->
+  <section class="slide quote-slide" id="s-02" aria-label="一句话总览">
+    <span class="q-mark"></span>
+    <blockquote>一块下凡的石头，记下一个家族从繁华到抄家的全过程：宝黛的情、众女子的才与苦，最后都散成白茫茫大地。</blockquote>
+  </section>
+
+  <!-- ========== P5 · 故事梗概无剧透 ========== -->
+  <section class="slide" id="s-03" aria-labelledby="h03">
+    <div class="s-head">
+      <p class="kicker"><b>02</b>&nbsp;故事梗概 · 无剧透</p>
+      <h2 id="h03">先看背景，再决定怎么读</h2>
+    </div>
+    <div class="s-body">
+      <p class="lead">女娲补天留下的一块石头来到人间，落在贾府。大观园建成后，宝玉与一众姐妹在这里写诗、宴饮、争吵、和好，日子看似无尽。家族的规矩、人情与各自的性情，却在暗处一点点消耗这座园子。</p>
+      <div class="duo">
+        <div><h4>它是</h4><p>把日常写到极致的世情小说，写一个世界的聚与散。</p></div>
+        <div><h4>它不是</h4><p>不是才子佳人俗套，也不是史书；它的结局在第一回就埋了伏笔。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>读法提示：</b>想先建立 120 回骨架，可读同书速读版（逐回提炼）；本页按主题模块重组。</div>
+    </div>
+  </section>
+
+  <!-- ========== P6 · 含剧透脉络 ========== -->
+  <section class="slide" id="s-04" aria-labelledby="h04">
+    <div class="s-head">
+      <p class="kicker"><b>03</b>&nbsp;故事梗概 · 含剧透</p>
+      <h2 id="h04">五阶段，看完繁华与散场</h2>
+    </div>
+    <div class="s-body">
+      <div class="flow flow-4">
+        <div class="fl-step"><span class="n">阶段一</span><h5>入世与入府</h5><p>石头下凡、宝黛初会；太虚幻境判词先写结局，元妃省亲铺开盛景。</p></div>
+        <div class="fl-step"><span class="n">阶段二</span><h5>园中盛景</h5><p>葬花、挨打、海棠诗社、群芳夜宴——日常即命运。</p></div>
+        <div class="fl-step"><span class="n">阶段三</span><h5>衰象渐显</h5><p>探春理家、抄检大观园、晴雯屈死，园子不再庇护任何人。</p></div>
+        <div class="fl-step"><span class="n">阶段四</span><h5>情断与收场</h5><p>黛玉焚稿、宝玉成亲、锦衣军抄家；宝玉中举后出家。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>脉络：</b>拐点在抄检大观园——从此书中再无真正的庇护所。五阶段为阅读重排，非原书分卷；后半以程高本为准。</div>
+    </div>
+  </section>
+
+  <!-- ========== P7 · 人物关系 ========== -->
+  <section class="slide" id="s-05" aria-labelledby="h05">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;人物关系</p>
+      <h2 id="h05">没有坏人标签的一本书</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-main">核心</span><h4>贾宝玉 · 痴</h4><p>厌恶功名礼数，把真情看得比体面重；中举后出家。</p></div>
+        <div class="card"><span class="ribbon c-main">核心</span><h4>林黛玉 · 真与孤</h4><p>寄居贾府，才情极高也极敏感；以诗守住自己，泪尽而亡。</p></div>
+        <div class="card"><span class="ribbon c-main">核心</span><h4>薛宝钗 · 周与忍</h4><p>周到克制、懂分寸；她的「好」是那个制度认可的好。</p></div>
+        <div class="card"><span class="ribbon c-acc">管家</span><h4>王熙凤 · 能与贪</h4><p>协理宁国府见其才，弄权铁槛寺见其狠，终被自己的账压垮。</p></div>
+        <div class="card"><span class="ribbon c-acc">小姐</span><h4>探春 · 改革者</h4><p>理家兴利除弊，不认亲舅舅；能办事，仍被远嫁的命运安排。</p></div>
+        <div class="card"><span class="ribbon c-teal">小姐</span><h4>惜春 · 冷与避</h4><p>与宁国府决裂，小小年纪就执意出家。</p></div>
+        <div class="card"><span class="ribbon c-teal">丫鬟</span><h4>晴雯 · 刚与屈</h4><p>病补雀金裘，抱屈夭亡；地位最低，性情最不肯低头。</p></div>
+        <div class="card"><span class="ribbon c-indigo">外围</span><h4>刘姥姥 · 乡野之镜</h4><p>三进荣国府，用局外人的眼睛照见豪门，最后救了巧姐。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P8 · 主题意象上 ========== -->
+  <section class="slide" id="s-06" aria-labelledby="h06">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;主题与意象（上）</p>
+      <h2 id="h06">繁华是倒计时，情是处境</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">主题一</span><h4>盛与衰</h4><p><b>证据：</b>诗社、省亲、夜宴总紧挨着病死与被逐。<b>我的解读：</b>繁华写得越细，「失去」越不可逆。</p></div>
+        <div class="card"><span class="ribbon c-acc">主题二</span><h4>情与命运</h4><p><b>证据：</b>宝黛心意无人询问，婚事由家族决定。<b>我的解读：</b>写情其实是写人没有决定自己生活的权力。</p></div>
+      </div>
+      <div class="mine" style="margin-top:.8rem"><p class="m-h">我的理解</p><p>先读第 5 回判词再读全书，所有热闹都会变成带着已知结局的回看——这是作者给的读法。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P9 · 主题意象下 ========== -->
+  <section class="slide" id="s-07" aria-labelledby="h07">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;主题与意象（下）</p>
+      <h2 id="h07">人无标签，园即是命</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">主题三</span><h4>没有坏人标签</h4><p><b>证据：</b>凤姐能干也刻薄，宝钗周到也克制，黛玉真诚也尖利。<b>我的解读：</b>优点是缺点的另一面，人被位置推着走。</p></div>
+        <div class="card"><span class="ribbon c-acc">意象</span><h4>大观园</h4><p><b>证据：</b>收留众女子，也把她们困在身份里；抄检后迅速成废墟。<b>我的解读：</b>空间的命运就是人的命运。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>关于后 40 回：</b>作者与结局评价学界至今有分歧。本页对结局的梳理按通行程高本，属于这本书的叙事立场，不是红学定论。</div>
+    </div>
+  </section>
+
+  <!-- ========== P10 · 叙事与手法 ========== -->
+  <section class="slide" id="s-08" aria-labelledby="h08">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;叙事与手法</p>
+      <h2 id="h08">五个维度，看清它怎么写</h2>
+    </div>
+    <div class="s-body">
+      <table>
+        <thead><tr><th>维度</th><th>做法</th><th>效果</th></tr></thead>
+        <tbody>
+          <tr><td>预叙</td><td>判词、曲子、灯谜、花签先写结局</td><td>读过程时始终带着散场的痛感</td></tr>
+          <tr><td>日常</td><td>宴饮、女红、开销、疾病都细写</td><td>琐碎堆出真实，也堆出消耗</td></tr>
+          <tr><td>诗词</td><td>葬花吟、秋窗风雨夕、柳絮词</td><td>人物借诗说不肯直说的话</td></tr>
+          <tr><td>语言</td><td>口语传神，南北方言并用</td><td>主子丫鬟各有声口，人物立得住</td></tr>
+          <tr><td>视角</td><td>借冷子兴、刘姥姥等外人反照</td><td>同一贾府，不同身份看全不同</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ========== P11 · 深度阶梯 轴A ========== -->
+  <section class="slide" id="s-09" aria-labelledby="h09">
+    <div class="s-head">
+      <p class="kicker"><b>07</b>&nbsp;深度阶梯 · 轴A · 主题意象×叙事手法</p>
+      <h2 id="h09">从情节到肌理，四层递进</h2>
+    </div>
+    <div class="s-body">
+      <div class="flow flow-4">
+        <div class="fl-step"><span class="n">L1 表层</span><h5>园中的日子</h5><p>葬花、诗社、夜宴、打络子——一群年轻人怎样过一天。</p></div>
+        <div class="fl-step"><span class="n">L2 结构</span><h5>先预叙后兑现</h5><p>第 5 回把结局交出，后文所有热闹都是带着已知的回看。</p></div>
+        <div class="fl-step"><span class="n">L3 意图</span><h5>写失去</h5><p>不是为了怀旧，而是追问：当一切留不住，人靠什么证明自己活过。</p></div>
+        <div class="fl-step"><span class="n">L4 肌理</span><h5>小事见制度</h5><p>送宫花、查厨房、折柳条，人情与规矩在细处崩坏。</p></div>
+      </div>
+      <div class="mine" style="margin-top:.8rem"><p class="m-h">我的理解</p><p>红楼最厉害的地方，是把「什么都没发生」的日子写成命运现场；你以为是闲笔，回头看全是账。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P12 · 视角矩阵 轴B ========== -->
+  <section class="slide" id="s-10" aria-labelledby="h10">
+    <div class="s-head">
+      <p class="kicker"><b>08</b>&nbsp;视角矩阵 · 轴B · 文学替代四视角</p>
+      <h2 id="h10">同一个故事，四种读法</h2>
+    </div>
+    <div class="s-body">
+      <div class="lens">
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--main)"></span>作者视角</span><h4>写人的处境</h4><p>借家族聚散写「才情与真情留不住」，不替人物做道德判决。</p></div>
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--accent)"></span>叙事者视角</span><h4>先给结局再讲故事</h4><p>判词与曲子提前剧透，让日常带上回看的痛感。</p></div>
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--teal)"></span>人物视角</span><h4>身在其局的局限</h4><p>宝玉看不清婚事被安排，凤姐算不到自己的账。</p></div>
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--indigo)"></span>读者视角</span><h4>看见结构的人</h4><p>我们比人物多一层后见之明，也因此读出整座园子的倒计时。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P13 · 金句 ========== -->
+  <section class="slide quote-slide" id="s-11" aria-label="金句">
+    <span class="q-mark"></span>
+    <blockquote>假作真时真亦假，无为有处有还无。</blockquote>
+    <p class="quote-src">太虚幻境联语 · 第 5 回</p>
+  </section>
+
+  <!-- ========== P14 · 感受与联想 ========== -->
+  <section class="slide" id="s-12" aria-labelledby="h12">
+    <div class="s-head">
+      <p class="kicker"><b>09</b>&nbsp;我的感受与联想</p>
+      <h2 id="h12">从新奇到麻木</h2>
+    </div>
+    <div class="s-body">
+      <p class="lead">读红楼的情绪是慢慢沉下去的：前段新奇，跟着宝玉看园子、结诗社；中段不安，抄检、逐晴雯、探春远嫁一件接一件；后段近乎麻木，等到「白茫茫大地真干净」时，已经没有力气惊讶。</p>
+      <div class="mine"><p class="m-h">我的理解</p><p>联想到「一个组织如何耗尽自己」：规矩有了、排场有了，却没人处理真正的怨与账。这是我的读后联想，不是原著观点，也不是红学定论。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P15 · 延伸阅读 ========== -->
+  <section class="slide" id="s-13" aria-labelledby="h13">
+    <div class="s-head">
+      <p class="kicker"><b>10</b>&nbsp;延伸阅读</p>
+      <h2 id="h13">读完红楼，接着读什么</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-main">小说</span><h4>《金瓶梅》</h4><p>同写世情与内宅，看另一路人间烟火。</p></div>
+        <div class="card"><span class="ribbon c-acc">版本</span><h4>脂评汇校本</h4><p>对照前 80 回抄本，看程高本改了什么。</p></div>
+        <div class="card"><span class="ribbon c-teal">红学</span><h4>《红楼梦新证》</h4><p>周汝昌考证派代表作，可供争鸣，不宜当定论。</p></div>
+        <div class="card"><span class="ribbon c-indigo">小说</span><h4>《水浒传》</h4><p>同为古典群像，看「聚散」的另一种写法。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P16 · 适合谁读 ========== -->
+  <section class="slide" id="s-14" aria-labelledby="h14">
+    <div class="s-head">
+      <p class="kicker"><b>11</b>&nbsp;适合谁读</p>
+      <h2 id="h14">推荐 / 慎入 / 不必读</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-teal">推荐</span><h4>愿意慢读的人</h4><p>人物与细节极丰富，越细读越有东西。</p></div>
+        <div class="card"><span class="ribbon c-teal">推荐</span><h4>看家族兴衰者</h4><p>一部世情小说，也是一部组织衰败史。</p></div>
+        <div class="card"><span class="ribbon c-ochre">慎入</span><h4>只看情节者</h4><p>前 80 回大量日常与诗词，快读易觉得「没发生什么」。</p></div>
+        <div class="card"><span class="ribbon c-red">不必读</span><h4>只要爽感者</h4><p>没有逆袭，结局也不圆满。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P17 · 结语 ========== -->
+  <section class="slide end" id="s-end" aria-label="结语">
+    <span class="end-ribbon">FIN · 阅毕</span>
+    <p class="big">繁华散尽之后，留下的不是答案，是一整个世界的痕迹。</p>
+    <p>读完若只带走一句：把人放回他的处境去看，比给他贴一个标签更接近这本书；这是这本书的写法，也是我们读它的方式。</p>
+  </section>
+
+</div><!-- /#deck -->
+</div><!-- /#deck -->
+</div><!-- /#deck -->
+
+<nav class="toc-side js-only" id="tocSide" aria-label="章节目录">
+  <p class="toc-side-title">CONTENTS · 目录</p>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-01"><span class="no">01</span>书籍信息</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-02"><span class="no">02</span>一句话总览</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-03"><span class="no">03</span>故事梗概</a>
+    <a class="ts-item l2" data-go="#s-03">无剧透</a>
+    <a class="ts-item l2" data-go="#s-04">含剧透</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-05"><span class="no">04</span>人物关系</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-06"><span class="no">05</span>主题意象</a>
+    <a class="ts-item l2" data-go="#s-06">上：盛衰·情</a>
+    <a class="ts-item l2" data-go="#s-07">下：人·园</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-08"><span class="no">06</span>叙事与手法</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-09"><span class="no">07</span>深度阶梯（轴A）</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-10"><span class="no">08</span>视角矩阵（轴B）</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-11"><span class="no">09</span>金句</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-12"><span class="no">10</span>感受与联想</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-13"><span class="no">11</span>延伸阅读</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-14"><span class="no">12</span>适合谁读</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-end"><span class="no">—</span>结语</a></div>
+</nav>
+
+<div id="progress" class="js-only" role="presentation"></div>
+<div id="brand" class="js-only"><i></i><span>红楼梦》读书笔记 · 曹雪芹 · 读书笔记</span></div>
+<nav id="dots" class="js-only" aria-label="页码导航"></nav>
+<div id="counter" class="js-only"><b>1</b> / <span>1</span></div>
+<div id="navbtns" class="js-only">
+  <button id="prevBtn" aria-label="上一页">‹</button>
+  <button id="nextBtn" aria-label="下一页">›</button>
+</div>
+<p id="hint" class="js-only">滚轮 / <kbd>↑↓</kbd> / <kbd>空格</kbd> 翻页 · <kbd>Home</kbd> 回封面</p>
+
+<script>
+(function () {
+  'use strict';
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var prog = document.getElementById('progress');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = slides.length;
+  var idx = 0;
+  var H = deck.clientHeight || window.innerHeight;
+  var ticking = false;
+  var baseTitle = document.title;
+
+  function paint() {
+    var cur = Math.max(0, Math.min(total - 1, Math.round(deck.scrollTop / H)));
+    idx = cur;
+    var dots = dotsBox.children;
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === cur);
+      if (i === cur) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    }
+    counter.innerHTML = '<b>' + (cur + 1) + '</b> / ' + total;
+    prog.style.width = ((cur + 1) / total * 100) + '%';
+    document.title = baseTitle.replace(/^\d+ \/ \d+ · /, '');
+    document.title = (cur + 1) + ' / ' + total + ' · ' + document.title;
+    document.body.classList.toggle('on-cover', cur === 0);
+    var curId = slides[cur] ? slides[cur].id : '';
+    var chaps = document.querySelectorAll('.ts-chap');
+    for (var c = 0; c < chaps.length; c++) {
+      chaps[c].classList.toggle('on', !!chaps[c].querySelector('.ts-item[data-go="#' + curId + '"]'));
+    }
+    var tsItems = document.querySelectorAll('.ts-item');
+    for (var m = 0; m < tsItems.length; m++) {
+      tsItems[m].classList.toggle('active', tsItems[m].getAttribute('data-go') === '#' + curId);
+    }
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        H = deck.clientHeight || window.innerHeight;
+        paint();
+        ticking = false;
+      });
+    }
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    try { deck.scrollTo({ top: i * H, behavior: reduced ? 'auto' : 'smooth' }); }
+    catch (__e) { try { deck.scrollTop = i * H; } catch (_) {} }
+  }
+  for (var i = 0; i < total; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', '第 ' + (n + 1) + ' 页');
+      b.addEventListener('click', function () { go(n); });
+      dotsBox.appendChild(b);
+    })(i);
+  }
+  document.getElementById('prevBtn').addEventListener('click', function () { go(idx - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { go(idx + 1); });
+  var tiles = document.querySelectorAll('[data-go]');
+  for (var t = 0; t < tiles.length; t++) {
+    (function (el) {
+      el.addEventListener('click', function () {
+        var target = document.querySelector(el.getAttribute('data-go'));
+        if (target) go(slides.indexOf(target));
+      });
+    })(tiles[t]);
+  }
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(idx + 1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+  });
+  deck.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  paint();
+})();
+</script>
+<script>
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+
+
+</body>
+</html>

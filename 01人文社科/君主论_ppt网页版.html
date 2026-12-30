@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<!--
+============================================================
+  读书笔记 · PPT 翻页阅读页
+  ------------------------------------------------------------
+  书名：《君主论》
+  作者：尼科洛·马基雅维里（Niccolò Machiavelli，1469–1527）
+  阅读场景：自我提升（用户未指定，按默认处理）
+  主类：01 人文社科 · 政治哲学
+  书型：T5 论战立论（反驳神学政治观与传统美德清单，立起政治自己的规律）
+  处方：T5 论战立论 · 01 人文社科 · 短 · 轴A 深度阶梯 + 轴B 视角矩阵
+  深化页：轴A 在 P12–P14（总览 / L3 机理 / L4–L5 边界与本质），轴B 在 P15
+  版本：潘汉典译，商务印书馆汉译世界学术名著丛书；26 章，原书 1532 年出版
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《君主论》读书笔记 · 尼科洛·马基雅维里</title>
+<meta name="description" content="马基雅维里《君主论》PPT 翻页版读书笔记：君主国分类、军队与品行、命运与努力，附争议与边界。">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* 主色：01 人文社科（酒红 + 赭石，书卷气） */
+  --main:#8a3a3a; --accent:#a9762a;
+  --burgundy:#8a3a3a; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.9;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{ /* 纸纤维噪点 */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+/* ============ 无 JS 降级：页面退化为普通纵向文档 ============ */
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+.js-only{display:none;}
+html.js .js-only{display:block;}
+
+/* ==================== 幻灯容器 ==================== */
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(40px,5.4vh,64px) clamp(22px,5vw,72px) clamp(70px,9vh,96px);
+  overflow:hidden;isolation:isolate;
+  border-bottom:1px solid var(--rule);
+}
+/* 正文区：默认一屏放下；万一内容略高，此区可独立细滚，绝不裁切文字 */
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:thin;}
+.s-body > *:last-child{margin-bottom:.5rem;}
+
+/* ==================== 页头（kicker + 标题） ==================== */
+.s-head{flex:0 0 auto;margin-bottom:clamp(14px,2.4vh,26px);}
+.kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 .55rem;
+  font-family:var(--serif-en);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:34px;height:1px;background:var(--main);opacity:.6;}
+.kicker b{color:var(--main);font-weight:600;letter-spacing:.12em;text-transform:none;}
+.s-head h2{margin:0;font-size:clamp(1.5rem,3.2vw + 1.1vh,2.4rem);font-weight:600;line-height:1.3;letter-spacing:.03em;color:var(--ink);}
+.s-head h2 em{font-style:normal;color:var(--accent);}
+.s-sub{margin:.5rem 0 0;color:var(--ink-soft);font-size:clamp(.82rem,1vw + .9vh,.95rem);}
+
+/* ==================== 封面页 ==================== */
+.slide.cover{padding:0;border-bottom:none;}
+/* 封面主视觉：暗室长明灯（纯 CSS 绘制）—— 呼应书中「身为灯台，心为灯炷」 */
+.s-art{position:absolute;inset:0;background-color:#1b1209;
+  background-image:
+    radial-gradient(8% 11% at 50% 44%, rgba(255,245,216,.95), rgba(255,205,124,.50) 58%, transparent 76%),
+    radial-gradient(30% 38% at 50% 47%, rgba(255,186,92,.48), rgba(255,150,50,.13) 46%, transparent 72%),
+    radial-gradient(75% 62% at 50% 60%, rgba(178,108,40,.20), transparent 72%),
+    repeating-linear-gradient(90deg,rgba(255,236,200,.032) 0 3px,rgba(0,0,0,.20) 3px 9px,rgba(255,236,200,.018) 9px 16px,rgba(0,0,0,.26) 16px 20px),
+    repeating-linear-gradient(180deg,rgba(255,220,160,.042) 0 2px,rgba(0,0,0,.16) 2px 7px),
+    linear-gradient(180deg,#2b1d11 0%,#170f08 62%,#0b0705 100%);
+  filter:saturate(.92);transform:scale(1.04);z-index:-3;}
+.cover .beam{position:absolute;inset:0;z-index:-2;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 18% 8%,rgba(255,226,168,.30),transparent 62%),
+             radial-gradient(90% 70% at 82% 96%,rgba(255,206,140,.16),transparent 60%);}
+.cover .scrim{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(20,14,9,.96) 0%,rgba(24,17,11,.86) 30%,rgba(30,21,13,.60) 55%,rgba(38,27,17,.36) 76%,rgba(44,32,20,.50) 100%),
+             linear-gradient(to right,rgba(16,11,7,.72) 0%,rgba(16,11,7,.28) 55%,rgba(16,11,7,.62) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 220px rgba(0,0,0,.72);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;padding:clamp(48px,9vh,110px) clamp(22px,5vw,72px) clamp(46px,8vh,96px);color:#f6ecd9;}
+.cover .kicker{color:rgba(246,236,217,.7);justify-content:flex-start;}
+.cover .kicker::before{background:var(--accent);}
+.cover h1{font-size:clamp(1.9rem,6.2vw + 2.2vh,4.2rem);line-height:1.16;font-weight:600;margin:.6rem 0 0;letter-spacing:.05em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.cover h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.72rem,1.5vw + .6vh,1rem);letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:rgba(246,236,217,.72);margin-top:1.1rem;text-shadow:none;}
+.cover .byline{font-size:clamp(.92rem,1.8vw + 1vh,1.14rem);color:rgba(246,236,217,.9);margin:1rem 0 0;letter-spacing:.06em;}
+.cover .divider{width:82px;height:2px;margin:1.8rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(169,118,42,.15));}
+.cover .tagline{font-size:clamp(.92rem,1.8vw + 1vh,1.06rem);color:rgba(246,236,217,.84);max-width:46ch;margin:0;line-height:1.95;}
+.cover-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem;}
+.chip{font-size:.76rem;letter-spacing:.1em;padding:.34rem .82rem;border:1px solid rgba(246,236,217,.34);border-radius:999px;color:rgba(246,236,217,.88);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(169,118,42,.88);border-color:rgba(169,118,42,.95);color:#fff8ec;}
+.cover-hint{position:absolute;left:0;right:0;bottom:clamp(12px,2.6vh,22px);z-index:4;display:flex;justify-content:center;gap:.6rem;align-items:center;
+  font-family:var(--serif-en);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,236,217,.6);}
+.cover-hint i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ==================== 目录总览页 ==================== */
+.toc-intro{margin:0 0 clamp(12px,2vh,20px);color:var(--ink-soft);font-size:clamp(.84rem,1vw + .9vh,.96rem);}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.toc-tile{position:relative;text-align:left;cursor:pointer;font-family:var(--serif);
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);
+  padding:clamp(10px,1.9vh,16px) clamp(12px,1.6vw,18px) clamp(10px,1.9vh,16px) clamp(40px,4vw,52px);
+  box-shadow:var(--shadow-1);color:var(--ink);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
+.toc-tile:hover{border-color:var(--main);transform:translateY(-2px);box-shadow:var(--shadow-2);}
+.toc-tile .num{position:absolute;left:clamp(10px,1.6vw,16px);top:50%;transform:translateY(-50%);
+  font-family:var(--serif-en);font-size:clamp(.8rem,1.6vw,1.05rem);color:var(--accent);font-weight:600;}
+.toc-tile .t{font-size:clamp(.95rem,1.6vw + .8vh,1.08rem);font-weight:600;margin:0 0 .15rem;letter-spacing:.03em;}
+.toc-tile .d{font-size:clamp(.72rem,.9vw + .7vh,.8rem);color:var(--ink-soft);line-height:1.55;margin:0;}
+.toc-tile .go{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--rule);font-size:1.05rem;transition:color .18s ease,transform .18s ease;}
+.toc-tile:hover .go{color:var(--main);transform:translate(3px,-50%);}
+
+/* ==================== 通用版式 ==================== */
+.lead{font-size:clamp(1.02rem,1.6vw + 1.3vh,1.24rem);color:var(--ink);line-height:1.95;margin:0 0 1rem;max-width:64ch;}
+.lead b,.tick b,.card b,.p b{color:var(--main);font-weight:600;}
+.muted{color:var(--ink-soft);}
+.small{font-size:clamp(.76rem,.95vw + .7vh,.85rem);line-height:1.75;color:var(--ink-soft);}
+p{margin:.35rem 0;}
+a{color:var(--main);}
+
+.grid{display:grid;gap:clamp(10px,1.8vh,16px);align-items:stretch;}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+
+.card{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(12px,2.4vh,20px) clamp(13px,1.8vw,20px);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:.3rem;}
+.card h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);line-height:1.5;letter-spacing:.02em;}
+.card .c-en{font-family:var(--serif-en);font-size:clamp(.62rem,.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 .1rem;}
+.card p{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;margin:.1rem 0;}
+.card .b{font-size:clamp(.7rem,.9vw + .65vh,.8rem);color:var(--ink-soft);border-top:1px dashed var(--rule-soft);padding-top:.5rem;margin-top:.35rem;line-height:1.7;}
+.card strong{color:var(--main);}
+/* 书签色带：卡片右上角燕尾小标（用颜色类或 style 指定色） */
+.ribbon{position:absolute;top:0;right:clamp(10px,1.6vw,16px);
+  font-size:.62rem;letter-spacing:.14em;padding:.32rem .72rem .3rem;color:#fdf6ea;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);}
+.ribbon.c-main{background:var(--main);} .ribbon.c-acc{background:var(--accent);}
+.ribbon.c-teal{background:var(--teal);} .ribbon.c-indigo{background:var(--indigo);}
+.ribbon.c-plum{background:var(--plum);} .ribbon.c-moss{background:var(--moss);}
+
+/* 双栏对照（系统 1 / 系统 2、论点 vs 反方 等） */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(12px,2vh,18px);}
+.dcol{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.6vh,20px);box-shadow:var(--shadow-1);}
+.dcol .dh{display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem;}
+.dcol .dh .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+.dcol h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);}
+.dcol ul{margin:.2rem 0 0;padding:0;list-style:none;}
+.dcol li{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;padding:.24rem 0 .24rem 1.2rem;position:relative;color:var(--ink-soft);}
+.dcol li::before{content:"·";position:absolute;left:.2rem;color:var(--accent);font-weight:700;}
+.dcol li b{color:var(--ink);}
+
+/* 表格（宽表请用 .twrap 包裹，窄屏内可左右滑动） */
+.twrap{position:relative;overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);scrollbar-width:thin;}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:clamp(.76rem,.95vw + .7vh,.86rem);}
+.tbl th{background:color-mix(in srgb,var(--main) 9%,var(--paper-2));color:var(--ink);font-weight:600;text-align:left;
+  padding:clamp(.5rem,.8vh,.68rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule);white-space:nowrap;letter-spacing:.04em;}
+.tbl td{padding:clamp(.48rem,.75vh,.62rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-soft);line-height:1.65;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td b,.tbl td strong{color:var(--ink);}
+.tbl tr:nth-child(even) td{background:rgba(138,58,58,.02);}
+.table-hint{display:none;}
+@media (max-width:600px){.table-hint{display:block;text-align:right;font-size:.68rem;color:var(--ink-faint);letter-spacing:.08em;margin:.3rem 0 0;}}
+
+/* 金句整页 */
+.quote-slide{justify-content:center;text-align:center;padding:clamp(40px,8vh,80px) clamp(24px,8vw,120px);}
+.q-mark{font-family:var(--serif-en);font-size:clamp(2rem,6vw,4rem);color:var(--accent);line-height:.5;margin:0 0 1.2rem;display:block;}
+.quote-slide blockquote{margin:0;font-size:clamp(1.25rem,2.6vw + 2.2vh,2rem);line-height:1.9;letter-spacing:.04em;color:var(--ink);max-width:30ch;margin-inline:auto;text-wrap:balance;}
+.quote-slide blockquote::before{content:"“";}
+.quote-slide blockquote::after{content:"”";}
+.quote-src{margin-top:2rem;color:var(--ink-faint);font-size:clamp(.74rem,1vw + .7vh,.86rem);letter-spacing:.18em;}
+.quote-src::before{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:.9rem auto;}
+
+/* 流程/脉络：横向步骤链 */
+.flow{display:grid;gap:clamp(8px,1.4vh,12px);}
+.flow-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+.flow-5{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));}
+.fl-step{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.7vh,14px) clamp(10px,1.4vw,14px);box-shadow:var(--shadow-1);}
+.fl-step .n{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--accent);letter-spacing:.18em;display:block;margin-bottom:.15rem;}
+.fl-step h5{margin:0 0 .2rem;font-size:clamp(.88rem,1.4vw + .7vh,1rem);letter-spacing:.02em;}
+.fl-step p{margin:0;font-size:clamp(.72rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 「作者主张 / 我的理解」区分块 */
+.mine{background:color-mix(in srgb,var(--indigo) 8%,var(--paper-2));border:1px solid color-mix(in srgb,var(--indigo) 32%,var(--rule));border-left:3px solid var(--indigo);}
+.mine .m-h{display:flex;align-items:center;gap:.5rem;font-size:.76rem;letter-spacing:.14em;color:var(--indigo);margin:0 0 .3rem;}
+.mine .m-h::before{content:"◎";}
+.mine p{font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;color:var(--ink-soft);}
+.mine p b{color:var(--indigo);}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:.4rem 0;color:var(--ink-soft);font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;}
+.note b{color:var(--accent);}
+
+/* 行动清单 */
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.ticks li{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px) clamp(10px,1.9vh,15px) clamp(40px,4vw,46px);box-shadow:var(--shadow-1);}
+.ticks .i{position:absolute;left:clamp(9px,1.4vw,13px);top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;font-family:var(--serif-en);}
+.ticks .t{font-size:clamp(.92rem,1.5vw + .8vh,1.05rem);font-weight:600;margin:0 0 .1rem;color:var(--ink);}
+.ticks .t b{color:var(--main);}
+.ticks .d{font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;margin:0;}
+.ticks .d::before{content:"→ 做法：";color:var(--main);}
+
+/* 人群 / 标签分布 */
+.who{display:grid;gap:clamp(8px,1.4vh,12px);grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));}
+.who .w{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px);box-shadow:var(--shadow-1);}
+.who .w .emoji{font-size:1.1rem;margin-right:.4rem;}
+.who .w .nm{font-weight:600;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.who .w p{margin:.15rem 0 0;font-size:clamp(.73rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 结语页 */
+.end{justify-content:center;text-align:center;}
+.end .big{font-size:clamp(1.5rem,3.4vw + 2.4vh,2.6rem);font-weight:600;margin:1rem 0 0;}
+.end p{color:var(--ink-soft);max-width:44ch;margin:1rem auto 0;font-size:clamp(.9rem,1.2vw + 1vh,1.05rem);}
+.end-ribbon{display:inline-block;color:#fff;font-size:.74rem;letter-spacing:.3em;padding:.5rem 1.2rem .46rem;background:var(--main);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);}
+
+/* ==================== 左侧 sticky 目录 ==================== */
+:root{--tocw:min(212px,20vw);}
+.toc-side{position:fixed;left:clamp(8px,1.2vw,16px);top:50%;transform:translateY(-50%);z-index:60;
+  width:var(--tocw);max-height:min(66vh,560px);overflow-y:auto;scrollbar-width:thin;
+  background:rgba(251,246,236,.88);border:1px solid var(--rule-soft);border-radius:8px;
+  padding:12px 8px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);
+  font-size:clamp(.74rem,.85vw,.84rem);transition:opacity .28s ease,transform .28s ease;}
+body.on-cover .toc-side{opacity:0;transform:translate(calc(-1 * var(--tocw) / 4 - 10px),-50%);pointer-events:none;}
+.toc-side-title{margin:2px 6px 8px;font-family:var(--serif-en);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink-faint);display:flex;align-items:center;gap:.45rem;}
+.toc-side-title::before{content:"";width:16px;height:1px;background:var(--main);opacity:.55;}
+.ts-chap{margin:0 0 2px;}
+.ts-item{display:flex;align-items:baseline;gap:.45rem;text-decoration:none;color:var(--ink-soft);
+  padding:.22rem .5rem .22rem .7rem;border-left:2px solid transparent;border-radius:0 3px 3px 0;line-height:1.55;cursor:pointer;transition:all .15s ease;}
+.ts-item:hover{color:var(--main);background:rgba(138,58,58,.05);}
+.ts-item .no{font-family:var(--serif-en);font-size:.64rem;color:var(--ink-faint);letter-spacing:.05em;flex:0 0 auto;}
+.ts-item.l1{font-weight:600;}
+.ts-item.l2{padding-left:1.4rem;font-size:clamp(.68rem,.78vw,.78rem);color:var(--ink-faint);}
+.ts-chap.on > .ts-item.l1,.ts-item.active{color:var(--main);border-left-color:var(--main);background:rgba(138,58,58,.07);}
+.ts-item.active{font-weight:600;}
+/* 显示目录时正文左移避免遮挡（封面首页不位移） */
+@media (min-width:1180px){
+  html.js .slide:not(.cover){padding-left:calc(clamp(22px,5vw,72px) + var(--tocw) + 26px);}
+}
+@media (max-width:1179px){html.js .toc-side{display:none;}}
+
+/* ==================== 深化页组件（处方要求才用） ==================== */
+/* 轴A 深度阶梯 */
+.ladder{display:grid;gap:clamp(8px,1.4vh,12px);}
+.ld-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,1.6vw,16px);align-items:baseline;
+  background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.ld-no{font-family:var(--serif-en);font-size:clamp(.68rem,.85vw,.8rem);letter-spacing:.16em;color:var(--main);white-space:nowrap;padding-top:.2rem;}
+.ld-row h4{margin:0 0 .1rem;font-size:clamp(.92rem,1.4vw + .8vh,1.05rem);}
+.ld-row p{margin:0;font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;}
+.ld-row .q{display:block;color:var(--ink-faint);font-size:clamp(.68rem,.85vw + .5vh,.76rem);margin-top:.1rem;}
+/* 轴B 视角矩阵 */
+.lens{display:grid;gap:clamp(10px,1.6vh,14px);grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));}
+.ln{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.2vh,18px);box-shadow:var(--shadow-1);}
+.ln .who{font-family:var(--serif-en);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:.3rem;}
+.ln h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.ln p{margin:0;font-size:clamp(.75rem,.95vw + .68vh,.84rem);line-height:1.8;color:var(--ink-soft);}
+.ln .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:.35rem;vertical-align:0;}
+/* 轴C 纵向时间线 */
+.cline{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:clamp(8px,1.4vh,12px);}
+.cl-row{background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:var(--radius);padding:clamp(9px,1.7vh,14px);box-shadow:var(--shadow-1);}
+.cl-row .y{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--main);letter-spacing:.08em;display:block;margin-bottom:.2rem;}
+.cl-row h5{margin:0 0 .15rem;font-size:clamp(.86rem,1.3vw + .7vh,.98rem);}
+.cl-row p{margin:0;font-size:clamp(.7rem,.9vw + .64vh,.8rem);color:var(--ink-soft);line-height:1.7;}
+/* 轴D 横向对照 */
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.cmp{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(10px,1.9vh,15px);box-shadow:var(--shadow-1);}
+.cmp h4{margin:0 0 .3rem;font-size:clamp(.92rem,1.4vw + .7vh,1.02rem);}
+.cmp p{margin:0;font-size:clamp(.74rem,.9vw + .66vh,.84rem);color:var(--ink-soft);line-height:1.75;}
+/* 轴E 自测 / 反读 / 概念徽标 */
+.quiz{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.quiz li{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.quiz .qno{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:.15rem;}
+.quiz p{margin:0;font-size:clamp(.78rem,1vw + .72vh,.88rem);color:var(--ink);line-height:1.8;}
+.quiz .blank{display:block;margin-top:.5rem;color:var(--ink-faint);font-size:clamp(.7rem,.9vw,.8rem);letter-spacing:.08em;}
+.rebut{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.rebut .rd{border-radius:var(--radius);padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);border:1px solid var(--rule);}
+.rebut .rd h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.rebut .rd p{margin:0;font-size:clamp(.74rem,.92vw + .66vh,.84rem);line-height:1.78;color:var(--ink-soft);}
+.rebut .rd.vs{background:color-mix(in srgb,var(--plum) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--plum) 30%,var(--rule));}
+.rebut .rd.back{background:color-mix(in srgb,var(--teal) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--teal) 30%,var(--rule));}
+.mk{display:inline-block;font-size:.62rem;letter-spacing:.08em;padding:.12rem .55rem;border-radius:999px;margin-right:.4rem;vertical-align:.12rem;}
+.mk.drv{background:var(--teal);color:#f2fbf8;}
+.mk.rej{background:var(--plum);color:#faf2f6;}
+.mk.rel{background:var(--accent);color:#fdf6ea;}
+
+/* ==================== 全局悬浮装饰 ==================== */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:80;}
+#brand{position:fixed;top:clamp(12px,2vh,20px);left:clamp(14px,2.4vw,26px);z-index:70;display:flex;align-items:center;gap:.55rem;
+  font-size:.78rem;letter-spacing:.16em;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--rule);
+  padding:.4rem .9rem;border-radius:999px;box-shadow:var(--shadow-1);max-width:min(46vw,420px);}
+#brand i{width:7px;height:7px;border-radius:50%;background:var(--main);flex:0 0 auto;}
+#brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#dots{position:fixed;right:clamp(10px,1.6vw,18px);top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:9px;padding:10px 6px;background:rgba(251,246,236,.82);border:1px solid var(--rule-soft);border-radius:999px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);}
+#dots button{width:8px;height:8px;border-radius:999px;border:1px solid var(--rule);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;position:relative;}
+#dots button:hover{background:var(--rule);}
+#dots button.active{background:var(--main);border-color:var(--main);height:20px;}
+#navbtns{position:fixed;right:clamp(10px,1.6vw,18px);bottom:clamp(12px,2.4vh,22px);z-index:70;display:flex;align-items:center;gap:.4rem;}
+#navbtns button{width:clamp(34px,4.4vh,42px);height:clamp(34px,4.4vh,42px);border-radius:50%;border:1px solid var(--rule);
+  background:var(--paper-2);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow-1);line-height:1;transition:all .18s ease;font-family:var(--serif);}
+#navbtns button:hover{background:var(--main);color:#fdf6ea;border-color:var(--main);}
+#counter{position:fixed;right:clamp(14px,2.6vw,30px);bottom:clamp(58px,8vh,72px);z-index:70;text-align:right;
+  font-family:var(--serif-en);font-size:clamp(.78rem,1.4vw,.95rem);letter-spacing:.18em;color:var(--ink-soft);background:rgba(251,246,236,.85);border:1px solid var(--rule-soft);border-radius:999px;padding:.35rem .95rem;box-shadow:var(--shadow-1);}
+#counter b{color:var(--main);font-weight:600;}
+#hint{position:fixed;left:clamp(14px,2.4vw,26px);bottom:clamp(12px,2.4vh,22px);z-index:70;font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);}
+#hint kbd{font-family:var(--serif-en);border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 .32rem;background:var(--paper-2);font-size:.66rem;}
+@media (max-width:720px){
+  #dots{display:none;}
+  #brand{display:none;}
+  #hint{display:none;}
+}
+
+/* 横屏矮屏：收紧纵向留白，保证内容一屏 */
+@media (max-height:560px){
+  .slide{padding-top:clamp(26px,4vh,44px);padding-bottom:clamp(52px,10vh,72px);}
+  .s-head{margin-bottom:10px;}
+  #counter{bottom:46px;}
+}
+
+/* 尊重减弱动效 */
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;animation:none!important;transition:none!important;}
+}
+
+/* ==================== 打印 / 导出 PDF ==================== */
+@media print{
+  @page{margin:15mm;}
+  body{background:#fff!important;}
+  body::after{display:none!important;}
+  html.js body{height:auto;overflow:visible;}
+  html.js #deck{height:auto;overflow:visible;scroll-snap-type:none;}
+  html.js .slide{height:auto;min-height:0;}
+  .slide{break-after:page;border-bottom:none;padding:0 0 4mm;overflow:visible;}
+  .s-body{overflow:visible;justify-content:flex-start;}
+  .js-only{display:none!important;}
+  .cover{padding:0 0 6mm;}
+  .s-art,.cover .beam,.cover .scrim,.cover .vig,.cover-hint{display:none!important;}
+  .cover-inner{color:var(--ink);padding:0;margin:0;}
+  .cover .kicker,.cover-inner .kicker,.cover h1 small,.cover .byline,.cover .tagline,.cover .chip{color:var(--ink-soft);border-color:var(--rule);}
+  .cover h1{color:var(--ink);font-size:24pt;text-shadow:none;}
+  .cover .chip{background:transparent;}
+  .cover .chip.ink{background:var(--main);color:#fff;}
+  #progress,#dots,#tocSide,#navbtns,#counter,#brand,#hint{display:none!important;}
+  .card,.dcol,.fl-step,.ticks li,.who .w,.toc-tile,.ld-row,.ln,.cl-row,.cmp,.quiz li,.rebut .rd{box-shadow:none;break-inside:avoid;}
+  .s-head,.h2,h2,h3,h4,h5{break-after:avoid;}
+  table.tbl{min-width:0;font-size:9.5pt;}
+  .tbl th,.tbl td{padding:2mm 2.5mm;}
+  .twrap{overflow:visible;border:none;background:none;box-shadow:none;}
+  .grid,.duo,.flow,.ticks,.who,.ladder,.lens,.cline,.compare,.quiz,.rebut{display:block;}
+  .grid>*,.duo>*,.flow>*,.ticks>li,.who>*,.cols-2>*,.cols-3>*,.cols-4>*,.ld-row,.ln,.cl-row,.cmp,.quiz>li,.rebut .rd{margin:0 0 2.5mm;}
+  .quote-slide{text-align:left;padding:4mm 0;}
+  .quote-slide blockquote{max-width:none;font-size:14pt;}
+  .quote-src{text-align:left;}
+  .quote-src::before{margin:.8rem 0;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#666;word-break:break-all;}
+}
+</style>
+</head>
+<body class="on-cover">
+<script>document.documentElement.classList.add('js')</script>
+
+
+<div id="deck">
+
+  <!-- ========== P1 · 封面 ========== -->
+  <section class="slide cover" id="s-cover" aria-label="封面">
+    <div class="s-art"></div><div class="beam"></div><div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker">政治哲学 · 权力与治理 · READING NOTES</p>
+      <h1>君主论
+        <small>MACHIAVELLI · IL PRINCIPE</small>
+      </h1>
+      <p class="byline">尼科洛·马基雅维里（Niccolò Machiavelli，1469–1527） · 佛罗伦萨政治家、思想家</p>
+      <div class="divider"></div>
+      <p class="tagline">一本写给统治者的操作手册，也是一场把政治从道德课上拽下来的思想实验。</p>
+      <div class="cover-chips">
+        <span class="chip ink">政治与道德分家</span><span class="chip">自己的军队</span>
+        <span class="chip">命运与努力</span><span class="chip">1532 / 26章</span>
+      </div>
+    </div>
+    <div class="cover-hint"><i></i>滚动继续 · Scroll &nbsp;|&nbsp; 或按 ↓</div>
+  </section>
+
+  <!-- ========== P2 · 目录总览 ========== -->
+  <section class="slide" id="s-toc" aria-labelledby="htoc">
+    <div class="s-head">
+      <p class="kicker"><b>CONTENTS</b>&nbsp;目录总览</p>
+      <h2 id="htoc">这份笔记讲什么 <em>· 一键直达</em></h2>
+    </div>
+    <div class="s-body">
+      <p class="toc-intro">共 17 页。前 5 页是书本身（版本、主张、框架、概念），P8 给论证脉络，P10 起按阅读处方逐层读深。滚轮 / 方向键逐页翻看，点任一项可直接跳转。</p>
+      <div class="toc-grid">
+        <button class="toc-tile" data-go="#s-01"><span class="num">01</span><p class="t">书籍信息</p><p class="d">版本、结构与问题意识</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-02"><span class="num">02</span><p class="t">一句话总览</p><p class="d">它在跟谁吵、吵什么</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-03"><span class="num">03</span><p class="t">核心框架</p><p class="d">国家从哪来 vs 靠什么守</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-04"><span class="num">04</span><p class="t">关键概念 ①②</p><p class="d">新君主国 · 混合君主国</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-05"><span class="num">05</span><p class="t">关键概念 ③④</p><p class="d">雇佣军 · 命运与能力</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-06"><span class="num">06</span><p class="t">论证脉络</p><p class="d">五步从分类到召唤</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-07"><span class="num">07</span><p class="t">金句摘录</p><p class="d">五条，标出处与意译</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-08"><span class="num">08</span><p class="t">轴A · 深度阶梯</p><p class="d">五层打穿「政治的规律」（3 页）</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-11"><span class="num">09</span><p class="t">轴B · 视角矩阵</p><p class="d">作者 / 批判者 / 实践者 / 跨界者</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-12"><span class="num">10</span><p class="t">争议与失效边界</p><p class="d">四条两说并陈</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-13"><span class="num">11</span><p class="t">现实启发</p><p class="d">三件今天就能做的小事</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-14"><span class="num">12</span><p class="t">适合谁读</p><p class="d">门槛、读法、不适合谁</p><span class="go">›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P3 · 书籍信息 ========== -->
+  <section class="slide" id="s-01" aria-labelledby="h01">
+    <div class="s-head">
+      <p class="kicker"><b>01</b>&nbsp;书籍信息</p>
+      <h2 id="h01">先搞清楚：它在反驳什么</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4">
+        <div class="card"><span class="ribbon c-main">著者</span><h4>马基雅维里</h4><p>Niccolò Machiavelli（1469–1527），佛罗伦萨政治家、外交家。另著《论李维罗马史》《佛罗伦萨史》《战争的艺术》。</p></div>
+        <div class="card"><span class="ribbon c-acc">译本</span><h4>潘汉典 译</h4><p>商务印书馆「汉译世界学术名著丛书」全译本，多次重印；原书 1513 年前后成稿，1532 年身后出版。印次以版权页为准（待核）。</p></div>
+        <div class="card"><span class="ribbon c-teal">结构</span><h4>献词 + 26 章</h4><p>开篇《上洛伦佐·梅迪奇殿下书》，正文 26 章从君主国分类到意大利统一呼吁，末附译后记。原书不分篇。</p></div>
+        <div class="card"><span class="ribbon c-indigo">定位</span><h4>政治学独立起点</h4><p>第一次系统把政治从神学与伦理学中分出，以人的眼光与历史经验解释国家，被称为近代政治学奠基之作。</p></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>问题意识：</b>回应中世纪神学政治观——政治可从理性与经验中找规律；反驳「君主应具备全部传统美德」的惯例说法，认为照办反而亡国；与柏拉图、亚里士多德的德性政治学分道，把轴心从「理想人格」移到「维持国家的效果」。</div>
+      <div class="mine" style="margin-top:.7rem"><p class="m-h">我的理解</p><p>他的靶子是空谈理想的政治修辞，不是道德本身。读出这个背景，才不会把「不择手段」当成全书结论。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P4 · 一句话总览 ========== -->
+  <section class="slide quote-slide" id="s-02" aria-label="一句话总览">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>政治有它自己的规律：君主不必真具备所有美德，但不能显得没有；判断统治看的是能否保住国家。</blockquote>
+    <p class="quote-src">一句话总览 · 我的提炼（非原文）</p>
+  </section>
+
+  <!-- ========== P5 · 核心框架 ========== -->
+  <section class="slide" id="s-03" aria-labelledby="h03">
+    <div class="s-head">
+      <p class="kicker"><b>03</b>&nbsp;核心框架 · 对照</p>
+      <h2 id="h03">国家从哪里来 <em>vs</em> 靠什么守得住</h2>
+    </div>
+    <div class="s-body">
+      <div class="duo">
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--main)"></span><h4>取得方式 · 分类</h4></div>
+          <ul>
+            <li><b>世袭君主国：</b>靠惯例守成，成本最低</li>
+            <li><b>全新君主国：</b>白手起家最难，根基最牢</li>
+            <li><b>混合君主国：</b>新旧拼接，最难守</li>
+            <li><b>市民 / 教会：</b>靠推举或信仰维系</li>
+          </ul></div>
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--teal)"></span><h4>统治手段 · 排序</h4></div>
+          <ul>
+            <li><b>自己的军队：</b>雇佣军与援军都不可靠</li>
+            <li><b>名声管理：</b>慷慨、残酷、守信都算后果</li>
+            <li><b>信息通道：</b>防蔑视、憎恨与谄媚</li>
+            <li><b>命运与努力：</b>承认运气，不交出主动权</li>
+          </ul></div>
+      </div>
+      <div class="note" style="margin-top:.8rem"><b>三组易混：</b>描述「实际怎么做」≠ 主张「这样做是对的」；策略的「应当」≠ 道德的「应该」；表象（显得有美德）≠ 实质（是否真有）。争议大多来自把这些压成一句「为达目的不择手段」。</div>
+    </div>
+  </section>
+
+  <!-- ========== P6 · 关键概念 ①② ========== -->
+  <section class="slide" id="s-04" aria-labelledby="h04">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;关键概念 ①②</p>
+      <h2 id="h04">新君主国与<em>混合君主国</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">01 · 新君主国</span><h4>白手起家，最难也最牢</h4>
+          <p><b>一句话：</b>刚被一人拿下的国家，旧习惯断了，全靠自己重新立规矩。</p>
+          <p><b>例子：</b>摩西、居鲁士、忒修斯被举为靠能力开国的典范：创业极难，亲手打下根基后守成反而稳。</p>
+          <p class="b"><b>边界：</b>这种能力属于个人、难传后代；作者反复警告继承危机。</p></div>
+        <div class="card"><span class="ribbon c-acc">02 · 混合君主国</span><h4>新旧拼接，最难守</h4>
+          <p><b>一句话：</b>旧国家加新领土，新旧习惯拧在一起，是最难守的处境。</p>
+          <p><b>例子：</b>作者给的办法很具体：亲自驻扎、派驻军或殖民、保护小国、避免结交更强一方——全是风险对冲。</p>
+          <p class="b"><b>边界：</b>抽掉处境，办法就变空话；全书风格正是先诊断特殊困难再给处置。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P7 · 关键概念 ③④ ========== -->
+  <section class="slide" id="s-05" aria-labelledby="h05">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;关键概念 ③④</p>
+      <h2 id="h05">雇佣军与<em>命运和能力</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-teal">03 · 雇佣军</span><h4>为钱打仗的人不会替你送死</h4>
+          <p><b>一句话：</b>为报酬而战的外人，无忠诚、怕危险，是最危险的依靠。</p>
+          <p><b>例子：</b>意大利各邦的教训：和平时是财政负担，战时一触即溃；借来援军赢了会成债主，输了还要你兜底。</p>
+          <p class="b"><b>边界：</b>这是全书迁移性最强的一条——外包关键能力省眼前的钱，失去的是关键时刻的主动权。</p></div>
+        <div class="card"><span class="ribbon c-plum">04 · 命运与能力</span><h4>河流与堤坝</h4>
+          <p><b>一句话：</b>命运能冲掉一半，人的能力与准备能守住另一半。</p>
+          <p><b>例子：</b>命运被比作暴烈的河流：平时不修堤，洪水来了只能怨天；平时筑好堤坝，就能压下损害。</p>
+          <p class="b"><b>边界：</b>virtù 不是「德行」，更接近能力、魄力与适应力，中文常译「能力」，别按道德词读。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P8 · 论证脉络 ========== -->
+  <section class="slide" id="s-06" aria-labelledby="h06">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;论证脉络</p>
+      <h2 id="h06">从分类到召唤的<em>五步</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-4" style="grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))">
+        <div class="card"><span class="ribbon c-main">分类</span><h4>CH.1–5</h4><p>按取得方式拆开君主国，指出混合处境最难守。</p></div>
+        <div class="card"><span class="ribbon c-acc">立柱</span><h4>CH.6–11</h4><p>靠自己还是靠运气；恶行得国如何止损。</p></div>
+        <div class="card"><span class="ribbon c-teal">硬基础</span><h4>CH.12–15</h4><p>自己的军队、亲自管军事，是最硬的实务主张。</p></div>
+        <div class="card"><span class="ribbon c-indigo">算品行账</span><h4>CH.16–23</h4><p>慷慨、残酷、守信、谄媚：按后果而非名声来评。</p></div>
+        <div class="card"><span class="ribbon c-plum">上升到命运</span><h4>CH.24–26</h4><p>失国多半自找；命运一半努力一半；结尾呼吁统一。</p></div>
+      </div>
+      <p class="note" style="margin-top:.8rem"><b>推进逻辑：</b>前 11 章回答「什么处境」，中间 4 章回答「靠什么力量」，随后 8 章回答「怎么管名声与信息」，末 3 章把个人统治放进命运与民族的大问题。不是零散权术，是从具体到终极的操作书。</p>
+    </div>
+  </section>
+
+  <!-- ========== P9 · 金句 ========== -->
+  <section class="slide quote-slide" id="s-07" aria-label="金句摘录">
+    <span class="q-mark">&ldquo;</span>
+    <blockquote>命运是暴烈的河流，但人可以在平时修堤筑坝。</blockquote>
+    <p class="quote-src">第二十五章 · 命运与对抗（意译） · 其余四条见普通版「金句摘录」</p>
+  </section>
+
+  <!-- ========== P10 · 轴A 五层总览 ========== -->
+  <section class="slide" id="s-08" aria-labelledby="h08">
+    <div class="s-head">
+      <p class="kicker"><b>轴A · 深度阶梯</b>&nbsp;五层总览（1/3）</p>
+      <h2 id="h08">把「政治的规律」<em>纵向打穿</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="ladder">
+        <div class="ld-row"><div class="ld-no">L1 表层</div><div><h4>它说了什么</h4><p>君主按取得方式分类，守国靠自己的军队与名声管理；术语：新君主国、混合君主国、雇佣军、virtù、命运。</p><span class="q">检查：每条主张能找到章节出处吗？→ 能，分布在前 25 章。</span></div></div>
+        <div class="ld-row"><div class="ld-no">L2 结构</div><div><h4>骨架怎么搭</h4><p>分类 → 立柱 → 硬基础（军制）→ 品行账 → 命运与召唤，五步单线。</p><span class="q">检查：能不看原文画出骨架吗？→ 能，即上一页五步线。</span></div></div>
+        <div class="ld-row"><div class="ld-no">L3 机理</div><div><h4>它为什么成立</h4><p>世人按结果评价统治；力量握在自己手里才可靠；坏消息传不上来是最大盲区。</p><span class="q">检查：去掉前提会怎样？→ 见下页（P11）。</span></div></div>
+        <div class="ld-row"><div class="ld-no">L4 边界</div><div><h4>何时失效</h4><p>「马基雅维利主义」是后起标签；政治与道德分家的代价；16 世纪材料难直接推到现代。</p><span class="q">检查：作者自认 vs 他人发现分开了吗？→ 见 P12。</span></div></div>
+        <div class="ld-row"><div class="ld-no">L5 本质</div><div><h4>它真正回答什么</h4><p>权力怎样维持、失败为何发生。凡涉及关键能力与信息通道的地方，都在射程内。</p><span class="q">检查：换个领域还能复述吗？→ 能，见 P15 现实启发。</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P11 · 轴A L3 机理层 ========== -->
+  <section class="slide" id="s-09" aria-labelledby="h09">
+    <div class="s-head">
+      <p class="kicker"><b>轴A · L3 机理层</b>&nbsp;（2/3 层 · 共 5 层）</p>
+      <h2 id="h09">它靠三个<em>没说出口</em>的前提成立</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-main">前提 1</span><h4>世人按结果评价</h4><p>君主是否成功、能否保住国家，是判断的尺子。若世人真按动机评价，「显得有美德」这一整套策略就失效。</p></div>
+        <div class="card"><span class="ribbon c-teal">前提 2</span><h4>自己的力才可靠</h4><p>关键能力外包会在最需要时失灵。若外部力量与你的利益完全一致，「自建军队」的主张就不必成立。</p></div>
+        <div class="card"><span class="ribbon c-plum">前提 3</span><h4>信息会自然失真</h4><p>人爱听好话，身边自然聚满顺着说的人。<b>这是全书最可迁移的一条</b>——它把谄媚从人品问题变成通道问题。</p></div>
+      </div>
+      <p class="note" style="margin-top:.8rem"><b>因果链：</b>按结果评价 → 表象管理有用 → 依赖外力危险 → 自建力量 → 防信息失真 → 保住国家。<b>抽掉前提 1，后半套策略全部松动</b>——这也是它与德性政治学分道的根。</p>
+    </div>
+  </section>
+
+  <!-- ========== P12 · 轴A L4–L5 ========== -->
+  <section class="slide" id="s-10" aria-labelledby="h10">
+    <div class="s-head">
+      <p class="kicker"><b>轴A · L4 边界层 + L5 本质层</b>&nbsp;（3/3 层）</p>
+      <h2 id="h10">它的破绽，与它能走多远</h2>
+    </div>
+    <div class="s-body">
+      <div class="duo">
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--plum)"></span><h4>边界面 · 四条局限</h4></div>
+          <ul>
+            <li><b>标签问题：</b>「为达目的不择手段」是后世简化，书中强调条件与限度。</li>
+            <li><b>分家代价：</b>政治独立换来清晰观察，也失去道德约束的直接语言。</li>
+            <li><b>两书关系：</b>本书与《论李维》是否矛盾，研究者长期分歧。</li>
+            <li><b>材料边界：</b>16 世纪意大利城邦经验，难直接推到现代国家。</li>
+          </ul></div>
+        <div class="dcol"><div class="dh"><span class="dot" style="background:var(--teal)"></span><h4>本质层 · 换领域复述</h4></div>
+          <ul>
+            <li><b>换成组织语言：</b>关键能力握在谁手里，决定你能撑多久。</li>
+            <li><b>换成会议语言：</b>坏消息能不能上传，比好消息多好听更要紧。</li>
+            <li><b>换成个人语言：</b>可控的做到位，不可控的留弹性。</li>
+            <li><b>这把刀的名字：</b>不是教人权术，而是<b>诊断力量与信息</b>。</li>
+          </ul></div>
+      </div>
+      <div class="mine" style="margin-top:.7rem"><p class="m-h">我的理解</p><p>最值钱的不是「目的证明手段」这个口号，而是那个诊断动作：<b>把「力量在谁手里、真话能否上传」重新问一遍</b>。</p></div>
+    </div>
+  </section>
+
+  <!-- ========== P13 · 轴B 视角矩阵 ========== -->
+  <section class="slide" id="s-11" aria-labelledby="h11">
+    <div class="s-head">
+      <p class="kicker"><b>轴B · 视角矩阵</b>&nbsp;同一个命题，四种看法</p>
+      <h2 id="h11">「政治独立于道德」<em>分别意味着什么</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="lens">
+        <div class="ln"><span class="who">作者视角 · 政治思想家</span><h4><span class="dot" style="background:var(--main)"></span>我要让政治从神学里走出来</h4><p>从理性和经验找国家规律，而不是从理想人格演绎。判断统治看它能否保住国家。</p></div>
+        <div class="ln"><span class="who">批判者视角 · 道德哲学 / 自然法</span><h4><span class="dot" style="background:var(--plum)"></span>分家付了道德代价</h4><p>三条最强反驳：① 剥离道德为权力政治开门；② 「不守信」的例外易被滥用；③ 把人当手段而非目的。</p></div>
+        <div class="ln"><span class="who">实践者视角 · 我的场景</span><h4><span class="dot" style="background:var(--teal)"></span>用来诊断，不用来当行为准则</h4><p>用得上：查关键能力是否外包、坏消息能否上传。用不得：拿「必要」替自己的选择开脱。</p></div>
+        <div class="ln"><span class="who">跨界者视角 · 组织与治理</span><h4><span class="dot" style="background:var(--indigo)"></span>这是权力运作的诊断清单</h4><p>自建核心能力、名声按后果管理、给真话留通道、把命运与努力分开——今天仍可直接借用。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P14 · 争议 ========== -->
+  <section class="slide" id="s-12" aria-labelledby="h12">
+    <div class="s-head">
+      <p class="kicker"><b>12</b>&nbsp;争议与失效边界</p>
+      <h2 id="h12">四条争议，<em>两说并陈</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">争议 ①</span><h4>手段与目的</h4>
+          <p><strong>本书立场：</strong>守信会导致毁灭时可不守，但不能显得不守。</p>
+          <p><strong>反方：</strong>「马基雅维利主义」是后世标签；他同时强调条件与限度。</p>
+          <p class="b"><strong>我的判断：</strong>把「描述条件」与「认可手段」分两行写，争议自会清楚。</p></div>
+        <div class="card"><span class="ribbon c-acc">争议 ②</span><h4>政治与道德能否分家</h4>
+          <p><strong>本书立场：</strong>政治规律可从理性与经验中找。</p>
+          <p><strong>反方：</strong>自然法传统认为抽出道德为权力政治开门；马克思则肯定其摆脱神学。</p>
+          <p class="b"><strong>我的判断：</strong>这里无定论；把它看成一次代价明确的转向。</p></div>
+        <div class="card"><span class="ribbon c-teal">争议 ③</span><h4>与共和思想的关系</h4>
+          <p><strong>本书立场：</strong>讲君主如何立国守国。</p>
+          <p><strong>反方：</strong>《论李维》讲共和与公民美德，两书立场是否冲突有分歧。</p>
+          <p class="b"><strong>我的判断：</strong>针对处境不同，不该把本书当政治哲学全集。</p></div>
+        <div class="card"><span class="ribbon c-indigo">争议 ④</span><h4>经验材料的边界</h4>
+          <p><strong>本书立场：</strong>从意大利城邦、雇佣军与教廷政治中提炼规律。</p>
+          <p><strong>反方：</strong>现代国家有官僚制、法治、政党与舆论，约束完全不同。</p>
+          <p class="b"><strong>我的判断：</strong>价值在诊断习惯，不在给现代制度开药方。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P15 · 现实启发 ========== -->
+  <section class="slide" id="s-13" aria-labelledby="h13">
+    <div class="s-head">
+      <p class="kicker"><b>13</b>&nbsp;现实启发</p>
+      <h2 id="h13">三件今天就能做的<em>小事</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-main">01</span><h4>列一张能力依赖表</h4><p>把关键事项的能力分成「自己能调动」与「依赖外部」两栏，第二栏越长风险越集中。<b>→ 挑三个最不能出错的事，各标自有 / 外借。</b></p></div>
+        <div class="card"><span class="ribbon c-acc">02</span><h4>给坏消息留一条通道</h4><p>主动找一位愿意说逆耳话的人，在关键决策前给一次未经修饰的判断，并保证不因此被穿小鞋。<b>→ 本周找他聊十分钟。</b></p></div>
+        <div class="card"><span class="ribbon c-teal">03</span><h4>把可控与不可控分开算</h4><p>先划出自己能改变的部分做到位，再为不可控留弹性；不把结果全交运气，也不假装运气不存在。<b>→ 写「我能做的三件事」与「若仍不成的备选」。</b></p></div>
+      </div>
+      <p class="note" style="margin-top:.8rem"><b>边界提醒：</b>这是把本书当诊断工具，不是行事道德指南。建议对象是 16 世纪统治者，迁移到今天需重核条件，不能照搬结论。</p>
+    </div>
+  </section>
+
+  <!-- ========== P16 · 适合谁读 ========== -->
+  <section class="slide" id="s-14" aria-labelledby="h14">
+    <div class="s-head">
+      <p class="kicker"><b>14</b>&nbsp;适合谁读</p>
+      <h2 id="h14">门槛、读法，以及<em>谁别读</em></h2>
+    </div>
+    <div class="s-body">
+      <div class="who">
+        <div class="w"><p class="nm"><span class="emoji">◉</span>适合</p><p>政治思想入门者；做决策与组织管理的人；读过卢梭或霍布斯、想对照两条路径的人。</p></div>
+        <div class="w"><p class="nm"><span class="emoji">◉</span>门槛</p><p>语气硬、结论刺耳；「应当」多为策略判断而非道德辩护，需能容忍不舒服的问题。</p></div>
+        <div class="w"><p class="nm"><span class="emoji">◉</span>读法</p><p>先读前 15 章建立处境感，再读 16–23 章；与《论李维》连读可见完整思想地图。</p></div>
+        <div class="w"><p class="nm"><span class="emoji">◉</span>不适合</p><p>想找道德准则的人——它谈权力如何维持，不谈如何成为好人。</p></div>
+      </div>
+      <p class="note" style="margin-top:.8rem"><b>版本说明：</b>依据潘汉典译、商务印书馆「汉译世界学术名著丛书」本。标「意译」「待核」处不作为直接引文；本页不为「马基雅维利主义」这一后起标签背书。</p>
+    </div>
+  </section>
+
+  <!-- ========== P17 · 结语 ========== -->
+  <section class="slide end" id="s-end" aria-label="结语">
+    <span class="end-ribbon">FIN · 阅毕</span>
+    <p class="big">拆掉的不是道德，<br>是把权力当成天然的那套默认设置。</p>
+    <p>一本书的价值，不在于记住「不择手段」四个字，而在于此后看任何组织，你都会先问两句：力量握在谁手里，坏消息能不能传上来。</p>
+  </section>
+
+</div><!-- /#deck -->
+</div><!-- /#deck -->
+
+<!-- ============ 左侧 sticky 目录 ============ -->
+<nav class="toc-side js-only" id="tocSide" aria-label="章节目录">
+  <p class="toc-side-title">CONTENTS · 目录</p>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-01"><span class="no">01</span>书籍信息</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-02"><span class="no">02</span>一句话总览</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-03"><span class="no">03</span>核心框架</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-04"><span class="no">04</span>关键概念①②</a>
+    <a class="ts-item l2" data-go="#s-04">新君主国 · 混合君主国</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-05"><span class="no">05</span>关键概念③④</a>
+    <a class="ts-item l2" data-go="#s-05">雇佣军 · 命运与能力</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-06"><span class="no">06</span>论证脉络</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-07"><span class="no">07</span>金句摘录</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-08"><span class="no">08</span>轴A · 深度阶梯</a>
+    <a class="ts-item l2" data-go="#s-08">五层总览</a>
+    <a class="ts-item l2" data-go="#s-09">L3 机理层</a>
+    <a class="ts-item l2" data-go="#s-10">L4–L5 边界与本质</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-11"><span class="no">09</span>轴B · 视角矩阵</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-12"><span class="no">10</span>争议与失效边界</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-13"><span class="no">11</span>现实启发</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-14"><span class="no">12</span>适合谁读</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-end"><span class="no">—</span>结语</a></div>
+</nav>
+
+<!-- ============ 全局翻页控件（JS 负责填充与高亮） ============ -->
+<div id="progress" class="js-only" role="presentation"></div>
+<div id="brand" class="js-only"><i></i><span>君主论》读书笔记 · 尼科洛·马基雅维里 · 读书笔记</span></div>
+<nav id="dots" class="js-only" aria-label="页码导航"></nav>
+<div id="counter" class="js-only"><b>1</b> / <span>1</span></div>
+<div id="navbtns" class="js-only">
+  <button id="prevBtn" aria-label="上一页">‹</button>
+  <button id="nextBtn" aria-label="下一页">›</button>
+</div>
+<p id="hint" class="js-only">滚轮 / <kbd>↑↓</kbd> / <kbd>空格</kbd> 翻页 · <kbd>Home</kbd> 回封面</p>
+
+<script>
+(function () {
+  'use strict';
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var prog = document.getElementById('progress');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = slides.length;
+  var idx = 0;
+  var H = deck.clientHeight || window.innerHeight;
+  var ticking = false;
+  var baseTitle = document.title;
+
+  /* 页码计数 / 进度条 / 圆点高亮 */
+  function paint() {
+    var cur = Math.max(0, Math.min(total - 1, Math.round(deck.scrollTop / H)));
+    idx = cur;
+    var dots = dotsBox.children;
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === cur);
+      if (i === cur) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    }
+    counter.innerHTML = '<b>' + (cur + 1) + '</b> / ' + total;
+    prog.style.width = ((cur + 1) / total * 100) + '%';
+    document.title = baseTitle.replace(/^\d+ \/ \d+ · /, '');
+    document.title = (cur + 1) + ' / ' + total + ' · ' + document.title;
+    /* 左侧 sticky 目录：首页（封面）隐藏 + 高亮当前 slide 所在模块与条目 */
+    document.body.classList.toggle('on-cover', cur === 0);
+    var curId = slides[cur] ? slides[cur].id : '';
+    var chaps = document.querySelectorAll('.ts-chap');
+    for (var c = 0; c < chaps.length; c++) {
+      chaps[c].classList.toggle('on', !!chaps[c].querySelector('.ts-item[data-go="#' + curId + '"]'));
+    }
+    var tsItems = document.querySelectorAll('.ts-item');
+    for (var m = 0; m < tsItems.length; m++) {
+      tsItems[m].classList.toggle('active', tsItems[m].getAttribute('data-go') === '#' + curId);
+    }
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        H = deck.clientHeight || window.innerHeight;
+        paint();
+        ticking = false;
+      });
+    }
+  }
+
+  /* 跳页 */
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    try { deck.scrollTo({ top: i * H, behavior: reduced ? 'auto' : 'smooth' }); } catch (__e) { try { deck.scrollTop = i * H; } catch (_) {} }
+  }
+
+  /* 右侧圆点 */
+  for (var i = 0; i < total; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', '第 ' + (n + 1) + ' 页');
+      b.addEventListener('click', function () { go(n); });
+      dotsBox.appendChild(b);
+    })(i);
+  }
+
+  /* 上一页 / 下一页按钮 */
+  document.getElementById('prevBtn').addEventListener('click', function () { go(idx - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { go(idx + 1); });
+
+  /* 目录总览 tile：data-go → 跳页 */
+  var tiles = document.querySelectorAll('[data-go]');
+  for (var t = 0; t < tiles.length; t++) {
+    (function (el) {
+      el.addEventListener('click', function () {
+        var target = document.querySelector(el.getAttribute('data-go'));
+        if (target) go(slides.indexOf(target));
+      });
+    })(tiles[t]);
+  }
+
+  /* 键盘：方向键 / PageUp / PageDown / 空格 / Home / End */
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(idx + 1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+  });
+
+  deck.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  paint();
+})();
+</script>
+<script>
+/* __TOC_SMOOTH_SCROLL__ 跨浏览器页内锚点滚动（兼容 QQ 浏览器 file:// 下原生 hash 跳转失效） */
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+
+</body>
+</html>

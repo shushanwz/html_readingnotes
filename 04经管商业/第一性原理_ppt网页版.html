@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  读书笔记网页 · PPT 翻页版 · 《第一性原理》李善友
+  ------------------------------------------------------------
+  处方：T1 理论建构 · 04 经管商业 · 短 · 轴A 深度阶梯 + 轴B 视角矩阵 · 深化页在 P13/P14
+  主色：墨绿 #3c6b64 + 靛蓝 #4c5478
+  底本：李善友著，人民邮电出版社，2021 年 7 月，8 章 + 后记
+  分页预算：封面 1 + 目录总览 1 + 正文 14 + 结语 1 = 17 页
+  体例：每页一屏；滚轮 / 方向键 / 空格翻页；目录总览与左侧常驻目录均可跳转；
+        封面不显示左侧目录；右上角可打印为 PDF
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《第一性原理》读书笔记 · 李善友</title>
+<meta name="description" content="李善友《第一性原理》PPT 翻页版读书笔记：归纳与演绎、破界创新、五步推导流程、失效边界与定制流程。">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* 04 经管商业：墨绿 + 靛蓝 */
+  --main:#3c6b64; --accent:#4c5478;
+  --burgundy:#8a3a3a; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  color:var(--ink);font-family:var(--serif);
+  line-height:1.9;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{ /* 纸纤维噪点 */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+/* ============ 无 JS 降级：页面退化为普通纵向文档 ============ */
+html.js body{overflow:hidden;height:100vh;}
+html.js #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;}
+html.js #deck::-webkit-scrollbar{display:none;}
+html.js .slide{height:100vh;}
+@supports (height:100dvh){
+  html.js body{height:100dvh;}
+  html.js #deck{height:100dvh;}
+  html.js .slide{height:100dvh;}
+}
+.js-only{display:none;}
+html.js .js-only{display:block;}
+
+/* ==================== 幻灯容器 ==================== */
+#deck{position:relative;z-index:2;overscroll-behavior:contain;}
+.slide{
+  position:relative;display:flex;flex-direction:column;width:100%;
+  scroll-snap-align:start;scroll-snap-stop:always;
+  padding:clamp(40px,5.4vh,64px) clamp(22px,5vw,72px) clamp(70px,9vh,96px);
+  overflow:hidden;isolation:isolate;
+  border-bottom:1px solid var(--rule);
+}
+.s-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:thin;}
+.s-body > *:last-child{margin-bottom:.5rem;}
+
+/* ==================== 页头（kicker + 标题） ==================== */
+.s-head{flex:0 0 auto;margin-bottom:clamp(14px,2.4vh,26px);}
+.kicker{display:flex;align-items:center;gap:.7rem;margin:0 0 .55rem;
+  font-family:var(--serif-en);font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);}
+.kicker::before{content:"";width:34px;height:1px;background:var(--main);opacity:.6;}
+.kicker b{color:var(--main);font-weight:600;letter-spacing:.12em;text-transform:none;}
+.s-head h2{margin:0;font-size:clamp(1.5rem,3.2vw + 1.1vh,2.4rem);font-weight:600;line-height:1.3;letter-spacing:.03em;color:var(--ink);}
+.s-head h2 em{font-style:normal;color:var(--accent);}
+.s-sub{margin:.5rem 0 0;color:var(--ink-soft);font-size:clamp(.82rem,1vw + .9vh,.95rem);}
+
+/* ==================== 封面页 ==================== */
+.slide.cover{padding:0;border-bottom:none;}
+.s-art{position:absolute;inset:0;background-color:#10201e;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(76,84,120,.20) 0 16px, transparent 16px 38px),
+    repeating-linear-gradient(180deg, rgba(255,255,255,.045) 0 1px, transparent 1px 42px),
+    linear-gradient(180deg,#17333e 0%,#0c1715 100%);
+  filter:saturate(.9) blur(.3px);transform:scale(1.04);z-index:-3;}
+.cover .beam{position:absolute;inset:0;z-index:-2;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 18% 8%,rgba(90,150,138,.30),transparent 62%),
+             radial-gradient(90% 70% at 82% 96%,rgba(120,130,180,.18),transparent 60%);}
+.cover .scrim{position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(12,22,20,.96) 0%,rgba(16,28,25,.86) 30%,rgba(20,34,30,.60) 55%,rgba(24,40,36,.36) 76%,rgba(28,46,41,.50) 100%),
+             linear-gradient(to right,rgba(10,18,16,.72) 0%,rgba(10,18,16,.28) 55%,rgba(10,18,16,.62) 100%);}
+.cover .vig{position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 220px rgba(0,0,0,.72);}
+.cover-inner{position:relative;z-index:3;width:100%;margin:auto 0 0;padding:clamp(48px,9vh,110px) clamp(22px,5vw,72px) clamp(46px,8vh,96px);color:#f6ecd9;}
+.cover .kicker{color:rgba(246,236,217,.7);justify-content:flex-start;}
+.cover .kicker::before{background:var(--accent);}
+.cover h1{font-size:clamp(1.9rem,6.2vw + 2.2vh,4.2rem);line-height:1.16;font-weight:600;margin:.6rem 0 0;letter-spacing:.05em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.cover h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.72rem,1.5vw + .6vh,1rem);letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:rgba(246,236,217,.72);margin-top:1.1rem;text-shadow:none;}
+.cover .byline{font-size:clamp(.92rem,1.8vw + 1vh,1.14rem);color:rgba(246,236,217,.9);margin:1rem 0 0;letter-spacing:.06em;}
+.cover .divider{width:82px;height:2px;margin:1.8rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(76,84,120,.15));}
+.cover .tagline{font-size:clamp(.92rem,1.8vw + 1vh,1.06rem);color:rgba(246,236,217,.84);max-width:46ch;margin:0;line-height:1.95;}
+.cover-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.8rem;}
+.chip{font-size:.76rem;letter-spacing:.1em;padding:.34rem .82rem;border:1px solid rgba(246,236,217,.34);border-radius:999px;color:rgba(246,236,217,.88);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(76,84,120,.88);border-color:rgba(76,84,120,.95);color:#fbf6ec;}
+.cover-hint{position:absolute;left:0;right:0;bottom:clamp(12px,2.6vh,22px);z-index:4;display:flex;justify-content:center;gap:.6rem;align-items:center;
+  font-family:var(--serif-en);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,236,217,.6);}
+.cover-hint i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 1.6s ease infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ==================== 目录总览页 ==================== */
+.toc-intro{margin:0 0 clamp(12px,2vh,20px);color:var(--ink-soft);font-size:clamp(.84rem,1vw + .9vh,.96rem);}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.toc-tile{position:relative;text-align:left;cursor:pointer;font-family:var(--serif);
+  border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);
+  padding:clamp(10px,1.9vh,16px) clamp(12px,1.6vw,18px) clamp(10px,1.9vh,16px) clamp(40px,4vw,52px);
+  box-shadow:var(--shadow-1);color:var(--ink);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease;}
+.toc-tile:hover{border-color:var(--main);transform:translateY(-2px);box-shadow:var(--shadow-2);}
+.toc-tile .num{position:absolute;left:clamp(10px,1.6vw,16px);top:50%;transform:translateY(-50%);
+  font-family:var(--serif-en);font-size:clamp(.8rem,1.6vw,1.05rem);color:var(--accent);font-weight:600;}
+.toc-tile .t{font-size:clamp(.95rem,1.6vw + .8vh,1.08rem);font-weight:600;margin:0 0 .15rem;letter-spacing:.03em;}
+.toc-tile .d{font-size:clamp(.72rem,.9vw + .7vh,.8rem);color:var(--ink-soft);line-height:1.55;margin:0;}
+.toc-tile .go{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--rule);font-size:1.05rem;transition:color .18s ease,transform .18s ease;}
+.toc-tile:hover .go{color:var(--main);transform:translate(3px,-50%);}
+
+/* ==================== 通用版式 ==================== */
+.lead{font-size:clamp(1.02rem,1.6vw + 1.3vh,1.24rem);color:var(--ink);line-height:1.95;margin:0 0 1rem;max-width:64ch;}
+.lead b,.tick b,.card b,.p b{color:var(--main);font-weight:600;}
+.muted{color:var(--ink-soft);}
+.small{font-size:clamp(.76rem,.95vw + .7vh,.85rem);line-height:1.75;color:var(--ink-soft);}
+p{margin:.35rem 0;}
+a{color:var(--main);}
+
+.grid{display:grid;gap:clamp(10px,1.8vh,16px);align-items:stretch;}
+.cols-2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));}
+.cols-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+
+.card{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(12px,2.4vh,20px) clamp(13px,1.8vw,20px);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:.3rem;}
+.card h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);line-height:1.5;letter-spacing:.02em;}
+.card .c-en{font-family:var(--serif-en);font-size:clamp(.62rem,.8vw,.72rem);letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 .1rem;}
+.card p{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;margin:.1rem 0;}
+.card .b{font-size:clamp(.7rem,.9vw + .65vh,.8rem);color:var(--ink-soft);border-top:1px dashed var(--rule-soft);padding-top:.5rem;margin-top:.35rem;line-height:1.7;}
+.card strong{color:var(--main);}
+.ribbon{position:absolute;top:0;right:clamp(10px,1.6vw,16px);
+  font-size:.62rem;letter-spacing:.14em;padding:.32rem .72rem .3rem;color:#fdf6ea;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);}
+.ribbon.c-main{background:var(--main);} .ribbon.c-acc{background:var(--accent);}
+.ribbon.c-teal{background:var(--teal);} .ribbon.c-indigo{background:var(--indigo);}
+.ribbon.c-plum{background:var(--plum);} .ribbon.c-moss{background:var(--moss);}
+
+/* 双栏对照 */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(12px,2vh,18px);}
+.dcol{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.6vh,20px);box-shadow:var(--shadow-1);}
+.dcol .dh{display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem;}
+.dcol .dh .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+.dcol h4{margin:0;font-size:clamp(.98rem,1.6vw + .8vh,1.12rem);}
+.dcol ul{margin:.2rem 0 0;padding:0;list-style:none;}
+.dcol li{font-size:clamp(.78rem,1vw + .75vh,.9rem);line-height:1.8;padding:.24rem 0 .24rem 1.2rem;position:relative;color:var(--ink-soft);}
+.dcol li::before{content:"·";position:absolute;left:.2rem;color:var(--accent);font-weight:700;}
+.dcol li b{color:var(--ink);}
+
+/* 表格 */
+.twrap{position:relative;overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);scrollbar-width:thin;}
+table.tbl{border-collapse:collapse;width:100%;min-width:520px;font-size:clamp(.76rem,.95vw + .7vh,.86rem);}
+.tbl th{background:color-mix(in srgb,var(--main) 9%,var(--paper-2));color:var(--ink);font-weight:600;text-align:left;
+  padding:clamp(.5rem,.8vh,.68rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule);white-space:nowrap;letter-spacing:.04em;}
+.tbl td{padding:clamp(.48rem,.75vh,.62rem) clamp(.7rem,.9vw,.9rem);border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-soft);line-height:1.65;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td b,.tbl td strong{color:var(--ink);}
+.tbl tr:nth-child(even) td{background:rgba(60,107,100,.04);}
+.table-hint{display:none;}
+@media (max-width:600px){.table-hint{display:block;text-align:right;font-size:.68rem;color:var(--ink-faint);letter-spacing:.08em;margin:.3rem 0 0;}}
+
+/* 金句整页 */
+.quote-slide{justify-content:center;text-align:center;padding:clamp(40px,8vh,80px) clamp(24px,8vw,120px);}
+.q-mark{font-family:var(--serif-en);font-size:clamp(2rem,6vw,4rem);color:var(--accent);line-height:.5;margin:0 0 1.2rem;display:block;}
+.quote-slide blockquote{margin:0;font-size:clamp(1.25rem,2.6vw + 2.2vh,2rem);line-height:1.9;letter-spacing:.04em;color:var(--ink);max-width:30ch;margin-inline:auto;text-wrap:balance;}
+.quote-slide blockquote::before{content:"“";}
+.quote-slide blockquote::after{content:"”";}
+.quote-src{margin-top:2rem;color:var(--ink-faint);font-size:clamp(.74rem,1vw + .7vh,.86rem);letter-spacing:.18em;}
+.quote-src::before{content:"";display:block;width:44px;height:1px;background:var(--accent);margin:.9rem auto;}
+
+/* 流程/脉络 */
+.flow{display:grid;gap:clamp(8px,1.4vh,12px);}
+.flow-4{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));}
+.flow-5{grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));}
+.fl-step{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.7vh,14px) clamp(10px,1.4vw,14px);box-shadow:var(--shadow-1);}
+.fl-step .n{font-family:var(--serif-en);font-size:clamp(.7rem,.9vw,.8rem);color:var(--accent);letter-spacing:.18em;display:block;margin-bottom:.15rem;}
+.fl-step h5{margin:0 0 .2rem;font-size:clamp(.88rem,1.4vw + .7vh,1rem);letter-spacing:.02em;}
+.fl-step p{margin:0;font-size:clamp(.72rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 作者主张 / 我的理解 */
+.mine{background:color-mix(in srgb,var(--indigo) 8%,var(--paper-2));border:1px solid color-mix(in srgb,var(--indigo) 32%,var(--rule));border-left:3px solid var(--indigo);}
+.mine .m-h{display:flex;align-items:center;gap:.5rem;font-size:.76rem;letter-spacing:.14em;color:var(--indigo);margin:0 0 .3rem;}
+.mine .m-h::before{content:"◎";}
+.mine p{font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;color:var(--ink-soft);}
+.mine p b{color:var(--indigo);}
+.note{border-left:3px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:.4rem 0;color:var(--ink-soft);font-size:clamp(.78rem,1vw + .74vh,.9rem);line-height:1.85;}
+.note b{color:var(--accent);}
+
+/* 行动清单 */
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:clamp(8px,1.4vh,12px);}
+.ticks li{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px) clamp(10px,1.9vh,15px) clamp(40px,4vw,46px);box-shadow:var(--shadow-1);}
+.ticks .i{position:absolute;left:clamp(9px,1.4vw,13px);top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700;font-family:var(--serif-en);}
+.ticks .t{font-size:clamp(.92rem,1.5vw + .8vh,1.05rem);font-weight:600;margin:0 0 .1rem;color:var(--ink);}
+.ticks .t b{color:var(--main);}
+.ticks .d{font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;margin:0;}
+.ticks .d::before{content:"→ 做法：";color:var(--main);}
+
+/* 深化页组件 */
+.ladder{display:grid;gap:clamp(8px,1.4vh,12px);}
+.ld-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,1.6vw,16px);align-items:baseline;
+  background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--main);
+  border-radius:var(--radius);padding:clamp(9px,1.8vh,14px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);}
+.ld-no{font-family:var(--serif-en);font-size:clamp(.68rem,.85vw,.8rem);letter-spacing:.16em;color:var(--main);white-space:nowrap;padding-top:.2rem;}
+.ld-row h4{margin:0 0 .1rem;font-size:clamp(.92rem,1.4vw + .8vh,1.05rem);}
+.ld-row p{margin:0;font-size:clamp(.76rem,.95vw + .7vh,.86rem);color:var(--ink-soft);line-height:1.75;}
+.ld-row .q{display:block;color:var(--ink-faint);font-size:clamp(.68rem,.85vw + .5vh,.76rem);margin-top:.1rem;}
+.lens{display:grid;gap:clamp(10px,1.6vh,14px);grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));}
+.ln{border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);padding:clamp(12px,2.2vh,18px);box-shadow:var(--shadow-1);}
+.ln .who{font-family:var(--serif-en);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:.3rem;}
+.ln h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.ln p{margin:0;font-size:clamp(.75rem,.95vw + .68vh,.84rem);line-height:1.8;color:var(--ink-soft);}
+.ln .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:.35rem;vertical-align:0;}
+.rebut{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(10px,1.6vh,14px);}
+.rebut .rd{border-radius:var(--radius);padding:clamp(10px,1.9vh,15px) clamp(12px,1.6vw,16px);box-shadow:var(--shadow-1);border:1px solid var(--rule);}
+.rebut .rd h4{margin:0 0 .3rem;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.rebut .rd p{margin:0;font-size:clamp(.74rem,.92vw + .66vh,.84rem);line-height:1.78;color:var(--ink-soft);}
+.rebut .rd.vs{background:color-mix(in srgb,var(--plum) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--plum) 30%,var(--rule));}
+.rebut .rd.back{background:color-mix(in srgb,var(--teal) 8%,var(--paper-2));border-color:color-mix(in srgb,var(--teal) 30%,var(--rule));}
+
+/* 人群分布 */
+.who{display:grid;gap:clamp(8px,1.4vh,12px);grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));}
+.who .w{background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(9px,1.8vh,14px);box-shadow:var(--shadow-1);}
+.who .w .emoji{font-size:1.1rem;margin-right:.4rem;}
+.who .w .nm{font-weight:600;font-size:clamp(.9rem,1.4vw + .7vh,1rem);}
+.who .w p{margin:.15rem 0 0;font-size:clamp(.73rem,.9vw + .66vh,.82rem);color:var(--ink-soft);line-height:1.7;}
+
+/* 结语页 */
+.end{justify-content:center;text-align:center;}
+.end .big{font-size:clamp(1.5rem,3.4vw + 2.4vh,2.6rem);font-weight:600;margin:1rem 0 0;}
+.end p{color:var(--ink-soft);max-width:44ch;margin:1rem auto 0;font-size:clamp(.9rem,1.2vw + 1vh,1.05rem);}
+.end-ribbon{display:inline-block;color:#fff;font-size:.74rem;letter-spacing:.3em;padding:.5rem 1.2rem .46rem;background:var(--main);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);}
+
+/* ==================== 左侧 sticky 目录 ==================== */
+:root{--tocw:min(212px,20vw);}
+.toc-side{position:fixed;left:clamp(8px,1.2vw,16px);top:50%;transform:translateY(-50%);z-index:60;
+  width:var(--tocw);max-height:min(66vh,560px);overflow-y:auto;scrollbar-width:thin;
+  background:rgba(251,246,236,.88);border:1px solid var(--rule-soft);border-radius:8px;
+  padding:12px 8px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);
+  font-size:clamp(.74rem,.85vw,.84rem);transition:opacity .28s ease,transform .28s ease;}
+body.on-cover .toc-side{opacity:0;transform:translate(calc(-1 * var(--tocw) / 4 - 10px),-50%);pointer-events:none;}
+.toc-side-title{margin:2px 6px 8px;font-family:var(--serif-en);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ink-faint);display:flex;align-items:center;gap:.45rem;}
+.toc-side-title::before{content:"";width:16px;height:1px;background:var(--main);opacity:.55;}
+.ts-chap{margin:0 0 2px;}
+.ts-item{display:flex;align-items:baseline;gap:.45rem;text-decoration:none;color:var(--ink-soft);
+  padding:.22rem .5rem .22rem .7rem;border-left:2px solid transparent;border-radius:0 3px 3px 0;line-height:1.55;cursor:pointer;transition:all .15s ease;}
+.ts-item:hover{color:var(--main);background:rgba(60,107,100,.05);}
+.ts-item .no{font-family:var(--serif-en);font-size:.64rem;color:var(--ink-faint);letter-spacing:.05em;flex:0 0 auto;}
+.ts-item.l1{font-weight:600;}
+.ts-item.l2{padding-left:1.4rem;font-size:clamp(.68rem,.78vw,.78rem);color:var(--ink-faint);}
+.ts-chap.on > .ts-item.l1,.ts-item.active{color:var(--main);border-left-color:var(--main);background:rgba(60,107,100,.07);}
+.ts-item.active{font-weight:600;}
+@media (min-width:1180px){
+  html.js .slide:not(.cover){padding-left:calc(clamp(22px,5vw,72px) + var(--tocw) + 26px);}
+}
+@media (max-width:1179px){html.js .toc-side{display:none;}}
+
+/* ==================== 全局悬浮装饰 ==================== */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:80;}
+#brand{position:fixed;top:clamp(12px,2vh,20px);left:clamp(14px,2.4vw,26px);z-index:70;display:flex;align-items:center;gap:.55rem;
+  font-size:.78rem;letter-spacing:.16em;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--rule);
+  padding:.4rem .9rem;border-radius:999px;box-shadow:var(--shadow-1);max-width:min(46vw,420px);}
+#brand i{width:7px;height:7px;border-radius:50%;background:var(--main);flex:0 0 auto;}
+#brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#dots{position:fixed;right:clamp(10px,1.6vw,18px);top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:9px;padding:10px 6px;background:rgba(251,246,236,.82);border:1px solid var(--rule-soft);border-radius:999px;box-shadow:var(--shadow-1);backdrop-filter:blur(4px);}
+#dots button{width:8px;height:8px;border-radius:999px;border:1px solid var(--rule);background:transparent;padding:0;cursor:pointer;transition:all .25s ease;position:relative;}
+#dots button:hover{background:var(--rule);}
+#dots button.active{background:var(--main);border-color:var(--main);height:20px;}
+#navbtns{position:fixed;right:clamp(10px,1.6vw,18px);bottom:clamp(12px,2.4vh,22px);z-index:70;display:flex;align-items:center;gap:.4rem;}
+#navbtns button{width:clamp(34px,4.4vh,42px);height:clamp(34px,4.4vh,42px);border-radius:50%;border:1px solid var(--rule);
+  background:var(--paper-2);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow-1);line-height:1;transition:all .18s ease;font-family:var(--serif);}
+#navbtns button:hover{background:var(--main);color:#fdf6ea;border-color:var(--main);}
+#counter{position:fixed;right:clamp(14px,2.6vw,30px);bottom:clamp(58px,8vh,72px);z-index:70;text-align:right;
+  font-family:var(--serif-en);font-size:clamp(.78rem,1.4vw,.95rem);letter-spacing:.18em;color:var(--ink-soft);background:rgba(251,246,236,.85);border:1px solid var(--rule-soft);border-radius:999px;padding:.35rem .95rem;box-shadow:var(--shadow-1);}
+#counter b{color:var(--main);font-weight:600;}
+#hint{position:fixed;left:clamp(14px,2.4vw,26px);bottom:clamp(12px,2.4vh,22px);z-index:70;font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);}
+#hint kbd{font-family:var(--serif-en);border:1px solid var(--rule);border-bottom-width:2px;border-radius:3px;padding:0 .32rem;background:var(--paper-2);font-size:.66rem;}
+@media (max-width:720px){
+  #dots{display:none;}
+  #brand{display:none;}
+  #hint{display:none;}
+}
+
+@media (max-height:560px){
+  .slide{padding-top:clamp(26px,4vh,44px);padding-bottom:clamp(52px,10vh,72px);}
+  .s-head{margin-bottom:10px;}
+  #counter{bottom:46px;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;animation:none!important;transition:none!important;}
+}
+
+/* ==================== 打印 / 导出 PDF ==================== */
+@media print{
+  @page{margin:15mm;}
+  body{background:#fff!important;}
+  body::after{display:none!important;}
+  html.js body{height:auto;overflow:visible;}
+  html.js #deck{height:auto;overflow:visible;scroll-snap-type:none;}
+  html.js .slide{height:auto;min-height:0;}
+  .slide{break-after:page;border-bottom:none;padding:0 0 4mm;overflow:visible;}
+  .s-body{overflow:visible;justify-content:flex-start;}
+  .js-only{display:none!important;}
+  .cover{padding:0 0 6mm;}
+  .s-art,.cover .beam,.cover .scrim,.cover .vig,.cover-hint{display:none!important;}
+  .cover-inner{color:var(--ink);padding:0;margin:0;}
+  .cover .kicker,.cover-inner .kicker,.cover h1 small,.cover .byline,.cover .tagline,.cover .chip{color:var(--ink-soft);border-color:var(--rule);}
+  .cover h1{color:var(--ink);font-size:24pt;text-shadow:none;}
+  .cover .chip{background:transparent;}
+  .cover .chip.ink{background:var(--main);color:#fff;}
+  #progress,#dots,#tocSide,#navbtns,#counter,#brand,#hint{display:none!important;}
+  .card,.dcol,.fl-step,.ticks li,.who .w,.toc-tile,.ld-row,.ln,.cl-row,.cmp,.quiz li,.rebut .rd{box-shadow:none;break-inside:avoid;}
+  .s-head,.h2,h2,h3,h4,h5{break-after:avoid;}
+  table.tbl{min-width:0;font-size:9.5pt;}
+  .tbl th,.tbl td{padding:2mm 2.5mm;}
+  .twrap{overflow:visible;border:none;background:none;box-shadow:none;}
+  .grid,.duo,.flow,.ticks,.who,.ladder,.lens,.cline,.compare,.quiz,.rebut{display:block;}
+  .grid>*,.duo>*,.flow>*,.ticks>li,.who>*,.cols-2>*,.cols-3>*,.cols-4>*,.ld-row,.ln,.cl-row,.cmp,.quiz>li,.rebut .rd{margin:0 0 2.5mm;}
+  .quote-slide{text-align:left;padding:4mm 0;}
+  .quote-slide blockquote{max-width:none;font-size:14pt;}
+  .quote-src{text-align:left;}
+  .quote-src::before{margin:.8rem 0;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#666;word-break:break-all;}
+}
+</style>
+</head>
+<body class="on-cover">
+<script>document.documentElement.classList.add('js')</script>
+<div id="deck">
+
+  <!-- ========== P1 · 封面 ========== -->
+  <section class="slide cover" id="s-cover" aria-label="封面">
+    <div class="s-art"></div><div class="beam"></div><div class="scrim"></div><div class="vig"></div>
+    <div class="cover-inner">
+      <p class="kicker">经管商业 · 创新方法论 · READING NOTES</p>
+      <h1>第一性原理
+        <small>任何理性系统的根基性命题 · 8 个思维模型</small>
+      </h1>
+      <p class="byline">李善友 · 混沌学园创新必修教材 · 人民邮电出版社 2021</p>
+      <div class="divider"></div>
+      <p class="tagline">别只问未来十年什么会变，先找出那个十年不变的根基命题——把创新从「类推经验」改造成「从公理推导」。</p>
+      <div class="cover-chips">
+        <span class="chip ink">阅读场景 · 招投标与项目文档管理</span>
+        <span class="chip">归纳 vs 演绎</span>
+        <span class="chip">破界创新</span>
+        <span class="chip">反共识</span>
+      </div>
+    </div>
+    <div class="cover-hint"><i></i>滚动继续 · Scroll &nbsp;|&nbsp; 或按 ↓</div>
+  </section>
+
+  <!-- ========== P2 · 目录总览 ========== -->
+  <section class="slide" id="s-toc" aria-labelledby="htoc">
+    <div class="s-head">
+      <p class="kicker"><b>CONTENTS</b>&nbsp;目录总览</p>
+      <h2 id="htoc">这份笔记讲什么 <em>· 一键直达</em></h2>
+    </div>
+    <div class="s-body">
+      <p class="toc-intro">共 14 页正文，加封面、本页与结语共 17 页。滚轮 / 方向键逐页翻看，点击任一项直接跳转。</p>
+      <div class="toc-grid">
+        <button class="toc-tile" data-go="#s-01"><span class="num">01</span><p class="t">书籍信息</p><p class="d">作者 · 出版 · 问题意识</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-02"><span class="num">02</span><p class="t">一句话总览</p><p class="d">全书主旨与八章推进</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-03"><span class="num">03</span><p class="t">核心框架</p><p class="d">归纳法 vs 演绎法</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-04"><span class="num">04</span><p class="t">破界与第一创新</p><p class="d">拆地基与盖新楼</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-05"><span class="num">05</span><p class="t">关键概念（上）</p><p class="d">第一性原理 · 隐含假设</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-06"><span class="num">06</span><p class="t">关键概念（下）</p><p class="d">组织刷新 · 逻辑三洽</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-07"><span class="num">07</span><p class="t">方法全流程</p><p class="d">五步从基石到落地</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-08"><span class="num">08</span><p class="t">金句摘录</p><p class="d">章节大意转述</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-09"><span class="num">09</span><p class="t">案例清单</p><p class="d">年份 · 行业 · 换掉的基石</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-10"><span class="num">10</span><p class="t">失效场景</p><p class="d">四类不适用边界</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-11"><span class="num">11</span><p class="t">轴A 深度阶梯</p><p class="d">把核心命题打穿五层</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-12"><span class="num">12</span><p class="t">轴B 视角矩阵</p><p class="d">四种人怎么读它</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-13"><span class="num">13</span><p class="t">行动与最小版</p><p class="d">三层落地 · 30 天</p><span class="go">›</span></button>
+        <button class="toc-tile" data-go="#s-14"><span class="num">14</span><p class="t">我的定制流程</p><p class="d">招投标文档场景改写</p><span class="go">›</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P3 · 书籍信息 ========== -->
+  <section class="slide" id="s-01" aria-labelledby="h01">
+    <div class="s-head">
+      <p class="kicker"><b>01</b>&nbsp;书籍信息</p>
+      <h2 id="h01">谁写的，到底在反驳谁</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-main">作者</span><h4>李善友</h4><p>混沌学园创办人，曾任中欧国际工商学院创业学教授；曾创办酷6网并推动其赴纳斯达克上市。本书脱胎于其创新课程。</p></div>
+        <div class="card"><span class="ribbon c-acc">版本</span><h4>人民邮电出版社 · 2021</h4><p>ISBN 9787115567383；自序 + 8 章 + 后记。另有两本同名书（马库斯·乔恩 2024 科学通识本、萧亮 2025 应用本），目录完全不同。</p></div>
+      </div>
+      <div class="note" style="margin-top:.9rem"><b>问题意识：</b>作者反驳「看同行怎么做、把成功要素组合一遍就是创新」的经验主义。他的主张是：归纳法只能证伪不能证明，跨越非连续性的办法，是先找出笃信不疑的隐含假设，击碎它，再从新基石逐层推出新系统。</div>
+    </div>
+  </section>
+
+  <!-- ========== P4 · 一句话总览 ========== -->
+  <section class="slide quote-slide" id="s-02" aria-label="一句话总览">
+    <div class="s-head">
+      <p class="kicker"><b>02</b>&nbsp;一句话总览</p>
+    </div>
+    <blockquote>别只问未来十年什么会变，先找出未来十年什么不变——把资源压在那个根基命题上，再用逻辑把新系统推出来。</blockquote>
+    <p class="quote-src">— 自序 / 全书主旨 · 大意转述</p>
+  </section>
+
+  <!-- ========== P5 · 核心框架 ========== -->
+  <section class="slide" id="s-03" aria-labelledby="h03">
+    <div class="s-head">
+      <p class="kicker"><b>03</b>&nbsp;核心框架 · 第一组对照</p>
+      <h2 id="h03">归纳法 vs 演绎法：两条相反的路</h2>
+    </div>
+    <div class="s-body">
+      <div class="compare">
+        <div class="cmp"><span class="ribbon c-moss">归纳 · 经验路径</span><h4>由个别到一般</h4>
+          <ul class="ticks"><li><span class="i">1</span><p class="t">隐含前提：连续性</p><p class="d">默认明天仍像昨天</p></li><li><span class="i">2</span><p class="t">只能证伪，不能证明</p><p class="d">一千只白天鹅无用，一只黑天鹅定局</p></li><li><span class="i">3</span><p class="t">失效于拐点</p><p class="d">规则突变时集体失灵</p></li></ul>
+        </div>
+        <div class="cmp"><span class="ribbon c-indigo">演绎 · 公理路径</span><h4>由一般到个别</h4>
+          <ul class="ticks"><li><span class="i">1</span><p class="t">隐含前提：起点为真</p><p class="d">大前提错了，推得再严密也白搭</p></li><li><span class="i">2</span><p class="t">前提来自系统之外</p><p class="d">不是系统内某条结论</p></li><li><span class="i">3</span><p class="t">强于非连续性</p><p class="d">换基石即可重排整套方案</p></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P6 · 破界与第一创新 ========== -->
+  <section class="slide" id="s-04" aria-labelledby="h04">
+    <div class="s-head">
+      <p class="kicker"><b>04</b>&nbsp;核心框架 · 第二组对照</p>
+      <h2 id="h04">先「破」地基，再「立」新楼</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-plum">破界创新 · 关键词「破」</span><h4>击碎旧基石，边界外延</h4>
+          <p>三部曲：① 归纳隐含假设；② 击碎旧的第一性原理；③ 建立新基石并推出新系统。难点不在想出新点子，而在旧基石已被流程固化、被群体当成常识。</p></div>
+        <div class="card"><span class="ribbon c-teal">第一创新 · 关键词「立」</span><h4>从新公理逐层推导</h4>
+          <p>不拿市场报价当起点，把产品拆到材料、工时与真实任务等不可再约的事实，再倒推出新的产品、定价与组织结构；使命提供熬过落地周期的动力。</p></div>
+      </div>
+      <div class="note" style="margin-top:.9rem"><b>一句话关系：</b>破界负责拆掉旧地基，第一创新负责在新地基上盖楼；只破不立会陷入虚无，只立不破则仍在旧框架内装修。</div>
+    </div>
+  </section>
+
+  <!-- ========== P7 · 关键概念（上） ========== -->
+  <section class="slide" id="s-05" aria-labelledby="h05">
+    <div class="s-head">
+      <p class="kicker"><b>05</b>&nbsp;关键概念 · 第 1 / 2 页</p>
+      <h2 id="h05">地基层的三个术语</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-plum">01</span><p class="c-en">First Principle</p><h4>第一性原理</h4><p>撑住系统的根基假设，不能缺省、不可违反，位于系统之外而非之内。例：把「软件随硬件免费」换成「软件是独立价值」。</p></div>
+        <div class="card"><span class="ribbon c-indigo">02</span><p class="c-en">Problem of Induction</p><h4>归纳法谬误</h4><p>把过去成立的经验推广到未来，重复再多也不保证必然。例：连续十年有效的报价策略，在评标规则一变时即刻失效。</p></div>
+        <div class="card"><span class="ribbon c-acc">03</span><p class="c-en">Implicit Assumption</p><h4>隐含假设</h4><p>大家默认成立、却从不写进文档的真正地基。例：「客户更在意低价」暗中决定了选材与人员配置，但没人验证过。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P8 · 关键概念（下） ========== -->
+  <section class="slide" id="s-06" aria-labelledby="h06">
+    <div class="s-head">
+      <p class="kicker"><b>06</b>&nbsp;关键概念 · 第 2 / 2 页</p>
+      <h2 id="h06">推导与校验层的三个术语</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-3">
+        <div class="card"><span class="ribbon c-main">04</span><p class="c-en">Axiomatic Thinking</p><h4>公理化思维</h4><p>先立少量不证自明的前提，再推出全部结论。《几何原本》是范本；企业则可先定使命，再推文化与战略。</p></div>
+        <div class="card"><span class="ribbon c-teal">05</span><p class="c-en">Organizational Refresh</p><h4>组织刷新</h4><p>先使命、再文化、后战略，顺序不能倒。纳德拉先改「赋能」使命与学习文化，随后才把云与跨设备列为重心。</p></div>
+        <div class="card"><span class="ribbon c-moss">06</span><p class="c-en">Three-fold Coherence</p><h4>逻辑三洽</h4><p>自洽（内部不矛盾）、他洽（与外部相容）、续洽（容纳新事实）。内部报表全对却解释不了客户流失，就是没过他洽。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P9 · 方法全流程 ========== -->
+  <section class="slide" id="s-07" aria-labelledby="h07">
+    <div class="s-head">
+      <p class="kicker"><b>07</b>&nbsp;方法全流程</p>
+      <h2 id="h07">五步从基石推导到落地</h2>
+    </div>
+    <div class="s-body">
+      <div class="flow flow-5">
+        <div class="fl-step"><span class="n">STEP 01 · 章一</span><h5>列共识</h5><p>写出行业「理所当然」，标出其中暗含的连续性假设。</p></div>
+        <div class="fl-step"><span class="n">STEP 02 · 章一/七</span><h5>拆基石</h5><p>逐条追问凭什么，找反例，识别从众效应锁死的信念。</p></div>
+        <div class="fl-step"><span class="n">STEP 03 · 章二/三</span><h5>立公理</h5><p>换一个系统外的新前提，检查它是否能回溯到基本事实。</p></div>
+        <div class="fl-step"><span class="n">STEP 04 · 章四/五</span><h5>逐层推</h5><p>使命→文化→战略；从不可再约的事实倒推产品与定价。</p></div>
+        <div class="fl-step"><span class="n">STEP 05 · 章六/八</span><h5>反共识</h5><p>过逻辑三洽，指定一人写最强反对理由与撤回条件。</p></div>
+      </div>
+      <div class="note" style="margin-top:.9rem"><b>最小可行版本：</b>没时间读完，只做第 02 步——拿纸写下三条「谁都不质疑」的做法，各找一个反例与一条时代条件变化，即可拿到全书约八成启发收益。</div>
+    </div>
+  </section>
+
+  <!-- ========== P10 · 金句 ========== -->
+  <section class="slide quote-slide" id="s-08" aria-label="金句">
+    <div class="s-head">
+      <p class="kicker"><b>08</b>&nbsp;金句摘录</p>
+    </div>
+    <blockquote>第一性原理不在系统之内，而在系统之外；归纳法只能证伪，不能证明。</blockquote>
+    <p class="quote-src">— 章一 · 大意转述 · 引用请核原书</p>
+  </section>
+
+  <!-- ========== P11 · 案例清单 ========== -->
+  <section class="slide" id="s-09" aria-labelledby="h09">
+    <div class="s-head">
+      <p class="kicker"><b>09</b>&nbsp;案例清单</p>
+      <h2 id="h09">他们究竟换了哪块基石</h2>
+    </div>
+    <div class="s-body">
+      <div class="twrap">
+        <table class="tbl">
+          <thead><tr><th>主体</th><th>年份 / 行业</th><th>换掉的基石</th><th>书中给出的结果</th></tr></thead>
+          <tbody>
+            <tr><td>欧氏几何</td><td>约前 3 世纪 · 数学</td><td>先立公设与公理再证明</td><td>演绎体系范本</td></tr>
+            <tr><td>爱因斯坦</td><td>1905 / 1915 · 物理</td><td>放弃绝对时空，改以光速不变与等效原理为起点</td><td>推出狭义与广义相对论</td></tr>
+            <tr><td>蓝色巨人</td><td>1990s · 计算机</td><td>从「卖设备」转向「卖服务与解决方案」</td><td>边界外推的组织转身</td></tr>
+            <tr><td>微软</td><td>2014 起 · 软件与云</td><td>先刷新使命与文化，再重排云战略</td><td>走出旧使命禁锢</td></tr>
+            <tr><td>太空探索技术公司</td><td>2002 起 · 航天</td><td>按原料与可回收复用重算发射成本</td><td>数量级降本空间</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint">案例反映 2021 年以前写作截面；成功样本属事后归因，读时须补查同赛道失败者。</p>
+    </div>
+  </section>
+
+  <!-- ========== P12 · 失效场景 ========== -->
+  <section class="slide" id="s-10" aria-labelledby="h10">
+    <div class="s-head">
+      <p class="kicker"><b>10</b>&nbsp;反例与失效场景</p>
+      <h2 id="h10">四种情况下，别急着换地基</h2>
+    </div>
+    <div class="s-body">
+      <div class="grid cols-2">
+        <div class="card"><span class="ribbon c-moss">边界一</span><h4>稳定连续期</h4><p>规则清晰时归纳与渐进优化更省钱可控。为「显得有第一性原理」频繁换基石，只会消耗组织信任。</p></div>
+        <div class="card"><span class="ribbon c-indigo">边界二</span><h4>物理下限 ≠ 商业可行</h4><p>拆到原料成本只给理论下限，认证周期、失败率与监管门槛同样是必须计入的真实前提。</p></div>
+        <div class="card"><span class="ribbon c-acc">边界三</span><h4>幸存者偏差</h4><p>书中都是赢家；同样换基石却失败的案例不在叙事里。「敢破」不等于「必成」，须补查失败样本。</p></div>
+        <div class="card"><span class="ribbon c-plum">边界四</span><h4>概念借用的学术边界</h4><p>本书把亚里士多德的必然前提转译为商业「基石假设」，属方法论借用；当哲学原典读需另核原典。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P13 · 轴A 深度阶梯 ========== -->
+  <section class="slide" id="s-11" aria-labelledby="h11">
+    <div class="s-head">
+      <p class="kicker"><b>11</b>&nbsp;轴A · 深度阶梯 <em>L1–L5</em></p>
+      <h2 id="h11">把「经验归纳失效时怎么办」打穿五层</h2>
+    </div>
+    <div class="s-body">
+      <div class="ladder">
+        <div class="ld-row"><span class="ld-no">L1 现象</span><div><h4>过去管用的打法突然失灵</h4><p>增长放缓、对标无效，团队却仍在优化上一轮动作。<span class="q">— 最容易误判为执行问题。</span></p></div></div>
+        <div class="ld-row"><span class="ld-no">L2 结构</span><div><h4>归纳法依赖未声明的连续性</h4><p>重复经验只证伪不了未来；演绎法的可靠性全压在大前提上。<span class="q">— 章一给出逻辑骨架。</span></p></div></div>
+        <div class="ld-row"><span class="ld-no">L3 机理</span><div><h4>隐含假设被流程与共识固化</h4><p>旧基石一旦变成「理所当然」，组织就会用自洽屏蔽外部反例。<span class="q">— 章三、七解释阻力来源。</span></p></div></div>
+        <div class="ld-row"><span class="ld-no">L4 边界</span><div><h4>换基石有真实代价</h4><p>物理下限不等于商业可行，成功案例有幸存者偏差，稳定期不必破。<span class="q">— 本书未充分展开的反面。</span></p></div></div>
+        <div class="ld-row"><span class="ld-no">L5 本质</span><div><h4>从「找答案」转为「审前提」</h4><p>把「谁对」换成「哪条假设在什么条件下成立」，可迁移到工作与人生决策。<span class="q">— 方法真正的迁移价值。</span></p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P14 · 轴B 视角矩阵 ========== -->
+  <section class="slide" id="s-12" aria-labelledby="h12">
+    <div class="s-head">
+      <p class="kicker"><b>12</b>&nbsp;轴B · 视角矩阵</p>
+      <h2 id="h12">四种人怎么读这本书</h2>
+    </div>
+    <div class="s-body">
+      <div class="lens">
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--main)"></span>作者视角</span><h4>给创新找地基</h4><p>他不满于案例堆砌，要用公理化思维把商业创新变成可推导的体系，故反复借欧氏几何与相对论作范式。</p></div>
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--burgundy)"></span>批判者视角</span><h4>最强三条反驳</h4><p>概念系方法论借用而非原典；成功样本有幸存者偏差；「逻辑比事实更真实」易被误读成轻视经验检验。</p></div>
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--indigo)"></span>实践者视角</span><h4>先找前提，别先换口号</h4><p>在项目文档与投标场景里，把评分表拆成硬约束再推目录，比沿用旧模板更贴近本次要求；稳定期不必动地基。</p></div>
+        <div class="ln"><span class="who"><span class="dot" style="background:var(--ochre)"></span>跨界者视角</span><h4>控制论与科学史重看</h4><p>「从众效应」是正反馈锁死，「破界」是改变系统初始条件；与库恩范式转换、系统思考的杠杆点互为参照。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== P15 · 行动与最小版 ========== -->
+  <section class="slide" id="s-13" aria-labelledby="h13">
+    <div class="s-head">
+      <p class="kicker"><b>13</b>&nbsp;行动清单 · 三层落地</p>
+      <h2 id="h13">读完怎么用</h2>
+    </div>
+    <div class="s-body">
+      <ul class="ticks">
+        <li><span class="i">01</span><p class="t">个人：给「理所当然」建清单</p><p class="d">写下最常重复的三条经验，补全隐含前提并各找一个反例。</p></li>
+        <li><span class="i">02</span><p class="t">个人：先问「什么十年不变」</p><p class="d">选工具或赛道时，先分离会变的表层与不变的底层约束。</p></li>
+        <li><span class="i">03</span><p class="t">团队：按使命→文化→战略排一次序</p><p class="d">检验新战略能否从新使命一句话推出，推不出就是没换基座。</p></li>
+        <li><span class="i">04</span><p class="t">公司：设反共识检验环节</p><p class="d">定稿前指定一人写两条最强反对理由与撤回条件，记入评审纪要。</p></li>
+      </ul>
+      <div class="note" style="margin-top:.8rem"><b>30 天：</b>W1 列共识 → W2 找反例、拆基石 → W3 选一题做换前提推导 → W4 补反共识检验并复盘。</div>
+    </div>
+  </section>
+
+  <!-- ========== P16 · 我的定制版流程 ========== -->
+  <section class="slide" id="s-14" aria-labelledby="h14">
+    <div class="s-head">
+      <p class="kicker"><b>14</b>&nbsp;我的定制版 · 招投标文档管理</p>
+      <h2 id="h14">把评分表当公理，重推标书结构</h2>
+    </div>
+    <div class="s-body">
+      <div class="flow flow-4">
+        <div class="fl-step"><span class="n">01 · 拆硬约束</span><h5>拆到评分项</h5><p>拆成资格门槛、评分细则、废标红线与实质响应四项事实。</p></div>
+        <div class="fl-step"><span class="n">02 · 审惯例</span><h5>找隐含假设</h5><p>标出「方案越厚越得分」等习惯，逐条对照本次评分表验证。</p></div>
+        <div class="fl-step"><span class="n">03 · 重推目录</span><h5>按应答建纲</h5><p>由评分项反推章节与证据，不沿用旧目录，单列废标核对表。</p></div>
+        <div class="fl-step"><span class="n">04 · 反共识</span><h5>反向挑错</h5><p>找未参与编写的人按废标红线挑错，记录推翻的旧惯例并留痕。</p></div>
+      </div>
+      <div class="note" style="margin-top:.9rem"><b>适用规模：</b>个人与 3–8 人小组最适合，一次只换一个前提；大型组织要动使命与文化，须配套考核权与预算权，不能只靠一份方法论推动。</div>
+    </div>
+  </section>
+
+  <!-- ========== P17 · 结语 ========== -->
+  <section class="slide end" id="s-end" aria-label="结语">
+    <span class="end-ribbon">FIN · 阅毕</span>
+    <p class="big">先审前提，再谈创新</p>
+    <p>《第一性原理》最值得带走的不是「破界」这个口号，而是一种纪律：把「理所当然」翻出来检验，换掉错了的基石，再用逻辑把新方案推出来，最后承认「我讲的可能都是错的」。李善友著，人民邮电出版社 2021；同名另有科学通识本与应用本，引用请核作者与 ISBN。</p>
+  </section>
+
+</div><!-- /#deck -->
+
+
+</div><!-- /#deck -->
+
+<!-- ============ 左侧 sticky 目录 ============ -->
+<nav class="toc-side js-only" id="tocSide" aria-label="章节目录">
+  <p class="toc-side-title">CONTENTS · 目录</p>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-01"><span class="no">01</span>书籍信息</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-02"><span class="no">02</span>一句话总览</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-03"><span class="no">03</span>核心框架</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-04"><span class="no">04</span>破界与第一创新</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-05"><span class="no">05</span>关键概念（上）</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-06"><span class="no">06</span>关键概念（下）</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-07"><span class="no">07</span>方法全流程</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-08"><span class="no">08</span>金句摘录</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-09"><span class="no">09</span>案例清单</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-10"><span class="no">10</span>失效场景</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-11"><span class="no">11</span>轴A 深度阶梯</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-12"><span class="no">12</span>轴B 视角矩阵</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-13"><span class="no">13</span>行动与最小版</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-14"><span class="no">14</span>我的定制流程</a></div>
+  <div class="ts-chap"><a class="ts-item l1" data-go="#s-end"><span class="no">—</span>结语</a></div>
+</nav>
+
+<!-- ============ 全局翻页控件 ============ -->
+<div id="progress" class="js-only" role="presentation"></div>
+<div id="brand" class="js-only"><i></i><span>第一性原理》读书笔记 · 李善友 · 读书笔记</span></div>
+<nav id="dots" class="js-only" aria-label="页码导航"></nav>
+<div id="counter" class="js-only"><b>1</b> / <span>1</span></div>
+<div id="navbtns" class="js-only">
+  <button id="prevBtn" aria-label="上一页">‹</button>
+  <button id="nextBtn" aria-label="下一页">›</button>
+</div>
+<p id="hint" class="js-only">滚轮 / <kbd>↑↓</kbd> / <kbd>空格</kbd> 翻页 · <kbd>Home</kbd> 回封面</p>
+
+<script>
+(function () {
+  'use strict';
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var counter = document.getElementById('counter');
+  var prog = document.getElementById('progress');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = slides.length;
+  var idx = 0;
+  var H = deck.clientHeight || window.innerHeight;
+  var ticking = false;
+  var baseTitle = document.title;
+
+  function paint() {
+    var cur = Math.max(0, Math.min(total - 1, Math.round(deck.scrollTop / H)));
+    idx = cur;
+    var dots = dotsBox.children;
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === cur);
+      if (i === cur) dots[i].setAttribute('aria-current', 'true');
+      else dots[i].removeAttribute('aria-current');
+    }
+    counter.innerHTML = '<b>' + (cur + 1) + '</b> / ' + total;
+    prog.style.width = ((cur + 1) / total * 100) + '%';
+    document.title = baseTitle.replace(/^\d+ \/ \d+ · /, '');
+    document.title = (cur + 1) + ' / ' + total + ' · ' + document.title;
+    document.body.classList.toggle('on-cover', cur === 0);
+    var curId = slides[cur] ? slides[cur].id : '';
+    var chaps = document.querySelectorAll('.ts-chap');
+    for (var c = 0; c < chaps.length; c++) {
+      chaps[c].classList.toggle('on', !!chaps[c].querySelector('.ts-item[data-go="#' + curId + '"]'));
+    }
+    var tsItems = document.querySelectorAll('.ts-item');
+    for (var m = 0; m < tsItems.length; m++) {
+      tsItems[m].classList.toggle('active', tsItems[m].getAttribute('data-go') === '#' + curId);
+    }
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        H = deck.clientHeight || window.innerHeight;
+        paint();
+        ticking = false;
+      });
+    }
+  }
+
+  function go(i) {
+    i = Math.max(0, Math.min(total - 1, i));
+    try { deck.scrollTo({ top: i * H, behavior: reduced ? 'auto' : 'smooth' }); } catch (__e) { try { deck.scrollTop = i * H; } catch (_) {} }
+  }
+
+  for (var i = 0; i < total; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', '第 ' + (n + 1) + ' 页');
+      b.addEventListener('click', function () { go(n); });
+      dotsBox.appendChild(b);
+    })(i);
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', function () { go(idx - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { go(idx + 1); });
+
+  var tiles = document.querySelectorAll('[data-go]');
+  for (var t = 0; t < tiles.length; t++) {
+    (function (el) {
+      el.addEventListener('click', function () {
+        var target = document.querySelector(el.getAttribute('data-go'));
+        if (target) go(slides.indexOf(target));
+      });
+    })(tiles[t]);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(idx + 1); }
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(total - 1); }
+  });
+
+  deck.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  paint();
+})();
+</script>
+<script>
+/* __TOC_SMOOTH_SCROLL__ 跨浏览器页内锚点滚动（兼容 QQ 浏览器 file:// 下原生 hash 跳转失效） */
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+
+
+</body>
+</html>

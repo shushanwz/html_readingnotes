@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<!--
+============================================================
+  读书笔记网页 · 速读版 · 《社会契约论》让-雅克·卢梭
+  ------------------------------------------------------------
+  形态：按原书四卷 48 章顺序逐章提炼（通用版章卡：5 槽 + 2 跳读槽）
+  主类：01 人文社科 · 政治哲学（酒红 + 赭石）
+  版本：何兆武译，商务印书馆汉译世界学术名著丛书；原书 1762 年出版
+  体例：四卷原书结构；前言与附录《日内瓦手稿》按速读体例不单列章卡，
+        第四卷第九章为全书结论，仍作第 48 章处理并点明其收束性质
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《社会契约论》读书笔记 · 让-雅克·卢梭</title>
+<meta name="description" content="卢梭《社会契约论》速读版：按四卷 48 章逐章速读，通用版章卡，附何兆武译本目录与版本差异。">
+<style>
+/* ==================== 设计令牌 ==================== */
+:root{
+  --paper:#f4ecdd; --paper-2:#fbf6ec;
+  --ink:#2b2721; --ink-soft:#5f5749; --ink-faint:#8a8071;
+  --rule:#ddd0b8; --rule-soft:#e7dcc8;
+  /* 主色：01 人文社科 = 酒红 + 赭石 */
+  --main:#8a3a3a; --accent:#a9762a;
+  --burgundy:#8a3a3a; --teal:#3c6b64; --ochre:#a9762a;
+  --indigo:#4c5478; --plum:#6e4a68; --moss:#5c6b3c;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",STSong,SimSun,serif;
+  --serif-en:Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --shadow-1:0 1px 2px rgba(80,64,40,.06),0 4px 14px rgba(80,64,40,.06);
+  --shadow-2:0 2px 6px rgba(80,64,40,.08),0 14px 34px rgba(80,64,40,.10);
+  --radius:4px;
+  --toc-w:224px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0;background-color:var(--paper);
+  background-image:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(900px 500px at 92% 12%, rgba(226,209,180,.55), transparent 62%),
+    radial-gradient(700px 700px at 50% 108%, rgba(205,186,155,.35), transparent 60%);
+  background-attachment:fixed;
+  color:var(--ink);font-family:var(--serif);
+  font-size:17px;line-height:1.95;letter-spacing:.015em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--main),var(--accent));z-index:70;transition:width .1s linear;}
+
+/* ==================== Hero ==================== */
+/* .shelf 的背景即 Hero 主视觉。本页意象：明代书院墨迹 + 竹影
+   （呼应「格竹」与龙场悟道）。纯 CSS 多层渐变，不引任何外部图片。 */
+.hero{position:relative;min-height:clamp(460px,70vh,720px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--rule);isolation:isolate;}
+.shelf{
+  position:absolute;inset:0;background-color:#2a1f16;
+  background-image:
+    repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0) 214px,rgba(24,16,10,.92) 214px,rgba(24,16,10,.92) 222px,rgba(0,0,0,.55) 222px,rgba(0,0,0,.55) 240px,rgba(0,0,0,0) 240px,rgba(0,0,0,0) 256px),
+    repeating-linear-gradient(90deg,#6d2f2c 0 26px,#2f4a44 26px 27px,#8a6a32 27px 49px,#2f3d5e 49px 50px,#4a3b2c 50px 74px,#7a4a2c 74px 75px,#3f5540 75px 103px,#5a2733 103px 104px,#6b5a33 104px 130px,#2c3a52 130px 131px,#7d3a2e 131px 159px,#4d5a35 159px 160px,#5c3f52 160px 188px,#8a7238 188px 189px,#33413f 189px 214px),
+    repeating-linear-gradient(90deg,rgba(255,235,190,.10) 0 2px,rgba(0,0,0,.30) 2px 6px,rgba(255,255,255,.04) 6px 14px,rgba(0,0,0,.34) 14px 17px),
+    repeating-linear-gradient(to bottom,rgba(255,222,170,.13) 0 3px,rgba(0,0,0,0) 3px 9px,rgba(0,0,0,.22) 9px 12px,rgba(0,0,0,0) 12px 22px,rgba(255,235,200,.07) 22px 24px,rgba(0,0,0,0) 24px 34px),
+    linear-gradient(180deg,#3a2a1c,#241a11);
+  filter:saturate(.88) blur(.4px);transform:scale(1.04);
+}
+.hero .beam{position:absolute;inset:0;mix-blend-mode:screen;
+  background:radial-gradient(60% 80% at 18% 8%,rgba(255,226,168,.30),transparent 62%),
+             radial-gradient(90% 70% at 82% 96%,rgba(255,206,140,.16),transparent 60%);}
+.hero .scrim{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(20,14,9,.95) 0%,rgba(24,17,11,.86) 26%,rgba(30,21,13,.60) 52%,rgba(38,27,17,.34) 74%,rgba(44,32,20,.44) 100%),
+             linear-gradient(to right,rgba(16,11,7,.72) 0%,rgba(16,11,7,.28) 52%,rgba(16,11,7,.60) 100%);}
+.hero .vig{position:absolute;inset:0;box-shadow:inset 0 0 200px rgba(0,0,0,.72);}
+.hero-inner{position:relative;z-index:3;width:100%;max-width:1120px;margin:0 auto;padding:clamp(40px,8vh,84px) clamp(20px,5vw,40px) clamp(38px,6vh,64px);color:#f6ecd9;}
+.hero .kicker{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.36em;text-transform:uppercase;color:rgba(246,236,217,.72);margin:0 0 1.3rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;}
+.hero .kicker i{width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block;}
+.hero h1{font-size:clamp(2.1rem,7.2vw,4.3rem);line-height:1.14;font-weight:600;margin:0;letter-spacing:.06em;text-shadow:0 2px 26px rgba(0,0,0,.6);}
+.hero h1 small{display:block;font-family:var(--serif-en);font-size:clamp(.74rem,2vw,1.02rem);letter-spacing:.3em;font-weight:400;text-transform:uppercase;color:rgba(246,236,217,.74);margin-top:1.05rem;text-shadow:none;}
+.hero .byline{font-size:clamp(.95rem,2.4vw,1.12rem);color:rgba(246,236,217,.9);margin:.9rem 0 0;letter-spacing:.06em;}
+.hero .divider{width:82px;height:2px;margin:1.7rem 0 1.5rem;background:linear-gradient(90deg,var(--accent),rgba(169,118,42,.15));}
+.hero .tagline{font-size:clamp(.95rem,2.3vw,1.08rem);color:rgba(246,236,217,.82);max-width:44ch;margin:0;line-height:1.9;}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.9rem;}
+.chip{font-size:.78rem;letter-spacing:.1em;padding:.34rem .8rem;border:1px solid rgba(246,236,217,.34);border-radius:999px;color:rgba(246,236,217,.88);background:rgba(0,0,0,.16);white-space:nowrap;}
+.chip.ink{background:rgba(138,58,58,.85);border-color:rgba(138,58,58,.9);color:#fff8ec;}
+
+/* ==================== 布局 + 目录 ==================== */
+.layout{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,40px);position:relative;z-index:2;
+  display:grid;grid-template-columns:var(--toc-w) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;}
+.toc{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;padding:26px 0 40px;border-right:1px solid var(--rule-soft);scrollbar-width:thin;}
+.toc h5{font-family:var(--serif-en);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 1rem;font-weight:400;}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:t;}
+.toc > ol > li{counter-increment:t;margin-bottom:.15rem;}
+.toc a{display:block;text-decoration:none;border:none;color:var(--ink-soft);font-size:.86rem;line-height:1.6;padding:.34rem .6rem .34rem 1.5rem;position:relative;border-left:2px solid transparent;transition:all .18s ease;}
+.toc > ol > li > a::before{content:counter(t,decimal-leading-zero);position:absolute;left:.1rem;top:.42rem;font-family:var(--serif-en);font-size:.66rem;color:var(--ink-faint);letter-spacing:.04em;}
+.toc a:hover{color:var(--main);}
+.toc a.active{color:var(--main);border-left-color:var(--main);background:rgba(138,58,58,.07);font-weight:600;}
+.toc .sub{list-style:none;margin:.1rem 0 .5rem;padding:0 0 0 1.5rem;}
+.toc .sub a{font-size:.79rem;padding:.2rem .5rem;color:var(--ink-faint);border-left:1px solid var(--rule);}
+.toc .sub a.active{color:var(--accent);border-left-color:var(--accent);background:rgba(169,118,42,.08);font-weight:400;}
+.toc-foot{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--rule-soft);font-size:.74rem;color:var(--ink-faint);line-height:1.7;}
+#tocBtn{position:fixed;right:16px;bottom:20px;z-index:65;display:none;align-items:center;gap:.4rem;
+  font-family:var(--serif);font-size:.86rem;letter-spacing:.1em;padding:.6rem 1rem;
+  background:var(--paper-2);color:var(--ink);border:1px solid var(--rule);border-radius:999px;
+  box-shadow:0 4px 18px rgba(80,64,40,.18);cursor:pointer;}
+#tocBack{position:fixed;inset:0;z-index:63;background:rgba(40,32,22,.42);opacity:0;pointer-events:none;transition:opacity .22s ease;}
+@media (max-width:999px){
+  .layout{grid-template-columns:minmax(0,1fr);}
+  .toc{position:fixed;top:0;right:0;z-index:64;height:100%;width:min(78vw,300px);max-height:none;
+    background:var(--paper-2);border-left:1px solid var(--rule);border-right:none;padding:26px 20px 40px;
+    box-shadow:-8px 0 30px rgba(60,48,30,.18);transform:translateX(102%);transition:transform .28s cubic-bezier(.22,.61,.36,1);}
+  body.toc-open .toc{transform:none;}
+  body.toc-open #tocBack{opacity:1;pointer-events:auto;}
+  #tocBtn{display:inline-flex;}
+}
+
+/* ==================== 正文排版 ==================== */
+.content{min-width:0;max-width:820px;}
+section{padding:clamp(48px,7vw,84px) 0;scroll-margin-top:24px;}
+section + section{border-top:1px solid var(--rule-soft);}
+.eyebrow{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .8rem;display:flex;align-items:center;gap:.7rem;}
+.eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--rule),transparent);}
+h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:600;margin:0 0 .5rem;letter-spacing:.05em;line-height:1.4;}
+.kicker{font-family:var(--serif-en);font-style:italic;color:var(--ink-faint);font-size:.9rem;margin:0 0 2.2rem;letter-spacing:.04em;}
+h3{font-size:1.06rem;font-weight:600;margin:2.4rem 0 .9rem;letter-spacing:.05em;scroll-margin-top:24px;padding-left:.7rem;border-left:3px solid var(--accent);}
+h3:first-of-type{margin-top:1.8rem;}
+p{color:var(--ink-soft);}
+strong{color:var(--ink);}
+/* 书签色带（卡片右上角） */
+.ribbon{position:absolute;top:-1px;right:24px;width:30px;height:52px;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);box-shadow:0 3px 8px rgba(70,52,30,.24);z-index:2;}
+.ribbon::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.34),rgba(255,255,255,0) 34%,rgba(0,0,0,.22));}
+.r-burgundy{background:linear-gradient(180deg,#9c4545,#7c2f2f);}
+.r-teal{background:linear-gradient(180deg,#48786f,#335c56);}
+.r-ochre{background:linear-gradient(180deg,#c08a35,#9c6a1f);}
+.r-indigo{background:linear-gradient(180deg,#5b6389,#414868);}
+.r-plum{background:linear-gradient(180deg,#7e5678,#5f3d5a);}
+.r-moss{background:linear-gradient(180deg,#6b7c46,#4f5d31);}
+
+/* 元信息卡片网格 */
+.card{position:relative;background:linear-gradient(180deg,var(--paper-2),#f7f0e3);border:1px solid var(--rule);border-radius:var(--radius);padding:28px 24px 24px;box-shadow:var(--shadow-1);}
+.card .label{font-family:var(--serif-en);font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .7rem;}
+.card .value{font-size:1.05rem;font-weight:600;margin:0 0 .5rem;line-height:1.6;letter-spacing:.03em;color:var(--ink);}
+.card .note{font-size:.88rem;color:var(--ink-soft);margin:0;line-height:1.85;}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:2rem;}
+.card.span2{grid-column:span 2;}
+@media (max-width:600px){.card.span2{grid-column:span 1;}}
+
+/* 一句话总览 / 引言块 */
+.overview blockquote{margin:0;padding:1.6rem 0 .2rem;font-size:clamp(1.14rem,3.1vw,1.55rem);line-height:2;letter-spacing:.03em;color:var(--ink);}
+.overview .sub{margin-top:1.4rem;font-size:.96rem;color:var(--ink-soft);max-width:62ch;}
+.mark{background:linear-gradient(180deg,transparent 62%,rgba(138,58,58,.20) 62%);padding:0 .1em;}
+
+/* 双栏对照 + 表格 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:2rem;}
+@media (max-width:820px){.duo{grid-template-columns:1fr;}}
+.sys{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:32px 26px 26px;box-shadow:var(--shadow-1);overflow:hidden;}
+.sys::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;}
+.sys1::before{background:linear-gradient(90deg,var(--burgundy),#c4755f);}
+.sys2::before{background:linear-gradient(90deg,var(--teal),#6fa39b);}
+.sys .no{font-family:var(--serif-en);font-size:3.2rem;line-height:1;font-weight:700;margin:0;}
+.sys1 .no{color:var(--burgundy);} .sys2 .no{color:var(--teal);}
+.sys h4{margin:0 0 .2rem;font-size:1.1rem;letter-spacing:.08em;color:var(--ink);}
+.sys .en{font-family:var(--serif-en);font-style:italic;color:var(--ink-faint);font-size:.82rem;margin:0 0 1.2rem;}
+.sys ul{margin:0;padding:0;list-style:none;}
+.sys li{padding:.66rem 0 .66rem 1.3rem;border-top:1px dashed var(--rule);position:relative;font-size:.92rem;line-height:1.85;color:var(--ink-soft);}
+.sys li::before{content:"";position:absolute;left:0;top:1.25rem;width:6px;height:6px;transform:rotate(45deg);}
+.sys1 li::before{background:var(--burgundy);} .sys2 li::before{background:var(--teal);}
+.sys li b{color:var(--ink);font-weight:600;}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--rule);border-radius:var(--radius);background:var(--paper-2);box-shadow:var(--shadow-1);margin-top:22px;}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:.9rem;}
+thead th{background:linear-gradient(180deg,#efe6d5,#e8ddc8);color:var(--ink);font-weight:600;letter-spacing:.1em;padding:13px 15px;text-align:left;border-bottom:1px solid var(--rule);font-size:.82rem;white-space:nowrap;}
+tbody td{padding:12px 15px;border-bottom:1px solid var(--rule-soft);vertical-align:top;line-height:1.8;color:var(--ink-soft);}
+tbody tr:last-child td{border-bottom:none;}
+tbody td:first-child{font-weight:600;color:var(--ink);white-space:nowrap;background:rgba(255,255,255,.34);}
+tbody tr:nth-child(even){background:rgba(255,255,255,.24);}
+.hint{display:none;font-size:.75rem;color:var(--ink-faint);margin:.55rem 0 0;text-align:right;font-style:italic;}
+@media (max-width:600px){.hint{display:block;}}
+.bridge{margin-top:22px;padding:18px 22px;border-left:3px solid var(--accent);background:linear-gradient(90deg,rgba(169,118,42,.09),rgba(169,118,42,.02));border-radius:0 var(--radius) var(--radius) 0;font-size:.93rem;color:var(--ink-soft);}
+.bridge b{color:var(--ink);}
+.bridge + .bridge{margin-top:12px;}
+
+/* 论点 / 概念卡片网格 */
+.args{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:18px;margin-top:2rem;}
+.arg{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:30px 22px 22px;box-shadow:var(--shadow-1);transition:transform .28s ease,box-shadow .28s ease;}
+.arg:hover{transform:translateY(-3px);box-shadow:var(--shadow-2);}
+.arg .idx{font-family:var(--serif-en);font-size:.69rem;letter-spacing:.24em;color:var(--ink-faint);margin:0 0 .45rem;}
+.arg h4{margin:0 0 .2rem;font-size:1.05rem;font-weight:600;letter-spacing:.06em;line-height:1.6;color:var(--ink);}
+.arg .en{font-family:var(--serif-en);font-style:italic;font-size:.78rem;color:var(--ink-faint);margin:0 0 .9rem;}
+.arg dl{margin:0;}
+.arg dt{font-size:.75rem;letter-spacing:.14em;color:var(--main);margin:.7rem 0 .15rem;font-weight:600;}
+.arg dd{margin:0;font-size:.89rem;line-height:1.82;color:var(--ink-soft);}
+.arg dd b{color:var(--ink);}
+
+/* 脉络 / 流程节点（5 列自适应） */
+.flow{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:2.4rem;}
+.flow::before{content:"";position:absolute;top:22px;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,var(--rule) 8%,var(--rule) 92%,transparent);}
+.node{position:relative;z-index:1;}
+.node .no{width:44px;height:44px;border-radius:50%;background:var(--paper);border:1px solid var(--rule);display:grid;place-items:center;font-family:var(--serif-en);font-size:.9rem;font-weight:700;color:var(--ink);margin:0 auto 1rem;box-shadow:0 0 0 6px var(--paper);}
+.node .no.i{color:var(--burgundy);} .node .no.ii{color:var(--ochre);} .node .no.iii{color:var(--moss);}
+.node .no.iv{color:var(--teal);} .node .no.v{color:var(--indigo);}
+.node h5{margin:0 0 .3rem;font-size:.94rem;font-weight:600;letter-spacing:.05em;line-height:1.55;text-align:center;color:var(--ink);}
+.node .ch{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.14em;color:var(--ink-faint);text-align:center;margin:0 0 .85rem;}
+.node ul{margin:0;padding:.8rem 0 0;list-style:none;border-top:1px solid var(--rule-soft);}
+.node li{font-size:.83rem;line-height:1.72;color:var(--ink-soft);padding:.34rem 0 .34rem .9rem;position:relative;}
+.node li::before{content:"";position:absolute;left:0;top:.88rem;width:4px;height:1px;background:var(--ink-faint);}
+@media (max-width:1000px){.flow{grid-template-columns:repeat(2,1fr);gap:26px 18px;}.flow::before{display:none;}}
+@media (max-width:600px){.flow{grid-template-columns:1fr;gap:22px;}.node{padding-left:58px;}.node .no{position:absolute;left:0;top:0;margin:0;}.node h5,.node .ch{text-align:left;}}
+.arc{margin-top:26px;padding:18px 22px;border:1px solid var(--rule);border-radius:var(--radius);background:rgba(255,255,255,.42);font-size:.92rem;color:var(--ink-soft);}
+.arc b{color:var(--ink);}
+
+/* 金句 */
+.quotes{margin-top:2rem;display:grid;gap:18px;}
+.q{position:relative;background:linear-gradient(180deg,var(--paper-2),#f8f1e4);border:1px solid var(--rule);border-radius:var(--radius);padding:28px 28px 24px 32px;box-shadow:var(--shadow-1);}
+.q::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--ochre),rgba(138,58,58,.25));}
+.q p{font-size:clamp(1.0rem,2.5vw,1.2rem);line-height:2.05;letter-spacing:.03em;margin:0;color:var(--ink);}
+.q .src{margin:.85rem 0 0;font-family:var(--serif-en);font-style:italic;font-size:.78rem;color:var(--ink-faint);letter-spacing:.06em;}
+.q:nth-child(2)::before{background:linear-gradient(180deg,var(--burgundy),rgba(138,58,58,.25));}
+.q:nth-child(3)::before{background:linear-gradient(180deg,var(--teal),rgba(60,107,100,.25));}
+.q:nth-child(4)::before{background:linear-gradient(180deg,var(--indigo),rgba(76,84,120,.25));}
+.q:nth-child(5)::before{background:linear-gradient(180deg,var(--plum),rgba(110,74,104,.25));}
+
+/* 关键概念卡 · 解释增强（.arg 内部的可选子元素，只新增类） */
+.arg dd.say{display:block;background:linear-gradient(90deg,rgba(138,58,58,.11),rgba(138,58,58,.02));border-left:2px solid var(--accent);border-radius:0 2px 2px 0;padding:.55rem .8rem;margin-top:.15rem;color:var(--ink);font-weight:600;}
+.arg dd.eg{font-style:normal;color:var(--ink-soft);}
+.arg dd.eg b{color:var(--ink);font-weight:600;}
+.arg dd i{font-style:normal;color:var(--main);font-weight:600;}
+
+/* 批判 / 争议块 */
+.crit{position:relative;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:24px 24px 20px;margin:1.1rem 0;box-shadow:var(--shadow-1);}
+.crit h4{margin:0 0 .5rem;font-size:1rem;font-weight:600;letter-spacing:.05em;color:var(--ink);}
+.crit p{margin:0 0 .7rem;font-size:.91rem;line-height:1.85;}
+.crit p:last-child{margin-bottom:0;}
+.crit .mine{font-size:.87rem;color:var(--ink-soft);background:rgba(76,84,120,.07);border-left:2px solid var(--indigo);padding:.65rem .85rem;margin-top:.8rem;line-height:1.8;}
+.crit .mine b{color:var(--indigo);}
+.tagline-mini{display:inline-block;font-size:.7rem;letter-spacing:.14em;padding:.2rem .55rem;border-radius:999px;margin-bottom:.6rem;border:1px solid currentColor;}
+.t-red{color:var(--burgundy);} .t-teal{color:var(--teal);} .t-ochre{color:var(--ochre);}
+.t-indigo{color:var(--indigo);} .t-moss{color:var(--moss);} .t-plum{color:var(--plum);}
+
+/* 行动项 */
+.acts{margin-top:2rem;display:grid;gap:14px;}
+.act{display:grid;grid-template-columns:52px 1fr;gap:6px;background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-1);align-items:start;}
+.act .n{font-family:var(--serif-en);font-size:1.5rem;font-weight:700;line-height:1.15;color:var(--accent);opacity:.75;}
+.act h4{margin:0 0 .3rem;font-size:1rem;font-weight:600;letter-spacing:.05em;color:var(--ink);}
+.act p{margin:0;font-size:.91rem;line-height:1.85;}
+.act .how{display:block;margin-top:.5rem;font-size:.85rem;color:var(--main);letter-spacing:.03em;}
+@media (max-width:600px){.act{grid-template-columns:1fr;gap:2px;padding:16px;}.act .n{font-size:1.15rem;}}
+
+/* 适合谁读 */
+.who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:2rem;}
+.who{border:1px solid var(--rule);border-radius:var(--radius);padding:20px;background:var(--paper-2);box-shadow:var(--shadow-1);}
+.who .tag{display:inline-block;font-size:.7rem;letter-spacing:.16em;padding:.22rem .58rem;border-radius:999px;margin-bottom:.8rem;border:1px solid currentColor;}
+.who h4{margin:0 0 .4rem;font-size:.97rem;font-weight:600;letter-spacing:.05em;color:var(--ink);}
+.who p{margin:0;font-size:.87rem;line-height:1.8;}
+.caution{margin-top:22px;padding:16px 20px;border:1px dashed var(--rule);border-radius:var(--radius);background:rgba(138,58,58,.05);font-size:.9rem;color:var(--ink-soft);}
+.caution b{color:var(--burgundy);}
+.caution + .caution{margin-top:12px;}
+
+footer{border-top:1px solid var(--rule);padding:40px 0 60px;text-align:center;color:var(--ink-faint);font-size:.82rem;position:relative;z-index:2;}
+footer .fl{font-family:var(--serif-en);letter-spacing:.5em;margin-bottom:.9rem;}
+
+/* 入场动画 + 降级 */
+.reveal-ready .reveal{opacity:0;transform:translateY(16px);}
+.reveal{transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);}
+.reveal.in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}html{scroll-behavior:auto;}.reveal-ready .reveal{opacity:1;transform:none;}}
+@media (max-width:480px){
+  body{font-size:16px;line-height:1.9;}
+  .card,.arg,.sys{padding-left:20px;padding-right:20px;}
+  .q{padding:22px 18px 20px 26px;}
+  .hero{min-height:52vh;}
+  .hero-fast{min-height:clamp(190px,34vh,240px);}
+}
+
+/* ==================== 打印 / 导出 PDF（勿删） ==================== */
+@media print{
+  @page{margin:15mm;}
+  #progress,.toc,#tocBtn,#tocBack{display:none !important;}
+  body::after{display:none !important;}
+  html,body{background:#fff !important;background-image:none !important;color:#000;font-size:10.5pt;line-height:1.6;letter-spacing:0;}
+  .layout{display:block !important;max-width:none;padding:0;}
+  .content{max-width:none;}
+  *{box-shadow:none !important;text-shadow:none !important;}
+  .reveal,.reveal-ready .reveal{opacity:1 !important;transform:none !important;}
+  .hero{min-height:0 !important;display:block !important;border-bottom:1px solid #666 !important;page-break-inside:avoid;}
+  .hero .shelf,.hero .beam,.hero .scrim,.hero .vig{display:none !important;}
+  .hero-inner{padding:0 0 4mm !important;color:#000 !important;max-width:none;}
+  .hero .kicker{color:#444 !important;font-size:8pt;letter-spacing:.12em;margin-bottom:2mm;}
+  .hero h1{font-size:20pt !important;color:#000 !important;letter-spacing:.02em;}
+  .hero h1 small{font-size:9pt !important;color:#444 !important;letter-spacing:.1em;margin-top:1mm;}
+  .hero .byline,.hero .tagline{font-size:10pt !important;color:#222 !important;}
+  .hero .divider{margin:2mm 0;}
+  .hero-chips{margin-top:2mm;}
+  .chip{border:1px solid #888 !important;color:#000 !important;background:none !important;font-size:8pt;}
+  section{padding:5mm 0 !important;border-top:1px solid #ccc !important;}
+  section:first-of-type{border-top:none !important;}
+  h2{font-size:14pt !important;break-after:avoid;page-break-after:avoid;}
+  h3{font-size:11.5pt !important;margin:4mm 0 2mm;break-after:avoid;page-break-after:avoid;}
+  h4,h5{break-after:avoid;page-break-after:avoid;}
+  .card,.arg,.sys,.q,.act,.who,.crit,.arc,.bridge,.node{break-inside:avoid;page-break-inside:avoid;background:#fff !important;border:1px solid #ccc !important;border-radius:2px;}
+  .meta-grid,.args,.duo,.who-grid,.quotes{display:block !important;}
+  .meta-grid>*,.args>*,.duo>*,.who-grid>*,.quotes>*{margin-bottom:3mm;}
+  .tscroll{overflow:visible !important;border:1px solid #ccc !important;box-shadow:none !important;}
+  table{min-width:0 !important;width:100% !important;}
+  thead th{background:#f0f0f0 !important;color:#000 !important;font-size:9pt;}
+  tbody td{font-size:9pt;border-bottom:1px solid #e0e0e0 !important;background:none !important;}
+  tr{break-inside:avoid;page-break-inside:avoid;}
+  .ribbon{display:none !important;}
+  a{color:#000 !important;border:none !important;}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:8pt;color:#444;}
+  footer{border-top:1px solid #ccc !important;padding-top:4mm;font-size:8pt;color:#444 !important;}
+}
+/* ============================================================
+   速读版新增令牌（类型定制位）
+   这三个值是上面 --main 的等色淡调，改主色时同步改这里
+   ============================================================ */
+:root{
+  --main-tint:rgba(138,58,58,.09);
+  --main-tint-2:rgba(138,58,58,.02);
+  --main-line:rgba(138,58,58,.30);
+}
+
+/* ============================================================
+   速读版新增组件（只新增类与新增规则，不删改上面既有规则）
+   ============================================================ */
+
+/* ---- 速读版角标 ---- */
+.badge-fast{position:absolute;top:clamp(10px,2vh,18px);right:clamp(14px,3vw,28px);z-index:5;
+  font-family:var(--serif);font-size:.72rem;letter-spacing:.22em;padding:.28rem .68rem;
+  border:1px solid rgba(246,236,217,.46);border-radius:999px;color:rgba(246,236,217,.94);background:rgba(0,0,0,.24);}
+
+/* ---- 窄条 Hero ---- */
+.hero-fast{min-height:clamp(180px,26vh,220px);align-items:flex-end;}
+.hero-fast .hero-inner{padding:clamp(16px,3vh,30px) clamp(20px,5vw,40px) clamp(14px,2.6vh,26px);}
+.hero-fast .kicker{font-size:.66rem;letter-spacing:.3em;margin-bottom:.7rem;}
+.hero-fast h1{font-size:clamp(1.5rem,4.4vw,2.5rem);}
+.hero-fast h1 small{margin-top:.5rem;font-size:clamp(.66rem,1.6vw,.86rem);letter-spacing:.24em;}
+.hero-fast .byline{margin-top:.45rem;font-size:clamp(.86rem,2vw,1rem);}
+.hero-fast .hero-chips{margin-top:.8rem;gap:.45rem;}
+.hero-fast .chip{font-size:.72rem;padding:.26rem .68rem;}
+
+/* ---- 窄条 Hero 主视觉：明代书院墨迹 + 竹影 ----
+   本段刻意不写 background-size / background-position / background-repeat，
+   因为多层背景的三个列表必须与层数逐项对齐，少写一项整块背景全废。
+   暗部用「带赭石/苔绿的黑」而非纯黑，避免整块发灰。 */
+.hero-fast .shelf{
+  background-color:#2b1f14;
+  background-image:
+    radial-gradient(2.2px 2.2px at 84% 20%, rgba(214,180,110,.62), transparent 60%),
+    repeating-linear-gradient(93deg, rgba(169,118,42,.30) 0 3px, rgba(0,0,0,0) 3px 26px),
+    repeating-linear-gradient(87deg, rgba(30,20,10,.42) 0 6px, rgba(0,0,0,0) 6px 30px, rgba(150,112,52,.24) 30px 33px, rgba(0,0,0,0) 33px 58px),
+    linear-gradient(180deg, rgba(169,118,42,.22) 0%, rgba(0,0,0,0) 46%),
+    linear-gradient(200deg, rgba(138,58,58,.34) 0%, rgba(0,0,0,0) 58%),
+    linear-gradient(180deg,#3c2b18 0%,#261a10 58%,#180f08 100%);
+  filter:saturate(1.18) contrast(1.04);
+  transform:scale(1.03);
+}
+.hero-fast .scrim{background:linear-gradient(to top,rgba(16,11,6,.90) 0%,rgba(20,14,8,.56) 48%,rgba(26,18,10,.30) 100%),
+                            linear-gradient(to right,rgba(16,11,6,.64) 0%,rgba(16,11,6,.18) 58%,rgba(16,11,6,.52) 100%);}
+.hero-fast .vig{box-shadow:inset 0 0 120px rgba(0,0,0,.56);}
+
+/* ---- 页首精读汇总带 ---- */
+.pickbar{position:relative;z-index:2;max-width:1120px;margin:0 auto;
+  padding:13px clamp(18px,5vw,40px);display:flex;align-items:baseline;gap:.5rem .9rem;flex-wrap:wrap;
+  border-bottom:1px solid var(--rule-soft);
+  background:linear-gradient(90deg,var(--main-tint),var(--main-tint-2) 58%,transparent);}
+.pb-lead{margin:0;font-size:.84rem;letter-spacing:.04em;color:var(--ink-soft);white-space:nowrap;}
+.pb-lead b{color:var(--main);font-size:1.06rem;font-weight:700;padding:0 .12em;}
+.pb-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem .5rem;}
+.pb-list a{display:inline-block;text-decoration:none;font-size:.79rem;letter-spacing:.03em;
+  padding:.2rem .62rem;border:1px solid var(--rule);border-radius:999px;
+  color:var(--ink-soft);background:var(--paper-2);transition:all .18s ease;}
+.pb-list a:hover,.pb-list a:focus{color:var(--main);border-color:var(--main);}
+
+/* ---- 目录：篇不参与编号 ---- */
+.toc > ol > li.no-num{counter-increment:none;}
+.toc > ol > li.no-num > a::before{content:none;}
+.toc > ol > li.no-num > a{padding-left:.6rem;font-weight:600;color:var(--ink);letter-spacing:.02em;}
+
+/* ---- 篇分组 ---- */
+.part{padding:clamp(34px,5vw,54px) 0;scroll-margin-top:24px;}
+.part-head{position:relative;margin:0 0 1.7rem;padding:0 0 .85rem;border-bottom:2px solid var(--rule);
+  display:flex;align-items:baseline;gap:.6rem .9rem;flex-wrap:wrap;}
+.part-head::after{content:"";position:absolute;left:0;bottom:-2px;width:74px;height:2px;background:linear-gradient(90deg,var(--main),transparent);}
+.part-head .pno{font-family:var(--serif-en);font-size:.7rem;letter-spacing:.26em;color:var(--ink-faint);white-space:nowrap;}
+.part-head h2{flex:1 1 auto;min-width:55%;margin:0;font-size:clamp(1.24rem,2.9vw,1.68rem);}
+.part-head .pch{font-family:var(--serif-en);font-size:.76rem;letter-spacing:.1em;color:var(--main);
+  border:1px solid currentColor;border-radius:999px;padding:.13rem .58rem;white-space:nowrap;}
+.part-note{margin:-1.1rem 0 1.5rem;font-size:.79rem;font-style:italic;color:var(--ink-faint);}
+
+/* ---- 章卡 ---- */
+.fch{margin:0 0 18px;padding:24px 24px 18px;}
+.fch:last-child{margin-bottom:0;}
+.fch-head{display:flex;align-items:baseline;gap:.55rem .7rem;flex-wrap:wrap;margin:0 0 .8rem;}
+.fch-head .cn{font-family:var(--serif-en);font-size:.72rem;letter-spacing:.18em;color:var(--ink-faint);white-space:nowrap;}
+.fch-head .ct{flex:1 1 auto;margin:0;padding-left:0;border-left:none;
+  font-size:clamp(1.02rem,2.5vw,1.22rem);font-weight:600;letter-spacing:.04em;line-height:1.5;color:var(--ink);}
+.fch-one{margin:0 0 1rem;font-size:clamp(1.0rem,2.3vw,1.14rem);line-height:1.9;letter-spacing:.02em;color:var(--ink);}
+/* 小说版章卡：标题下的「本章故事」叙述块（02 文学小说专用，本页不用）。
+   它是章卡的引子，后接 3 个分析槽；用虚线与槽区隔开，字号同被替换掉的 .fch-one。 */
+.fch-story{margin:0 0 1.15rem;padding:0 0 .95rem;border-bottom:1px dashed var(--rule);}
+.fch-story .sl{display:block;font-family:var(--serif-en);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .32rem;}
+.fch-story p{margin:0;font-size:clamp(1.0rem,2.3vw,1.14rem);line-height:1.95;letter-spacing:.02em;color:var(--ink);}
+/* 分节版章卡：卡头里的「节组」行——直引该卡覆盖的原书小节标题。
+   必须是 span（不是 p），否则会被字数统计计入。flex-basis:100% 让它独占一行。 */
+.fch-head .fch-sec{flex:1 1 100%;font-family:var(--serif);font-size:.72rem;font-style:italic;
+  letter-spacing:.04em;color:var(--ink-faint);line-height:1.7;margin-top:.15rem;}
+.fch-body{display:grid;gap:13px;margin:0 0 .9rem;}
+.slot{position:relative;padding-left:13px;border-left:1px solid var(--rule);}
+.slot .sl{display:block;font-family:var(--serif-en);font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .28rem;}
+.slot p{margin:0;font-size:.92rem;line-height:1.86;}
+.slot-take{border-left:3px solid var(--main);border-radius:0 var(--radius) var(--radius) 0;
+  padding:.72rem .9rem .72rem 12px;background:linear-gradient(90deg,var(--main-tint),var(--main-tint-2));}
+.slot-take .sl{color:var(--main);}
+.slot-take p{color:var(--ink);font-weight:600;}
+.con{list-style:none;margin:0;padding:0;}
+.con li{position:relative;padding:.2rem 0 .2rem 1rem;font-size:.9rem;line-height:1.82;color:var(--ink-soft);}
+.con li::before{content:"";position:absolute;left:0;top:.86rem;width:5px;height:5px;transform:rotate(45deg);background:var(--accent);}
+.con li b{color:var(--ink);font-weight:600;}
+
+/* ---- 跳读槽：只读一段定位 + 精读判定 ---- */
+.readfirst{margin:0;padding-top:.85rem;border-top:1px dashed var(--rule);
+  font-size:.82rem;font-style:italic;color:var(--ink-faint);line-height:1.8;}
+.readfirst b{font-style:normal;font-weight:600;color:var(--ink-soft);}
+.deep{display:inline-block;font-size:.68rem;letter-spacing:.13em;padding:.15rem .55rem;border-radius:999px;
+  border:1px solid currentColor;white-space:nowrap;}
+.deep-yes{color:var(--main);font-weight:600;}
+.deep-yes::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:currentColor;margin-right:.3rem;vertical-align:middle;}
+.deep-no{color:var(--ink-faint);opacity:.72;}
+.fch-side{margin:.7rem 0 0;padding:.58rem .85rem;border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;
+  background:linear-gradient(90deg,rgba(169,118,42,.10),rgba(169,118,42,.02));
+  font-size:.86rem;color:var(--ink-soft);line-height:1.8;}
+.fch-side b{color:var(--ink);}
+
+/* ---- 脉络图：按实际篇数取列数（覆盖 .flow 的 5 列与它的连接线） ----
+   篇数为 3 用 .flow-3，为 4 用 .flow-4，正好 5 篇不加类、用 .flow 默认。 ---- */
+.flow.flow-3{grid-template-columns:repeat(3,1fr);}
+.flow.flow-3::before{display:none;}
+@media (max-width:1000px){.flow.flow-3{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:600px){.flow.flow-3{grid-template-columns:1fr;}}
+.flow.flow-4{grid-template-columns:repeat(4,1fr);}
+.flow.flow-4::before{display:none;}
+@media (max-width:1000px){.flow.flow-4{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:600px){.flow.flow-4{grid-template-columns:1fr;}}
+
+/* ============================================================
+   速读版打印补丁（独立追加一个打印块，不改上面既有打印规则）
+   ============================================================ */
+@media print{
+  .badge-fast{display:none !important;}
+  .pickbar{display:block !important;max-width:none;padding:2mm 0 3mm !important;
+    border-bottom:1px solid #ccc !important;background:none !important;}
+  .pb-lead{font-size:9pt;margin-bottom:1.5mm;}
+  .pb-lead b{color:#000 !important;}
+  .pb-list{display:block !important;list-style:none;padding-left:0;}
+  .pb-list li{display:inline-block;margin:0 6px 2mm 0;}
+  .pb-list a{border:1px solid #999 !important;color:#000 !important;background:none !important;font-size:8.5pt;}
+  .part{padding:5mm 0 !important;border-top:1px solid #ccc !important;}
+  .part-head{border-bottom:1px solid #999 !important;margin-bottom:3mm;break-after:avoid;page-break-after:avoid;}
+  .part-head::after{display:none !important;}
+  .part-head .pch{color:#000 !important;border-color:#999 !important;}
+  .part-note{color:#444 !important;margin-bottom:2mm;}
+  .fch{margin-bottom:3mm !important;padding:3mm !important;break-inside:avoid;page-break-inside:avoid;
+    background:#fff !important;border:1px solid #ccc !important;}
+  .fch-head{margin-bottom:2mm;}
+  .fch-head .ct{font-size:12pt !important;color:#000 !important;}
+  .fch-sec{color:#555 !important;font-size:7.5pt;}
+  .fch-one{font-size:10.5pt !important;color:#000 !important;margin-bottom:2mm;}
+  .fch-story{border-bottom:1px dashed #bbb !important;margin-bottom:2mm !important;}
+  .fch-story .sl{color:#555 !important;font-size:7.5pt;}
+  .fch-story p{font-size:10.5pt !important;color:#000 !important;}
+  .fch-body{display:block !important;}
+  .slot{margin-bottom:2mm;}
+  .slot .sl{color:#555 !important;font-size:7.5pt;}
+  .slot-take,.fch-side{background:none !important;border-left:2px solid #999 !important;padding:.5mm 0 .5mm 3mm !important;}
+  .slot-take .sl{color:#000 !important;}
+  .con{padding-left:0;}
+  .readfirst{border-top:1px dashed #bbb !important;color:#444 !important;font-size:8.5pt;}
+  .readfirst b{color:#222 !important;}
+  .deep{border-color:#888 !important;color:#333 !important;}
+  .deep-yes::before{background:#333 !important;}
+  .acts{display:block !important;}
+  .acts>*{margin-bottom:3mm;}
+  .flow.flow-3,.flow.flow-4{display:block !important;}
+  .flow.flow-3 .node,.flow.flow-4 .node{margin-bottom:3mm;}
+  .caution{background:none !important;border:1px solid #ccc !important;}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- ==================== HERO（速读版：窄条） ==================== -->
+<header class="hero hero-fast">
+  <span class="badge-fast">速读版</span>
+  <div class="shelf" aria-hidden="true"></div>
+  <div class="beam" aria-hidden="true"></div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="vig" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="kicker">逐章速读 <i></i> 01 人文社科 · 政治哲学 <i></i> 卢梭 · 1762</p>
+    <h1>社会契约论
+      <small>DU CONTRAT SOCIAL · JEAN-JACQUES ROUSSEAU</small>
+    </h1>
+    <p class="byline">让-雅克·卢梭 著 · 何兆武 译 · 商务印书馆汉译世界学术名著丛书</p>
+    <div class="hero-chips">
+      <span class="chip ink">逐章速读 · 共 48 章</span>
+      <span class="chip">四卷 48 章</span>
+      <span class="chip">主权在民</span>
+      <span class="chip">公意不可代表</span>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== 页首精读汇总带 ==================== -->
+<nav class="pickbar" id="pickbar" aria-label="值得精读的章节">
+  <p class="pb-lead">全书 <b>48</b> 章，其中 <b>5</b> 章值得精读</p>
+  <ul class="pb-list">
+    <li><a href="#ch06">第 6 章 · 社会公约：服从自己制定的法</a></li>
+    <li><a href="#ch12">第 12 章 · 公意与众人意志的分野</a></li>
+    <li><a href="#ch36">第 36 章 · 代表制为什么站不住</a></li>
+    <li><a href="#ch41">第 41 章 · 投票如何表达公意</a></li>
+    <li><a href="#ch47">第 47 章 · 公民宗教与共同体的维系</a></li>
+  </ul>
+</nav>
+
+<div class="layout">
+
+  <!-- ==================== 目录（两级：卷/组 → 章） ==================== -->
+  <aside class="toc" id="toc">
+    <h5>Contents</h5>
+    <ol>
+      <li><a href="#pre">读前 1 分钟</a></li>
+      <li><a href="#map">全书脉络图</a></li>
+      <li class="no-num">
+        <a href="#part1">第一卷 · 社会契约</a>
+        <ul class="sub">
+          <li><a href="#ch01">第 1 章 第一卷的题旨</a></li>
+          <li><a href="#ch02">第 2 章 论原始社会</a></li>
+          <li><a href="#ch03">第 3 章 论最强者的权利</a></li>
+          <li><a href="#ch04">第 4 章 论奴隶制</a></li>
+          <li><a href="#ch05">第 5 章 论总需追溯到一个最初的约定</a></li>
+          <li><a href="#ch06">第 6 章 论社会公约</a></li>
+          <li><a href="#ch07">第 7 章 论主权者</a></li>
+          <li><a href="#ch08">第 8 章 论社会状态</a></li>
+          <li><a href="#ch09">第 9 章 论财产权</a></li>
+        </ul>
+      </li>
+      <li class="no-num">
+        <a href="#part2">第二卷 · 主权</a>
+        <ul class="sub">
+          <li><a href="#ch10">第 10 章 论主权是不可转让的</a></li>
+          <li><a href="#ch11">第 11 章 论主权是不可分割的</a></li>
+          <li><a href="#ch12">第 12 章 公意是否可能错误</a></li>
+          <li><a href="#ch13">第 13 章 论主权权力的界限</a></li>
+          <li><a href="#ch14">第 14 章 论生死权</a></li>
+          <li><a href="#ch15">第 15 章 论法律</a></li>
+          <li><a href="#ch16">第 16 章 论立法者</a></li>
+          <li><a href="#ch17">第 17 章 论人民</a></li>
+          <li><a href="#ch18">第 18 章 论人民（续）</a></li>
+          <li><a href="#ch19">第 19 章 论人民（续二）</a></li>
+          <li><a href="#ch20">第 20 章 论各种不同的立法体系</a></li>
+          <li><a href="#ch21">第 21 章 法律的分类</a></li>
+        </ul>
+      </li>
+      <li class="no-num">
+        <a href="#part3">第三卷 · 政府</a>
+        <ul class="sub">
+          <li><a href="#ch22">第 22 章 政府总论</a></li>
+          <li><a href="#ch23">第 23 章 论各种不同政府形式的建制原则</a></li>
+          <li><a href="#ch24">第 24 章 论政府的分类</a></li>
+          <li><a href="#ch25">第 25 章 论民主制</a></li>
+          <li><a href="#ch26">第 26 章 论贵族制</a></li>
+          <li><a href="#ch27">第 27 章 论国君制</a></li>
+          <li><a href="#ch28">第 28 章 论混合政府</a></li>
+          <li><a href="#ch29">第 29 章 论没有一种政府形式适宜于一切国家</a></li>
+          <li><a href="#ch30">第 30 章 论一个好政府的标志</a></li>
+          <li><a href="#ch31">第 31 章 论政府的滥用职权及其蜕化的倾向</a></li>
+          <li><a href="#ch32">第 32 章 论政治体的死亡</a></li>
+          <li><a href="#ch33">第 33 章 怎样维持主权权威</a></li>
+          <li><a href="#ch34">第 34 章 怎样维持主权权威（续）</a></li>
+          <li><a href="#ch35">第 35 章 怎样维持主权权威（续二）</a></li>
+          <li><a href="#ch36">第 36 章 论议员或代表</a></li>
+          <li><a href="#ch37">第 37 章 论政府的创制绝不是一项契约</a></li>
+          <li><a href="#ch38">第 38 章 论政府的创制</a></li>
+          <li><a href="#ch39">第 39 章 防止政府篡权的方法</a></li>
+        </ul>
+      </li>
+      <li class="no-num">
+        <a href="#part4">第四卷 · 制度维系</a>
+        <ul class="sub">
+          <li><a href="#ch40">第 40 章 论公意是不可摧毁的</a></li>
+          <li><a href="#ch41">第 41 章 论投票</a></li>
+          <li><a href="#ch42">第 42 章 论选举</a></li>
+          <li><a href="#ch43">第 43 章 论罗马人民大会</a></li>
+          <li><a href="#ch44">第 44 章 论保民官制</a></li>
+          <li><a href="#ch45">第 45 章 论独裁制</a></li>
+          <li><a href="#ch46">第 46 章 论监察官制</a></li>
+          <li><a href="#ch47">第 47 章 论公民宗教</a></li>
+          <li><a href="#ch48">第 48 章 结论</a></li>
+        </ul>
+      </li>
+      <li><a href="#take">读完带走</a></li>
+      <li><a href="#warn">整书提醒</a></li>
+      <li><a href="#src">目录与版本出处</a></li>
+    </ol>
+    <p class="toc-foot">按「01 人文社科」速读模板生成<br>通用版章卡：5 槽 + 2 跳读槽</p>
+  </aside>
+
+  <div class="content">
+
+<!-- ==================== 板块① 读前 1 分钟 ==================== -->
+<section id="pre">
+  <p class="eyebrow reveal">01 &nbsp;/&nbsp; Before You Read</p>
+  <h2 class="reveal">读前 1 分钟</h2>
+  <p class="kicker reveal">先用一分钟判断：要不要读这部书、该怎么读</p>
+
+  <div class="meta-grid">
+    <div class="card reveal">
+      <span class="ribbon r-indigo"></span>
+      <p class="label">Version</p>
+      <p class="value">何兆武译 · 商务印书馆</p>
+      <p class="note">汉译世界学术名著丛书；原书 1762 年出版，通行的中译本以 1980 年初版、2003 年修订重印本常见。</p>
+    </div>
+    <div class="card reveal">
+      <span class="ribbon r-teal"></span>
+      <p class="label">Why Read It</p>
+      <p class="value">回应谁、反驳谁</p>
+      <p class="note">回应霍布斯式「人人对人战争」的契约论证，反驳格劳秀斯一系的「最强者权利」，反驳把奴役说成自然的旧说。</p>
+    </div>
+    <div class="card reveal">
+      <span class="ribbon r-ochre"></span>
+      <p class="label">Threshold</p>
+      <p class="value">读法门槛</p>
+      <p class="note">需要有「主权 / 公意 / 政府」三个词的耐心：卢梭用同一个词做严格区分，跳读容易把公意读成多数意见。</p>
+    </div>
+    <div class="card span2 reveal">
+      <span class="ribbon r-burgundy"></span>
+      <p class="label">In One Sentence</p>
+      <p class="value">人是生而自由的，却无往不在枷锁之中</p>
+      <p class="note">全书第一句。它既是问题陈述，也是整部书的推进方向：找出枷锁的合法性来源，再说明自由如何可能。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 板块② 全书脉络图 ==================== -->
+<section id="map">
+  <p class="eyebrow reveal">02 &nbsp;/&nbsp; Book Map</p>
+  <h2 class="reveal">全书脉络图</h2>
+  <p class="kicker reveal">一张图看完这部书的推进逻辑</p>
+
+  <div class="flow flow-4">
+    <div class="node reveal">
+      <span class="no i">I</span>
+      <h5>问题意识</h5>
+      <p class="ch">CH.CH.1–5</p>
+      <ul>
+        <li>人天生自由，为何处处受束缚？</li>
+        <li>反驳「强力即权利」</li>
+        <li>反驳奴隶制的自然化论证</li>
+      </ul>
+    </div>
+    <div class="node reveal">
+      <span class="no ii">II</span>
+      <h5>契约成立</h5>
+      <p class="ch">CH.CH.6–9</p>
+      <ul>
+        <li>每个结合者把自身交给全体</li>
+        <li>服从自己参与制定的法</li>
+        <li>财产权由约定而非自然确立</li>
+      </ul>
+    </div>
+    <div class="node reveal">
+      <span class="no iii">III</span>
+      <h5>主权展开</h5>
+      <p class="ch">CH.CH.10–21</p>
+      <ul>
+        <li>主权不可转让、不可分割</li>
+        <li>公意不是众人意志相加</li>
+        <li>法律是公意的正式表达</li>
+      </ul>
+    </div>
+    <div class="node reveal">
+      <span class="no iv">IV</span>
+      <h5>制度落地</h5>
+      <p class="ch">CH.CH.22–48</p>
+      <ul>
+        <li>政府只是主权者的执行人</li>
+        <li>批判代表制与篡权倾向</li>
+        <li>投票、公民宗教维系共同体</li>
+      </ul>
+    </div>
+  </div>
+  <p class="arc reveal"><b>推进逻辑：</b>卢梭的推进线是「先破后立」：拆掉强权与奴役的合法性，再用社会公约重建自由与服从的统一；随后把主权推到不可代表的境地，最后落到政府形式与维系制度。四卷不是并列主题，而是同一条论证逐级下沉。</p>
+</section>
+
+<!-- ========== 第一卷 · 社会契约（第1–9章） ========== -->
+<section class="part" id="part1">
+  <div class="part-head reveal">
+    <span class="pno">第一卷</span>
+    <h2>从自然状态到社会公约</h2>
+    <span class="pch">第 1–9 章</span>
+  </div>
+  <p class="part-note">原书第一卷共 9 章。本卷回答「人为什么放弃自然自由、又凭什么服从」——卢梭要反驳的是「最强者有权」与奴隶制辩护。</p>
+
+  <article class="card reveal fch" id="ch01">
+    <header class="fch-head">
+      <span class="cn">第 1 章</span>
+      <h3 class="ct">第一卷的题旨</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">全书要解决的，是自由人如何合法地服从</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>一个人生来自由，为什么又会处处受束缚？这个问题凭什么值得专门写一本书？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>问题意识</b>：卢梭要把政治权威的合法性从强力与习俗手里夺回来，重新交给人自己的约定</li>
+          <li><b>自由与服从</b>：自由不是想做什么就做什么，而是服从自己参与制定的法</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭开篇就把读者拉到一件当时被视为天经地义的事面前：人既然生来自由，现实中的统治却几乎都靠出身或刀剑维持。他没有先给答案，而是先问这套统治凭什么算正当。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>合法的权威只能来自被统治者的同意，不能来自事实上的强者身份。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第一卷第一章，看卢梭怎样把「合法性」问题立起来。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch02">
+    <header class="fch-head">
+      <span class="cn">第 2 章</span>
+      <h3 class="ct">论原始社会</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">自然状态里的人孤立而自由，没有主人</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>卢梭笔下的自然状态究竟是什么样，它和霍布斯的描述有什么不同？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>自然状态</b>：一种前社会的生存处境，人各自独立，没有财产、没有隶属关系</li>
+          <li><b>自然人</b>：不是坏人或好人，而是尚未被制度塑造、只受本能驱动的人</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭说原始人独来独往，几乎没有相互依赖，因此既没有奴役也没有统治。这不是历史考据，而是思想实验：他需要一个人人独立的起点，才能说明后来的服从是怎么添加的。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>自然状态在卢梭这里是论证工具，不是他声称确实存在过的黄金时代。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第二章，看卢梭怎样勾勒自然人的孤立状态。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch03">
+    <header class="fch-head">
+      <span class="cn">第 3 章</span>
+      <h3 class="ct">论最强者的权利</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">强力能逼人服从，却生不出服从的义务</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>如果强者真的有权支配弱者，为什么这种权利一失效就没人承认？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>最强者的权利</b>：把事实上的优势说成正当权利的论证，卢梭要拆掉的就是它</li>
+          <li><b>强力与权利</b>：强力产生的是被迫，不是义务；权利需要被承认才算权利</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭指出，强者能把弱者按在地上，但弱者一旦挣脱，所谓权利立刻消失。可见它只是事实，不是法。把「我比你强」写成「我应当管你」，中间偷换了一步。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>能被推翻的不叫权利，只叫优势。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第三章，看卢梭如何一句话拆掉「强权即公理」。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch04">
+    <header class="fch-head">
+      <span class="cn">第 4 章</span>
+      <h3 class="ct">论奴隶制</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">没有人能把自己卖成别人的财产</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>把自由一次性让渡出去换口饭吃，这样的约定为什么无效？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>奴隶制的辩护</b>：有人声称奴役源于战争或自愿契约，卢梭逐一反驳这两种说法</li>
+          <li><b>让渡的界限</b>：人可以让出自己的力气，却不能让出自己作为人的意志</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭说，奴隶制既不由战争产生，也不能由自愿契约产生。战争只产生俘虏关系，不产生服从义务；而承诺服从一切，等于承诺放弃承诺的能力，这种约定自己取消自己。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>任何要求你放弃未来全部选择权的契约，都在逻辑上不成立。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第四章，看卢梭怎样反驳「自愿为奴」的契约论。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch05">
+    <header class="fch-head">
+      <span class="cn">第 5 章</span>
+      <h3 class="ct">论总需追溯到一个最初的约定</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">财产与统治之前，必先有一个共同的起点</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>为什么卢梭坚持要追问那个「最初的约定」，而不是看既成事实？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>最初的约定</b>：政治社会成立前，成员之间必须先有一项共同承认的基础约定</li>
+          <li><b>约定的优先性</b>：先有共同规则，才有财产权与统治权的说法</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭认为，一切合法制度都得回答一个前置问题：人们凭什么走到一起。如果不追溯这一步，就只能把现存秩序当成天然合理。他要找的不是某份历史文件，而是制度得以成立的逻辑前提。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>制度的合法性要从它成立的那一步去找，不能从它运行的结果去找。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第五章，看卢梭为什么要追问那个约定的起点。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch06">
+    <header class="fch-head">
+      <span class="cn">第 6 章</span>
+      <h3 class="ct">论社会公约</h3>
+      <span class="deep deep-yes">值得精读</span>
+    </header>
+    <p class="fch-one">每个人都把自身交给全体，服从的仍是自己</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>社会公约的核心交换到底是什么，它凭什么不让人变成奴隶？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>社会公约</b>：每个结合者把自身与全部权利交给共同体，换来参与制定规则的资格</li>
+          <li><b>约定自由与服从</b>：通过公约，人失去天然自由，获得约定自由，服从的是自己参与形成的公意</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭说，公约不是把人交给某个人，而是交给全体。因为每个人都同样交出自己，没人获得支配别人的特权；规则由所有人共同制定，服从规则就是服从自己的意志。这就是他所谓「被迫自由」的由来。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>社会公约的等式是：交出全部，因而没人多拿；服从全体，因而仍服从自己。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>精读第六章，逐句看社会公约怎样把自由与服从合成一件事。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch07">
+    <header class="fch-head">
+      <span class="cn">第 7 章</span>
+      <h3 class="ct">论主权者</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">公约一旦成立，共同体就成了主权者</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>契约产生的那个「公共人格」究竟是什么，它和统治者是一回事吗？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>主权者</b>：由公约结合而成的公共人格，其意志就是公意，不能等同于任何个人或机构</li>
+          <li><b>公意</b>：全体成员作为整体的意志，指向共同利益而非私人偏好</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭强调，主权者不是国王，也不是议会，而是全体公民构成的集体人格。主权者可以制定规则，却不能把自己交给一个具体的人去代表。这个区分是全书后面批判代表制的地基。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>主权属于全体公民，政府只是执行者，两者不能混同。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第七章，看卢梭怎样把主权者从统治者手里分离出来。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch08">
+    <header class="fch-head">
+      <span class="cn">第 8 章</span>
+      <h3 class="ct">论社会状态</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">人失去天然自由，换来确定与正义</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>进入社会状态后，人到底得到了什么、又失去了什么？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>社会状态</b>：人从孤立转向共同生活后的处境，权利由约定确定，行为受规则约束</li>
+          <li><b>自由的转换</b>：失去随意行动的自然自由，得到只服从公意的约定自由</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭承认变化是真实的损失：自然状态里不受拘束，社会状态里处处有法。但他认为交换是划算的，因为约定自由有保障，而自然自由随时可能被强力夺走。本节为全书最著名的一句话做了铺垫。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>衡量一种制度，要看它给人换来了什么，而不是只看它拿走了什么。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第八章，看卢梭怎样计算从自然状态到社会状态的得失。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch09">
+    <header class="fch-head">
+      <span class="cn">第 9 章</span>
+      <h3 class="ct">论财产权</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">财产是公约确认的权利，不是自然给出的占有</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>我占有一块地，凭什么说它「是我的」，这份权利从哪来？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>财产权的根据</b>：占有只是事实，所有权需要共同体的公约来确认</li>
+          <li><b>最先占据</b>：卢梭说，先占要成为权利，必须满足劳动、标明、承认三个条件</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭区分了「占有」与「所有权」：你伸手圈住一块地，只说明你先到，不等于社会承认这是你的。真正让占有变成财产的，是公约把这种占有纳入共同规则，并让每个人相互承认。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>财产权是制度产物，先有公约，后有「我的」。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第九章，看卢梭怎样把财产从自然状态里拿出来、交回公约。</p>
+  </article>
+</section>
+
+<!-- ========== 第二卷 · 主权（第10–21章） ========== -->
+<section class="part" id="part2">
+  <div class="part-head reveal">
+    <span class="pno">第二卷</span>
+    <h2>主权、公意与法律</h2>
+    <span class="pch">第 10–21 章</span>
+  </div>
+  <p class="part-note">原书第二卷共 12 章。核心是主权不可转让、不可分割，以及公意与法律的来源。</p>
+
+  <article class="card reveal fch" id="ch10">
+    <header class="fch-head">
+      <span class="cn">第 10 章</span>
+      <h3 class="ct">论主权是不可转让的</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">主权只能由人民自己行使，不能打包交给别人</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>人民能不能把最高权力一次性委托给某个君主或议会？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>不可转让</b>：主权是公意的运用，公意是集体的意志，不能被别人代替</li>
+          <li><b>意志不能代表</b>：可以让别人替你办事，但不能让别人替你要有某个意志</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭说，主权本质上由全体人民的意志构成。权力可以委托给政府去执行，但意志不能转让——一旦人民说「以后你替我决定我要什么」，他们就不再自由。他由此否定了一切把主权出卖或让渡的契约。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>权力可委托，意志不可转让，这是卢梭主权论的第一条硬线。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第二卷第一章，看卢梭怎样划出「不可转让」这条线。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch11">
+    <header class="fch-head">
+      <span class="cn">第 11 章</span>
+      <h3 class="ct">论主权是不可分割的</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">主权是一个整体，切开就会自我取消</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>把立法、行政、司法分给不同机构，是不是就等于分割了主权？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>不可分割</b>：主权是一个统一意志，拆分它就等于拆散公意</li>
+          <li><b>权力与主权</b>：职能可以分工，但最高意志只能有一个整体</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭承认政府职能有分工，但坚持主权本身不能切成几块。他说，一旦允许把主权拆开各部分分别行使，各部分很快就会各自为政，最后谁也不代表全体。这与后来的分权理论形成持续争论。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>分的是职能，不是主权；把两者混同，是卢梭与自由宪政传统分歧的起点。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第二章，看卢梭为什么坚持主权必须完整。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch12">
+    <header class="fch-head">
+      <span class="cn">第 12 章</span>
+      <h3 class="ct">公意是否可能错误</h3>
+      <span class="deep deep-yes">值得精读</span>
+    </header>
+    <p class="fch-one">公意不会错，但人民的判断可能被误导</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>既然主权属于人民，人民会不会做出错误的决定？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>公意与判断</b>：公意作为共同利益不会错，但产生公意的具体判断可能受欺骗</li>
+          <li><b>多数人的错误</b>：多数可以通过表决做出损害整体的决定，这恰好说明他们表达的只是众意</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭区分了「公意本身」与「人民的计算」。公意永远指向公共利益，因而不会错误；但人民可能被谎言引导，把私人利益伪装成公共利益。这不是公意出错，而是公意没有被真正表达出来。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>卢梭不是说人民不会犯错，而是说错误的决定不算公意。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>精读第三章，把「公意」与「投票结果」这两个词彻底分开。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch13">
+    <header class="fch-head">
+      <span class="cn">第 13 章</span>
+      <h3 class="ct">论主权权力的界限</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">主权无限，但只管得到共同利益的事</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>人民的权力有没有边界？个人还剩什么是主权管不着的？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>主权界限</b>：主权只及于涉及全体公共利益的事务，不越界干预纯私人领域</li>
+          <li><b>公共人格</b>：国家作为整体有其人格与生命，成员的个人利益须服从它</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭说，主权权力表面绝对，实际有边界：它只处理大家作为整体才有的事务。每个公民在自身私生活里仍是独立的，不必把一切都交给集体。但他也承认，一旦加入共同体，个人就得承担对整体的义务。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>主权管公共，不管私人的全部；边界就画在「公共利益」四个字上。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第四章，看卢梭怎样既强调主权至上、又给它画线。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch14">
+    <header class="fch-head">
+      <span class="cn">第 14 章</span>
+      <h3 class="ct">论生死权</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">公民可以把生命交给共同体，但不能被随意处置</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>国家能不能判处公民死刑？卢梭凭什么为这种权力辩护、又设了什么限？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>生死权</b>：公民在公约中把生命交给共同体作为担保，国家据此拥有极刑权</li>
+          <li><b>权利的限制</b>：这种权力只为保存共同体而存在，不得用于任意处置公民</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭认为，公民为了保住自己的生命，必须同意在必要时用生命担保共同体。因此国家可以依法处死危害国家的公民。但他强调，这不是君主的私刑，权力来自公约，且必须依法行使。这是全书最受争议的章节之一。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>卢梭为死刑辩护，但把它严格限定在法律与公共利益之内。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第五章，看卢梭怎样论证并限制国家的生死权。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch15">
+    <header class="fch-head">
+      <span class="cn">第 15 章</span>
+      <h3 class="ct">论法律</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">法律是公意对一般对象的正式表达</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>法律凭什么有约束力，它和一道命令有什么根本不同？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>法律的定义</b>：法律是公意对一般性对象作出的规定，不针对特定个人</li>
+          <li><b>一般性与个别性</b>：法律只规定抽象规则，针对某个人的决定属于行政而非立法</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭说，法律必须是一般的：它规定的是「什么样的行为」，而不是「某某人该怎么样」。一旦法律开始针对具体的人，公意就降格成了命令。这个区分保证公民只服从规则，不服从某个人的任性。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>法律面前人人平等，根子在它的对象是抽象的，不是某张具体的脸。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第六章，看卢梭怎样用「一般性」给法律下定义。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch16">
+    <header class="fch-head">
+      <span class="cn">第 16 章</span>
+      <h3 class="ct">论立法者</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">立法者要改变人性，却不能掌握主权</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>一个社会刚刚成立时，谁来起草那些根本法？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>立法者</b>：起草制度的人，负责为人民找到适合其处境的规则，但本身不拥有立法权</li>
+          <li><b>制度的技艺</b>：立法者不能靠强力，只能用理性说服人民接受规则</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭设想，在制度初创时需要一个立法者来设计规则。这个人要有极高智慧，却不能自己掌权；他只能把方案提交给人民，由人民以主权者身份批准。立法者的工作是把「众人想要的」翻译成「可行的制度」。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>起草规则的人不能是执行规则的人，这是卢梭防止权力集中的重要设计。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第七章，看卢梭给立法者保留了什么、又剥夺了什么。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch17">
+    <header class="fch-head">
+      <span class="cn">第 17 章</span>
+      <h3 class="ct">论人民</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">国土、气候与民情决定什么样的法律合适</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>为什么同一套法律搬到另一个民族就行不通？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>人民与政体</b>：法律要适合具体人民，不存在放之四海皆准的最好制度</li>
+          <li><b>民情</b>：长期形成的风俗与习惯，是法律真正扎根的土壤</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭说，立法者必须先研究他要立法的人民：国土大小、气候、物产、风俗都会影响制度是否合适。波兰不能用瑞士的办法，反之亦然。这使他的理论带上了强烈的情境意识，也反驳了把某一种政体当成唯一答案的做法。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>制度不能照抄，先看你面对的是谁、在什么条件下生活。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第八章，看卢梭怎样把「因地制宜」写进政治理论。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch18">
+    <header class="fch-head">
+      <span class="cn">第 18 章</span>
+      <h3 class="ct">论人民（续）</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">政体好坏要看人民是否具备承受它的品性</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>一个民族有没有资格享有某种制度，卢梭怎么看？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>人民的成熟</b>：自由制度需要公民具备相应品性，否则好制度也会败坏</li>
+          <li><b>制度的适配</b>：政体要与人民的成熟程度匹配，过早强加会适得其反</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭认为，人民并非天生适合作主。刚从奴役中挣脱的人，往往还带着奴性的习惯，一下子给他们完全自由反而危险。这不是轻视人民，而是提醒制度设计者：自由需要被练习，需要与公民的成长同步。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>自由不是发下去就能用，它要求使用者先长出相应的能力。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第九章，看卢梭为什么把制度与民情绑在一起。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch19">
+    <header class="fch-head">
+      <span class="cn">第 19 章</span>
+      <h3 class="ct">论人民（续二）</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">所有民族都有改进的可能，但不能被外力强推</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>卢梭是不是认为有些民族永远不配自由？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>可完善性</b>：任何民族都能通过自身努力走向更好的制度，但过程不能由外部强加</li>
+          <li><b>反对殖民式移植</b>：征服者带着枪炮送来的「文明」，通常只是换了一批主人</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭明确反对把某些民族判为天生低等。他承认民族有发展阶段差异，但坚持每个共同体都有自我改进的潜力。真正破坏这种潜力的，往往是外来的征服与强加——用武力送来的制度，只会培养新的依附。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>制度必须长在自己身上，别人的成熟不能替你成熟。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第十章，看卢梭怎样一边讲差异、一边拒绝种族优劣论。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch20">
+    <header class="fch-head">
+      <span class="cn">第 20 章</span>
+      <h3 class="ct">论各种不同的立法体系</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">好的立法追求人民的富足与公意的实现</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>不同国家的立法体系差别这么大，评判标准到底是什么？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>立法体系</b>：各国法律体系各有传统，但共同目标是保障公民幸福与公共利益</li>
+          <li><b>衡量标准</b>：不是法律条文的多少，而是它是否真的实现公意与普遍福祉</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭比较了不同民族的立法，指出有些体系只服务少数人，有些则着眼全体。他不按条文繁简论高低，而问：法律最终让谁受益？如果一套体系只让掌权者富裕，它就背离了立法本意。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>评判法律，看的不是它写得多漂亮，而是它让谁过得好。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第十一章，看卢梭给立法体系立下的评判尺子。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch21">
+    <header class="fch-head">
+      <span class="cn">第 21 章</span>
+      <h3 class="ct">法律的分类</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">宪法是根本法，其余法律都从它派生</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>法律为什么要分层？根本法和普通法是什么关系？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>法律的分类</b>：分为政治法、民法、刑法与习惯法，其中政治法规定共同体基本结构</li>
+          <li><b>根本法</b>：决定政体与主权组织方式的法，是其他一切法律的前提</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭把法律分成几类：规定整体与成员关系的政治法、规定成员之间关系的民法、规定违规后果的刑法，以及不成文的习惯法。其中政治法是根基——它决定主权怎么组织，其他法律都必须在它的框架里成立。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>先有关于「我们怎么组织在一起」的约定，才谈得上具体的民法刑法。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第十二章，看卢梭怎样给法律分层。</p>
+  </article>
+</section>
+
+<!-- ========== 第三卷 · 政府（第22–39章） ========== -->
+<section class="part" id="part3">
+  <div class="part-head reveal">
+    <span class="pno">第三卷</span>
+    <h2>政府形式与代表制批判</h2>
+    <span class="pch">第 22–39 章</span>
+  </div>
+  <p class="part-note">原书第三卷共 18 章。卢梭在此区分主权者与政府，逐型讨论民主、贵族、君主与混合政体，并集中批判代表制。</p>
+
+  <article class="card reveal fch" id="ch22">
+    <header class="fch-head">
+      <span class="cn">第 22 章</span>
+      <h3 class="ct">政府总论</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">政府是主权者与人之间的中间体，负责执行法律</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>既然人民是主权者，为什么还需要一个政府？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>政府</b>：主权者设立的中间机构，负责执行法律、维持秩序，本身不拥有主权</li>
+          <li><b>主权与行政的区分</b>：主权是立法意志，政府是执行力量，两者不能合一</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭说，人民作为整体无法亲自处理每天的具体行政，于是设立政府来代行执行。但政府只是代理人，权力来自人民委托，随时可以被撤换。把政府当成主权者，就等于让仆人取代主人。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>政府是执行者，不是主人；这一点混淆，政治就走样了。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第三卷第一章，看卢梭怎样给政府定位。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch23">
+    <header class="fch-head">
+      <span class="cn">第 23 章</span>
+      <h3 class="ct">论各种不同政府形式的建制原则</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">政府越大、人员越多，就越需要收敛权力</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>民主、贵族、君主政体的区别，究竟由什么决定？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>建制原则</b>：政府形式取决于多少人掌握行政权，人数越多越接近民主</li>
+          <li><b>行政力的集中</b>：权力越集中在少数人手里，执行越有力，但离公意越远</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭用「掌握行政权的人数」来区分政体：全体掌权是民主，少数掌权是贵族，一人掌权是君主。他指出，人数越多，法律越接近公意，但执行效率越低；人数越少，效率越高，却越容易背离公意。这里没有绝对最优，只有取舍。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>政体选择是在「接近公意」与「执行效率」之间找平衡。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第二章，看卢梭怎样用一把尺子给政体分类。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch24">
+    <header class="fch-head">
+      <span class="cn">第 24 章</span>
+      <h3 class="ct">论政府的分类</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">按行政权归属划分三种基本政体</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>民主、贵族、君主三种形式各适合什么条件？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>三种政体</b>：行政权属于全体为民主、属于少数为贵族、属于一人为君主</li>
+          <li><b>混合的可能</b>：纯粹形式少见，现实政体往往是几种原则的混合</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭承认，现实中的政体很少是纯粹的，多数是混合形态。他也不认为某一种绝对最好：民主适合小国与高度参与，君主适合大国与快速决断，贵族居中。判断标准始终是这个形式是否适合具体人民。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>政体没有放之四海的优劣，只有适合与否。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第三章，看卢梭怎样把政体分类讲成一道条件题。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch25">
+    <header class="fch-head">
+      <span class="cn">第 25 章</span>
+      <h3 class="ct">论民主制</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">真正的民主从未有过，也难以长久</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>卢梭为什么给民主制这么高的评价，又泼冷水说它不可能？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>民主制的条件</b>：行政权属于全体公民，要求小国、简朴、高度的公民参与</li>
+          <li><b>真正的民主</b>：卢梭说从未有过完全民主的政体，且它最容易滑向多数暴政</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭认为，民主制最接近公意，因此对公民品性要求极高：要有公共精神、要能亲自参与、社会贫富差距要小。他坦言这样的条件极其苛刻，且民主制仍可能出错——多数人也可能压迫少数人。这是他对直接民主既向往又警惕的地方。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>民主不是一种可以随便套用的形式，它对公民和社会条件要求极高。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第四章，看卢梭为何一边赞美民主、一边说它难以实现。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch26">
+    <header class="fch-head">
+      <span class="cn">第 26 章</span>
+      <h3 class="ct">论贵族制</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">少数人治理可以很有力，但要防止形成新的特权</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>由贤能者治理为什么不等于最好的制度？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>贵族制</b>：行政权交给一部分人，可分为自然、选举与世袭三种形式</li>
+          <li><b>选举贵族制</b>：卢梭最认可的形式，由人民选出有能力者，权力仍来自委托</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭区分了三种贵族制：基于年龄经验的自然贵族、由人民选举的贵族、世袭贵族。他最认可选举产生的贤能治理，因为它既集中了能力，又保留了人民的最终授权。世袭贵族则让他警惕：权力一旦传下去，就容易脱离公益。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>选出来的贤能可接受，生下来的特权要警惕。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第五章，看卢梭怎样给贵族制分区、又设下防线。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch27">
+    <header class="fch-head">
+      <span class="cn">第 27 章</span>
+      <h3 class="ct">论国君制</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">一人掌权最有力，也最容易把国家变成私产</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>君主国为什么在卢梭眼里既有吸引力又最危险？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>国君制</b>：行政权集中于一人，决策迅速、执行有力，但私人意志易越过公意</li>
+          <li><b>君主的私利</b>：最典型的败坏是君主把公共利益当成自己的家产</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭承认，一人掌权行动最快、最能应对危机。但他指出致命风险：君主也有私人意志，当他把国家当成自己的产业、把臣民当成仆人时，公意就被私意取代。他引用多位政治作家的观察，说君主国往往在最强盛时埋下衰败的种子。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>国君制的效率是真实的，它把公意换成私意的危险也是真实的。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第六章，看卢梭怎样给君主制算清这笔账。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch28">
+    <header class="fch-head">
+      <span class="cn">第 28 章</span>
+      <h3 class="ct">论混合政府</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">混合政体可以取长补短，但很难保持稳定</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>把几种政体拼在一起，是不是就能避免各自的毛病？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>混合政府</b>：把不同政体原则结合，试图在公意与效率之间折中</li>
+          <li><b>稳定性的难题</b>：混合越复杂，各部分越容易相互牵制、彼此推诿</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭认为，纯粹政体各有偏弊，混合政府试图取长补短。但他警告，混合从来不是自动成功的：如果几种原则没有形成明确的主从关系，政府就会陷入内耗。评判混合是否成功，仍要看它是否保住了公意的优先地位。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>混合不是把几种制度摆在一起，而是要让它们朝着同一个方向使劲。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第七章，看卢梭怎样评估混合政体的得与失。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch29">
+    <header class="fch-head">
+      <span class="cn">第 29 章</span>
+      <h3 class="ct">论没有一种政府形式适宜于一切国家</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">制度要跟着国土、人口与民情走</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>卢梭凭什么反对把某一种政体当成普世答案？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>政体适配</b>：没有绝对最好的政府，只有最适合特定国家的政府</li>
+          <li><b>国土与规模</b>：大国趋向集中行政，小国更可能维持公民直接参与</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭说，同一个政体在甲国兴旺、在乙国败坏，原因往往在条件不同：国土大小、人口多少、气候物产、民族性格都会改变制度的运作。因此立法者不能照搬别国成功经验，必须先弄清自己面对的条件。这一章把前面几章的分类落回到「具体情境」。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>制度移植要先问条件，不要只抄条文。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第八章，看卢梭怎样把政体分类与具体国情接起来。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch30">
+    <header class="fch-head">
+      <span class="cn">第 30 章</span>
+      <h3 class="ct">论一个好政府的标志</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">好政府的标志是人口增长与公民安居</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>怎么判断一个政府是好是坏，而不只看它的口号？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>好政府的标志</b>：卢梭提出看人口是否增长、公民是否安居乐业等可观察指标</li>
+          <li><b>治理的结果</b>：判断制度要看长期结果，而非一时的声势或统治者的自称</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭不满足于抽象争论，他给出可观察的判据：一个治理良好的社会，人口会自然增长，公民愿意留下来生活。反过来，如果人民纷纷出走、人口萎缩，再漂亮的政体宣言也无济于事。这种把结果作为检验标准的做法，让他的理论落到了地面。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>检验制度看结果：人愿不愿意在这里继续生活下去。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第九章，看卢梭怎样给「好政府」找到看得见的指标。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch31">
+    <header class="fch-head">
+      <span class="cn">第 31 章</span>
+      <h3 class="ct">论政府的滥用职权及其蜕化的倾向</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">政府会不断扩张权力，直到主权被架空</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>政府为什么天然有篡权的倾向，卢梭怎么描述这个过程？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>蜕化倾向</b>：行政权会不断扩张，从执行者变成实际支配者</li>
+          <li><b>主权者的懈怠</b>：人民如果疏于参与，政府就会填补权力真空</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭说，政府越有效，越容易忘记自己只是代理人；它不断扩张行政权，直到人民的主权只剩形式。而这一过程能得逞，往往因为公民懒于关心公共事务。蜕化不是突然政变，而是长期缓慢的偏移。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>权力集中到一定程度，形式上的主权就名存实亡。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第十章，看卢梭怎样描述政府从代理人变成主人的过程。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch32">
+    <header class="fch-head">
+      <span class="cn">第 32 章</span>
+      <h3 class="ct">论政治体的死亡</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">共同体也会衰老死亡，关键在于能否自我更新</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>一个政治共同体是凭什么维持生命、又因什么走向终结？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>政治体的生命</b>：共同体的生命在于公意的持续有效，法律失去约束力就是死亡的开始</li>
+          <li><b>靠制度续命</b>：卢梭认为共同体不会自然消亡，而会因内部败坏走向解体</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭说，政治体不像人那样必然衰老，它死于内部：当公民不再关心公共事务、法律不再代表公意，共同体就名存实亡。只要制度还能唤醒公民参与，它就有更新的可能。这句话既是对制度的警示，也是对公民的提醒。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>共同体的死亡不是外敌打进来，而是内部先不再当成共同体。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第十一章，看卢梭怎样诊断政治体的衰败。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch33">
+    <header class="fch-head">
+      <span class="cn">第 33 章</span>
+      <h3 class="ct">怎样维持主权权威</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">人民必须定期集会，亲自确认主权</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>主权既然不可代表，日常靠什么机制不让它流失？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>定期集会</b>：人民必须按法定周期集会，以主权者身份表达对法律的赞成或反对</li>
+          <li><b>主权的在场</b>：主权权力和平时期也不能休眠，需要公民持续在场</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭说，主权不能只写在纸上，人民必须定期以公民身份集会，检验法律是否仍符合公意。如果长期不集会，主权就会慢慢转移到政府手里。他不幻想人人天天开会，但坚持要有制度化的定期参与。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>主权要常常被使用，才不会被人代为使用。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第十二章，看卢梭怎样设计主权的日常在场。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch34">
+    <header class="fch-head">
+      <span class="cn">第 34 章</span>
+      <h3 class="ct">怎样维持主权权威（续）</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">集会制度要解决的是「怎样让全体真正到场」</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>定期集会具体怎么开，才不至于流于形式？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>集会的形式</b>：需要明确的召集程序、提案规则与表决方式，保证集会是主权的行使而非表演</li>
+          <li><b>制度化的参与</b>：把参与写进制度，不能只靠公民自觉</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭接着讨论集会的操作面：何时召集、按什么规则议事、怎样表达意志。他关心的核心是让集会真正成为主权行为，而不是政府操控下的形式。没有可操作的程序，再高调的「人民当家作主」也容易落空。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>参与权要落在程序上，否则只是一句口号。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第十三章，看卢梭怎样把「集会」从理念写成制度。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch35">
+    <header class="fch-head">
+      <span class="cn">第 35 章</span>
+      <h3 class="ct">怎样维持主权权威（续二）</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">公民在集会中投票，表达的是对法律的赞成</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>集会时人民到底在决定什么，是选人还是立法？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>批准法律</b>：人民集会的主要内容是批准或否决法律，这是主权行为的直接体现</li>
+          <li><b>主权行为不可代理</b>：投票表达的是对规则的意志，不能授权别人代投</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭强调，集会上人民面对的是法律本身，而不是挑选替自己做决定的人。人民批准法律，就是在行使立法权；这一步一旦被代表制取代，主权就已转移。这也是他从制度细节上守住「不可代表」的又一道防线。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>人民集会决定的是规则，不是把决定权交给别人。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第十四章，看卢梭怎样区分「批准法律」与「选出代议者」。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch36">
+    <header class="fch-head">
+      <span class="cn">第 36 章</span>
+      <h3 class="ct">论议员或代表</h3>
+      <span class="deep deep-yes">值得精读</span>
+    </header>
+    <p class="fch-one">英国人以为自己自由，其实只在选举那天自由</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>卢梭为什么把代表制说得这么尖锐，他的理由是什么？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>代表的谬误</b>：意志不能被代表，把立法权交给议员等于让人民放弃主权</li>
+          <li><b>选举的自由</b>：选民只在投票那一刻行使意志，之后议员按自己的意志行事</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭说，英国的代议制常被当作自由典范，但他认为那只是选举日的自由：选民选完人，权力就转到议员手里，议员完全可能按自己的利益立法。他承认大国难以实行直接民主，但坚持要如实命名——那是不完善的制度，不是纯粹的自由。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>选举不等于自由本身，它只是把决定权交给别人的一个动作。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>精读第十五章，看卢梭怎样把代表制的逻辑漏洞一层层剥开。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch37">
+    <header class="fch-head">
+      <span class="cn">第 37 章</span>
+      <h3 class="ct">论政府的创制绝不是一项契约</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">政府是人民设立的机构，不是与人民对等的契约方</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>把政府在法律上写成与主权的契约，为什么在卢梭看来是错的？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>政府创制</b>：政府由主权者设立，是委托关系而非平等双方订立的契约</li>
+          <li><b>委托与契约</b>：人民可以撤换政府，政府不能与人民分庭抗礼地主张权利</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭反对把政府与主权的关系写成契约：契约意味着两个平等主体互相让渡权利，而政府本就是人民创造的机构，没有资格与人民对等签约。一旦承认它是契约方，政府就有了对抗主权的法律身份。这是他防止篡权的关键一步。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>政府是被设立的，不是与人民谈判出来的。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第十六章，看卢梭怎样拆掉「政府契约说」。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch38">
+    <header class="fch-head">
+      <span class="cn">第 38 章</span>
+      <h3 class="ct">论政府的创制</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">设立政府是一纸决议，不是一次权力让渡</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>人民具体通过什么动作建起政府，这个动作意味着什么？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>设立的决议</b>：人民以主权者身份决定设立政府并指定执掌者，权力始终留在人民手里</li>
+          <li><b>可撤销性</b>：既然是设立，人民当然可以撤销、改组政府</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭把政府创制说成一道主权决议：人民决定设立某个机构，把执行权交给它，但仍保留收回的权力。这与「契约让渡」根本不同——让渡交出去了就拿不回，设立则可以随时改组。理解这一章，才算读懂卢梭对政府的基本态度。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>设立意味着可以撤销，这一字之差决定了谁是主人。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第十七章，看卢梭怎样把政府放回「可以被人民收回」的位置。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch39">
+    <header class="fch-head">
+      <span class="cn">第 39 章</span>
+      <h3 class="ct">防止政府篡权的方法</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">制度要定时审查政府，把夺权挡在半路</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>有什么办法能阻止政府慢慢变成新的主人？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>定期审查</b>：人民应定期审查政府，决定继续委托还是收回权力</li>
+          <li><b>制度防线</b>：靠制度化的问责与更替，而不是指望掌权者自律</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭给出的答案是定期审查与公开的问责：人民要按周期判断政府是否还在按公意行事，必要时撤换。他不相信掌权者会自觉克制，因此把防线建在制度上，而非道德上。第三卷以这一章收尾，完成了从主权到政府、再到防篡权的完整闭环。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>防止权力变质，靠的是人民定期说「不」的权利，不是掌权者的好心。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第十八章，看卢梭怎样把反篡权写成制度设计。</p>
+  </article>
+</section>
+
+<!-- ========== 第四卷 · 制度维系（第40–48章） ========== -->
+<section class="part" id="part4">
+  <div class="part-head reveal">
+    <span class="pno">第四卷</span>
+    <h2>投票、选举与公民宗教</h2>
+    <span class="pch">第 40–48 章</span>
+  </div>
+  <p class="part-note">原书第四卷共 9 章（第 9 章为全书的结论）。讨论如何让公意持续生效，并以公民宗教收束。</p>
+
+  <article class="card reveal fch" id="ch40">
+    <header class="fch-head">
+      <span class="cn">第 40 章</span>
+      <h3 class="ct">论公意是不可摧毁的</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">只要公民还认同共同体，公意就不会消失</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>当政府败坏、法律失效时，公意本身会不会消亡？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>公意的持存</b>：公意源于共同体的存在，只要公民仍是成员，它就仍在</li>
+          <li><b>共同体瓦解</b>：真正让公意消失的不是某次失败，而是成员不再把自己当作整体</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭说，公意不会被某场失败或某次暴政抹掉，因为它根植于公民作为共同体成员的身份。真正危险的是成员心理上退出——当每个人只想着自己，不再把自己算进「我们」，共同体才真正解体。这一章把前面所有制度讨论收束到公民的身份认同上。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>制度可以败坏，但只要还有人认「我们」，公意就有恢复的土壤。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第四卷第一章，看卢梭怎样把制度的根扎回共同体本身。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch41">
+    <header class="fch-head">
+      <span class="cn">第 41 章</span>
+      <h3 class="ct">论投票</h3>
+      <span class="deep deep-yes">值得精读</span>
+    </header>
+    <p class="fch-one">投票是数公意，不是数人头</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>多数表决凭什么能表达公意，又在什么情况下会失真？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>投票的功能</b>：投票用来确认公意，票数只是表达意志的形式，不等于意志本身的质量</li>
+          <li><b>比例与整体</b>：全体参与越充分，投票结果越接近公意；小集团主导则容易偏离</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭指出，投票的价值取决于是否每个人都在表达自己作为公民的判断。当公民都按公共利益投票，多数结果就接近公意；当投票被派系、收买或冷漠把持，多数也可能只是众意相加。他不否认投票必要，但强调它必须服务于公意的形成。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>投票不是把意志换成数字，而是让公意有机会被说出来。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>精读第二章，把「票数」与「公意」的关系读透。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch42">
+    <header class="fch-head">
+      <span class="cn">第 42 章</span>
+      <h3 class="ct">论选举</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">选举既要选对人，也要防止形成新的权贵</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>选举制度怎样设计，才能既选出贤能又不制造特权？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>选举的方式</b>：抽签适合让每个公民都有机会，投票适合选出真正有能力的人</li>
+          <li><b>防止操纵</b>：选举要防止金钱、声望与派系把结果变成少数人的工具</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭区分了抽签与投票两种选举方式：抽签体现机会平等，适合不要求特殊才能的职位；投票用于需要能力的位置，但容易被声望和财富左右。他主张按职位性质选择方式，并尽量缩小贫富对选举的影响。这一章把抽象的公意落到具体的选举规则上。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>选举方式没有最好，只有更能防止少数人垄断的那一种。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第三章，看卢梭怎样给选举制度做取舍。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch43">
+    <header class="fch-head">
+      <span class="cn">第 43 章</span>
+      <h3 class="ct">论罗马人民大会</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">制度要分析它实际怎么运作，而不只看名义</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>卢梭为什么要花一章讲罗马的大会，它对今天有什么用？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>制度的实证分析</b>：看一个制度要看它的召集、表决、权力范围等实际规则</li>
+          <li><b>名义与实质</b>：名为民主的机构，可能因程序设置而只服务于少数人</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭通过拆解罗马人民大会的运作——谁召集、怎么投票、决定什么——示范如何判断一个制度是不是真的民主。他的意思是，不能听到「人民大会」这个名字就认为主权在民，得看它的程序是否让全体真正参与。这种实证眼光，是他区别于空谈家的关键。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>判断制度看它的实际规则，不看它的名字。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第四章，看卢梭怎样示范分析一个具体制度。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch44">
+    <header class="fch-head">
+      <span class="cn">第 44 章</span>
+      <h3 class="ct">论保民官制</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">保民官是监督者，不该攫取立法或行政权</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>在代议与主权之间，需要一个专门的监督机构吗？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>保民官</b>：罗马的保民官代表平民，负责制约执政者，但本身不应掌握实权</li>
+          <li><b>监督与分权</b>：监督机构若获得实权，就会变成新的权力中心</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭讨论罗马保民官，把它看作制约政府、保护公民的一种制度设计。但他强调保民官应当监督而非掌权：一旦监督者开始行政或立法，它就跳出本位，成为又一个争夺主权的机构。这一章延续着他一贯的防线——任何机构都不能越过自己的委托范围。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>监督者一旦自己动手掌权，制约就变成了新的专权。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第五章，看卢梭怎样定位监督机构的边界。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch45">
+    <header class="fch-head">
+      <span class="cn">第 45 章</span>
+      <h3 class="ct">论独裁制</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">紧急权力要有期限，否则会成为自由的坟墓</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>国家遇到危急时，能不能临时把大权交给一个人？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>独裁的合法性</b>：紧急状态下可临时集中权力，但必须有明确期限与授权程序</li>
+          <li><b>期限的硬约束</b>：一旦期限被突破，临时权力就变成永久专权</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭讨论罗马的独裁官制度，承认国家存亡之际需要快速决断，因此可暂时授权一人。但他坚持两点：授权必须来自主权者，且期限必须严格限定。历史教训恰恰在于，期限一被延长，独裁就变成永久统治，自由随之终结。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>紧急权力必须有保质期，过期不交回，就是政变。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第六章，看卢梭怎样给紧急权力上锁。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch46">
+    <header class="fch-head">
+      <span class="cn">第 46 章</span>
+      <h3 class="ct">论监察官制</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">监察官管风化，但管不了公意本身</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>监察制度能改善民情，为什么卢梭说它不能改变根本？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>监察官的职责</b>：负责监督风俗与公共道德，维持公民社会的品格</li>
+          <li><b>风俗与法律</b>：风俗能影响法律的执行，但不能替代法律表达公意</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭认为，监察官的用处在于维护风俗、防止奢靡与道德败坏，让制度有健康的土壤。但他明确说，风俗不是法律，监察官不能替人民决定什么是公意。再好的风气，也不能代替公民亲自立法。这一章再次划清了「道德改良」与「主权行使」的界限。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>风俗能滋养制度，但不能代替制度，更不能代替人民作主。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第七章，看卢梭怎样给监察权划定范围。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch47">
+    <header class="fch-head">
+      <span class="cn">第 47 章</span>
+      <h3 class="ct">论公民宗教</h3>
+      <span class="deep deep-yes">值得精读</span>
+    </header>
+    <p class="fch-one">共同体的维系需要一种共同的公共信仰</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>法律规范行为，为什么还需要宗教来维系共同体？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>公民宗教</b>：一种公共性的信仰，提供成员对共同体的情感认同与道德约束</li>
+          <li><b>信仰的公共性</b>：它不裁决彼岸真理，只服务于此岸的共同生活</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭提出，法律管得到行为，却管不到人心对共同体的热爱。因此他主张一种「公民宗教」：它有简单的信条，如存在最高力量、来世报应、法律神圣，作用是让公民把公共利益当成自己的事。他同时宽容不同个人信仰，只要求不危害公共秩序。这一章是全书收束，也一直是争议焦点。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>公民宗教在卢梭这里不是神学，而是共同体的情感黏合剂。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>精读第八章，看卢梭怎样为制度补上人心这一环。</p>
+  </article>
+
+  <article class="card reveal fch" id="ch48">
+    <header class="fch-head">
+      <span class="cn">第 48 章</span>
+      <h3 class="ct">结论</h3>
+      <span class="deep deep-no">速读即可</span>
+    </header>
+    <p class="fch-one">主权在民、政府可撤，全书归到自由</p>
+    <div class="fch-body">
+      <div class="slot"><span class="sl">这一章在解决什么问题</span><p>走到最后，卢梭把全部论证收到了一句什么话上？</p></div>
+      <div class="slot"><span class="sl">关键概念</span>
+        <ul class="con">
+          <li><b>全书收束</b>：重申主权属于人民、政府只是受托者、公民须持续在场</li>
+          <li><b>自由的重新表述</b>：服从自己参与制定的法，就是自由的现实形态</li>
+        </ul>
+      </div>
+      <div class="slot"><span class="sl">书中的例证</span><p>卢梭在结论里把四卷的线索合拢：合法的权威来自公约，主权不可转让不可代表，政府可以随时被人民审查撤换，而维系这一切的是公民持续的公共参与。全书从「人生而自由却处处受束缚」出发，答案仍是那句——服从自己参与制定的法，人就仍然是自由的。</p></div>
+      <div class="slot slot-take"><span class="sl">读完该记住的一件事</span><p>读出这一章，全书才算合上：自由不是没有规则，而是规则由我们自己制定。</p></div>
+    </div>
+    <p class="readfirst"><b>如果只读一段：</b>读第九章结论，回到开篇那句话，看卢梭是否回答了他自己提出的问题。</p>
+  </article>
+</section>
+
+<!-- ==================== 板块③ 读完带走 ==================== -->
+<section id="take">
+  <p class="eyebrow reveal">03 &nbsp;/&nbsp; Take Away</p>
+  <h2 class="reveal">读完带走</h2>
+  <p class="kicker reveal">如果这部书只留下几件事，应该是这几件</p>
+
+  <div class="acts">
+    <div class="act reveal">
+      <div class="n">01</div>
+      <div>
+        <h4>把「服从」重新问一遍</h4>
+        <p>遇到一项要求服从的规则，先问它的合法性来自哪里：来自强力、惯例，还是来自你参与过的共同约定？</p>
+        <span class="how">→ 用处：《社会契约论》最有用的地方，是把「凭什么」这个问题常态化。</span>
+      </div>
+    </div>
+    <div class="act reveal">
+      <div class="n">02</div>
+      <div>
+        <h4>区分公意与多数意见</h4>
+        <p>开会时把「多数人想要什么」和「什么东西对共同体整体更好」分开记录，不要用一个代替另一个。</p>
+        <span class="how">→ 用处：卢梭的公意指向共同利益，不是票数相加的结果。</span>
+      </div>
+    </div>
+    <div class="act reveal">
+      <div class="n">03</div>
+      <div>
+        <h4>警惕代表替你思考</h4>
+        <p>当你把判断全权交给代表、代理或平台时，提醒自己：按卢梭的说法，意志一旦被代表，服从就不再是你自己的。</p>
+        <span class="how">→ 用处：这条在代议制与网络平台治理中都可以复用。</span>
+      </div>
+    </div>
+    <div class="act reveal">
+      <div class="n">04</div>
+      <div>
+        <h4>看制度能否自我约束</h4>
+        <p>评估一个组织，不只盯它现在的好政策，还要看它有没有防止掌权者把临时权力变成永久权力的机制。</p>
+        <span class="how">→ 用处：对应第三卷末章「防止政府篡权的方法」。</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="take-who" class="reveal">适合谁读 / 不必读</h3>
+  <div class="who-grid">
+    <div class="who reveal">
+      <span class="tag t-red">建议读</span>
+      <h4>政治哲学入门者</h4>
+      <p>篇幅不长、论证集中，是理解「主权在民」「共和」这些词来龙去脉的捷径。</p>
+    </div>
+    <div class="who reveal">
+      <span class="tag t-ochre">建议读</span>
+      <h4>关心制度设计的人</h4>
+      <p>第三卷对政府形式、代表制、篡权倾向的分析，至今仍是讨论代议制绕不开的源头。</p>
+    </div>
+    <div class="who reveal">
+      <span class="tag t-indigo">要小心</span>
+      <h4>想找现成制度方案的人</h4>
+      <p>卢梭给的是合法性原则，不是可操作的宪法条文；把它直接当操作手册会失望。</p>
+    </div>
+    <div class="who reveal">
+      <span class="tag t-teal">配套读</span>
+      <h4>读过《论人类不平等的起源》的人</h4>
+      <p>两书连读能看清「自然状态」如何过渡到「社会状态」，前后论证可以互相补足。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 尾部整书提醒 ==================== -->
+<section id="warn">
+  <p class="eyebrow reveal">04 &nbsp;/&nbsp; Cautions</p>
+  <h2 class="reveal">整书提醒</h2>
+  <p class="kicker reveal">读这部书之前，先知道这几件事</p>
+
+  <div class="caution reveal"><b>问题意识不能跳过：</b>卢梭写这本书是为了回答「合法的政治权威从何而来」，不是为了描述某个现实国家。把每一章都当政治现状报道读，会误判他的意图。</div>
+  <div class="caution reveal"><b>作者主张 ≠ 我的理解：</b>本页「一句话」与「读完记住」是编者对章节的压缩，卢梭本人的完整表述更长、更谨慎；涉及争议处在「整书提醒」与金句区标明。</div>
+  <div class="caution reveal"><b>公意不是多数决：</b>这是全书最容易被误读的一处。卢梭区分「公意」（共同利益）与「众意」（私人意志之和），票数只能表达后者，不能自动等于前者。</div>
+  <div class="caution reveal"><b>影响与争议并存：</b>本书被视为法国大革命的思想资源之一，也被批评为可能为集体主义压制个人留下空间；两种评价都有大量文献支持，不宜只取一端。</div>
+  <div class="caution reveal"><b>概念附英文原名：</b>社会契约 social contract / 公意 volonté générale（general will）/ 主权 sovereignty / 政府 government；译名依何兆武译本，其他中译本用词可能不同。</div>
+</section>
+
+<!-- ==================== 目录与版本出处 ==================== -->
+<section id="src">
+  <p class="eyebrow reveal">05 &nbsp;/&nbsp; Sources</p>
+  <h2 class="reveal">目录与版本出处</h2>
+  <p class="kicker reveal">本页章序与版本信息的依据</p>
+
+  <div class="bridge reveal"><b>目录依据：</b>第一卷 9 章、第二卷 12 章、第三卷 18 章、第四卷 9 章，合计 48 章；据商务印书馆何兆武译本（汉译世界学术名著丛书）目录逐章核对。中文版另有「前言」「附录《日内瓦手稿》第二章「译名对照表」，按速读体例不单列章卡。</div>
+  <div class="bridge reveal"><b>版本差异：</b>原书 1762 年首版于阿姆斯特丹。何兆武译本在商务印书馆多次重印（1980 年初版、2003 年第 3 版等），正文一致；国家图书馆读者云门户所列目录把若干章名译法写作「论早期社会」「论公民社会」，与商务本「论原始社会」「论社会状态」不同，本页章名统一从商务本，不混用。</div>
+  <div class="bridge reveal"><b>章号编排：</b>本页按全书连续编号 1–48，与卷内章号并列标示（如第 6 章＝第一卷第六章）；目录可逐章与译本对照。</div>
+  <div class="bridge reveal"><b>体例：</b>第四卷第九章在原书是全书结论，按速读章卡连续性规则仍作第 48 章处理，并在该章卡里点明其收束性质。</div>
+  <div class="bridge reveal"><b>取舍声明：</b>每章「一句话」为编者归纳，不是卢梭原文；「书中的例证」优先取书中提到的历史事例与制度安排，未标页码，因为不同印次页码不同。</div>
+</section>
+  </div><!-- /content -->
+
+</div><!-- /layout -->
+
+
+<button id="tocBtn" hidden aria-label="打开目录">☰ 目录</button>
+<div id="tocBack"></div>
+
+<footer>
+  <p class="fl">❧</p>
+  <p>消费社会 速读版 &nbsp;·&nbsp; 让·鲍德里亚, <em>1929&mdash;2007</em> (1970/2014)</p>
+  <p style="margin-top:.4rem;">按「01 人文社科」速读模板生成 &nbsp;·&nbsp; 章序依据南京大学出版社 2014 年版官方目录</p>
+</footer>
+<script>
+(function(){
+  /* ---------- 阅读进度条 ---------- */
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0) + '%';
+  }
+
+  /* ---------- 移动端目录抽屉 ---------- */
+  var toc = document.getElementById('toc');
+  var btn = document.getElementById('tocBtn');
+  var back = document.getElementById('tocBack');
+  if (btn) {
+    btn.removeAttribute('hidden');
+    function close(){ document.body.classList.remove('toc-open'); }
+    btn.addEventListener('click', function(){ document.body.classList.toggle('toc-open'); });
+    back.addEventListener('click', close);
+    toc.addEventListener('click', function(e){ if (e.target.tagName === 'A') close(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  }
+
+  /* ---------- 当前章节高亮 ---------- */
+  var links = [].slice.call(toc.querySelectorAll('a[href^="#"]'));
+  var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); })
+                     .filter(function(el){ return !!el; });
+  function setActive(id){
+    links.forEach(function(a){
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', on);
+      if (on){
+        var sub = a.parentElement.parentElement;
+        if (sub && sub.classList.contains('sub')){
+          var parentA = sub.previousElementSibling;
+          if (parentA && parentA.tagName === 'A') parentA.classList.add('active');
+        }
+      }
+    });
+  }
+  function pickByPos(){
+    var top = -1, pick = null;
+    targets.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top <= 120 && r.top > top){ top = r.top; pick = el.id; }
+    });
+    if (pick) setActive(pick);
+  }
+  if ('IntersectionObserver' in window){
+    var seen = {};
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ seen[e.target.id] = e.isIntersecting ? e.intersectionRatio : 0; });
+      var best = null, bestRatio = 0;
+      Object.keys(seen).forEach(function(id){ if (seen[id] > bestRatio){ bestRatio = seen[id]; best = id; } });
+      if (best){ setActive(best); return; }
+      pickByPos();
+    }, {rootMargin:'-10% 0px -55% 0px', threshold:[0, .15, .4, .75, 1]});
+    targets.forEach(function(el){ io.observe(el); });
+  } else {
+    window.addEventListener('scroll', pickByPos, {passive:true});
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ---------- 入场动画 ---------- */
+  var items = [].slice.call(document.querySelectorAll('.reveal'));
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  document.documentElement.classList.add('reveal-ready');
+  var io2 = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io2.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+  items.forEach(function(el, i){
+    el.style.transitionDelay = (Math.min(i % 5, 4) * 60) + 'ms';
+    io2.observe(el);
+  });
+})();
+</script>
+<script>
+/* __TOC_SMOOTH_SCROLL__ 跨浏览器页内锚点滚动（兼容 QQ 浏览器 file:// 下原生 hash 跳转失效） */
+(function () {
+  var OFFSET = 16;
+  function closestA(node) {
+    while (node && node !== document) {
+      if (node.tagName === 'A' && (node.getAttribute('href') || '').charAt(0) === '#') return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function doScroll(h) {
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - OFFSET;
+    if (y < 0) y = 0;
+    try { if (history.replaceState) history.replaceState(null, '', h); } catch (_) {}
+    if (window.scrollTo) {
+      try { window.scrollTo(0, y); }
+      catch (_) { window.scrollTo(0, y); }
+    } else { window.scrollTo(0, y); }
+  }
+  document.addEventListener('click', function (e) {
+    var a = (e.target && e.target.closest) ? e.target.closest('a[href^="#"]') : closestA(e.target);
+    if (!a) return;
+    var h = a.getAttribute('href');
+    if (!h || h === '#') return;
+    if (!document.getElementById(h.slice(1))) return;
+    e.preventDefault();
+    doScroll(h);
+    if (document.body.classList.contains('toc-open')) document.body.classList.remove('toc-open');
+  }, false);
+})();
+</script>
+
+</body>
+</html>
